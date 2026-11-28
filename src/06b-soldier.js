@@ -366,7 +366,8 @@ function poseSoldier(e, dt) {
   }
   const divePose = efcOmniDivePose(e, bodyYaw, dt);
   const motion = efcOmniMovePose(e, bodyYaw, dt);
-  const authored = e.efcOmniAuthoredPose || divePose || motion?.pose;
+  const rollPose = !divePose && !motion && efcOmniProneRollPose(e, bodyYaw);
+  const authored = e.efcOmniAuthoredPose || divePose || motion?.pose || rollPose;
   const authoredUpper = motion?.legsOnly ? null : authored;
   if (authored) { L[J_PEL].copy(authored.pel); _qY.copy(authored.qP); }
   if (authoredUpper) _qT.copy(authoredUpper.qT);
@@ -412,12 +413,13 @@ function poseSoldier(e, dt) {
   const arcK = Math.sin(Math.PI * clamp(S.aimW, 0, 1)) * (1 - sw) * (isP ? 0.6 : 1);
   gunP.add(_tmpG.set(0.01, 0.035, -0.08).applyQuaternion(_qT).multiplyScalar(arcK));
   _qG.slerpQuaternions(_qB, _qA, aw).slerp(_qS, sw);
-  if (divePose) {
+  if (divePose || rollPose) {
     const yaw = angDiff(bodyYaw, efcOmniAimYaw(e, e.yaw));
     const pitch = efcOmniAimPitch(e, e.pitch);
     _qG.setFromEuler(_eu.set(pitch, yaw, flat ? (e.efcProneTurn?.side || 0) * 0.25 : -0.04, 'YXZ'));
     // Keep the firing grip reachable while the torso rotates beneath the aim.
-    gunP.copy(shc).add(_tmpG.set(0.075, -0.075, -0.21).applyQuaternion(_qG));
+    if (rollPose) gunP.set(0.075, 0.32, -0.23);
+    else gunP.copy(shc).add(_tmpG.set(0.075, -0.075, -0.21).applyQuaternion(_qG));
     gunP.sub(_tmpG.copy(S.grips.R).applyQuaternion(_qG));
   } else if (flat && !authored) efcOmniSoldierUpper(e, flat, lowYaw, L, shc, gunP);
   if (flightLook && !divePose) {

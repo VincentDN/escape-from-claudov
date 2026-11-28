@@ -108,3 +108,9 @@ advances with distance travelled. Each foot holds its world position during its 
 Rising from a prone or back stance plays the corresponding clip. The fast get-up uses its own shorter clip. Look for
 the change from bracing on the ground into a step as the get-up completes. The [full-body contact sheet](omnimovement/movement-clips-third-person.jpg)
 and [first-person legs sheet](omnimovement/movement-clips-legs.jpg) show the authored poses.
+
+### Prone turns and rolls
+
+Turn the view while prone to roll gradually onto a side and onto the back. The torso rolls underneath the weapon
+while both legs sweep around it. The normal prone aim range still governs the weapon. The
+[third-person sheet](omnimovement/prone-roll.jpg) shows both turn directions on Simoun.

@@ -5,16 +5,16 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## Current card
 
-- **Card:** C18-11 authored slide, sprint, get-up, mantle and vault clips.
-- **Next step:** C18-12 prone roll with the weapon anchored to the current aim.
+- **Card:** C18-12 prone roll with the weapon anchored to the current aim.
+- **Next step:** C18-13 online replication of movement phases and clips.
 - **How to verify:** Use the [beta playtest checklist](../outbound/BETA_PLAYTEST_CHECKLIST.md).
-- **Checks so far:** Build, declarations, raid smoke and the movement clip check passed. Verified all 12 pose selections and planted feet during lateral and backward sprinting.
+- **Checks so far:** Build, declarations, raid smoke, the prone-turn regression and both full prone roll sweeps passed. Compared muzzle direction, foot arcs and ground clearance, and reviewed eight third-person frames.
 - **Questions for the owner:** C17-2 still needs the steep-pitch framing choice. C16-5 requires approval of the [five-line bark sample sheet](barks.md#recording-plan) before generation.
 - **Watch out for:** C19 retains the existing CC0 nearby, distant and suppressed shots. C17-3 waits on C17-2 visual acceptance.
 
 ## Next open cards, in order
 
-1. Continue with C18-12 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
+1. Continue with C18-13 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
 2. C16-5 to C16-13 and C17-2 to C17-4 can resume when the owner decisions are recorded.
 3. C2-1 to C2-8, Partisan modding and weapons.
 4. Then C11 and C12 (section 6), followed by C3 to C8 and C14 (section 7).
@@ -23,6 +23,8 @@ Blocked on the owner: K8 (stash names, one line or two), C12 (reference image mi
 C1-2 hand contact quality on the contact sheets (`docs/weapon-check/`) needs the owner's eye.
 
 ## Log (one line per finished card, newest first)
+
+- 2026-11-28 Codex Sol: C18-12 added left and right prone roll clips and anchored the weapon while the body moves underneath.
 
 - 2026-11-28 Codex Sol: C18-11 added 12 original movement clips and kept lateral and backward sprint feet planted through ground contact.
 

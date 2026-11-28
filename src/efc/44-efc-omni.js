@@ -287,6 +287,7 @@ function efcOmniProneTurn(entity, prone, dt) {
     turn.side = landing?.side && landing.t < efcOmniTune('landing', 'sideSettle') - 1e-6
       ? landing.side : Number(!!KEYS.LeanR) - Number(!!KEYS.LeanL);
   }
+  efcOmniRollAdvance(entity, turn, offset, dt);
 }
 
 function efcOmniReset(entity) {

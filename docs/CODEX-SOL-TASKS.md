@@ -247,7 +247,8 @@ before starting).
 | C18-9 | In-game animation editor and shared clip format | M | C18-1 | done |
 | C18-10 | Authored dive anticipation, launch, flight and landing poses | M | C18-9 | done |
 | C18-11 | Authored slides, sprints, get-ups, mantle and vault | M | C18-10 | done |
-| C18-12 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-10 (C18-12) | open |
+| C18-12 | Continuous prone turn and roll with anchored weapon | M | C18-10 | done |
+| C18-13 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-10 (C18-13) | open |
 
 ---
 

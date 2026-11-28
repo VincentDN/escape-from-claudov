@@ -63,6 +63,8 @@
 
 - [ ] Sprint left, right and backward in a raid and watch your feet. Each foot should stay in place during its ground contact, then lift and swing. In the animation editor, compare the slide, get-up, mantle and vault clips.
 
+- [ ] Go prone and turn all the way around in both directions. Check that the body passes through the side pose onto the back, then returns to the chest. Try holding each Lean key and check that the weapon follows your aim through the roll.
+
 ## Animation editor
 
 - [ ] Open beta with `#omnilab` appended to the URL. Check that both previews follow the pose and that the first-person preview shows the legs.

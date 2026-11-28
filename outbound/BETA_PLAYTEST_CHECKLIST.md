@@ -61,6 +61,8 @@
 
 - [ ] Dive forward, backward and to each side. In the animation editor, compare the launch and landing silhouettes, including legs together in flight and the roll onto the back. In a raid, turn during a dive and confirm the weapon still follows your aim. If the leg view clips badly, note the landing stance and the angle you were looking at.
 
+- [ ] Sprint left, right and backward in a raid and watch your feet. Each foot should stay in place during its ground contact, then lift and swing. In the animation editor, compare the slide, get-up, mantle and vault clips.
+
 ## Animation editor
 
 - [ ] Open beta with `#omnilab` appended to the URL. Check that both previews follow the pose and that the first-person preview shows the legs.

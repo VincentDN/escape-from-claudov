@@ -365,8 +365,11 @@ function poseSoldier(e, dt) {
     }
   }
   const divePose = efcOmniDivePose(e, bodyYaw, dt);
-  const authored = e.efcOmniAuthoredPose || divePose;
-  if (authored) { L[J_PEL].copy(authored.pel); _qY.copy(authored.qP); _qT.copy(authored.qT); }
+  const motion = efcOmniMovePose(e, bodyYaw, dt);
+  const authored = e.efcOmniAuthoredPose || divePose || motion?.pose;
+  const authoredUpper = motion?.legsOnly ? null : authored;
+  if (authored) { L[J_PEL].copy(authored.pel); _qY.copy(authored.qP); }
+  if (authoredUpper) _qT.copy(authoredUpper.qT);
   const leanQ = efcLeanTorso(e, _qT, L[J_PEL]); // se pencher : buste roulé, tête à e.leanX de côté (src/efc/42-efc-lean.js)
   L[J_CHE].set(0, SD.trunk + breath, 0).applyQuaternion(_qT).add(L[J_PEL]);
   const hunch = 0.02 + 0.03 * run + 0.02 * amp;
@@ -380,7 +383,7 @@ function poseSoldier(e, dt) {
     tY * lerp(0.3, 0, aw) + clamp(look + flightLook + (e.efcHead || 0), -1.3, 1.3) - hr * hx * (S.hitHead ? 0.6 : 0.2), -roll * 0.7 - 0.22 * aw * (isP ? 0.2 : 1) + hr * hx * 0.25); _qH.setFromEuler(_eu);
   // (la tête du clip part de 30 degrés en arrière : réduite, le ressort d'impact la secoue déjà, et un second tir doit rester possible)
   if (HIT) _qH.premultiply(hitDelta(HIT.qH, LOCO.hit0.qH, S.hK * (S.hitHead ? 0.6 : 0.35)));
-  if (authored) _qH.copy(authored.qH);
+  if (authoredUpper) _qH.copy(authoredUpper.qH);
   if (leanQ) _qH.premultiply(leanQ); // la tête suit le buste penché
   L[J_HEAD].set(0.05 * aw * (isP ? 0 : 1), SD.head[1] - 0.035 * aw * (isP ? 0.3 : 1), SD.head[2] - hunch * 0.4 - 0.025 * aw).applyQuaternion(_qH).add(L[J_CHE]);
   // ---- arme : trois postures fondues
@@ -416,7 +419,7 @@ function poseSoldier(e, dt) {
     // Keep the firing grip reachable while the torso rotates beneath the aim.
     gunP.copy(shc).add(_tmpG.set(0.075, -0.075, -0.21).applyQuaternion(_qG));
     gunP.sub(_tmpG.copy(S.grips.R).applyQuaternion(_qG));
-  } else if (flat) efcOmniSoldierUpper(e, flat, lowYaw, L, shc, gunP);
+  } else if (flat && !authored) efcOmniSoldierUpper(e, flat, lowYaw, L, shc, gunP);
   if (flightLook && !divePose) {
     _qW.setFromAxisAngle(UP, flightLook);
     _qG.premultiply(_qW);

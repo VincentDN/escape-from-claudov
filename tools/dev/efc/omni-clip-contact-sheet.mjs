@@ -2,12 +2,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { openGame } from './harness.mjs';
 
-const out = process.argv[2];
+const out = process.argv[2], group = process.argv[3] || 'dive';
 if (!out) throw new Error('Provide a directory for the contact sheet frames');
 const { browser, page } = await openGame({ noMap: true, hash: '#omnilab', w: 940, h: 390 });
 try {
   await page.waitForFunction(() => EFC_OMNI_LAB.draws > 0, null, { timeout: 180000 });
-  const ids = await page.evaluate(() => EFC_OMNI_CLIPS.filter(clip => clip.id.startsWith('dive_')).map(clip => clip.id));
+  const ids = await page.evaluate(group => {
+    const groupPattern = { dive: /^dive_/, movement: /^(slide_|getup_|sprint_|tactical_sprint$|mantle$|vault$)/, roll: /^prone_roll_/ };
+    return EFC_OMNI_CLIPS.filter(clip => groupPattern[group].test(clip.id)).map(clip => clip.id);
+  }, group);
   await fs.mkdir(out, { recursive: true });
   for (const id of ids) {
     const frames = await page.evaluate(id => {
@@ -27,7 +30,7 @@ try {
         lab.time = part * clip.length;
         efcOmniLabDraw(1 / 30);
         save('third-' + i, 0);
-        if (id.startsWith('dive_land_')) save('legs-' + i, width);
+        if (/^(dive_land_|slide_|getup_|mantle$|vault$)/.test(id)) save('legs-' + i, width);
       }
       return result;
     }, id);

@@ -98,3 +98,13 @@ current aim through the normal hand solver.
 The Claudov sheets show [all ten clips from the outside](omnimovement/dive-clips-third-person.jpg) and
 [the landing poses from the first-person editor camera](omnimovement/dive-clips-legs.jpg). The preview uses the same
 trousers and boots as the raid. Looking back along the prone body can show the open waist edge.
+
+### Slides, sprints and traversal
+
+The body uses authored poses for the beginning, middle and end of a slide, for tactical sprint, and for mantle and
+vault. Side and backward sprints animate the legs while the upper body follows the normal aim solver. The stride cycle
+advances with distance travelled. Each foot holds its world position during its ground-contact portion.
+
+Rising from a prone or back stance plays the corresponding clip. The fast get-up uses its own shorter clip. Look for
+the change from bracing on the ground into a step as the get-up completes. The [full-body contact sheet](omnimovement/movement-clips-third-person.jpg)
+and [first-person legs sheet](omnimovement/movement-clips-legs.jpg) show the authored poses.

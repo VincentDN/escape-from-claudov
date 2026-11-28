@@ -1,9 +1,4 @@
 /* The first-person body uses the same skinning and pose as the local soldier. */
-const EFC_SELF_LEG_BONES = new Set([
-  SB.PEL, SB.HPL, SB.HPR,
-  SB.THL, SB.KNL, SB.SHL, SB.FTL, SB.TOL, SB.SHHL,
-  SB.THR, SB.KNR, SB.SHR, SB.FTR, SB.TOR, SB.SHHR,
-]);
 const EFC_SELF_LEGS = { back: 0.14, crouchedBack: 0.10, downBack: 0.08, maxDown: Math.PI / 3, minCameraDistance: 0.25 };
 const EFC_SELF_LEGS_PELVIS = new V3();
 let efcSelfLegsMesh = null;
@@ -11,19 +6,10 @@ let efcSelfLegsMesh = null;
 function efcSelfLegsBuild(model, skin) {
   if (efcSelfLegsMesh) return efcSelfLegsMesh;
   const source = soldierGeometry(skin, 'lo');
-  const joints = source.attributes.skinIndex.array, weights = source.attributes.skinWeight.array;
-  const lowerBody = new Uint8Array(source.attributes.position.count);
-  for (let vertex = 0; vertex < lowerBody.length; vertex++) {
-    let lowerWeight = 0;
-    for (let influence = vertex * 4; influence < vertex * 4 + 4; influence++) {
-      if (EFC_SELF_LEG_BONES.has(joints[influence])) lowerWeight += weights[influence];
-    }
-    lowerBody[vertex] = lowerWeight > 0.5;
-  }
   const index = source.index.array, legs = [];
-  for (let i = 0; i < index.length; i += 3) {
-    const a = index[i], b = index[i + 1], c = index[i + 2];
-    if (lowerBody[a] && lowerBody[b] && lowerBody[c]) legs.push(a, b, c);
+  // Reuse the original trousers and boots, including their pelvis weights.
+  for (const [start, end] of source.userData.selfLegs) {
+    for (let i = start; i < end; i++) legs.push(index[i]);
   }
 
   const geometry = new THREE.BufferGeometry();

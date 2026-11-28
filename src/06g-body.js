@@ -222,7 +222,7 @@ function soldierBase(B, skin, hi, mark = () => {}) {
       uv: (u, v) => atlasUV('camo', 0.04 + u * 0.8, (v + 0.1) / 0.9),
     });
   }
-  mark('jambes');
+  mark('jambes', true);
   // ---- bassin (pantalon) : du creux de l'entrejambe à la taille
   const torsoRing = (tab, y0, y1, uvK, o) => {
     const rows = tab.filter((r) => r[0] >= y0 - 1e-6 && r[0] <= y1 + 1e-6), nr = rows.length;
@@ -231,6 +231,7 @@ function soldierBase(B, skin, hi, mark = () => {}) {
   };
   const PANTS = [[0.855, 0.1, 0.07, 0.078, 0.012], [0.885, 0.15, 0.092, 0.108, 0.01], [0.93, 0.163, 0.1, 0.114, 0.006], [0.98, 0.16, 0.098, 0.112, 0.002], [1.02, 0.15, 0.096, 0.104, 0.0], [1.06, 0.146, 0.096, 0.1, 0.0]]; // (fessiers en arrière, taille qui se resserre)
   torsoRing(PANTS, 0.855, 1.06, 0.62, { cap0: 0.03 });
+  mark('pantalon', true);
   // ---- torse (veste) : taille, côtes, poitrine, épaules, trapèzes jusqu'à la base du cou
   // taille fine, dorsaux et poitrine plus larges (en V), haut du torse jusqu'à l'articulation de l'épaule (SD.shX) : la manche en part ;
   // trapèzes en pente douce du cou au deltoïde (le torse ne montait qu'à 1,39 m à l'aplomb de l'épaule, sous le haut du deltoïde à 1,47 m :
@@ -437,9 +438,16 @@ function soldierGeometry(skin, lod) {
   const key = skin + lod;
   if (SOLDIER_GEOS[key]) return SOLDIER_GEOS[key];
   const B = new SkinBuilder(), hi = lod === 'hi', st = [], Pp = SKINS[skin].parts; GEAR_HI = hi;
-  const mark = (n) => { st.push(n + ':' + (B.idx.length / 3 - st.reduce((a, x) => a + (+x.split(':')[1] || 0), 0))); };
+  const selfLegs = [];
+  let sectionStart = 0;
+  const mark = (n, showInFirstPerson = false) => {
+    const end = B.idx.length;
+    st.push(n + ':' + (end - sectionStart) / 3);
+    if (showInFirstPerson) selfLegs.push([sectionStart, end]);
+    sectionStart = end;
+  };
   soldierBase(B, skin, hi, mark); mark('fin-base');
-  soldierBoots(B, skin, hi); mark('bottes');
+  soldierBoots(B, skin, hi); mark('bottes', true);
   soldierVest(B, skin, hi); mark('gilet');
   if (Pp.helmet) soldierHelmet(B, skin, hi);
   if (Pp.glasses !== false) soldierGlasses(B, skin, hi);
@@ -457,6 +465,7 @@ function soldierGeometry(skin, lod) {
   skinTags(B, skin, hi); mark('bandes');
   SOLDIER_GEOS['stats' + key] = st;
   const geo = B.build();
+  geo.userData.selfLegs = selfLegs;
   soldierBakeAO(geo);
   // les sommets sont exprimés au repos : sphère englobante autour du bassin (le maillage est rangé dans l'os du bassin)
   geo.boundingSphere = new THREE.Sphere(new V3(0, 0.1, 0), 1.35);

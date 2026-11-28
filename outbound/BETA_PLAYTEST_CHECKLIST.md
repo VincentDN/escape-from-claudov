@@ -59,6 +59,8 @@
 
 - [ ] With an AK-47, L96 or Remington 870, compare the canted sprint hold, raised tactical sprint hold and lowered slide hold. Check the raised weapon in a dive and the brief dip as it settles into your landing stance. Aim during the slide and dive and check that the sights come up as expected.
 
+- [ ] Dive forward, backward and to each side. In the animation editor, compare the launch and landing silhouettes, including legs together in flight and the roll onto the back. In a raid, turn during a dive and confirm the weapon still follows your aim. If the leg view clips badly, note the landing stance and the angle you were looking at.
+
 ## Animation editor
 
 - [ ] Open beta with `#omnilab` appended to the URL. Check that both previews follow the pose and that the first-person preview shows the legs.

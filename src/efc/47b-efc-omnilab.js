@@ -225,7 +225,7 @@ async function efcOmniLabStart() {
   lab.cameras = [new THREE.PerspectiveCamera(47, 1, 0.1, 180), new THREE.PerspectiveCamera(70, 1, 0.08, 180)];
   for (const cam of lab.cameras) cam.layers.enable(LAYER_NEAR);
   lab.shoulder = new V3(2.9, 1.45, -3.3);
-  lab.eye = new V3(0, 0, -0.12); lab.legFocus = new V3();
+  lab.eye = new V3(0, 0.10, -0.12); lab.legFocus = new V3();
   lab.clip = efcOmniLabNewClip();
   menuBgShow(false);
   efcOmniLabPanel();

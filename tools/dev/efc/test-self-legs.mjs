@@ -59,6 +59,10 @@ try {
     killEnt(PL.ent, PL.ent, NET_WSPECIAL.fall, false);
     return {
       triangles: mesh.geometry.index.count / 3,
+      equipmentExcluded: original.userData.selfLegs.length === 3 && original.userData.selfLegs
+        .flatMap(([start, end]) => [...original.index.array.slice(start, end)])
+        .every((index, i) => index === mesh.geometry.index.array[i]),
+      lowerBodyIndexCount: original.userData.selfLegs.reduce((n, [start, end]) => n + end - start, 0),
       originalTriangles: original.index.count / 3,
       sameSkeleton: mesh.skeleton === model.lod.lo.skeleton,
       sameMesh: mesh === efcSelfLegsBuild(model, model.lod.skin),
@@ -70,6 +74,8 @@ try {
     };
   });
   assert.ok(result.triangles > 0 && result.triangles < result.originalTriangles);
+  assert.equal(result.equipmentExcluded, true);
+  assert.equal(result.triangles * 3, result.lowerBodyIndexCount);
   assert.equal(result.sameSkeleton, true);
   assert.equal(result.sameMesh, true);
   assert.equal(result.screenLayer, true);

@@ -41,6 +41,7 @@ run node tools/dev/efc/test-omni-momentum.mjs
 run node tools/dev/efc/test-omni-camera.mjs
 run node tools/dev/efc/test-omni-weapon-holds.mjs
 run node tools/dev/efc/test-omnilab.mjs
+run node tools/dev/efc/test-omni-dive-clips.mjs
 run node tools/dev/efc/test-panel-event.mjs
 run node tools/dev/efc/test-thumbs.mjs
 run node tools/dev/efc/test-sounds.mjs

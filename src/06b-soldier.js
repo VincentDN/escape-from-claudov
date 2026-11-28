@@ -364,7 +364,8 @@ function poseSoldier(e, dt) {
       _qD.copy(G.qT).multiply(_qI.copy(LOCO.x0.qT).invert()); _qT.premultiply(_qE.identity().slerp(_qD, w));
     }
   }
-  const authored = e.efcOmniAuthoredPose;
+  const divePose = efcOmniDivePose(e, bodyYaw, dt);
+  const authored = e.efcOmniAuthoredPose || divePose;
   if (authored) { L[J_PEL].copy(authored.pel); _qY.copy(authored.qP); _qT.copy(authored.qT); }
   const leanQ = efcLeanTorso(e, _qT, L[J_PEL]); // se pencher : buste roulé, tête à e.leanX de côté (src/efc/42-efc-lean.js)
   L[J_CHE].set(0, SD.trunk + breath, 0).applyQuaternion(_qT).add(L[J_PEL]);
@@ -408,8 +409,15 @@ function poseSoldier(e, dt) {
   const arcK = Math.sin(Math.PI * clamp(S.aimW, 0, 1)) * (1 - sw) * (isP ? 0.6 : 1);
   gunP.add(_tmpG.set(0.01, 0.035, -0.08).applyQuaternion(_qT).multiplyScalar(arcK));
   _qG.slerpQuaternions(_qB, _qA, aw).slerp(_qS, sw);
-  if (flat) efcOmniSoldierUpper(e, flat, lowYaw, L, shc, gunP);
-  if (flightLook) {
+  if (divePose) {
+    const yaw = angDiff(bodyYaw, efcOmniAimYaw(e, e.yaw));
+    const pitch = efcOmniAimPitch(e, e.pitch);
+    _qG.setFromEuler(_eu.set(pitch, yaw, flat ? (e.efcProneTurn?.side || 0) * 0.25 : -0.04, 'YXZ'));
+    // Keep the firing grip reachable while the torso rotates beneath the aim.
+    gunP.copy(shc).add(_tmpG.set(0.075, -0.075, -0.21).applyQuaternion(_qG));
+    gunP.sub(_tmpG.copy(S.grips.R).applyQuaternion(_qG));
+  } else if (flat) efcOmniSoldierUpper(e, flat, lowYaw, L, shc, gunP);
+  if (flightLook && !divePose) {
     _qW.setFromAxisAngle(UP, flightLook);
     _qG.premultiply(_qW);
     gunP.sub(shc).applyQuaternion(_qW).add(shc);
@@ -551,7 +559,7 @@ function poseSoldier(e, dt) {
     const gh = groundHeight(wx, wz, e.pos.y + 0.35, 0.06), g = VOID.on && gh <= VOID.floor + 1 ? 0 : clamp(gh - e.pos.y, -0.4, 0.35); // au bord du vide, le pied reste à plat
     if (i === 0) S.gyL = damp(S.gyL, g, 18, dt); else S.gyR = damp(S.gyR, g, 18, dt);
   }
-  if (flat) efcOmniSoldierLegs(e, lowYaw, L);
+  if (flat && !authored) efcOmniSoldierLegs(e, lowYaw, L);
   // passage en coordonnées monde
   for (let i = 0; i < 15; i++) { const l = L[i]; J[i].set(e.pos.x + l.x * cy + l.z * sy, e.pos.y + l.y, e.pos.z - l.x * sy + l.z * cy); }
   _eu.set(0, bodyYaw, 0); _qW.setFromEuler(_eu);

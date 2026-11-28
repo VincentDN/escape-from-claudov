@@ -245,7 +245,8 @@ before starting).
 | C18-7 | First-person camera for slides, dives and landings | M | C18-6 | done |
 | C18-8 | First-person weapon holds and dive impact recovery | M | C18-7 | done |
 | C18-9 | In-game animation editor and shared clip format | M | C18-1 | done |
-| C18-10 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-9 (C18-10) | open |
+| C18-10 | Authored dive anticipation, launch, flight and landing poses | M | C18-9 | done |
+| C18-11 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-10 (C18-11) | open |
 
 ---
 

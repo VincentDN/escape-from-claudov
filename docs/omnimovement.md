@@ -87,3 +87,14 @@ pitch and yaw, and knee poles. Mirror key reflects the selected pose and swaps t
 Export JSON copies the clip into the text field. Paste clip JSON there and select Import JSON to edit it again.
 For a shipped clip, select its name in the library and save the exported JSON into `assets/anim/efc-omni-clips.json`
 in the repository. The editor holds changes for the current session.
+
+### Authored dive poses
+
+Ground dives animate anticipation, takeoff and flight. Forward flight stretches the legs behind the torso, backward
+flight rolls the body face up, and lateral flight leans into the selected side. On contact, each landing pose bends
+and settles into its ground stance. The body blends across clip changes over 0.06 seconds. The weapon follows the
+current aim through the normal hand solver.
+
+The Claudov sheets show [all ten clips from the outside](omnimovement/dive-clips-third-person.jpg) and
+[the landing poses from the first-person editor camera](omnimovement/dive-clips-legs.jpg). The preview uses the same
+trousers and boots as the raid. Looking back along the prone body can show the open waist edge.

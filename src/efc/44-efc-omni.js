@@ -443,7 +443,17 @@ const EFC_FLAT_HIT_VOLUMES = {
   ],
 };
 
-function efcOmniHitVolumes(entity) {
+const EFC_DIVE_HIT_VOLUMES = [
+  { joint: J_HEAD, next: J_HEAD, weight: 0, rise: 0.02, radius: 0.14, part: 'head' },
+  { joint: J_PEL, next: J_CHE, weight: 0.73, radius: 0.19, part: 'body' },
+  { joint: J_PEL, next: J_CHE, weight: 0.10, radius: 0.17, part: 'body' },
+  { joint: J_HIL, next: J_KNL, weight: 0.48, radius: 0.115, part: 'legs' },
+  { joint: J_HIR, next: J_KNR, weight: 0.48, radius: 0.115, part: 'legs' },
+  { joint: J_KNL, next: J_FTL, weight: 0.65, radius: 0.105, part: 'legs' },
+  { joint: J_KNR, next: J_FTR, weight: 0.65, radius: 0.105, part: 'legs' },
+];
+
+function efcOmniFlatHitVolumes(entity) {
   const human = entity.isPlayer || (entity.isRemote && entity.remoteBot === false);
   if (!human || !entity.efcProne || !efcRaidMode()) return null;
   const stance = efcOmniState(entity);
@@ -451,7 +461,20 @@ function efcOmniHitVolumes(entity) {
   return stance === 'prone' || stance === 'supine' ? EFC_FLAT_HIT_VOLUMES[stance] : null;
 }
 
+function efcOmniHitVolumes(entity) {
+  const landing = entity.efcDiveLanding;
+  const impact = landing && entity.efcProne && !landing.rise && landing.t < efcOmniTune('dive', 'impact');
+  if (entity.model?.efcDiveAnimation && (efcOmniInFlight(entity) || impact)) return EFC_DIVE_HIT_VOLUMES;
+  return efcOmniFlatHitVolumes(entity);
+}
+
 function efcOmniHitPoint(entity, volume, out) {
+  if (volume.joint !== undefined) {
+    const joints = entity.model.J;
+    out.lerpVectors(joints[volume.joint], joints[volume.next], volume.weight);
+    out.y += volume.rise || 0;
+    return out;
+  }
   const yaw = entity.efcProneTurn?.bodyYaw ?? entity.yaw;
   return out.set(entity.pos.x - Math.sin(yaw) * volume.forward, entity.pos.y + volume.height,
     entity.pos.z - Math.cos(yaw) * volume.forward);

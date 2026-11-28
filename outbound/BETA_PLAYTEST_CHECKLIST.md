@@ -67,6 +67,8 @@
 
 - [ ] Reload beta in both clients before starting an online raid. Watch the host dive forward, left, right and backward. Check that the observer sees the correct landing side, including after two consecutive dives in opposite directions.
 
+- [ ] In an online raid, have a teammate or Warden fire while you dive past them. Check that hits follow the visible body during flight and on impact.
+
 ## Animation editor
 
 - [ ] Open beta with `#omnilab` appended to the URL. Check that both previews follow the pose and that the first-person preview shows the legs.

@@ -120,3 +120,8 @@ while both legs sweep around it. The normal prone aim range still governs the we
 Raid clients share the current move, phase, phase time and direction in protocol 16. The observer advances the last
 received pose while waiting for the next snapshot. The two-client test covers all four cardinal dive directions,
 their landings and a new dive after the observer missed the intervening standing snapshots.
+
+### Dive hit volumes
+
+During flight and impact, the game's hit spheres follow the solver's head, torso and leg joints. Warden aim
+uses the same head and torso targets. The prone or back stance profile applies once the impact phase finishes.

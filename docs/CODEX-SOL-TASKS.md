@@ -249,7 +249,8 @@ before starting).
 | C18-11 | Authored slides, sprints, get-ups, mantle and vault | M | C18-10 | done |
 | C18-12 | Continuous prone turn and roll with anchored weapon | M | C18-10 | done |
 | C18-13 | Online movement phase and clip replication | S | C18-11 | done |
-| C18-14 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-10 (C18-14) | open |
+| C18-14 | Diver hit volumes match the animated body | S | C18-10 | done |
+| C18-15 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-8 (C18-15) | open |
 
 ---
 

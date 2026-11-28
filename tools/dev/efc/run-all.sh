@@ -45,6 +45,7 @@ run node tools/dev/efc/test-omni-dive-clips.mjs
 run node tools/dev/efc/test-omni-movement-clips.mjs
 run node tools/dev/efc/test-omni-prone-roll.mjs
 run node tools/dev/efc/test-omni-net.mjs
+run node tools/dev/efc/test-omni-dive-hit-volumes.mjs
 run node tools/dev/efc/test-panel-event.mjs
 run node tools/dev/efc/test-thumbs.mjs
 run node tools/dev/efc/test-sounds.mjs

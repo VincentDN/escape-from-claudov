@@ -44,3 +44,9 @@ there is room overhead. Hold and tap behaviour comes from the existing **Slide a
 In a raid dive, the view can turn all the way around while the body follows within 90 degrees of the launch heading. The weapon
 can fire along the current aim with 1.5 times its normal airborne spread. Aiming moves at half speed, with 10 percent air steering.
 Reload, magazine check, healing, and inventory access resume on landing.
+
+### Sprint direction
+
+Forward sprint sets the reference speed. Forward diagonals move at 95 percent, sideways at 90 percent, and backward and
+backward diagonals at 80 percent. Tactical sprint starts and stays active within 45 degrees of straight ahead. Slides
+keep the incoming direction, including diagonal and backward approaches.

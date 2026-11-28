@@ -49,4 +49,6 @@
 - [ ] In a dive, turn to shoot behind you and try aiming down sights. Compare aim speed and shot spread with an ordinary jump. Try a brief sideways input and check that the dive mostly keeps its heading.
 - [ ] Try Reload, Hold to Check Magazine, Heal and Inventory in flight. Confirm the actions become available again after landing.
 
+- [ ] Compare forward, diagonal, sideways and backward sprinting. Try double-tapping Sprint facing forward, then repeat while strafing or backing up. A slide should follow the direction you were travelling.
+
 Attach a screenshot or short clip for visual issues, along with the weapon, location and controls used to reproduce it.

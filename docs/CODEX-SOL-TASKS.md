@@ -242,7 +242,8 @@ before starting).
 | C18-4 | Dive flight, independent view and body yaw, aiming and firing | M | C18-3 | done |
 | C18-5 | Slide and tactical sprint dive chains, fast get-up | M | C18-4 | done |
 | C18-6 | Directional sprint speeds and tactical sprint arc | S | C18-5 | done |
-| C18-7 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-6 (C18-7) | open |
+| C18-7 | First-person camera for slides, dives and landings | M | C18-6 | done |
+| C18-8 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-7 (C18-8) | open |
 
 ---
 

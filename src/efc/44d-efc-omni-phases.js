@@ -12,7 +12,7 @@ const EFC_OMNI_TUNING = {
   getup: { prone: 0.45, supine: 0.55, fast: 0.35 },
   flight: { airControl: 0.1, bodyTwist: Math.PI / 2, hipSpread: 1.5, aimSpeed: 0.5 },
   camera: { anticipationDrop: 0.06, anticipationPitch: 2, launchFov: 6, launchFovTime: 0.25,
-    sideRoll: 12, backPitch: 10, impactDrop: 0.1, slideRoll: 4, slideFov: 4 },
+    sideRoll: 12, backPitch: 10, impactDrop: 0.1, impactShake: 0.008, slideRoll: 4, slideFov: 4 },
   weapon: { sprintCantMin: 20, sprintCantMax: 30, impactRecovery: 0.2 },
 };
 
@@ -52,7 +52,7 @@ function efcOmniPhaseAdvance(entity, dt) {
   if (!previous) return;
   const next = efcOmniPhaseFromState(entity);
   const elapsed = previous.t + dt;
-  const grounded = next.move === 'stand' || next.move === 'crouch';
+  const grounded = next.move === 'stand' || next.move === 'crouch' || next.move === 'sprint' || next.move === 'tactical';
   const flat = next.move === 'prone' || next.move === 'supine' || next.move === 'side';
 
   if (previous.move === 'dive' && flat) {

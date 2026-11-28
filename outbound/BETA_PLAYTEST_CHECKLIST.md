@@ -54,4 +54,7 @@
 
 - [ ] Compare forward, diagonal, sideways and backward sprinting. Try double-tapping Sprint facing forward, then repeat while strafing or backing up. A slide should follow the direction you were travelling.
 
+- [ ] Watch the horizon in a side slide, a side dive and a backward dive. Look for a small slide bank, a stronger dive bank, a brief upward pitch on a back dive, and a dip on landing. Turn and aim during flight to check that the camera can still follow your input.
+- [ ] Enable system reduced motion and repeat those moves. Check for immediate stance height changes, a level horizon and steady movement FOV. Check that ADS still zooms.
+
 Attach a screenshot or short clip for visual issues, along with the weapon, location and controls used to reproduce it.

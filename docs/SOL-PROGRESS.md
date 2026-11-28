@@ -5,16 +5,16 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## Current card
 
-- **Card:** C18-6 directional sprint speeds and slide headings.
-- **Next step:** C18-7 first-person camera choreography.
+- **Card:** C18-7 first-person slide and dive camera curves.
+- **Next step:** C18-8 first-person weapon holds and impact recovery.
 - **How to verify:** Use the [beta playtest checklist](../outbound/BETA_PLAYTEST_CHECKLIST.md).
-- **Checks so far:** Build, declarations, raid smoke and eight sprint speeds and slide headings passed. Momentum checks passed at 30, 60 and 120 Hz. Level-ground chains travelled 4.5–5.5 m and drops respected the 6 m cap.
+- **Checks so far:** Build, declarations, raid smoke, free-look and camera checks passed. Checked slide, side and back dives, impact, aim isolation and reduced motion. Reviewed three first-person contact sheets.
 - **Questions for the owner:** C17-2 still needs the steep-pitch framing choice. C16-5 requires approval of the [five-line bark sample sheet](barks.md#recording-plan) before generation.
 - **Watch out for:** C19 retains the existing CC0 nearby, distant and suppressed shots. C17-3 waits on C17-2 visual acceptance.
 
 ## Next open cards, in order
 
-1. Continue with C18-7 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
+1. Continue with C18-8 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
 2. C16-5 to C16-13 and C17-2 to C17-4 can resume when the owner decisions are recorded.
 3. C2-1 to C2-8, Partisan modding and weapons.
 4. Then C11 and C12 (section 6), followed by C3 to C8 and C14 (section 7).
@@ -23,6 +23,8 @@ Blocked on the owner: K8 (stash names, one line or two), C12 (reference image mi
 C1-2 hand contact quality on the contact sheets (`docs/weapon-check/`) needs the owner's eye.
 
 ## Log (one line per finished card, newest first)
+
+- 2026-11-28 Codex Sol: C18-7 added camera curves for slides and dives, an impact dip, and reduced-motion handling. Captured three Simoun contact sheets.
 
 - 2026-11-28 Codex Sol: C18-6 added four sprint speeds, restricted tactical sprint to the forward arc, and verified slide headings in all eight directions.
 

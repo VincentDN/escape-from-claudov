@@ -59,3 +59,13 @@ the rise carries you into a sprint. Low clearance keeps you down.
 Forward sprint sets the reference speed. Forward diagonals move at 95 percent, sideways at 90 percent, and backward and
 backward diagonals at 80 percent. Tactical sprint starts and stays active within 45 degrees of straight ahead. Slides
 keep the incoming direction, including diagonal and backward approaches.
+
+### First-person camera
+
+The camera banks into slides and sideways dives, pitches up in backward dives, and dips before takeoff and at landing.
+Slides add up to 4° FOV. Dive launch adds up to 6° and settles within 0.25 seconds. The camera offsets are visual.
+The weapon keeps its aim while the camera moves.
+
+The system reduced-motion setting disables these movement FOV effects, roll, and shake. Stance height changes immediately
+and ADS keeps its own zoom. The first-person sheets show a [slide](omnimovement/camera-slide.jpg),
+[side dive](omnimovement/camera-side.jpg), and [backward dive](omnimovement/camera-back.jpg).

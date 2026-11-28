@@ -364,10 +364,10 @@ function updatePlayer(dt, now) {
   if (PL.wasSliding && !(e.slideT > 0) && !mv.jumped && e.onGround && e.alive) PL.crouchToggle = true;
   PL.wasSliding = e.slideT > 0;
   // (5.1, plus franc : glissade, saut, réception et départ du sprint marqués davantage)
-  if (mv.slid) { sfxSlide(); e.dustT = 0; VM.vland += 0.65; PL.fovK = 6.5; PL.vpP += 0.7; PL.vrollP += 0.35; }
+  if (mv.slid) { sfxSlide(); e.dustT = 0; VM.vland += 0.65; if (!efcRaidMode()) { PL.fovK = 6.5; PL.vpP += 0.7; PL.vrollP += 0.35; } }
   if (mv.jumped) { VM.vland -= 0.75; sfxJump(surfaceAt(e.pos)); }
   if (e.slideT > 0) slideDust(e, dt);
-  if (mv.landed) { const lk = clamp(-mv.landed * 0.08, 0.3, 1.3); VM.vland += lk * 1.5; sfxLand(surfaceAt(e.pos), lk); PL.punchP -= 0.016 + 0.026 * lk; PL.vrollP += (Math.random() < 0.5 ? -1 : 1) * 0.32 * lk; }
+  if (mv.landed) { const lk = clamp(-mv.landed * 0.08, 0.3, 1.3); VM.vland += lk * 1.5; sfxLand(surfaceAt(e.pos), lk); if (!efcRaidMode() || !e.efcDiveLanding) { PL.punchP -= 0.016 + 0.026 * lk; PL.vrollP += (Math.random() < 0.5 ? -1 : 1) * 0.32 * lk; } }
   const ads = !!e.adsActive; if (ads !== !!PL.ads && e.alive) sfxMech('ads'); PL.ads = ads; // épaulé et relâché : froissement de tissu, cliquetis
   if (VM.action === 'inspect' && (PL.held || PL.adsWant || PL.sprinting || PL.reload || !PL.onGround)) VM.actFade = true;
   const hs = hyp(e.vel.x, e.vel.z);
@@ -515,13 +515,14 @@ function applyCamera(dt, now, scoped) {
   PL.vrollP += (-150 * PL.rollP - 15 * PL.vrollP) * dt; PL.rollP += PL.vrollP * dt;
   PL.vlunge += (-120 * PL.lunge - 14 * PL.vlunge) * dt; PL.lunge += PL.vlunge * dt;
   PL.shake = Math.max(0, PL.shake - dt * 1.6);
-  const sh = PL.shake * PL.shake * 0.04 + PL.suppress * 0.004;
+  const motion = efcOmniCameraPose(e), reduced = !!motion?.reduced;
+  const sh = reduced ? 0 : PL.shake * PL.shake * 0.04 + PL.suppress * 0.004 + (motion?.shake ?? 0);
   let sx = 0, sy = 0;
   if (scoped) {
     const k = PL.holding ? 0.08 : 1, t = now;
     sx = (Math.sin(t * 0.83) * 0.0065 + Math.sin(t * 1.91) * 0.003) * k; sy = (Math.sin(t * 1.13) * 0.005 + Math.cos(t * 0.57) * 0.0035) * k;
   }
-  const bob = PL.bobA * (1 - VM.ads * 0.8), sw = e.arms.sprintW; // en sprint, la tête marque davantage les foulées
+  const bob = reduced ? 0 : PL.bobA * (1 - VM.ads * 0.8), sw = e.arms.sprintW; // en sprint, la tête marque davantage les foulées
   // réarmement en lunette : la visée bouge avec la culasse sans quitter le zoom
   if (scoped && PL.boltT > 0) { const k = 1 - PL.boltT / 1.05, w = Math.sin(clamp(k * 1.25, 0, 1) * Math.PI); sy -= w * 0.01; sx += w * 0.004; }
   PL.aberr = damp(PL.aberr || 0, 0, 9, dt);
@@ -539,18 +540,21 @@ function applyCamera(dt, now, scoped) {
   } else { PL.stepOff = damp(PL.stepOff, 0, 14, dt); PL.stepV = 0; }
   PL.lastOn = e.onGround;
   // tête stable façon CoD : petit mouvement de caméra, c'est l'arme qui porte l'essentiel du balancement
-  camera.position.set(e.pos.x, e.pos.y + PL.stepOff + PL.eyeH + Math.sin(PL.bobT * 2) * (0.012 + 0.008 * sw) * bob, e.pos.z);
+  camera.position.set(e.pos.x, e.pos.y + (reduced ? 0 : PL.stepOff) + (motion?.eye ?? PL.eyeH) + (motion?.height ?? 0) + Math.sin(PL.bobT * 2) * (0.012 + 0.008 * sw) * bob, e.pos.z);
   camera.position.x += Math.cos(PL.yaw) * Math.cos(PL.bobT) * 0.007 * bob; camera.position.z -= Math.sin(PL.yaw) * Math.cos(PL.bobT) * 0.007 * bob;
-  camera.position.x -= Math.sin(PL.yaw) * PL.lunge; camera.position.z -= Math.cos(PL.yaw) * PL.lunge;
-  camera.rotation.set(PL.pitch + PL.punchP + sy + (Math.random() - 0.5) * sh + Math.sin(PL.bobT * 2) * 0.004 * sw * bob, PL.yaw + PL.punchY + sx + (Math.random() - 0.5) * sh, Math.cos(PL.bobT) * (0.003 + 0.005 * sw) * bob + VM.swayX * -0.02 + PL.rollP + (e.slideAmt || 0) * 0.045);
+  if (!reduced) { camera.position.x -= Math.sin(PL.yaw) * PL.lunge; camera.position.z -= Math.cos(PL.yaw) * PL.lunge; }
+  camera.rotation.set(PL.pitch + (reduced ? 0 : PL.punchP) + sy + (Math.random() - 0.5) * sh + Math.sin(PL.bobT * 2) * 0.004 * sw * bob, PL.yaw + (reduced ? 0 : PL.punchY) + sx + (Math.random() - 0.5) * sh, Math.cos(PL.bobT) * (0.003 + 0.005 * sw) * bob + VM.swayX * -0.02 + PL.rollP + (motion ? 0 : (e.slideAmt || 0) * 0.045));
   vmCamera.rotation.x = vmCamera.rotation.y = 0;
   efcLeanCam(); // se pencher : l'œil se décale et la vue roule (src/efc/42-efc-lean.js)
-  efcFreeLookCamera(e);
+  if (reduced) camera.rotation.z = 0;
+  efcFreeLookCamera(e, motion?.pitch, motion?.roll);
   PL.yawReal = PL.yaw;
   PL.fovK = damp(PL.fovK || 0, 0, 7, dt);
   const viewAds = EFC_FREE_LOOK.active ? 0 : VM.ads;
-  const fovT = Settings.fov * lerp(1, d.adsFov, smoothstep(0, 1, viewAds)) * (1 + 0.085 * sw + (e.slideAmt || 0) * 0.09) + PL.fovK * lerp(1, 0.35, VM.ads);
-  if (Math.abs(camera.fov - fovT) > 0.01) { camera.fov = damp(camera.fov, fovT, 26, dt); camera.updateProjectionMatrix(); onResizeFx(); }
+  const fovBase = Settings.fov * lerp(1, d.adsFov, smoothstep(0, 1, viewAds));
+  const fovT = reduced ? fovBase : fovBase * (1 + (motion?.active ? 0 : 0.085 * sw) + (motion ? 0 : (e.slideAmt || 0) * 0.09)) +
+    (PL.fovK + (motion?.fov ?? 0)) * lerp(1, 0.35, VM.ads);
+  if (Math.abs(camera.fov - fovT) > 0.01) { camera.fov = reduced ? fovT : damp(camera.fov, fovT, 26, dt); camera.updateProjectionMatrix(); onResizeFx(); }
   const vf = vmFovAt(VM.fovHip, VM.ads);
   if (Math.abs(vmCamera.fov - vf) > 0.01) { vmCamera.fov = vf; vmCamera.updateProjectionMatrix(); }
 }

@@ -73,6 +73,7 @@ function efcOmniGroundDive(entity, sprint, requested, dt) {
       return false;
     }
     gesture.phase = 'anticipation';
+    gesture.anticipated = true;
     gesture.t = 0;
     gesture.dir = Math.atan2(input.mx, input.mz);
     gesture.yaw = entity.yaw - gesture.dir;
@@ -97,6 +98,7 @@ function efcOmniLaunchDive(entity, vx, vz, lift, dt, gesture = null) {
   entity.onGround = false;
   entity.efcDiving = true;
   entity.efcDiveYaw = entity.yaw + angDiff(entity.yaw, Math.atan2(-vx, -vz));
+  entity.efcDiveDir = angDiff(entity.efcDiveYaw, entity.yaw);
   entity.efcGroundDive = gesture;
   entity.efcDiveTravel = (gesture?.boosted || entity.efcSlideDiveHold || entity.efcSlideJump)
     ? efcOmniTune('dive', 'maxChainDistance') : null;
@@ -159,6 +161,7 @@ function efcOmniDive(entity, sprint, dt) {
   entity.vy = EFC_DIVE.lift;
   entity.efcDiving = true;
   entity.efcDiveYaw = entity.yaw + angDiff(entity.yaw, Math.atan2(-entity.vel.x, -entity.vel.z));
+  entity.efcDiveDir = angDiff(entity.efcDiveYaw, entity.yaw);
   input.slide = false;
   entity.slideBuf = 0;
   return true;
@@ -182,7 +185,7 @@ function efcOmniDiveLand(entity) {
   const onBack = angle > efcOmniTune('landing', 'backArc');
   const side = !onBack && angle > efcOmniTune('landing', 'forwardArc') + 1e-6 ? Math.sign(offset) : 0;
   const bodyYaw = entity.yaw + (onBack ? Math.PI : 0);
-  entity.efcDiveLanding = { t: 0, side, waitSprintRelease: !!entity.input.sprint };
+  entity.efcDiveLanding = { t: 0, side, dir: entity.efcDiveDir ?? 0, waitSprintRelease: !!entity.input.sprint };
   entity.efcProneTurn = { anchorYaw: bodyYaw, bodyYaw, onBack, side };
   if (onBack) {
     entity.pitch = Math.max(entity.pitch ?? 0, efcOmniTune('camera', 'backPitch') * Math.PI / 180);
@@ -190,6 +193,7 @@ function efcOmniDiveLand(entity) {
   }
   entity.efcDiving = false;
   entity.efcDiveYaw = null;
+  entity.efcDiveDir = null;
   entity.efcDiveTravel = null;
   entity.efcGroundDive = null;
   entity.efcDiveCooldown = EFC_DIVE.cooldown;
@@ -293,6 +297,7 @@ function efcOmniReset(entity) {
   entity.efcTacticalCooldown = 0;
   entity.efcDiving = false;
   entity.efcDiveYaw = null;
+  entity.efcDiveDir = null;
   entity.efcDiveTravel = null;
   entity.efcDiveLanding = null;
   entity.efcSlideDiveHold = null;

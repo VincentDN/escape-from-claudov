@@ -57,4 +57,6 @@
 - [ ] Watch the horizon in a side slide, a side dive and a backward dive. Look for a small slide bank, a stronger dive bank, a brief upward pitch on a back dive, and a dip on landing. Turn and aim during flight to check that the camera can still follow your input.
 - [ ] Enable system reduced motion and repeat those moves. Check for immediate stance height changes, a level horizon and steady movement FOV. Check that ADS still zooms.
 
+- [ ] With an AK-47, L96 or Remington 870, compare the canted sprint hold, raised tactical sprint hold and lowered slide hold. Check the raised weapon in a dive and the brief dip as it settles into your landing stance. Aim during the slide and dive and check that the sights come up as expected.
+
 Attach a screenshot or short clip for visual issues, along with the weapon, location and controls used to reproduce it.

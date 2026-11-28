@@ -168,7 +168,7 @@ whichever of C16-8 or C16-13 lands first. C9's files (`44*-efc-omni*.js`) belong
 | C18-5 | Momentum chains: slide to dive, tactical to dive, fast get-up | M | C18-3 | done |
 | C18-6 | Sprint speeds by direction and slide in any direction | S | C18-1 | done |
 | C18-7 | First-person camera choreography per phase | M | C18-4 | done |
-| C18-8 | First-person weapon choreography per phase | M | C18-7 | open |
+| C18-8 | First-person weapon choreography per phase | M | C18-7 | done |
 | C18-9 | `#omnilab`: an in-game pose and clip editor | M | C18-1 | open |
 | C18-10 | Authored clips, set 1: dive launch, flight (4 directions), landings | M | C18-9, C18-3 | open |
 | C18-11 | Authored clips, set 2: slide, get-ups, side and back sprint, mantle and vault | M | C18-10 | open |

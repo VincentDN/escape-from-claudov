@@ -69,3 +69,10 @@ The weapon keeps its aim while the camera moves.
 The system reduced-motion setting disables these movement FOV effects, roll, and shake. Stance height changes immediately
 and ADS keeps its own zoom. The first-person sheets show a [slide](omnimovement/camera-slide.jpg),
 [side dive](omnimovement/camera-side.jpg), and [backward dive](omnimovement/camera-back.jpg).
+
+### First-person weapon holds
+
+Sprint cants the weapon to the right, tactical sprint raises the muzzle, and slide lowers the hold. Dive flight raises the
+weapon before a brief landing dip that recovers into the regular prone, side or supine hold. Aiming blends back into
+the usual sight alignment. The Simoun contact sheets cover the [AK-47](omnimovement/weapon-holds-ak47.jpg),
+[L96](omnimovement/weapon-holds-l96.jpg) and [Remington 870](omnimovement/weapon-holds-rem870.jpg).

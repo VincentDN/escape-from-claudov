@@ -782,6 +782,7 @@ function frame(now) {
   if (PAD.seen) padTick(dt); // manette (09qc-manette.js)
   musicTick(dt); sfxTick(dt);
   CAMO_U.uCamoT.value = now / 1000; CAMO_U.uHoloFx.value = RQ.q.lean ? 0 : 1; // le Holo dérive aussi dans la vitrine de l'atelier ; ses paillettes, pas en qualité Basse (06q-camos.js)
+  if (efcOmniLabFrame(dt)) return;
   if (MATCH.state === 'menu') {
     menuBgShow(true);
     efcOpeningScene();

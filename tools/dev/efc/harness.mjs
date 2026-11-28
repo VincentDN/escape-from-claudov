@@ -27,7 +27,7 @@ export async function openGame(o = {}) {
   page.on('pageerror', (e) => errors.push('[pageerror] ' + e.message + '\n' + (e.stack || '').split('\n').slice(0, 4).join('\n')));
   page.on('console', (m) => { if (m.type() === 'error' && !/ERR_FAILED|ERR_INTERNET|net::|Failed to load resource/.test(m.text())) errors.push('[console] ' + m.text()); });
   await page.route('**/*', (r) => ((GAME_URL.startsWith('file:') ? r.request().url().startsWith('file:') : new URL(r.request().url()).origin === new URL(GAME_URL).origin) ? r.continue() : r.abort()));
-  await page.goto(GAME_URL);
+  await page.goto(o.hash ? new URL(o.hash, GAME_URL).href : GAME_URL);
   await page.waitForFunction(() => typeof MATCH !== 'undefined' && MATCH.state === 'menu', null, { timeout: 300000, polling: 300 });
   if (!o.noMap) await page.evaluate(() => mapEnsure(Settings.map));
   return { browser, page, errors };

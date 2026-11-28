@@ -95,6 +95,7 @@ if os.path.exists("assets/anim/clips.json"):
     anim=json.load(open("assets/anim/clips.json",encoding="utf-8")); anim.pop("layout",None)
     anim["b"]=base64.b64encode(open("assets/anim/clips.bin","rb").read()).decode("ascii")
     print("animations cuites :",len(anim["clips"]),"clips,",len(anim["b"])//1024,"Ko")
+omni_clips=json.load(open("assets/anim/efc-omni-clips.json", encoding="utf-8"))
 socle={}
 def socle_js(key,body):
     name="tex/"+key+"."+hashlib.sha1(body.encode("utf-8")).hexdigest()[:8]+".js"
@@ -102,7 +103,7 @@ def socle_js(key,body):
     socle[key]=name
 socle_js("socle-ui","(function(s){s.setProperty('--logo',"+json.dumps("url("+data_uri("assets/logo.webp")+")")+")})(document.documentElement.style);\n")
 tissus={k:data_uri(f"assets/tenue/{k}.webp") if os.path.exists(f"assets/tenue/{k}.webp") else "" for k in ("tissus","teinte")}
-socle_js("socle","window.SOCLE="+json.dumps({"grain":data_uri(grain) if os.path.exists(grain) else "",**tissus,"anim":anim,
+socle_js("socle","window.SOCLE="+json.dumps({"grain":data_uri(grain) if os.path.exists(grain) else "",**tissus,"anim":anim,"omniClips":omni_clips,
     "rankup":""},separators=(",",":"))+";\n")
 # three.js r147 et ses modules d'exemples (assets/vendor/three-r147.js, tools/vendor.py) : même emballage, chargé juste avant le code du jeu
 three=open("assets/vendor/three-r147.js",encoding="utf-8").read()

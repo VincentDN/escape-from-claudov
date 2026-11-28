@@ -5,16 +5,16 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## Current card
 
-- **Card:** C18-8 first-person weapon holds and impact recovery.
-- **Next step:** C18-9 animation editor.
+- **Card:** C18-9 in-game animation editor.
+- **Next step:** C18-10 authored dive launch, flight and landing clips.
 - **How to verify:** Use the [beta playtest checklist](../outbound/BETA_PLAYTEST_CHECKLIST.md).
-- **Checks so far:** Build, declarations, raid smoke and the three-weapon movement hold check passed. Reviewed grip contact, ADS and impact recovery on Simoun.
+- **Checks so far:** Build, declarations, raid smoke and the editor browser test passed. Verified both Claudov previews, keyframe sampling, mirroring, looping and JSON import/export.
 - **Questions for the owner:** C17-2 still needs the steep-pitch framing choice. C16-5 requires approval of the [five-line bark sample sheet](barks.md#recording-plan) before generation.
 - **Watch out for:** C19 retains the existing CC0 nearby, distant and suppressed shots. C17-3 waits on C17-2 visual acceptance.
 
 ## Next open cards, in order
 
-1. Continue with C18-9 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
+1. Continue with C18-10 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
 2. C16-5 to C16-13 and C17-2 to C17-4 can resume when the owner decisions are recorded.
 3. C2-1 to C2-8, Partisan modding and weapons.
 4. Then C11 and C12 (section 6), followed by C3 to C8 and C14 (section 7).
@@ -23,6 +23,8 @@ Blocked on the owner: K8 (stash names, one line or two), C12 (reference image mi
 C1-2 hand contact quality on the contact sheets (`docs/weapon-check/`) needs the owner's eye.
 
 ## Log (one line per finished card, newest first)
+
+- 2026-11-28 Codex Sol: C18-9 added the Claudov animation editor with 31 channels, split previews, keyframes and JSON import/export.
 
 - 2026-11-28 Codex Sol: C18-8 added distinct sprint, tactical sprint, slide and dive weapon holds, followed by impact recovery. Captured three contact sheets.
 

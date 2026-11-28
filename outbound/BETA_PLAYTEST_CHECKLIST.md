@@ -59,4 +59,9 @@
 
 - [ ] With an AK-47, L96 or Remington 870, compare the canted sprint hold, raised tactical sprint hold and lowered slide hold. Check the raised weapon in a dive and the brief dip as it settles into your landing stance. Aim during the slide and dive and check that the sights come up as expected.
 
+## Animation editor
+
+- [ ] Open beta with `#omnilab` appended to the URL. Check that both previews follow the pose and that the first-person preview shows the legs.
+- [ ] Add a second key, adjust a channel and scrub between the keys. Mirror a key, play the loop and export then import the clip. Check that returning to the menu keeps the stash intact.
+
 Attach a screenshot or short clip for visual issues, along with the weapon, location and controls used to reproduce it.

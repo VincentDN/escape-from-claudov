@@ -364,6 +364,8 @@ function poseSoldier(e, dt) {
       _qD.copy(G.qT).multiply(_qI.copy(LOCO.x0.qT).invert()); _qT.premultiply(_qE.identity().slerp(_qD, w));
     }
   }
+  const authored = e.efcOmniAuthoredPose;
+  if (authored) { L[J_PEL].copy(authored.pel); _qY.copy(authored.qP); _qT.copy(authored.qT); }
   const leanQ = efcLeanTorso(e, _qT, L[J_PEL]); // se pencher : buste roulé, tête à e.leanX de côté (src/efc/42-efc-lean.js)
   L[J_CHE].set(0, SD.trunk + breath, 0).applyQuaternion(_qT).add(L[J_PEL]);
   const hunch = 0.02 + 0.03 * run + 0.02 * amp;
@@ -377,6 +379,7 @@ function poseSoldier(e, dt) {
     tY * lerp(0.3, 0, aw) + clamp(look + flightLook + (e.efcHead || 0), -1.3, 1.3) - hr * hx * (S.hitHead ? 0.6 : 0.2), -roll * 0.7 - 0.22 * aw * (isP ? 0.2 : 1) + hr * hx * 0.25); _qH.setFromEuler(_eu);
   // (la tête du clip part de 30 degrés en arrière : réduite, le ressort d'impact la secoue déjà, et un second tir doit rester possible)
   if (HIT) _qH.premultiply(hitDelta(HIT.qH, LOCO.hit0.qH, S.hK * (S.hitHead ? 0.6 : 0.35)));
+  if (authored) _qH.copy(authored.qH);
   if (leanQ) _qH.premultiply(leanQ); // la tête suit le buste penché
   L[J_HEAD].set(0.05 * aw * (isP ? 0 : 1), SD.head[1] - 0.035 * aw * (isP ? 0.3 : 1), SD.head[2] - hunch * 0.4 - 0.025 * aw).applyQuaternion(_qH).add(L[J_CHE]);
   // ---- arme : trois postures fondues
@@ -525,20 +528,22 @@ function poseSoldier(e, dt) {
   }
   // à l'arrêt : pieds plantés au sol (ils ne glissent plus), un vrai pas quand l'un s'écarte trop de sa place
   // (selon la vitesse réelle : dès qu'il freine, les pieds se plantent, sans attendre que la foulée retombe)
-  const pk = (1 - smoothstep(0.08, 0.35, clamp(v / 2.2, 0, 1))) * (1 - airW) * (1 - smoothstep(0.3, 0.6, c));
+  const pk = (authored ? 0 : 1 - smoothstep(0.08, 0.35, clamp(v / 2.2, 0, 1))) * (1 - airW) * (1 - smoothstep(0.3, 0.6, c));
   const PLT = footPlant(e, S, pk, dt, cy, sy, S.hipYaw + pYaw, _gl, _tl, S.fyG);
   for (let i = 0; i < 2; i++) {
     const side = i === 0 ? -1 : 1, hip = L[i === 0 ? J_HIL : J_HIR], knee = L[i === 0 ? J_KNL : J_KNR], foot = L[i === 0 ? J_FTL : J_FTR];
     hip.set(side * SD.hipX, SD.hipY, 0).applyQuaternion(_qY).add(L[J_PEL]);
-    _tmpG.lerpVectors(_gl[i], PLT[i].l, pk);
+    if (authored) _tmpG.copy(authored.ft[i]);
+    else _tmpG.lerpVectors(_gl[i], PLT[i].l, pk);
     _ft[i].copy(_tmpG);
-    S.fy[i] = lerp(_fyW[i], PLT[i].fy, pk);
+    S.fy[i] = authored ? authored.fy[i] : lerp(_fyW[i], PLT[i].fy, pk);
     // le genou suit la pointe du pied, un peu en dehors (clips : leur direction du genou, repère du bassin)
     _pz.c.set(side * (0.06 + 0.2 * st), -0.1, -1).applyAxisAngle(UP, S.fy[i]);
     if (LM) _pz.c.lerp(LM.kn[i], ka);
     if (OV) _pz.c.lerp(OV.kn[i], kO);
+    if (authored) _pz.c.copy(authored.kn[i]);
     ik2(hip, _tmpG, SD.thigh, SD.shin, _pz.c.applyQuaternion(_qY).add(hip), knee, foot);
-    S.fp[i] = damp(S.fp[i], lerp(_fpG[i], PLT[i].pitch, pk), 20 + 100 * Math.max(wf, kO), dt);
+    S.fp[i] = authored ? authored.fp[i] : damp(S.fp[i], lerp(_fpG[i], PLT[i].pitch, pk), 20 + 100 * Math.max(wf, kO), dt);
   }
   // hauteur du sol sous chaque pied (pour l'image suivante), lissée pour ne pas sauter d'une marche à l'autre
   if (e.onGround !== false) for (let i = 0; i < 2; i++) {

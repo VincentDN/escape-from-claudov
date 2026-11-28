@@ -76,3 +76,14 @@ Sprint cants the weapon to the right, tactical sprint raises the muzzle, and sli
 weapon before a brief landing dip that recovers into the regular prone, side or supine hold. Aiming blends back into
 the usual sight alignment. The Simoun contact sheets cover the [AK-47](omnimovement/weapon-holds-ak47.jpg),
 [L96](omnimovement/weapon-holds-l96.jpg) and [Remington 870](omnimovement/weapon-holds-rem870.jpg).
+
+### Animation editor
+
+Append `#omnilab` to the game URL to open the animation editor on Claudov. The left preview shows the full soldier and
+the right preview shows the legs from the soldier's eye. Name a clip, choose a length and scrub to the time where you
+want to add a key. The 31 channels include pelvis position, hips, torso and head rotations, ankle positions, foot
+pitch and yaw, and knee poles. Mirror key reflects the selected pose and swaps the legs.
+
+Export JSON copies the clip into the text field. Paste clip JSON there and select Import JSON to edit it again.
+For a shipped clip, select its name in the library and save the exported JSON into `assets/anim/efc-omni-clips.json`
+in the repository. The editor holds changes for the current session.

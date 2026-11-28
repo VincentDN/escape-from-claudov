@@ -44,6 +44,7 @@ try {
       };
       const sample = (name) => {
         if (capture && !name.startsWith('aimed') && name !== 'stand') {
+          renderer.info.reset();
           renderFrame(dt);
           frames[name] = canvas.toDataURL('image/png').split(',')[1];
         }

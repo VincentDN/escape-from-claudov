@@ -52,4 +52,6 @@
 - [ ] During a slide, press and hold Crouch again to dive. Also try slide → Jump → Crouch, and dive from a tactical sprint. Try them on level ground and near a drop.
 - [ ] After landing, hold a direction and press Jump or tap Sprint again. The camera should rise over a short interval and carry you into a sprint. Try the same input under a low obstruction.
 
+- [ ] Compare forward, diagonal, sideways and backward sprinting. Try double-tapping Sprint facing forward, then repeat while strafing or backing up. A slide should follow the direction you were travelling.
+
 Attach a screenshot or short clip for visual issues, along with the weapon, location and controls used to reproduce it.

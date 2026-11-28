@@ -53,3 +53,9 @@ target 5 metres on level ground and cap horizontal travel at 6 metres. Slower, l
 
 After the dive's impact, press Jump or release and press Sprint to begin a 0.35-second get-up. Holding a direction during
 the rise carries you into a sprint. Low clearance keeps you down.
+
+### Sprint direction
+
+Forward sprint sets the reference speed. Forward diagonals move at 95 percent, sideways at 90 percent, and backward and
+backward diagonals at 80 percent. Tactical sprint starts and stays active within 45 degrees of straight ahead. Slides
+keep the incoming direction, including diagonal and backward approaches.

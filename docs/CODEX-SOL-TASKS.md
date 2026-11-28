@@ -241,7 +241,8 @@ before starting).
 | C18-3 | Directional dive landings and impact recovery | M | C18-2 | done |
 | C18-4 | Dive flight, independent view and body yaw, aiming and firing | M | C18-3 | done |
 | C18-5 | Slide and tactical sprint dive chains, fast get-up | M | C18-4 | done |
-| C18-6 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-5 (C18-6) | open |
+| C18-6 | Directional sprint speeds and tactical sprint arc | S | C18-5 | done |
+| C18-7 to C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-6 (C18-7) | open |
 
 ---
 

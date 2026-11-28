@@ -84,7 +84,7 @@ function ctlMove(ent, dt) {
   A.adsW = damp(A.adsW, ent.adsActive ? 1 : 0, (1 / Math.max(0.05, d.adsTime)) * 2.2 * efcOmniFlightAimRate(ent), dt);
   let spd = MOVE_SPEED * (A.knife ? KNIFE_MOVE : d.move);
   const tactical = efcOmniTacticalSprint(ent, sprint, dt);
-  if (sprint) spd *= SPRINT_MUL * tactical; else if (A.adsW > 0.5) spd *= d.scope ? 0.4 : 0.58;
+  if (sprint) spd *= SPRINT_MUL * tactical * efcOmniSprintSpeed(ent); else if (A.adsW > 0.5) spd *= d.scope ? 0.4 : 0.58;
   if (ent.crouch) spd *= 0.6;
   if (prone) spd = EFC_PRONE.speed;
   const fx = -Math.sin(ent.yaw), fz = -Math.cos(ent.yaw), rx = Math.cos(ent.yaw), rz = -Math.sin(ent.yaw);

@@ -17,9 +17,25 @@ function efcOmniSprintDirection(entity, input) {
   return entity.isPlayer && efcRaidMode() ? hyp(input.mx, input.mz) > 0.3 : input.mz > 0.3;
 }
 
+function efcOmniInputAngle(input) {
+  return Math.atan2(Math.abs(input.mx), input.mz);
+}
+
+function efcOmniSprintSpeed(entity) {
+  if (!entity.isPlayer || !efcRaidMode()) return 1;
+  const angle = efcOmniInputAngle(entity.input), quarter = Math.PI / 4;
+  const forward = efcOmniTune('sprint', 'forward'), diagonal = efcOmniTune('sprint', 'forwardDiagonal');
+  const side = efcOmniTune('sprint', 'side'), back = efcOmniTune('sprint', 'back');
+  if (angle <= quarter) return lerp(forward, diagonal, angle / quarter);
+  if (angle <= quarter * 2) return lerp(diagonal, side, angle / quarter - 1);
+  return lerp(side, back, Math.min(1, angle / quarter - 2));
+}
+
 function efcOmniTacticalSprint(entity, allowed, dt) {
   if (!entity.isPlayer || !efcRaidMode()) return 1;
   const config = EFC_TACTICAL_SPRINT;
+  const forward = efcOmniInputAngle(entity.input) <= efcOmniTune('sprint', 'tacticalArc') + 1e-6;
+  allowed = allowed && forward;
   entity.efcSprintTap = (entity.efcSprintTap ?? Infinity) + dt;
   entity.efcTacticalCooldown = Math.max(0, (entity.efcTacticalCooldown || 0) - dt);
   entity.efcTactical = allowed ? Math.max(0, (entity.efcTactical || 0) - dt) : 0;

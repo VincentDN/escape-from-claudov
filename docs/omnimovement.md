@@ -44,3 +44,12 @@ there is room overhead. Hold and tap behaviour comes from the existing **Slide a
 In a raid dive, the view can turn all the way around while the body follows within 90 degrees of the launch heading. The weapon
 can fire along the current aim with 1.5 times its normal airborne spread. Aiming moves at half speed, with 10 percent air steering.
 Reload, magazine check, healing, and inventory access resume on landing.
+
+### Chaining momentum
+
+During a slide, press Crouch again and hold for 0.18 seconds to dive with the speed the slide had when you pressed it.
+You can also jump from a slide and press Crouch in the air without holding Sprint. These chains and tactical sprint dives
+target 5 metres on level ground and cap horizontal travel at 6 metres. Slower, late slides can travel less.
+
+After the dive's impact, press Jump or release and press Sprint to begin a 0.35-second get-up. Holding a direction during
+the rise carries you into a sprint. Low clearance keeps you down.

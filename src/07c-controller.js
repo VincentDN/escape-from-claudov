@@ -48,13 +48,15 @@ function ctlMove(ent, dt) {
   const I = ent.input, A = ent.arms, d = armsW(ent).def;
   const traversal = efcOmniTraversalStep(ent, dt);
   if (traversal) return traversal;
-  let sprint = I.sprint && efcOmniSprintDirection(ent, I) && !I.ads && !ent.blockSprint && A.boltT <= 0 && (!ent.busy || ent.sprintBusyOk);
+  const sprintReady = efcOmniSprintDirection(ent, I) && !I.ads && !ent.blockSprint && A.boltT <= 0 && (!ent.busy || ent.sprintBusyOk);
+  if (!sprintReady || I.crouch || I.fire || I.firePressed) ent.efcGetupSprint = false;
+  let sprint = sprintReady && (I.sprint || ent.efcGetupSprint);
   const wasProne = ent.efcProne && ent.isPlayer && efcRaidMode();
   const diving = efcOmniDive(ent, sprint && !wasProne, dt);
   const prone = efcOmniProne(ent, sprint, diving, dt);
   efcOmniProneTurn(ent, prone, dt);
   if (prone || wasProne) {
-    sprint = false;
+    sprint = !prone && sprintReady && ent.efcGetupSprint;
     I.slide = false;
     ent.slideBuf = 0;
   }
@@ -110,9 +112,10 @@ function ctlMove(ent, dt) {
     ent.vel.x += wx * steer;
     ent.vel.z += wz * steer;
   }
+  efcOmniLimitDiveTravel(ent, dt);
   let jumped = false;
   if (!prone && !wasProne && I.jump && ent.onGround && !ent.jumpHeld) { // on saute même en lançant une grenade ou en changeant d'arme
-    if (sliding) { ent.slideT = 0; ent.slideCd = SLIDE.cd; ent.crouch = false; sliding = false; ent.vy = 6.3; ent.onGround = false; jumped = true; } // saut de glissade : l'élan est gardé
+    if (sliding) { efcOmniSaveSlideJump(ent); ent.slideT = 0; ent.slideCd = SLIDE.cd; ent.crouch = false; sliding = false; ent.vy = 6.3; ent.onGround = false; jumped = true; } // saut de glissade : l'élan est gardé
     else if (ent.crouch) ent.crouch = false; else { ent.vy = 6.3; ent.onGround = false; jumped = true; }
   }
   ent.jumpHeld = !!I.jump;
@@ -153,7 +156,9 @@ function ctlMove(ent, dt) {
   if (diving && ent.onGround) efcOmniDiveLand(ent);
   if (sliding && !ent.onGround) { ent.slideT = 0; ent.slideCd = SLIDE.cd; sliding = false; } // plus de sol : fin de la glissade
   ent.slideAmt = damp(ent.slideAmt || 0, sliding ? 1 : 0, sliding ? 12 : 7, dt);
-  ent.eyeH = damp(ent.eyeH, prone || (diving && ent.onGround) ? EFC_PRONE.eye : sliding ? 0.85 : ent.crouch ? 1.1 : 1.62, sliding ? 22 : 12, dt);
+  const rise = ent.efcDiveLanding?.rise;
+  if (rise) ent.eyeH = lerp(rise.eye, 1.62, smoothstep(0, efcOmniTune('getup', 'fast'), rise.t));
+  else ent.eyeH = damp(ent.eyeH, prone || (diving && ent.onGround) ? EFC_PRONE.eye : sliding ? 0.85 : ent.crouch ? 1.1 : 1.62, sliding ? 22 : 12, dt);
   ent.sprinting = sprint && hyp(ent.vel.x, ent.vel.z) > 3;
   A.sprintW = damp(A.sprintW, ent.sprinting ? 1 : 0, 11, dt); // (9 avant la 5.1 : on tire plus tôt en sortant du sprint)
   return { landed, jumped, slid };

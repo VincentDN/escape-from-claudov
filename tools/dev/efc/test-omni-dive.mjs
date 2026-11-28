@@ -52,6 +52,7 @@ try {
 
         for (let tick = 0; tick < Math.ceil(efcOmniTune('dive', 'impact') / dt); tick++) ctlMove(e, dt);
         jump(e); // Rise after the impact window before testing another airborne request.
+        for (let tick = 0; tick < 30 && e.efcProne; tick++) ctlMove(e, dt);
         ctlMove(e, dt); // Release Jump for the next press.
         jump(e);
         e.input.crouch = true;

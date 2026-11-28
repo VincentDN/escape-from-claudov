@@ -60,26 +60,58 @@ function efcOmniGroundDive(entity, sprint, requested, dt) {
     gesture.t = 0;
     gesture.dir = Math.atan2(input.mx, input.mz);
     gesture.yaw = entity.yaw - gesture.dir;
+    gesture.boosted = entity.efcTactical > 0;
     return false;
   }
   if ((gesture.t += dt) < efcOmniTune('dive', 'anticipation')) return false;
 
-  // ctlMove integrates gravity before position. Compensate for half a step to preserve the apex across frame rates.
   const gravity = 19;
   const lift = Math.sqrt(2 * gravity * efcOmniTune('dive', 'apex'));
-  const distance = entity.efcTactical > 0 ? efcOmniTune('dive', 'boostedDistance') :
+  const distance = gesture.boosted ? efcOmniTune('dive', 'boostedDistance') :
     (efcOmniTune('dive', 'minDistance') + efcOmniTune('dive', 'maxDistance')) / 2;
   const speed = distance / (2 * lift / gravity);
-  entity.vel.x = -Math.sin(gesture.yaw) * speed;
-  entity.vel.z = -Math.cos(gesture.yaw) * speed;
-  entity.vy = lift + gravity * dt / 2;
+  return efcOmniLaunchDive(entity, -Math.sin(gesture.yaw) * speed, -Math.cos(gesture.yaw) * speed, lift, dt, gesture);
+}
+
+function efcOmniLaunchDive(entity, vx, vz, lift, dt, gesture = null) {
+  entity.vel.x = vx;
+  entity.vel.z = vz;
+  // The controller applies gravity before updating the position.
+  entity.vy = lift + 19 * dt / 2;
   entity.onGround = false;
   entity.efcDiving = true;
-  entity.efcDiveYaw = entity.yaw + angDiff(entity.yaw, gesture.yaw);
+  entity.efcDiveYaw = entity.yaw + angDiff(entity.yaw, Math.atan2(-vx, -vz));
+  entity.efcGroundDive = gesture;
+  entity.efcDiveTravel = (gesture?.boosted || entity.efcSlideDiveHold || entity.efcSlideJump)
+    ? efcOmniTune('dive', 'maxChainDistance') : null;
+  entity.efcSlideDiveHold = null;
+  entity.efcSlideJump = null;
+  entity.input.slide = false;
   entity.slideBuf = 0;
-  gesture.phase = 'launch';
-  gesture.t = 0;
+  if (gesture) { gesture.phase = 'launch'; gesture.t = 0; }
   return true;
+}
+
+function efcOmniSlideDive(entity, requested, dt) {
+  const active = entity === PL.ent && entity.onGround && entity.slideT > 0 &&
+    Settings.efcSlideDive !== 'slide-only' && entity.efcDiveCooldown <= 0 && !entity.input.jump && efcOmniCrouchHeld(entity);
+  if (!active) { entity.efcSlideDiveHold = null; return false; }
+  if (requested) {
+    entity.efcSlideDiveHold = { t: 0, speed: hyp(entity.vel.x, entity.vel.z) };
+    entity.input.slide = false;
+  }
+  const hold = entity.efcSlideDiveHold;
+  if (!hold || hold.speed <= 3 || (hold.t += dt) < efcOmniTune('crouch', 'diveHold') - 1e-6) return false;
+  entity.slideT = 0;
+  entity.slideCd = SLIDE.cd;
+  const duration = Math.min(efcOmniTune('dive', 'boostedDistance') / hold.speed, efcOmniTune('dive', 'maxChainFlight'));
+  const dir = efcOmniDirection(entity);
+  return efcOmniLaunchDive(entity, entity.slideDx * hold.speed, entity.slideDz * hold.speed,
+    19 * duration / 2, dt, { dir });
+}
+
+function efcOmniSaveSlideJump(entity) {
+  if (entity.isPlayer && efcRaidMode()) entity.efcSlideJump = { x: entity.vel.x, z: entity.vel.z, y: entity.pos.y };
 }
 
 function efcOmniDive(entity, sprint, dt) {
@@ -93,7 +125,14 @@ function efcOmniDive(entity, sprint, dt) {
     if (gesture?.phase === 'launch' && (gesture.t += dt) >= efcOmniTune('dive', 'launch')) gesture.phase = 'flight';
     return true;
   }
-  if (efcOmniGroundDive(entity, sprint, input.slide, dt)) return true;
+  if (entity.onGround) entity.efcSlideJump = null;
+  if (efcOmniSlideDive(entity, input.slide, dt) || efcOmniGroundDive(entity, sprint, input.slide, dt)) return true;
+  const jump = entity.efcSlideJump;
+  if (jump && crouchPressed && entity.efcDiveCooldown <= 0 && hyp(jump.x, jump.z) > 3) {
+    const duration = Math.min(efcOmniTune('dive', 'boostedDistance') / hyp(jump.x, jump.z), efcOmniTune('dive', 'maxChainFlight'));
+    const height = Math.max(0, entity.pos.y - jump.y);
+    return efcOmniLaunchDive(entity, jump.x, jump.z, 19 * duration / 2 - height / duration, dt);
+  }
   if (entity.onGround || !sprint || !entity.sprinting || !crouchPressed || entity.efcDiveCooldown > 0) return false;
 
   const speed = hyp(entity.vel.x, entity.vel.z);
@@ -107,6 +146,17 @@ function efcOmniDive(entity, sprint, dt) {
   input.slide = false;
   entity.slideBuf = 0;
   return true;
+}
+
+function efcOmniLimitDiveTravel(entity, dt) {
+  if (!entity.efcDiving || entity.efcDiveTravel == null) return;
+  const step = hyp(entity.vel.x, entity.vel.z) * dt;
+  if (step > entity.efcDiveTravel) {
+    const ratio = entity.efcDiveTravel / step;
+    entity.vel.x *= ratio;
+    entity.vel.z *= ratio;
+  }
+  entity.efcDiveTravel = Math.max(0, entity.efcDiveTravel - step);
 }
 
 function efcOmniDiveLand(entity) {
@@ -124,6 +174,7 @@ function efcOmniDiveLand(entity) {
   }
   entity.efcDiving = false;
   entity.efcDiveYaw = null;
+  entity.efcDiveTravel = null;
   entity.efcGroundDive = null;
   entity.efcDiveCooldown = EFC_DIVE.cooldown;
   entity.crouch = true;
@@ -158,16 +209,24 @@ function efcOmniProne(entity, sprint, diving, dt) {
     const tapped = canHold && !crouchHeld && heldFor > 0 && heldFor < EFC_PRONE.hold - 1e-6;
     const jumpPressed = input.jump && (!entity.jumpHeld || !!landing);
     const sprintPressed = landing && !landing.waitSprintRelease && sprint;
-    if (entity.onGround && (tapped || jumpPressed || sprintPressed) &&
-        ceilingAbove(entity.pos.x, entity.pos.z, entity.pos.y + 0.3, 0.36) >= entity.pos.y + 1.8) {
-      entity.efcProne = false;
-      entity.efcDiveLanding = null;
-      entity.efcProneHeldFor = 0;
-      entity.efcProneWaitRelease = crouchHeld;
-      entity.crouch = input.crouch = false;
-      if (entity === PL.ent) PL.crouchToggle = false;
+    const getupRequested = jumpPressed || sprintPressed;
+    if (!landing?.rise && !tapped && !getupRequested) return true;
+    if (!entity.onGround || ceilingAbove(entity.pos.x, entity.pos.z, entity.pos.y + 0.3, 0.36) < entity.pos.y + 1.8) {
+      if (landing) landing.rise = null;
+      return true;
     }
-    return entity.efcProne;
+    if (landing && (landing.rise || getupRequested)) {
+      const rise = landing.rise ??= { t: 0, eye: entity.eyeH };
+      if ((rise.t += dt) < efcOmniTune('getup', 'fast') - 1e-6) return true;
+      entity.efcGetupSprint = !input.fire && !input.firePressed && !input.ads && efcOmniSprintDirection(entity, input);
+    }
+    entity.efcProne = false;
+    entity.efcDiveLanding = null;
+    entity.efcProneHeldFor = 0;
+    entity.efcProneWaitRelease = crouchHeld;
+    entity.crouch = input.crouch = false;
+    if (entity === PL.ent) PL.crouchToggle = false;
+    return false;
   }
 
   const canEnter = entity.onGround && !sprint && !diving && !input.slide && !(entity.slideT > 0);
@@ -218,7 +277,11 @@ function efcOmniReset(entity) {
   entity.efcTacticalCooldown = 0;
   entity.efcDiving = false;
   entity.efcDiveYaw = null;
+  entity.efcDiveTravel = null;
   entity.efcDiveLanding = null;
+  entity.efcSlideDiveHold = null;
+  entity.efcSlideJump = null;
+  entity.efcGetupSprint = false;
   entity.efcGroundDive = null;
   entity.efcDiveCrouchHeld = false;
   entity.efcDiveCooldown = 0;

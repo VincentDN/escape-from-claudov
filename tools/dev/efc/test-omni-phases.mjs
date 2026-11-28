@@ -142,7 +142,7 @@ try {
         ctlMove(entity, dt);
         entity.input[input] = true;
         const proneStates = [];
-        for (let i = 1; i < 13; i++) {
+        for (let i = 1; i < 35; i++) {
           ctlMove(entity, dt);
           proneStates.push(entity.efcProne);
         }
@@ -183,8 +183,8 @@ try {
   assert.equal(ground.lookedAlong.stance, 'prone');
   assert.ok(ground.reversed.angle >= Math.PI / 18 && ground.reversed.hold[4] > 0.5);
   for (const rise of [ground.jumpRise, ground.sprintRise]) {
-    assert.ok(rise.slice(0, 10).every(Boolean), JSON.stringify(rise));
-    assert.equal(rise[10], false);
+    assert.ok(rise.slice(0, 30).every(Boolean), JSON.stringify(rise));
+    assert.equal(rise[30], false);
   }
   assert.ok(ground.wall.wallClearance >= 0.34, JSON.stringify(ground.wall));
   assert.ok(ground.normalTap.slid && ground.swappedTap.dived && ground.swappedHold.slid && ground.disabled.slid);

@@ -49,4 +49,7 @@
 - [ ] In a dive, turn to shoot behind you and try aiming down sights. Compare aim speed and shot spread with an ordinary jump. Try a brief sideways input and check that the dive mostly keeps its heading.
 - [ ] Try Reload, Hold to Check Magazine, Heal and Inventory in flight. Confirm the actions become available again after landing.
 
+- [ ] During a slide, press and hold Crouch again to dive. Also try slide → Jump → Crouch, and dive from a tactical sprint. Try them on level ground and near a drop.
+- [ ] After landing, hold a direction and press Jump or tap Sprint again. The camera should rise over a short interval and carry you into a sprint. Try the same input under a low obstruction.
+
 Attach a screenshot or short clip for visual issues, along with the weapon, location and controls used to reproduce it.

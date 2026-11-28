@@ -7,7 +7,7 @@ const EFC_OMNI_TUNING = {
   sprint: { forward: 1, forwardDiagonal: 0.95, side: 0.9, back: 0.8, tacticalArc: Math.PI / 4 },
   slide: { enter: 0.12, glide: 0.9, exit: 0.15, retainedSpeed: 0.7, retentionTime: 0.6 },
   dive: { anticipation: 0.08, launch: 0.06, flight: 0.5, impact: 0.12, settle: 0.25,
-    apex: 0.45, minDistance: 3.5, maxDistance: 4.5, boostedDistance: 5 },
+    apex: 0.45, minDistance: 3.5, maxDistance: 4.5, boostedDistance: 5, maxChainFlight: 0.75, maxChainDistance: 6 },
   landing: { forwardArc: Math.PI / 4, backArc: 2 * Math.PI / 3, sideSettle: 0.3 },
   getup: { prone: 0.45, supine: 0.55, fast: 0.35 },
   flight: { airControl: 0.1, bodyTwist: Math.PI / 2, hipSpread: 1.5, aimSpeed: 0.5 },
@@ -35,6 +35,8 @@ function efcOmniPhase(entity) {
 }
 
 function efcOmniPhaseFromState(entity) {
+  const rise = entity.efcDiveLanding?.rise;
+  if (rise) return { move: 'getup', phase: 'fast', t: rise.t, dir: efcOmniDirection(entity) };
   const dive = entity.efcGroundDive;
   if (dive?.phase === 'anticipation') return { move: 'dive', phase: dive.phase, t: 0, dir: dive.dir };
   const move = efcOmniState(entity);
@@ -67,7 +69,7 @@ function efcOmniPhaseAdvance(entity, dt) {
   } else if (next.move === previous.move) {
     if (next.move === 'slide' && previous.phase === 'enter' && elapsed >= efcOmniTune('slide', 'enter')) {
       Object.assign(next, { phase: 'glide', dir: previous.dir });
-    } else if (previous.phase !== 'exit' && (next.move !== 'dive' || next.phase === previous.phase)) {
+    } else if (previous.phase !== 'exit' && (next.move !== 'getup' && (next.move !== 'dive' || next.phase === previous.phase))) {
       Object.assign(next, previous, { t: elapsed });
     }
   }

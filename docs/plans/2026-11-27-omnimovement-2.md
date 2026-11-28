@@ -173,7 +173,7 @@ whichever of C16-8 or C16-13 lands first. C9's files (`44*-efc-omni*.js`) belong
 | C18-10 | Authored clips, set 1: dive launch, flight (4 directions), landings | M | C18-9, C18-3 | done |
 | C18-11 | Authored clips, set 2: slide, get-ups, side and back sprint, mantle and vault | M | C18-10 | done |
 | C18-12 | Prone 360 roll with the weapon as the anchor | M | C18-10 | done |
-| C18-13 | Online: phases, clips and dive direction on guests | S | C18-11 | open |
+| C18-13 | Online: phases, clips and dive direction on guests | S | C18-11 | done |
 | C18-14 | Dive hit volumes in flight and landing | S | C18-3 | open |
 | C18-15 | Sound hooks (existing sounds only) and the C13 shot list | XS | C18-8 | open |
 | C18-16 | Feel pass, contact sheets and closing | S | all above | open |

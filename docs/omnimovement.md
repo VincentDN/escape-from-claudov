@@ -114,3 +114,9 @@ and [first-person legs sheet](omnimovement/movement-clips-legs.jpg) show the aut
 Turn the view while prone to roll gradually onto a side and onto the back. The torso rolls underneath the weapon
 while both legs sweep around it. The normal prone aim range still governs the weapon. The
 [third-person sheet](omnimovement/prone-roll.jpg) shows both turn directions on Simoun.
+
+### Online movement
+
+Raid clients share the current move, phase, phase time and direction in protocol 16. The observer advances the last
+received pose while waiting for the next snapshot. The two-client test covers all four cardinal dive directions,
+their landings and a new dive after the observer missed the intervening standing snapshots.

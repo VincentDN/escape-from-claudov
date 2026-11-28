@@ -9,16 +9,17 @@ function efcOmniMoveClipChoice(entity, state) {
   const phase = efcOmniPhase(entity);
   if (!phase || phase.move === 'dive') return null;
   if (state.rise) return state.rise;
-  const bearing = efcOmniDirection(entity);
+  const bearing = entity.isRemote ? phase.dir : efcOmniDirection(entity);
   if (phase.move === 'slide') {
     const id = phase.phase === 'enter' ? 'slide_enter' : phase.phase === 'exit' ? 'slide_exit' : 'slide_loop';
     return { id, time: phase.t, yaw: -bearing };
   }
-  const traversal = entity.efcTraversal;
-  if (traversal) return { id: traversal.kind, time: phase.t };
+  const traversal = entity.efcTraversal?.kind ?? (phase.move === 'mantle' || phase.move === 'vault' ? phase.move : null);
+  if (traversal) return { id: traversal, time: phase.t };
   if (!entity.sprinting || hyp(entity.vel.x, entity.vel.z) < 2.5) return null;
-  if (entity.efcTactical > 0) return { id: 'tactical_sprint', gait: true, yaw: -bearing };
-  const dir = efcOmniInputAngle(entity.input), side = Math.sign(entity.input.mx);
+  if (entity.efcTactical > 0 || phase.move === 'tactical') return { id: 'tactical_sprint', gait: true, yaw: -bearing };
+  const dir = entity.isRemote ? Math.abs(bearing) : efcOmniInputAngle(entity.input);
+  const side = Math.sign(entity.isRemote ? bearing : entity.input.mx);
   if (dir <= Math.PI / 4) return null;
   if (dir >= Math.PI * 0.75) return { id: 'sprint_back', gait: true, legsOnly: true, yaw: Math.PI - bearing };
   return { id: side > 0 ? 'sprint_right' : 'sprint_left', gait: true, legsOnly: true, yaw: side * Math.PI / 2 - bearing };
@@ -42,7 +43,7 @@ function efcOmniSprintContacts(entity, state, pose, bodyYaw, cycle, dt) {
 }
 
 function efcOmniMovePose(entity, bodyYaw, dt) {
-  if (!entity.isPlayer || !efcRaidMode()) return null;
+  if (!efcOmniVisualActor(entity) || !efcRaidMode()) return null;
   const state = entity.model.efcMoveAnimation ??= {
     id: null, a: animSmp(), b: animSmp(), target: animSmp(), previous: animSmp(), pose: animSmp(),
     footLocal: new V3(), contacts: Array.from({ length: 2 }, () => ({ on: false, target: new V3() })),

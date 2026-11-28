@@ -8,7 +8,7 @@ function efcOmniDiveClipChoice(entity) {
   if (landing && !landing.rise && entity.efcProne && landing.t < efcOmniTune('dive', 'impact') + efcOmniTune('dive', 'settle')) {
     const turn = entity.efcProneTurn;
     const id = turn?.onBack ? 'dive_land_supine' :
-      landing.side < 0 ? 'dive_land_side_right' : landing.side > 0 ? 'dive_land_side_left' : 'dive_land_prone';
+      landing.side < 0 ? 'dive_land_side_left' : landing.side > 0 ? 'dive_land_side_right' : 'dive_land_prone';
     return { id, time: landing.t, yaw: turn?.onBack ? (turn.bodyYaw - Math.PI) : (turn?.bodyYaw ?? entity.yaw) };
   }
   if (!phase || phase.move !== 'dive' || (!entity.efcDiving && phase.phase !== 'anticipation')) return null;
@@ -23,7 +23,7 @@ function efcOmniDiveClipChoice(entity) {
 }
 
 function efcOmniDivePose(entity, bodyYaw, dt) {
-  if (!entity.isPlayer) return null;
+  if (!efcOmniVisualActor(entity)) return null;
   const choice = efcOmniDiveClipChoice(entity);
   const model = entity.model;
   if (!choice) { model.efcDiveAnimation = null; return null; }

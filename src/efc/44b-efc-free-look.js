@@ -21,7 +21,7 @@ function efcOmniAimBlocked(entity, yaw, pitch) {
 }
 
 function efcOmniInFlight(entity) {
-  return !!(entity?.isPlayer && entity.efcDiving && !entity.onGround && efcRaidMode());
+  return !!(entity && efcOmniVisualActor(entity) && entity.efcDiving && !entity.onGround && efcRaidMode());
 }
 
 function efcOmniFlightBodyYaw(entity) {

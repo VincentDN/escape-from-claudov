@@ -30,7 +30,8 @@ function efcOmniDirection(entity) {
 }
 
 function efcOmniPhase(entity) {
-  if (!entity?.isPlayer || entity.alive === false || !efcRaidMode()) return null;
+  if (!entity || entity.alive === false || !efcRaidMode()) return null;
+  if (!entity.isPlayer) return efcOmniVisualActor(entity) ? efcOmniRemotePhase(entity) : null;
   return entity.efcPhase ??= efcOmniPhaseFromState(entity);
 }
 

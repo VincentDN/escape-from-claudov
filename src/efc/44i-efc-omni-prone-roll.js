@@ -19,7 +19,7 @@ function efcOmniRollAdvance(entity, turn, bearing, dt) {
 
 function efcOmniProneRollPose(entity, bodyYaw) {
   const turn = entity.efcProneTurn;
-  if (!entity.isPlayer || !entity.efcProne || !turn || !efcRaidMode()) return null;
+  if (!efcOmniVisualActor(entity) || !entity.efcProne || !turn || !efcRaidMode()) return null;
   efcOmniRollLibrary ??= new Map(EFC_OMNI_CLIPS.filter(clip => clip.id.startsWith('prone_roll_')).map(clip => [clip.id, clip]));
   const roll = turn.rollAngle ?? 0;
   const clip = efcOmniRollLibrary.get(roll < 0 ? 'prone_roll_left' : 'prone_roll_right');

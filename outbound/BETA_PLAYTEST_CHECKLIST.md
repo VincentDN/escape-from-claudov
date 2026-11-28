@@ -69,6 +69,8 @@
 
 - [ ] In an online raid, have a teammate or Warden fire while you dive past them. Check that hits follow the visible body during flight and on impact.
 
+- [ ] Listen for one scrape on slide entry, one clothing rustle on takeoff and one impact per dive. Compare a grounded dive with an air dive, and land on hard and soft ground.
+
 ## Animation editor
 
 - [ ] Open beta with `#omnilab` appended to the URL. Check that both previews follow the pose and that the first-person preview shows the legs.

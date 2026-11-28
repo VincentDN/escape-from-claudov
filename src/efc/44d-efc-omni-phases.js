@@ -75,7 +75,22 @@ function efcOmniPhaseAdvance(entity, dt) {
     }
   }
   entity.efcPhase = next;
+  if (entity === PL.ent && (previous.move !== next.move || previous.phase !== next.phase)) {
+    efcEmit('omni:phase', { move: next.move, phase: next.phase });
+  }
 }
+
+function efcOmniLaunchFoley() {
+  if (!AU.ready) return;
+  sfxPlay('f_windup', auOut(null, 0.04, 0.75), AU.ctx.currentTime, { gain: 0.34, rate: rand(0.96, 1.07) });
+}
+
+efcOn('omni:phase', ({ move, phase }) => {
+  if (move === 'slide' && phase === 'enter') sfxSlide();
+  if (move !== 'dive') return;
+  if (phase === 'launch' || (phase === 'flight' && !PL.ent.efcGroundDive)) efcOmniLaunchFoley();
+  if (phase === 'impact') sfxLand(surfaceAt(PL.ent.pos), 0.86);
+});
 
 // The raid tick observes the controller state from the previous simulation step.
 efcOn('tick', (dt) => {

@@ -125,3 +125,9 @@ their landings and a new dive after the observer missed the intervening standing
 
 During flight and impact, the game's hit spheres follow the solver's head, torso and leg joints. Warden aim
 uses the same head and torso targets. The prone or back stance profile applies once the impact phase finishes.
+
+### Movement sound
+
+A slide plays one scrape. A dive plays the existing cloth take on launch and the surface landing cue at impact.
+The [handling Foley shot list](handling-foley.md#movement-foley-to-record) describes dedicated cloth, body hit and roll
+takes for a future recording pass.

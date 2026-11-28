@@ -364,10 +364,17 @@ function updatePlayer(dt, now) {
   if (PL.wasSliding && !(e.slideT > 0) && !mv.jumped && e.onGround && e.alive) PL.crouchToggle = true;
   PL.wasSliding = e.slideT > 0;
   // (5.1, plus franc : glissade, saut, réception et départ du sprint marqués davantage)
-  if (mv.slid) { sfxSlide(); e.dustT = 0; VM.vland += 0.65; if (!efcRaidMode()) { PL.fovK = 6.5; PL.vpP += 0.7; PL.vrollP += 0.35; } }
+  if (mv.slid) { if (!efcRaidMode()) sfxSlide(); e.dustT = 0; VM.vland += 0.65; if (!efcRaidMode()) { PL.fovK = 6.5; PL.vpP += 0.7; PL.vrollP += 0.35; } }
   if (mv.jumped) { VM.vland -= 0.75; sfxJump(surfaceAt(e.pos)); }
   if (e.slideT > 0) slideDust(e, dt);
-  if (mv.landed) { const lk = clamp(-mv.landed * 0.08, 0.3, 1.3); VM.vland += lk * 1.5; sfxLand(surfaceAt(e.pos), lk); if (!efcRaidMode() || !e.efcDiveLanding) { PL.punchP -= 0.016 + 0.026 * lk; PL.vrollP += (Math.random() < 0.5 ? -1 : 1) * 0.32 * lk; } }
+  if (mv.landed) {
+    const lk = clamp(-mv.landed * 0.08, 0.3, 1.3);
+    VM.vland += lk * 1.5;
+    if (!efcRaidMode() || !e.efcDiveLanding) {
+      sfxLand(surfaceAt(e.pos), lk);
+      PL.punchP -= 0.016 + 0.026 * lk; PL.vrollP += (Math.random() < 0.5 ? -1 : 1) * 0.32 * lk;
+    }
+  }
   const ads = !!e.adsActive; if (ads !== !!PL.ads && e.alive) sfxMech('ads'); PL.ads = ads; // épaulé et relâché : froissement de tissu, cliquetis
   if (VM.action === 'inspect' && (PL.held || PL.adsWant || PL.sprinting || PL.reload || !PL.onGround)) VM.actFade = true;
   const hs = hyp(e.vel.x, e.vel.z);

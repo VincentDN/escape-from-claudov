@@ -29,3 +29,14 @@ Six new cuts extend the long action and clunk pools, using the Partisan shooter 
 | `hf_long-8` | Reload recording 2 | 0.053 s |
 | `hf_clunk-9` | Reload recording 3 | 0.668 s |
 | `hf_long-9` | Reload recording 3 | 0.001 s |
+
+## Movement Foley to record
+
+The raid currently reuses the credited `f_windup` cloth sound for dive launch, the surface landing cue for dive
+impact, and the original slide cue. Record these dedicated takes for a future movement audio pass.
+
+| Cue | Recording brief |
+| --- | --- |
+| Dive launch | A short rush of clothing and kit as the operator pushes off. Leave room for the footstep or slide. |
+| Dive impact | A body-weight hit and short gear settle on concrete, dirt, gravel, metal, wood and wet surfaces. Capture soft and hard landings separately. |
+| Side and back roll | Close cloth movement followed by a short strap shift. Capture both directions and a quiet return to prone. |

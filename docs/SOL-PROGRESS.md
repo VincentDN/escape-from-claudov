@@ -5,16 +5,16 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## Current card
 
-- **Card:** C18-14 dive hit volumes.
-- **Next step:** C18-15 movement sound hooks and Foley shot list.
+- **Card:** C18-15 movement sound hooks and Foley shot list.
+- **Next step:** C18-16 movement review, tuning guide and beta checklist.
 - **How to verify:** Use the [beta playtest checklist](../outbound/BETA_PLAYTEST_CHECKLIST.md).
-- **Checks so far:** Build, declarations, raid smoke and dive hit checks passed. Verified head, chest and legs from both sides across four directions, including Warden shots that caused damage.
+- **Checks so far:** Build, declarations, raid smoke and movement sound checks passed. Verified one slide cue and one cloth and surface impact cue per dive.
 - **Questions for the owner:** C17-2 still needs the steep-pitch framing choice. C16-5 requires approval of the [five-line bark sample sheet](barks.md#recording-plan) before generation.
 - **Watch out for:** C19 retains the existing CC0 nearby, distant and suppressed shots. C17-3 waits on C17-2 visual acceptance.
 
 ## Next open cards, in order
 
-1. Continue with C18-15 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
+1. Continue with C18-16 and the [Omnimovement 2 plan](plans/2026-11-27-omnimovement-2.md).
 2. C16-5 to C16-13 and C17-2 to C17-4 can resume when the owner decisions are recorded.
 3. C2-1 to C2-8, Partisan modding and weapons.
 4. Then C11 and C12 (section 6), followed by C3 to C8 and C14 (section 7).
@@ -23,6 +23,8 @@ Blocked on the owner: K8 (stash names, one line or two), C12 (reference image mi
 C1-2 hand contact quality on the contact sheets (`docs/weapon-check/`) needs the owner's eye.
 
 ## Log (one line per finished card, newest first)
+
+- 2026-11-28 Codex Sol: C18-15 routed slide and dive sounds through movement transitions and added the movement Foley recording list.
 
 - 2026-11-28 Codex Sol: C18-14 matched dive flight and impact hit volumes to the animated body and checked Warden damage.
 

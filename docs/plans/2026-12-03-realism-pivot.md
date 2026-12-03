@@ -37,9 +37,9 @@ The engine's own movement before `0c9dc15` (Riposte: Frontline 5.6.0), in raid:
 | Id | Question | Default |
 | --- | --- | --- |
 | D1 | Keep the engine slide in raid? | **Answered 3 December 2026: keep the engine slide.** No gate, no change to `SLIDE`. |
-| D2 | Re-add prone later as a slow, heavy realism move (about 1.2 s to go down, 1.5 s to get up, no turning faster than 60°/s, no rolls)? | Not in C20. Proposed as C22 after C21, rebuilt small, not restored from the paused branch. |
-| D3 | Re-add mantle (slow, two-handed, weapon lowered, about 1.1 s)? | Same as D2: C22 candidate. |
-| D4 | Keep hold-Alt free-look? It suits a body camera (head turns, weapon stays). | Removed with the rest in C20 (it lives in the omni camera path); C22 candidate. |
+| D2 | Re-add prone later as a slow, heavy realism move (about 1.2 s to go down, 1.5 s to get up, no turning faster than 60°/s, no rolls)? | Not in C20. Proposed as C24 after C23, rebuilt small, not restored from the paused branch. |
+| D3 | Re-add mantle (slow, two-handed, weapon lowered, about 1.1 s)? | Same as D2: C24 candidate. |
+| D4 | Keep hold-Alt free-look? It suits a body camera (head turns, weapon stays). | Removed with the rest in C20 (it lives in the omni camera path); C24 candidate. |
 
 ## 2. Cards
 
@@ -136,3 +136,47 @@ the controls screen and `docs/HANDOFF*.md`. C18-15 movement Foley takes stay in 
 
 C20-1 (S) then C20-2 (M) then C20-3 (M) then C20-4 (S) then C20-5 (S) then C20-6 (S): about two Sol sessions. C21 sound cards
 C21-1 to C21-5 (sourcing, tools, ElevenLabs pilots) can run in parallel since they do not touch movement code.
+
+## 4. After the rollback: priorities (owner, 3 December 2026)
+
+| Priority | Track | What |
+| --- | --- | --- |
+| P0 | C20 | This rollback. |
+| P0, in parallel | C21 | [Realistic combat sound](2026-12-03-realistic-combat-sound.md). |
+| **P1** | **C22** | **Bodycam lens: vignette with a fisheye feel.** First thing after C20. |
+| P2 | C23 | Animation feel: chaotic, real, grounded, from the owner's annotated frame review. |
+| P3 | C24 | Optional realism re-adds (D2 to D4): slow prone, mantle, free-look. |
+
+### C22 Bodycam lens (P1)
+
+The engine renders straight to the screen today (no post-processing pass), so C22 adds the first one. Our own shader, no new
+dependency (three.js is already in the build).
+
+| Card | Work | Size |
+| --- | --- | --- |
+| C22-1 | `src/efc/56-efc-lens.js`: render the raid scene to a render target, then one full-screen pass. One hook where the engine calls `renderer.render` in raid; menus and other modes untouched. Measure frame time before and after on the beta map (budget: +1 ms at 1080p). | M |
+| C22-2 | Barrel distortion (fisheye feel, not a true fisheye): `k1` about 0.12 to 0.2, with the camera FOV widened to keep the centre scale, so aim stays true at the crosshair. Edge stretch is the point; the centre must not move. | M |
+| C22-3 | Vignette: dark, slightly soft corners (radius 0.75, softness 0.45, strength 0.55), a touch of chromatic fringing at the edges (0.6 px), light sensor grain and a mild highlight bloom. All values in one tuning table `EFC_LENS`. | S |
+| C22-4 | ADS behaviour: distortion eases to about 30 % while aiming down sights so iron sights read straight; vignette tightens a little. | S |
+| C22-5 | Settings: `Bodycam lens` on or off, and a strength slider. Reduced motion: no change needed (static effect), but grain stops moving. Contact sheet of four scenes (street, room, aim, sprint) in `outbound/`. | S |
+
+Hit and bullet-impact effects on the hit ray still use the centre; the distortion is screen-only. Check the C15 Minimal HUD and
+the bark captions sit outside the pass (drawn after it), so text is never distorted.
+
+### C23 Animation feel (P2)
+
+Input: the owner's annotated slow-motion frame review of bodycam-style reference footage, produced in the project thread
+"Build bodycam combat animation reference sheet". Each clip has Claude's frame-by-frame analysis next to it and the owner's
+own "how it feels" prose, editable, meant to be reused as prompts. C23 cards are written **from that review once the owner
+has annotated it**, not before.
+
+Rules, set now:
+
+- **Feel, not frames.** The footage is reference for timing, weight, camera and weapon behaviour. Every clip is authored by
+  us as data (poses are data; no hard-coded bone angles beyond what exists). No tracing, rotoscoping or importing from the
+  footage or from any game, and no new Mixamo clips (`NOTICE.md`).
+- Likely areas, to be confirmed by the review: camera bob and sway tied to the body rather than a smooth rig, weapon
+  inertia and over-rotation on turns, uneven, jerky reload hands, stumble and flinch on being hit, ragged recoil recovery,
+  heavy-feeling stops, falls and deaths without ragdoll comedy.
+- Every C23 card names the review clip and the owner's note it implements, and quotes the note in the commit body.
+- Reduced motion turns off camera sway and flinch; poses still play.

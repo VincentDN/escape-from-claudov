@@ -28,15 +28,15 @@ The engine's own movement before `0c9dc15` (Riposte: Frontline 5.6.0), in raid:
 - Walk, crouch (toggle or hold), jump, **sprint forward only** (`I.mz > 0.3`), ADS slows movement, K6 lean (Q/E) stays.
 - No tactical sprint, no directional sprint, no dive, no mantle or vault, no prone, no supine, no prone roll, no Alt free-look,
   no authored omni clips, no slide or dive cameras.
-- The engine slide (crouch while sprinting, `SLIDE` in `07c-controller.js`) **is Riposte, not omnimovement**. It stays until
-  the owner answers decision D1.
+- The engine slide (crouch while sprinting, `SLIDE` in `07c-controller.js`) **is Riposte, not omnimovement**. It stays in raid
+  (owner, decision D1, 3 December 2026).
 - First-person legs (C17) **stay**: a bodycam view shows your own body. They follow the standing and crouching soldier only.
 
 ### Open owner decisions (defaults used until answered)
 
 | Id | Question | Default |
 | --- | --- | --- |
-| D1 | Keep the engine slide in raid? A slide reads arcade next to bodycam realism. | **Off in raid** behind one flag `EFC_REALISM.slide = false` (menus and other modes keep it). Easy to turn back on. |
+| D1 | Keep the engine slide in raid? | **Answered 3 December 2026: keep the engine slide.** No gate, no change to `SLIDE`. |
 | D2 | Re-add prone later as a slow, heavy realism move (about 1.2 s to go down, 1.5 s to get up, no turning faster than 60°/s, no rolls)? | Not in C20. Proposed as C22 after C21, rebuilt small, not restored from the paused branch. |
 | D3 | Re-add mantle (slow, two-handed, weapon lowered, about 1.1 s)? | Same as D2: C22 candidate. |
 | D4 | Keep hold-Alt free-look? It suits a body camera (head turns, weapon stays). | Removed with the rest in C20 (it lives in the omni camera path); C22 candidate. |
@@ -86,10 +86,7 @@ own slide and landing kicks at about lines 357 to 378 and 540 stay).
 unused), 785 `efcOmniLabFrame` (delete). `src/efc/42-efc-lean.js` 40 (delete the prone branch). `src/efc/44c-efc-self-body.js`
 42 (`bodyYaw = e.yaw`).
 
-D1 default: add `const EFC_REALISM = { slide: false };` in a new `src/efc/40-efc-realism.js` and gate the slide start in
-`ctlMove` with `(!ent.isPlayer || !efcRaidMode() || EFC_REALISM.slide)`. One hook, listed in the commit body.
-
-Test: `tools/dev/efc/harness.mjs` raid run, sprint forward only (strafe and backward Shift does not sprint), crouch, jump, lean,
+Test: `tools/dev/efc/harness.mjs` raid run, sprint forward only (strafe and backward Shift does not sprint), slide from a forward sprint, crouch, jump, lean,
 heal, mag check, reload, fire. Raid smoke 30 s.
 
 ### C20-3 Remove the soldier poses and hit volumes (M)

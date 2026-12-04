@@ -36,17 +36,6 @@ run node tools/dev/efc/test-grid-placement.mjs
 run node tools/dev/efc/test-inventory-keys.mjs
 run node tools/dev/efc/test-inventory-drag.mjs
 run node tools/dev/efc/test-weapon-check.mjs
-run node tools/dev/efc/test-omni-sprint.mjs
-run node tools/dev/efc/test-omni-momentum.mjs
-run node tools/dev/efc/test-omni-camera.mjs
-run node tools/dev/efc/test-omni-weapon-holds.mjs
-run node tools/dev/efc/test-omnilab.mjs
-run node tools/dev/efc/test-omni-dive-clips.mjs
-run node tools/dev/efc/test-omni-movement-clips.mjs
-run node tools/dev/efc/test-omni-prone-roll.mjs
-run node tools/dev/efc/test-omni-net.mjs
-run node tools/dev/efc/test-omni-dive-hit-volumes.mjs
-run node tools/dev/efc/test-omni-sounds.mjs
 run node tools/dev/efc/test-panel-event.mjs
 run node tools/dev/efc/test-thumbs.mjs
 run node tools/dev/efc/test-sounds.mjs

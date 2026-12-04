@@ -37,11 +37,12 @@ try {
     const backFromBody = mesh.position.clone();
     camera.rotation.y += Math.PI / 2;
     efcSelfLegsTick(PL.ent);
-    const freeLookOffsetError = backFromBody.distanceTo(mesh.position);
-    PL.ent.efcProneTurn = { bodyYaw: Math.PI / 2 };
+    const cameraYawOffsetError = backFromBody.distanceTo(mesh.position);
+    const bodyYaw = PL.ent.yaw;
+    PL.ent.yaw = Math.PI / 2;
     efcSelfLegsTick(PL.ent);
-    const proneOffsetError = mesh.position.distanceTo(new V3(0.18, 0, 0));
-    PL.ent.efcProneTurn = null;
+    const bodyYawOffsetError = mesh.position.distanceTo(new V3(0.18, 0, 0));
+    PL.ent.yaw = bodyYaw;
     efcSelfLegsTick(PL.ent);
     const eye = camera.position.clone();
     camera.position.copy(model.P.pelvis.getWorldPosition(new V3())).add(mesh.position);
@@ -70,7 +71,7 @@ try {
       castsShadow: mesh.castShadow,
       playing, outsideFirstPerson, backInFirstPerson,
       dead: mesh.visible,
-      maxPoseChange, maxPoseError, bodyHidden, offsets, freeLookOffsetError, proneOffsetError, insideBody, outsideBody,
+      maxPoseChange, maxPoseError, bodyHidden, offsets, cameraYawOffsetError, bodyYawOffsetError, insideBody, outsideBody,
     };
   });
   assert.ok(result.triangles > 0 && result.triangles < result.originalTriangles);
@@ -88,8 +89,8 @@ try {
   assert.ok(result.maxPoseChange > 0.05, 'legs follow crouching');
   assert.ok(result.maxPoseError < 0.00001, 'legs match the hidden soldier in world space');
   assert.deepEqual(result.offsets.map((value) => +value.toFixed(3)), [0.14, 0.22, 0.10, 0.18]);
-  assert.equal(result.freeLookOffsetError, 0);
-  assert.ok(result.proneOffsetError < 0.00001);
+  assert.equal(result.cameraYawOffsetError, 0);
+  assert.ok(result.bodyYawOffsetError < 0.00001);
   assert.equal(result.insideBody, false);
   assert.equal(result.outsideBody, true);
   assert.deepEqual(errors, []);

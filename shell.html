@@ -2697,25 +2697,6 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
   .efc-box.efc-two { grid-template-columns: 1fr; }
 }
 
-body.efc-omnilab { --omni-panel: clamp(310px, 32vw, 430px); }
-body.efc-omnilab #ui, body.efc-omnilab #hud, body.efc-omnilab #menuBg { display: none !important; }
-#efcOmniLab { position: fixed; inset: 0 0 0 auto; width: var(--omni-panel); padding: 16px; z-index: 1700;
-  overflow: auto; background: #161b18; color: #e9eee7; font: 13px/1.4 system-ui, sans-serif; border-left: 1px solid #526052; }
-#efcOmniLab h1 { font-size: 18px; margin: 0; }
-#efcOmniLab header, .efc-omnilab-row { display: flex; gap: 8px; justify-content: space-between; align-items: end; margin-bottom: 10px; }
-#efcOmniLab label { display: grid; gap: 2px; min-width: 0; }
-#efcOmniLab input, #efcOmniLab select, #efcOmniLab textarea, #efcOmniLab button { font: inherit; color: inherit;
-  background: #252d27; border: 1px solid #59685b; border-radius: 3px; padding: 4px; }
-#efcOmniLab input:not([type=checkbox]), #efcOmniLab textarea { width: 100%; }
-#efcOmniLab button { cursor: pointer; padding-inline: 7px; }
-#efcOmniLab button:disabled { opacity: .45; cursor: default; }
-#efcOmniLab :focus-visible { outline: 2px solid #c5d992; outline-offset: 2px; }
-.efc-omnilab-channels { max-height: 38vh; overflow: auto; margin: 8px 0 12px; padding: 6px 9px; border: 1px solid #526052; }
-.efc-omnilab-channels > div { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 8px; margin-block: 4px; }
-#efcOmniStatus { display: block; min-height: 1.5em; color: #c5d992; }
-#efcOmniViews { position: fixed; top: 14px; inset-inline: 12px var(--omni-panel); z-index: 1699;
-  display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; font: 600 14px system-ui, sans-serif; color: white; }
-#efcOmniViews span { justify-self: start; background: #161b18d9; padding: 4px 8px; border-radius: 3px; }
 </style>
 <!--SOCLE_UI-->
 </head>

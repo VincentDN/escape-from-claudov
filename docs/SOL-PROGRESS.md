@@ -5,6 +5,8 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## December 4 update
 
+C20-5 passed the production build, declarations and 30-second raid smoke.
+
 C20-4 passed the production build, declarations and 30-second raid smoke.
 
 C20-3 passed the production build, declarations and 30-second raid smoke.

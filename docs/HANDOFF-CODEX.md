@@ -23,7 +23,7 @@ Work in this order. Each line is one or more mergeable branches.
 
 0. **C0** finish the grid inventory: drag, rotate, foley (owner, before C1)
 1. **C1** raid-start weapon check
-2. **C9** omnimovement (moved up by the owner: right after C1)
+2. **C9** paused on 3 December.
 3. **C15** minimal HUD and the magazine check (next open priority, owner, 27 November 2026)
 3b. **C13** sound design and weapon foley (next open priority, owner, 28 November 2026)
 4. **C16** enemy combat barks: captions and radio voice telegraphing every hostile action
@@ -211,33 +211,9 @@ Use rival raiders (C6) as stand-in players to run many scripted raids and tune t
   numbers and every change made. Changes go in data (`EFC.cfg`, loot tables), not in code paths.
 - Raise anything that needs the owner's taste (for example how punishing death should feel) as a question instead of tuning it.
 
-## C9. Omnimovement (very large; second, right after C1; two branches)
+## C9. Development paused
 
-The C9a beta checkpoint supports sprint and slide in all eight directions and a short double-tap tactical sprint.
-Dive, mantle, vault, prone orientation, and matching hit volumes and weapon poses remain open. See [movement controls](omnimovement.md).
-
-P8 in `docs/plans/2026-11-14-polish-pass.md`: movement in the manner of recent Call of Duty and Battlefield titles, built from the
-engine's own code. Nothing copied from those games.
-
-**C9a, movement and stances** (`src/08-player.js`, a new `src/efc/44-efc-omni.js`, and wherever the soldier's hit volumes are
-derived; find it before you start):
-
-- Sprint, slide and dive in any direction with momentum carried between them; mantle and vault over waist-high geometry;
-  a short tactical sprint.
-- Prone: go prone from any stance, turn 360 degrees while prone without the body spinning under the camera, roll onto the back
-  and either side, crawl, and get up in any direction.
-- A state machine with every transition listed in `docs/omnimovement.md`; collision so no stance clips through walls or the floor;
-  hit volumes follow each stance; leaning (P2c) keeps working where it makes sense.
-
-**C9b, the weapon follows the body** (`src/06f-hands.js`, `src/06b-soldier.js`, `src/09c-net.js`):
-
-- On the back the weapon is held across the chest and canted; on a side it rolls toward the ground arm; transitions are smooth;
-  aim limits follow the body (no aiming through your own legs).
-- Third person matches and is replicated online.
-- Wardens keep their current movement set; their hit tests must handle a prone or supine player.
-
-Tests: a state-machine test of every transition in every direction, collision checks per stance, the two-client rig showing the
-same stance remotely, and contact sheets of every stance in first and third person in `docs/omnimovement/`.
+See the [realism pivot](plans/2026-12-03-realism-pivot.md).
 
 ## C16. Enemy combat barks (medium to large; right after C9)
 

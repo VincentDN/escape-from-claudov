@@ -22,7 +22,6 @@ function armsW(ent) { return ent.arms.slots[ent.arms.cur]; }
 function initCtl(ent, ids, reserveMul) {
   ent.input = makeInput(); ent.arms = makeArms(ids, reserveMul);
   ent.onGround = true; ent.vy = 0; ent.eyeH = 1.62; ent.airVy = 0; ent.slideT = 0; ent.slideCd = 0; ent.slideBuf = 0; ent.slideAmt = 0; ent.sprinting = false; ent.jumpHeld = false; ent.busy = false; ent.blockSprint = false; ent.adsActive = false;
-  if (ent.isPlayer) efcOmniReset(ent);
 }
 
 /* Glissade : accroupi pendant un sprint. L'élan de la course est conservé (un peu accéléré) puis retombe ; on glisse en ligne
@@ -46,20 +45,7 @@ const SWITCH = { dur: 0.44, swap: 0.24 };
 /* Déplacement : renvoie la vitesse verticale d'atterrissage (0 si pas d'atterrissage) */
 function ctlMove(ent, dt) {
   const I = ent.input, A = ent.arms, d = armsW(ent).def;
-  const traversal = efcOmniTraversalStep(ent, dt);
-  if (traversal) return traversal;
-  const sprintReady = efcOmniSprintDirection(ent, I) && !I.ads && !ent.blockSprint && A.boltT <= 0 && (!ent.busy || ent.sprintBusyOk);
-  if (!sprintReady || I.crouch || I.fire || I.firePressed) ent.efcGetupSprint = false;
-  let sprint = sprintReady && (I.sprint || ent.efcGetupSprint);
-  const wasProne = ent.efcProne && ent.isPlayer && efcRaidMode();
-  const diving = efcOmniDive(ent, sprint && !wasProne, dt);
-  const prone = efcOmniProne(ent, sprint, diving, dt);
-  efcOmniProneTurn(ent, prone, dt);
-  if (prone || wasProne) {
-    sprint = !prone && sprintReady && ent.efcGetupSprint;
-    I.slide = false;
-    ent.slideBuf = 0;
-  }
+  let sprint = I.sprint && I.mz > 0.3 && !I.ads && !ent.blockSprint && A.boltT <= 0 && (!ent.busy || ent.sprintBusyOk);
   // glissade : démarrage, puis la course n'est plus « un sprint » (on peut tirer et viser)
   ent.slideCd = Math.max(0, (ent.slideCd || 0) - dt);
   let slid = false, sliding = (ent.slideT || 0) > 0;
@@ -75,18 +61,16 @@ function ctlMove(ent, dt) {
       sliding = slid = true; ent.slideBuf = 0;
     }
   }
-  if (sliding || diving) sprint = false;
-  if (sliding || diving || prone) ent.crouch = true;
+  if (sliding) sprint = false;
+  if (sliding) ent.crouch = true;
   else if (I.crouch && !sprint) ent.crouch = true;
   else if (ent.crouch && ceilingAbove(ent.pos.x, ent.pos.z, ent.pos.y + 1.0, 0.3) > ent.pos.y + 1.8) ent.crouch = false;
   ent.crouchAmt = damp(ent.crouchAmt, ent.crouch ? 1 : 0, 10, dt);
   ent.adsActive = I.ads && !sprint && !A.reload && !ent.busy && !A.knife && A.switching <= 0 && (A.boltT <= 0.2 || !!d.bolt || !!d.pump);
-  A.adsW = damp(A.adsW, ent.adsActive ? 1 : 0, (1 / Math.max(0.05, d.adsTime)) * 2.2 * efcOmniFlightAimRate(ent), dt);
+  A.adsW = damp(A.adsW, ent.adsActive ? 1 : 0, (1 / Math.max(0.05, d.adsTime)) * 2.2, dt);
   let spd = MOVE_SPEED * (A.knife ? KNIFE_MOVE : d.move);
-  const tactical = efcOmniTacticalSprint(ent, sprint, dt);
-  if (sprint) spd *= SPRINT_MUL * tactical * efcOmniSprintSpeed(ent); else if (A.adsW > 0.5) spd *= d.scope ? 0.4 : 0.58;
+  if (sprint) spd *= SPRINT_MUL; else if (A.adsW > 0.5) spd *= d.scope ? 0.4 : 0.58;
   if (ent.crouch) spd *= 0.6;
-  if (prone) spd = EFC_PRONE.speed;
   const fx = -Math.sin(ent.yaw), fz = -Math.cos(ent.yaw), rx = Math.cos(ent.yaw), rz = -Math.sin(ent.yaw);
   let wx = fx * I.mz + rx * I.mx, wz = fz * I.mz + rz * I.mx; const wl = hyp(wx, wz);
   if (wl > 1) { wx /= wl; wz /= wl; }
@@ -106,16 +90,10 @@ function ctlMove(ent, dt) {
     ent.vel.x = ent.slideDx * slideV; ent.vel.z = ent.slideDz * slideV;
     ent.slideT -= dt;
     if (ent.slideT <= 0) { ent.slideT = 0; ent.slideCd = SLIDE.cd; }
-  } else if (!diving) { ent.vel.x = damp(ent.vel.x, wx * spd, acc, dt); ent.vel.z = damp(ent.vel.z, wz * spd, acc, dt); }
-  else if (efcOmniInFlight(ent) && wl > 0) {
-    const steer = efcOmniTune('flight', 'airControl') * acc * spd * dt;
-    ent.vel.x += wx * steer;
-    ent.vel.z += wz * steer;
-  }
-  efcOmniLimitDiveTravel(ent, dt);
+  } else { ent.vel.x = damp(ent.vel.x, wx * spd, acc, dt); ent.vel.z = damp(ent.vel.z, wz * spd, acc, dt); }
   let jumped = false;
-  if (!prone && !wasProne && I.jump && ent.onGround && !ent.jumpHeld) { // on saute même en lançant une grenade ou en changeant d'arme
-    if (sliding) { efcOmniSaveSlideJump(ent); ent.slideT = 0; ent.slideCd = SLIDE.cd; ent.crouch = false; sliding = false; ent.vy = 6.3; ent.onGround = false; jumped = true; } // saut de glissade : l'élan est gardé
+  if (I.jump && ent.onGround && !ent.jumpHeld) { // on saute même en lançant une grenade ou en changeant d'arme
+    if (sliding) { ent.slideT = 0; ent.slideCd = SLIDE.cd; ent.crouch = false; sliding = false; ent.vy = 6.3; ent.onGround = false; jumped = true; } // saut de glissade : l'élan est gardé
     else if (ent.crouch) ent.crouch = false; else { ent.vy = 6.3; ent.onGround = false; jumped = true; }
   }
   ent.jumpHeld = !!I.jump;
@@ -125,7 +103,7 @@ function ctlMove(ent, dt) {
   // automatique hisse le soldat sur le meuble, sa tête entre dans la dalle) : il s'accroupit. Debout, collideCircle prendrait la dalle pour
   // un mur et le repousserait jusqu'à son bord, à l'autre bout de la pièce
   if (!ent.crouch && ent.onGround && ceilingAbove(ent.pos.x, ent.pos.z, ent.pos.y + 0.3, 0.3) < ent.pos.y + 1.77) ent.crouch = true;
-  const height = prone ? EFC_PRONE.height : ent.crouch ? 1.2 : 1.75;
+  const height = ent.crouch ? 1.2 : 1.75;
   if (MATCH.time - (ent.spawnAt || -99) < 3) spawnPush(ent, dt);
   collideCircle(ent.pos, ent.isPlayer ? 0.36 : 0.34, height);
   // bot au bord du vide (îles flottantes) : un pas sans appui, ou qui en manquera un quart de mètre plus loin, est refusé, axe par axe
@@ -153,12 +131,9 @@ function ctlMove(ent, dt) {
   else if (ent.onGround && ent.vy <= 0 && ent.pos.y - g < STEP + 0.05) { ent.pos.y = g; ent.vy = 0; }
   else ent.onGround = false;
   ent.airVy = ent.vy;
-  if (diving && ent.onGround) efcOmniDiveLand(ent);
   if (sliding && !ent.onGround) { ent.slideT = 0; ent.slideCd = SLIDE.cd; sliding = false; } // plus de sol : fin de la glissade
   ent.slideAmt = damp(ent.slideAmt || 0, sliding ? 1 : 0, sliding ? 12 : 7, dt);
-  const rise = ent.efcDiveLanding?.rise;
-  if (rise) ent.eyeH = lerp(rise.eye, 1.62, smoothstep(0, efcOmniTune('getup', 'fast'), rise.t));
-  else ent.eyeH = damp(ent.eyeH, prone || (diving && ent.onGround) ? EFC_PRONE.eye : sliding ? 0.85 : ent.crouch ? 1.1 : 1.62, sliding ? 22 : 12, dt);
+  ent.eyeH = damp(ent.eyeH, sliding ? 0.85 : ent.crouch ? 1.1 : 1.62, sliding ? 22 : 12, dt);
   ent.sprinting = sprint && hyp(ent.vel.x, ent.vel.z) > 3;
   A.sprintW = damp(A.sprintW, ent.sprinting ? 1 : 0, 11, dt); // (9 avant la 5.1 : on tire plus tôt en sortant du sprint)
   return { landed, jumped, slid };
@@ -186,7 +161,7 @@ function ctlAction(ent, name, dur, data) {
 }
 function ctlStartReload(ent, barkReady = false) {
   const A = ent.arms, w = armsW(ent), d = w.def;
-  if (efcOmniInFlight(ent) || A.reload || ent.busy || A.knife || w.mag >= d.mag || w.reserve <= 0 || A.boltT > 0 || A.switching > 0) return false;
+  if (A.reload || ent.busy || A.knife || w.mag >= d.mag || w.reserve <= 0 || A.boltT > 0 || A.switching > 0) return false;
   if (!barkReady && efcBarkEligible(ent)) {
     return efcBarkAction(ent, 'reload', () => ctlStartReload(ent, true), () => ent.arms === A && armsW(ent) === w);
   }
@@ -220,11 +195,6 @@ function ctlWeapon(ent, dt, now) {
     if (before > SWITCH.swap && A.switching <= SWITCH.swap) { A.cur = A.switchTo; w = armsW(ent); d = w.def; if (ent.isPlayer) { vmEquip(d); VM.lowerTarget = 0; sfxMech('draw'); VM.rec.vy += 0.5; VM.rec.vrx -= 0.9; VM.rec.vz += 0.15; } }
   }
   if (I.switchTo >= 0) { ctlSwitch(ent, I.switchTo); I.switchTo = -1; }
-  const flight = efcOmniInFlight(ent);
-  if (flight && A.reload) {
-    A.reload = null;
-    VM.actFade = true;
-  }
   if (I.reload) { ctlStartReload(ent); I.reload = false; }
   if (A.autoReload > 0) { A.autoReload -= dt; if (A.autoReload <= 0) ctlStartReload(ent); }
   if (A.reload) {
@@ -242,7 +212,7 @@ function ctlWeapon(ent, dt, now) {
       if (R.t >= R.dur) A.reload = null;
     }
   }
-  const canFire = !ent.busy && !A.reload && !A.knife && A.boltT <= 0 && A.switching <= 0 && (flight || (A.sprintW < 0.3 && !ent.sprinting));
+  const canFire = !ent.busy && !A.reload && !A.knife && A.boltT <= 0 && A.switching <= 0 && A.sprintW < 0.3 && !ent.sprinting;
   const pressed = I.firePressed; I.firePressed = false;
   if ((I.fire || pressed) && canFire && A.fireCd <= 0) {
     if (w.mag > 0 && (d.auto ? I.fire : pressed) && efcBarkFireReady(ent)) return ctlShoot(ent, now);
@@ -264,11 +234,7 @@ function ctlShoot(ent, now) {
   if (d.scope && ads < 0.95) spread = Math.max(spread, 0.06);
   let origin, f, muzzle;
   if (ent.isPlayer) {
-    origin = camera.position.clone();
-    if (efcOmniInFlight(ent)) {
-      const cp = Math.cos(ent.pitch);
-      f = new V3(-Math.sin(ent.yaw) * cp, Math.sin(ent.pitch), -Math.cos(ent.yaw) * cp);
-    } else f = efcActionForward(new V3());
+    origin = camera.position.clone(); f = camFwd(new V3());
     const right = new V3().crossVectors(f, UP).normalize();
     muzzle = origin.clone().addScaledVector(f, 0.7).addScaledVector(right, 0.12 * (1 - ads)).add(new V3(0, -0.09 * (1 - ads), 0));
   } else {
@@ -277,11 +243,9 @@ function ctlShoot(ent, now) {
     muzzle = ent.model.gun.localToWorld(ent.model.muzzleLocal.clone());
   }
   const pellets = d.pellets || 1;
-  const cone = (d.pellets ? lerp(d.spread[0], d.spread[1], ads) : spread) *
-    (efcOmniInFlight(ent) ? efcOmniTune('flight', 'hipSpread') : 1);
   let hitAny = false;
   for (let i = 0; i < pellets; i++) {
-    const dir = coneDir(f, cone);
+    const dir = coneDir(f, d.pellets ? lerp(d.spread[0], d.spread[1], ads) : spread);
     const r = fireRay(ent, origin, dir, d, muzzle, !d.silent && (ent.isPlayer ? pellets === 1 && Math.random() < 0.25 : i === 0 && Math.random() < 0.6), ent.dmgMul || 1);
     if (r) hitAny = true;
   }

@@ -355,10 +355,9 @@ function updateHud(dt) {
   HUD.xhairGap = damp(HUD.xhairGap, 6 + Math.tan(spread) * focal, 20, dt);
   HUD.kick = damp(HUD.kick, 0, 14, dt);
   const xh = $('xhair'), gap = HUD.xhairGap + HUD.kick;
-  const aimDetached = EFC_FREE_LOOK.active || efcOmniAimBlocked(e, PL.yaw, PL.pitch);
-  hudStyle(xh, 'opacity', !e.alive || aimDetached || ads > 0.6 || PL.sprinting || PL.knifeT > 0 || PL.knifeOut || KS.mode || playHold() ? '0' : '0.9'); // (décompte : l'anneau prend sa place)
+  hudStyle(xh, 'opacity', !e.alive || ads > 0.6 || PL.sprinting || PL.knifeT > 0 || PL.knifeOut || KS.mode || playHold() ? '0' : '0.9'); // (décompte : l'anneau prend sa place)
   hudVar(xh, '--gap', (Math.round(gap * 2) / 2).toFixed(1) + 'px'); // demi-pixel : pas de nouveau style pour un écart invisible
-  const scoped = !!(!aimDetached && d.scope && ads > 0.92 && e.alive);
+  const scoped = !!(d.scope && ads > 0.92 && e.alive);
   $('scope').classList.toggle('on', scoped);
   if (scoped) {
     hudStyle($('breath'), 'transform', `scaleX(${clamp(PL.breath, 0, 1).toFixed(3)})`);
@@ -782,7 +781,6 @@ function frame(now) {
   if (PAD.seen) padTick(dt); // manette (09qc-manette.js)
   musicTick(dt); sfxTick(dt);
   CAMO_U.uCamoT.value = now / 1000; CAMO_U.uHoloFx.value = RQ.q.lean ? 0 : 1; // le Holo dérive aussi dans la vitrine de l'atelier ; ses paillettes, pas en qualité Basse (06q-camos.js)
-  if (efcOmniLabFrame(dt)) return;
   if (MATCH.state === 'menu') {
     menuBgShow(true);
     efcOpeningScene();

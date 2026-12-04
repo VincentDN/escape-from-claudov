@@ -5,6 +5,8 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## December 4 update
 
+C20-2 passed the production build, declarations and 30-second raid smoke.
+
 C20-1 freezes the movement track. Next: restore the Riposte raid controller in C20-2.
 
 ## Historical November checkpoint

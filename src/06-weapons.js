@@ -273,7 +273,6 @@ const VM = {
   ads: 0, sprint: 0, bobT: 0, bobAmt: 0, swayX: 0, swayY: 0, swayTX: 0, swayTY: 0,
   rec: { z: 0, vz: 0, rx: 0, vrx: 0, ry: 0, vry: 0, rz: 0, vrz: 0, y: 0, vy: 0 },
   fovHip: 58, lastGo: [0, 0, 0, 0, 0, 0], popO: [0, 0, 0, 0, 0, 0], popV: [0, 0, 0, 0, 0, 0], gV: [0, 0, 0, 0, 0, 0], camK: [0, 0, 0, 0], chocO: [0, 0, 0, 0, 0, 0], chocV: [0, 0, 0, 0, 0, 0], lastAct: '', actK: 1, actFade: false, sprV: 0, sprK: 0, tilt: 0, push: 0, wall: 0, trig: 0, trigT: 0, land: 0, vland: 0, lower: 0, lowerTarget: 0, lowV: 0, lowerUp: true, lowArr: true, lhOk: false, sling: 0, action: null, actionT: 0, actionDur: 1, actionData: null,
-  efcLowPose: [0, 0, 0, 0, 0, 0],
   flashT: 0, flashT0: 0.05, flashM: null, crouch: 0, knifeRig: null, nadeRig: null, sunVis: 1, breath: 0, jump: 0, bobO: new THREE.Vector3(), bobR: new THREE.Vector3(),
 };
 /* Position de l'arme à la hanche, par modèle : décalage x, y, z puis tangage, lacet (le canon converge vers le centre de
@@ -422,8 +421,8 @@ const env = (t, a, b, c, d) => (t < a || t > d ? 0 : t < b ? smoothstep(a, b, t)
 function updateViewmodel(dt, S) {
   if (!VM.cur) return;
   VM.handDt = dt;
-  const def = VM.curDef, m = VM.cur, raidHold = PL.ent?.isPlayer && efcRaidMode();
-  VM.ads = damp(VM.ads, S.ads ? 1 : 0, 1 / Math.max(0.05, def.adsTime) * 2.2 * (S.adsRate ?? 1), dt);
+  const def = VM.curDef, m = VM.cur;
+  VM.ads = damp(VM.ads, S.ads ? 1 : 0, 1 / Math.max(0.05, def.adsTime) * 2.2, dt);
   // la visée se cale : un petit choc de l'arme et de la vue quand elle arrive à l'épaule (une fois par mise en joue)
   if (S.ads && !VM.adsSnap && VM.ads > 0.82) { VM.adsSnap = true; const C = vmaCfg(def).recharge; if (C.ev.visee && !def.scope) { vmChoc(C.ev.visee.vm, C); vmCamKick(C.ev.visee.cam, C.ev.visee.fov, C.cam); } } // (pas sous une lunette : l'image entière bougerait)
   else if (!S.ads && VM.ads < 0.3) VM.adsSnap = false;
@@ -453,7 +452,7 @@ function updateViewmodel(dt, S) {
   vmLowerStep(dt, def);
   VM.breath += dt;
 
-  const a = smoothstep(0, 1, VM.ads), sp = raidHold ? 0 : VM.sprint * (1 - a);
+  const a = smoothstep(0, 1, VM.ads), sp = VM.sprint * (1 - a);
   const bobS = VM.bobAmt * (1 - a * 0.85);
   // saut et réception en visée : la mire reste devant l'œil (retour du propriétaire : « l'arme bouge mal quand on garde le zoom et qu'on saute ») ;
   // il ne reste que 15 % de la montée en l'air, 10 % de la bascule et 30 % du ressort de réception
@@ -514,14 +513,8 @@ function updateViewmodel(dt, S) {
   const wk = VM.wall * (1 - a) * (1 - sp);
   z += wk * 0.1; y -= wk * 0.025; rx += wk * 0.55; ry += wk * 0.22; rz -= wk * 0.12;
   // glissade : l'arme s'incline vers l'extérieur et descend, avec un léger tremblement de la vitesse
-  const sl = raidHold ? 0 : (S.slide || 0) * (1 - a);
+  const sl = (S.slide || 0) * (1 - a);
   if (sl > 0.01) { x += 0.03 * sl; y -= 0.025 * sl; z += 0.02 * sl; rx += 0.12 * sl; ry -= 0.1 * sl; rz += (0.32 + Math.sin(VM.breath * 40) * 0.01) * sl; }
-  // Low holds blend into the gun transform before the existing handling and hand placement.
-  const lowPose = VM.efcLowPose;
-  efcOmniViewPose(PL.ent, lowPose, dt);
-  const lowWeight = (1 - a) * (1 - fk) * (1 - clamp(VM.lower, 0, 1)) * (1 - clamp(VM.sling || 0, 0, 1));
-  x += lowPose[0] * lowWeight; y += lowPose[1] * lowWeight; z += lowPose[2] * lowWeight;
-  rx += lowPose[3] * lowWeight; ry += lowPose[4] * lowWeight; rz += lowPose[5] * lowWeight;
   // abaissement (changement d'arme)
   // l'arme plonge en tournant vers l'extérieur (et remonte de même) plutôt que de descendre tout droit
   y -= VM.lower * 0.28; rx -= VM.lower * 0.9; rz += VM.lower * 0.32; x += VM.lower * 0.05; ry -= VM.lower * 0.18;

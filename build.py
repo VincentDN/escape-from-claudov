@@ -250,7 +250,7 @@ for f in sorted(glob.glob("assets/music/*.ogg")):
     name="music/"+key+"."+hashlib.sha1(data).hexdigest()[:8]+".ogg"; tracks[key]=name
     if not os.path.exists("dist/"+name): open("dist/"+name,"wb").write(data)
 for f in glob.glob("dist/music/*.ogg"):
-    if f[5:] not in tracks.values(): os.remove(f)
+    if "music/"+os.path.basename(f) not in tracks.values(): os.remove(f)
 music=tracks.get("menu-theme","")
 if not music and os.path.exists("dist/menu-theme.mp3"):
     music="menu-theme.mp3?v="+hashlib.sha1(open("dist/menu-theme.mp3","rb").read()).hexdigest()[:8]

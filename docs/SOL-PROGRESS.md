@@ -3,6 +3,12 @@
 Update this file and push after every step of a card (rules: section 0 of [`CODEX-SOL-TASKS.md`](CODEX-SOL-TASKS.md)). A
 fresh session reads this first and continues from **Next step**. Keep it short: the current card block plus a one-line log.
 
+## C21 recovery checkpoint on codex/c21-audio
+
+Reconstructed the recovery encoder and Windows build and harness edits from the session record after the local launcher stopped working. The local worktree is D:\SynologyDrive\REPO\escape-from-claudov-c21. Its staged binary packs, credits and recovery measurements still need to be transferred and checked against this branch. Preserve that index when reconciling the branch.
+
+The local encoder processed 85 takes for 32 cues. Build and duplicate declaration checks passed locally. The raid reached 30 seconds; smoke failed on PeerJS asset integrity. The reconstructed source has not been rerun remotely. The separate verification branch codex/c21-cloud-checks contains the cloud workflow and handoff. No C21 release or listening sign-off yet.
+
 ## December 4 update
 
 C20-1 through C20-6 complete. Protocol 17 restores forward sprint, crouch-slide, jump, scoped aim and standing/crouched hit volumes. First-person legs and weapon handling remain active. Browser checks passed for the restored movements, self legs, bandaging, magazine checks (local and network), Wardens, Scavengers, lean and private lobbies. See the [movement contact sheet](../outbound/2026-12-04-realism-movement.jpg). The next track is C21 realistic combat audio.

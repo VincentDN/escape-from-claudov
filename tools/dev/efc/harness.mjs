@@ -2,16 +2,17 @@
 // import { openGame, simRun } from './harness.mjs'
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const GAME_URL = process.env.EFC_TEST_URL || 'file://' + path.join(REPO, 'dist/index.html');
+const GAME_URL = process.env.EFC_TEST_URL || pathToFileURL(path.join(REPO, 'dist/index.html')).href;
 
 export function launchEfcBrowser(extraArgs = []) {
   return chromium.launch({
     executablePath: process.env.EFC_CHROMIUM || undefined,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...extraArgs],
+    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
+      ...(GAME_URL.startsWith('file:') ? ['--allow-file-access-from-files'] : []), ...extraArgs],
   });
 }
 

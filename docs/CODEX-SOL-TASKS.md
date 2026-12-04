@@ -189,14 +189,14 @@ before starting).
 | C10-1 | Self-hosted open-licence font files | S | K1 | done |
 | C10-2 | Swap the stencil face for the new font | S | C10-1 | done |
 | C10-3 | Font screenshots and overflow check | S | C10-2 | done |
-| C9-1 | Movement state machine skeleton and transition table | S | C1-2 | done |
-| C9-2 | Dive | M | C9-1 | done |
-| C9-3 | Mantle and vault | M | C9-1 | done |
-| C9-4 | Prone: enter, crawl, get up | M | C9-1 | done |
-| C9-5 | Prone: free turn, roll to back and sides | M | C9-4 | done |
-| C9-6 | Hit volumes follow the stance | M | C9-4 | done |
-| C9-7 | Replicate stances online | S | C9-6 | done |
-| C9-8 | C9b: the weapon follows the body | L | C9-7 | done |
+| C9-1 | Movement state machine skeleton and transition table | S | C1-2 | paused (3 Dec 2026, realism pivot) |
+| C9-2 | Dive | M | C9-1 | paused (3 Dec 2026, realism pivot) |
+| C9-3 | Mantle and vault | M | C9-1 | paused (3 Dec 2026, realism pivot) |
+| C9-4 | Prone: enter, crawl, get up | M | C9-1 | paused (3 Dec 2026, realism pivot) |
+| C9-5 | Prone: free turn, roll to back and sides | M | C9-4 | paused (3 Dec 2026, realism pivot) |
+| C9-6 | Hit volumes follow the stance | M | C9-4 | paused (3 Dec 2026, realism pivot) |
+| C9-7 | Replicate stances online | S | C9-6 | paused (3 Dec 2026, realism pivot) |
+| C9-8 | C9b: the weapon follows the body | L | C9-7 | paused (3 Dec 2026, realism pivot) |
 | C16-1 | Bark events, catalogue and rules (no sound, no UI) | S | C9-8 | done |
 | C16-2 | Captions over the hostile and in a feed | S | C16-1 | done |
 | C16-3 | Hook barks into the existing AI, with lead time | M | C16-1 | done |
@@ -236,22 +236,22 @@ before starting).
 | C17-2 | Place the lower body under the camera | S | C17-1 | open |
 | C17-3 | Verify legs across stances | M | C17-2 | open |
 | C17-4 | Shadows, setting, budget and closing sheet | S | C17-3 | open |
-| C18-1 | Omnimovement phase model and tuning table | S | C17-1 | done |
-| C18-2 | Ground sprint slide and dive input with three options | M | C18-1 | done |
-| C18-3 | Directional dive landings and impact recovery | M | C18-2 | done |
-| C18-4 | Dive flight, independent view and body yaw, aiming and firing | M | C18-3 | done |
-| C18-5 | Slide and tactical sprint dive chains, fast get-up | M | C18-4 | done |
-| C18-6 | Directional sprint speeds and tactical sprint arc | S | C18-5 | done |
-| C18-7 | First-person camera for slides, dives and landings | M | C18-6 | done |
-| C18-8 | First-person weapon holds and dive impact recovery | M | C18-7 | done |
-| C18-9 | In-game animation editor and shared clip format | M | C18-1 | done |
-| C18-10 | Authored dive anticipation, launch, flight and landing poses | M | C18-9 | done |
-| C18-11 | Authored slides, sprints, get-ups, mantle and vault | M | C18-10 | done |
-| C18-12 | Continuous prone turn and roll with anchored weapon | M | C18-10 | done |
-| C18-13 | Online movement phase and clip replication | S | C18-11 | done |
-| C18-14 | Diver hit volumes match the animated body | S | C18-10 | done |
-| C18-15 | Movement phase sound cues and Foley recording list | XS | C18-8 | done |
-| C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-13 to C18-15 | open |
+| C18-1 | Omnimovement phase model and tuning table | S | C17-1 | paused (3 Dec 2026, realism pivot) |
+| C18-2 | Ground sprint slide and dive input with three options | M | C18-1 | paused (3 Dec 2026, realism pivot) |
+| C18-3 | Directional dive landings and impact recovery | M | C18-2 | paused (3 Dec 2026, realism pivot) |
+| C18-4 | Dive flight, independent view and body yaw, aiming and firing | M | C18-3 | paused (3 Dec 2026, realism pivot) |
+| C18-5 | Slide and tactical sprint dive chains, fast get-up | M | C18-4 | paused (3 Dec 2026, realism pivot) |
+| C18-6 | Directional sprint speeds and tactical sprint arc | S | C18-5 | paused (3 Dec 2026, realism pivot) |
+| C18-7 | First-person camera for slides, dives and landings | M | C18-6 | paused (3 Dec 2026, realism pivot) |
+| C18-8 | First-person weapon holds and dive impact recovery | M | C18-7 | paused (3 Dec 2026, realism pivot) |
+| C18-9 | In-game animation editor and shared clip format | M | C18-1 | paused (3 Dec 2026, realism pivot) |
+| C18-10 | Authored dive anticipation, launch, flight and landing poses | M | C18-9 | paused (3 Dec 2026, realism pivot) |
+| C18-11 | Authored slides, sprints, get-ups, mantle and vault | M | C18-10 | paused (3 Dec 2026, realism pivot) |
+| C18-12 | Continuous prone turn and roll with anchored weapon | M | C18-10 | paused (3 Dec 2026, realism pivot) |
+| C18-13 | Online movement phase and clip replication | S | C18-11 | paused (3 Dec 2026, realism pivot) |
+| C18-14 | Diver hit volumes match the animated body | S | C18-10 | paused (3 Dec 2026, realism pivot) |
+| C18-15 | Movement phase sound cues and Foley recording list | XS | C18-8 | paused (3 Dec 2026, realism pivot) |
+| C18-16 | Omnimovement 2 (order in section 6 of `docs/plans/2026-11-27-omnimovement-2.md`) | S to M each | C18-13 to C18-15 | paused (3 Dec 2026, realism pivot) |
 
 ---
 

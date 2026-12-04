@@ -1,5 +1,7 @@
 # Escape From Claudov: roadmap
 
+Development paused 3 December 2026 for omnimovement. See the [archived build](https://github.com/VincentDN/escape-from-claudov/blob/omnimovement-development-paused/PAUSED-OMNIMOVEMENT.md) and [realism pivot](plans/2026-12-03-realism-pivot.md).
+
 Single status page for the whole project. Updated 28 November 2026. The linked handoffs record what is done, what is assigned, and what needs the owner.
 
 ## Done and merged on `main`

@@ -3,6 +3,12 @@
 Update this file and push after every step of a card (rules: section 0 of [`CODEX-SOL-TASKS.md`](CODEX-SOL-TASKS.md)). A
 fresh session reads this first and continues from **Next step**. Keep it short: the current card block plus a one-line log.
 
+## December 4 update
+
+C20-1 freezes the movement track. Next: restore the Riposte raid controller in C20-2.
+
+## Historical November checkpoint
+
 ## Current card
 
 - **Card:** C18-15 movement sound hooks and Foley shot list.

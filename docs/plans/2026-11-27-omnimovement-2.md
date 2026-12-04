@@ -1,5 +1,7 @@
 # Plan: C17 first-person lower body and C18 Omnimovement 2
 
+Development paused 3 December 2026 for omnimovement. See the [archived build](https://github.com/VincentDN/escape-from-claudov/blob/omnimovement-development-paused/PAUSED-OMNIMOVEMENT.md) and [realism pivot](../plans/2026-12-03-realism-pivot.md).
+
 Written 27 November 2026 (Claude) at the owner's request: "the players should always see their lower body when moving
 around", then "a comprehensive Omnimovement update" that feels like Black Ops 6 omnimovement. **Plan only.** Sol or Astra
 implement it, one card at a time, with the working rules of `docs/CODEX-SOL-TASKS.md` on `beta` (sections 0 to 2: one branch

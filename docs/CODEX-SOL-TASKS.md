@@ -1012,3 +1012,14 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
   in front of the player or when prone: recoil much lower, turn limited. Test: deployed on a ledge and prone, recoil below a
   threshold; not deployed in the open.
 - **C14-5. Close C14 (XS).** Thumbnails, roadmap, `docs/weapons.md` complete.
+
+## December realism pivot
+
+| Card | Work | Status |
+| --- | --- | --- |
+| C20-1 | Freeze omni track | done |
+| C20-2 | Restore controller and camera | done |
+| C20-3 | Restore soldier poses and hit volumes | done |
+| C20-4 | Switch multiplayer to protocol 17 | done |
+| C20-5 | Retire assets, editor and controls | done |
+| C20-6 | Verify and capture restored movement | done |

@@ -1,4 +1,5 @@
 [
+  {"version":"0.2.1","date":"2026-12-04","changes":[{"t":"improved","x":"Retour aux déplacements Riposte. Le développement omnidirectionnel est suspendu.","x_en":"Omnimovement removed for the realism pivot. Development paused on branch omnimovement-development-paused."}]},
   {
     "version": "0.2.0",
     "date": "2026-11-18",

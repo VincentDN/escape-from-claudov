@@ -5,15 +5,7 @@ fresh session reads this first and continues from **Next step**. Keep it short: 
 
 ## December 4 update
 
-C20-5 passed the production build, declarations and 30-second raid smoke.
-
-C20-4 passed the production build, declarations and 30-second raid smoke.
-
-C20-3 passed the production build, declarations and 30-second raid smoke.
-
-C20-2 passed the production build, declarations and 30-second raid smoke.
-
-C20-1 freezes the movement track. Next: restore the Riposte raid controller in C20-2.
+C20-1 through C20-6 complete. Protocol 17 restores forward sprint, crouch-slide, jump, scoped aim and standing/crouched hit volumes. First-person legs and weapon handling remain active. Browser checks passed for the restored movements, self legs, bandaging, magazine checks (local and network), Wardens, Scavengers, lean and private lobbies. See the [movement contact sheet](../outbound/2026-12-04-realism-movement.jpg). The next track is C21 realistic combat audio.
 
 ## Historical November checkpoint
 

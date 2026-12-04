@@ -3,6 +3,12 @@
 Update this file and push after every step of a card (rules: section 0 of [`CODEX-SOL-TASKS.md`](CODEX-SOL-TASKS.md)). A
 fresh session reads this first and continues from **Next step**. Keep it short: the current card block plus a one-line log.
 
+## C21 recovery, 4 December 2026
+
+Cloud verification branch: `codex/c21-cloud-checks`. Baseline is C20 at `aa3e9ad`. The original ElevenLabs flow contains 85 generations across 32 nodes. A4, B13 and D1 requested loops in the prompt with looping disabled in the node settings; all three saved exports measured one second. Listening acceptance is pending. No new generations were purchased.
+
+Next step: ingest the recovered masters, source revision and measurements into the cloud build, then verify the asset checkpoint. Build and smoke results belong to the Actions run for each revision. This branch is for verification and is separate from beta.
+
 ## December 4 update
 
 C20-1 through C20-6 complete. Protocol 17 restores forward sprint, crouch-slide, jump, scoped aim and standing/crouched hit volumes. First-person legs and weapon handling remain active. Browser checks passed for the restored movements, self legs, bandaging, magazine checks (local and network), Wardens, Scavengers, lean and private lobbies. See the [movement contact sheet](../outbound/2026-12-04-realism-movement.jpg). The next track is C21 realistic combat audio.

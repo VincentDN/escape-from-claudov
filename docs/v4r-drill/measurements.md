@@ -98,9 +98,9 @@ the flash style, the recoil springs, the run and sprint poses, and the lens mask
 | C25-3c | **Support hand stays on the gun.** Fix the left-hand IK so the hand stays on the handguard at hip, in walk and in recoil (it floats today). | S |
 | C25-3d | **Reticle lag in ADS walk.** The reticle trails the sight by a few pixels during walk and turns. | S |
 | C25-4 | **Muzzle flash, V4R style.** Retire the star rosette for the rifle family. Use a small, short white-yellow core (about half today's size, 1 to 2 frames), a stronger light pulse on the gun and nearby walls, and a few side jets. | M |
-| C25-4b | **Spark streaks ("bullet trails").** A fan of 20 to 40 stretched streak particles per shot from the muzzle and the impact point, 0.3 to 1 m long, 3 to 8 frames. Owner to confirm this is what they mean by bullet trails. | M |
+| C25-4b | **Spark streaks ("bullet trails").** A fan of 20 to 40 stretched streak particles per shot from the muzzle and the impact point, 0.3 to 1 m long, 3 to 8 frames. Owner decision 5 Dec 2026: follow V4R, so streaks, not classic tracers. | M |
 | C25-5 | **Muzzle smoke.** Spawn at the muzzle, not 0.9 m ahead of the eye. Core opacity about 0.6 to 0.7, 3 to 5 puffs per shot, rise and billow, stack over a burst, fade by about 1.5 s. Pool sized for a 30-round burst. Impact puffs denser too. | M |
-| C25-6 | **Tracers.** Make them every Nth round (for example every 4th) rather than random, once the streaks land, if the owner still wants them. | S |
+| C25-6 | **Tracers.** Dropped by the owner on 5 Dec 2026 in favour of the V4R streaks (C25-4b). At most, leave the existing random player tracer as is. | - |
 | C22-6 | **Lens mask and motion blur.** Optional hard circular mask with black corners and a thin blue rim, plus camera-turn motion blur (setting; off with reduced motion). | M |
 | C25-1b | **F12 tuning panel in the range.** Our own live panel to toggle walk, run, sprint, aim and recoil previews and edit pose and recoil values per weapon, for the shooting-range thread. | M |
 

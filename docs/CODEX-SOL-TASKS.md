@@ -1043,3 +1043,15 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C25-4 | V4R muzzle flash: small, two frames, light-led, side jets | done (5 Dec 2026, `70-efc-flash.js`) |
 | C22-6 | Lens mask (optional) and camera-turn motion blur | done (5 Dec 2026, in `62-efc-lens.js`) |
 | C24-free-look | Alt free-look back (owner 5 Dec, decision D4 for free-look; slow prone and mantle still open) | done (5 Dec 2026, `71-efc-free-look.js`, ported from C9-8 without omni parts) |
+
+## Low-priority bug reports (owner, 5 Dec 2026, Sheepdog log "CLAUDOV bug reports 05-12-2026" and "weapon sights and grips")
+
+Filed below the V4R and realism work on the owner's instruction: take these only after the open C25, C26, C28 and C21 cards.
+Screenshots stay in the vdn-internal Sheepdog log (`inbound/discord/sheepdog-images/2026-12-05_0859_*`, `2026-12-05_0915_*`).
+
+| Card | Bug | Pointer | Priority |
+| --- | --- | --- | --- |
+| BUG-1205-1 | Opening a crate, hovering over item cards, then closing the inventory leaves the hover cards floating on screen. | Hover card cleanup on panel close (`50-efc-ui-raid.js` `efcUirClose`, container and inventory card tooltips). | low |
+| BUG-1205-2 | The camera noise feels off; replace it with a true film-grain look. | Lens grain in `62-efc-lens.js` (hash noise per pixel); try luminance-weighted, slightly larger, temporally filtered grain. | low |
+| BUG-1205-3 | The Simoun map ("Samsin") should not be foggy; restore its original sunny Riposte setting. | Raid atmosphere for Simoun (`src/02yl-simoun.js` fog values and any EFC raid atmosphere override). | low |
+| BUG-1205-4 | Many imported Partisan weapons show iron sights on top of their optics (awkward aiming) and have off viewmodels; review every non-standard Riposte weapon for viewmodel, animation quality and sight issues. | Partisan weapon imports (sight meshes, `sightY`/`adsZ`, hip offsets); a review pass per weapon, best done in the C28 range. | low |

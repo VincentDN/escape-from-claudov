@@ -18,7 +18,7 @@ tools/nettest/harness*.html
 audio-out/
 
 # pack d'animations Mixamo (licence : pas de fichiers bruts dans le dépôt ; seules les données cuites partent avec le jeu)
-/anim-source/
+/anim-source
 # baked clips: only the sealed copy (assets/anim-sealed.enc, tools/dev/anim/sealed-clips.sh) is committed
 /assets/anim/
 

@@ -20,11 +20,11 @@ What remains under its own terms:
 2. **Textures, skies and HDRI** (`assets/tex/`, `assets/sky/`, `assets/vendor/hdri/`): Poly Haven and ambientCG, CC0 (`assets/tex/credits.json`).
 3. **Libraries**: three.js r147 (MIT, notice at the top of `assets/vendor/three-r147.js`); PeerJS 1.5.5 (MIT), from
    https://registry.npmjs.org/peerjs/-/peerjs-1.5.5.tgz for online lobbies. Its distribution and license are in `assets/vendor/`.
-4. **Soldier animations** (`assets/anim-sealed.enc`): the 50 clips baked from Mixamo (Adobe) that ship with Riposte: Frontline 5.6.0
-   (its NOTICE.md, item 3), not under the MIT License. Mixamo's terms allow using them in a game, not redistributing them on their own, so
-   this repository holds them only encrypted; the Pages deploy opens them with the `EFC_ANIM_KEY` secret and embeds them in the built
-   game (`tools/dev/anim/sealed-clips.sh`). Without the key the game runs on the engine's procedural poses. Interim: to be replaced by
-   clips baked from the owner's own Mixamo account with `tools/dev/anim/cuire.mjs`, then sealed again.
+4. **Soldier animations** (`assets/anim-sealed.enc`): 50 clips baked on 5 December 2026 from the owner's own Mixamo (Adobe) account
+   (Pro Rifle Pack, Pistol/Handgun Locomotion Pack, Basic Shooter Pack and Running Slide, on X Bot) with `tools/dev/anim/fbx2glb.mjs`
+   and `tools/dev/anim/cuire.mjs`. They are not under the MIT License: Mixamo's terms allow using them in a game, not redistributing
+   them on their own, so this repository holds them only encrypted; the Pages deploy opens them with the `EFC_ANIM_KEY` secret and
+   embeds them in the built game (`tools/dev/anim/sealed-clips.sh`). Without the key the game runs on the engine's procedural poses.
 5. **Music and harbour layer** (`assets/music/`, P5): every file is CC0 1.0 from OpenGameArt, each page fetched and its licence read
    on 15 November 2026; title, author, source page and processing per file in `assets/music/credits.json`. CC0 needs no attribution,
    the authors are credited anyway:

@@ -53,6 +53,9 @@ try {
   assert.equal(ab.last.k, 'abort'); assert.equal(ab.last.why, 'hurt', 'shooting the executioner stops it'); assert.ok(ab.alive && ab.downed);
   // revive: the guest walks to the host and holds F for 5 s
   await host.evaluate(() => { for (const e of entities) if (e.efcTest) { e.efcTest = false; } });
+  // no hostile may shoot the reviver during the hold (being hit cancels it): the host's bots sit out the revive
+  const freeze = (on) => host.evaluate((on) => { for (const e of entities) if (!e.isPlayer && !e.isRemote) { if (on) { e.efcFrozen = true; e.off = true; } else if (e.efcFrozen) { e.efcFrozen = false; e.off = false; } } }, on);
+  await freeze(true);
   const hp = await peer(guest);
   let near = null;
   for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, -0.7]]) { // the first free side of the body
@@ -72,6 +75,7 @@ try {
   const rv = await host.evaluate(() => ({ alive: PL.ent.alive, downed: !!PL.ent.efcDowned, health: PL.ent.health }));
   assert.deepEqual(rv, { alive: true, downed: false, health: 25 }, 'the guest revived the host ' + JSON.stringify(await host.evaluate(() => EFC_EXEC.log)) + JSON.stringify(await guest.evaluate(() => ({ log: EFC_DN.log, st: efcCall('downed:state') }))) + JSON.stringify(await host.evaluate(() => EFC_DN.log)));
   assert.equal((await peer(guest)).downed, false);
+  await freeze(false);
 
   // a downed guest, alone: a host Warden executes them, the kill reaches both
   await put(host, hp.x + 40, hp.z); await step(0.8);
@@ -81,18 +85,15 @@ try {
   assert.ok(w2, 'an open spot near the guest');
   await host.evaluate(() => { EFC_EXEC.log = []; });
   await guest.evaluate(() => { window.efcBarkSeen = []; const me = PL.ent, w = [...NET.remotes.values()].find((e) => e.remoteBot || e.netBot); me.health = 100; me.protT = 0; applyDamage(me, 150, w || me, 'test', false, new V3(0, 0, -1)); });
-  let pistol = false;
-  for (let i = 0; i < 24; i++) {
-    await step(0.5);
-    if (await guest.evaluate((n) => [...NET.remotes.values()].some((e) => e.name === n && e.weapon.key === 'm9'), w2)) pistol = true;
-    if (!(await guest.evaluate(() => PL.ent.alive))) break;
-  }
-  assert.ok(pistol || w2.startsWith('Scav'), 'the guest sees the executioner draw the pistol');
+  await guest.evaluate((n) => { window.efcSawPistol = false; window.efcGunLog = []; efcOn('tick', () => { const w = [...NET.remotes.values()].find((e) => e.name === n); const k = w ? w.weapon.key : 'none'; if (window.efcGunLog.at(-1)?.[0] !== k) window.efcGunLog.push([k, +MATCH.time.toFixed(2)]); if (k === 'm9') window.efcSawPistol = true; }); }, w2);
+  for (let i = 0; i < 24; i++) { await step(0.5); if (!(await guest.evaluate(() => PL.ent.alive))) break; }
+  const pistol = await guest.evaluate(() => window.efcSawPistol);
+  assert.ok(pistol || w2.startsWith('Scav'), 'the guest sees the executioner draw the pistol ' + w2 + JSON.stringify(await guest.evaluate(() => window.efcGunLog)) + JSON.stringify(await host.evaluate(() => EFC_EXEC.log.map((r) => [r.k, r.bot, +r.t.toFixed(2)]))));
   const end = await guest.evaluate(() => ({ alive: PL.ent.alive, killer: PL.efcKiller, barks: window.efcBarkSeen.map((b) => b.kind), say: $('efcDownedSay') && $('efcDownedSay').textContent }));
-  const hlog = await host.evaluate(() => EFC_EXEC.log.map((r) => ({ k: r.k, why: r.why, since: r.since })));
+  const hlog = await host.evaluate(() => EFC_EXEC.log.map((r) => ({ k: r.k, why: r.why, since: r.since, t: +r.t.toFixed(2), state: r.state })));
   assert.equal(end.alive, false, 'the downed guest is executed ' + JSON.stringify({ end, hlog }));
   assert.equal(end.killer, w2, 'by the Warden');
-  assert.deepEqual(end.barks.filter((k) => /^execute_/.test(k)), ['execute_taunt', 'execute_final'], 'the guest hears both lines ' + JSON.stringify({ end, hlog }));
+  assert.deepEqual(end.barks.filter((k) => /^execute_/.test(k)), ['execute_taunt', 'execute_final'], 'the guest hears both lines, once ' + JSON.stringify({ end, hlog }) + JSON.stringify(await host.evaluate(() => ({ dn: EFC_DN.log, alive: PL.ent.alive, downed: !!PL.ent.efcDowned, raid: efcCall('raid:state').state, role: NET.role, h: PL.ent.health }))));
   assert.ok(hlog.find((r) => r.k === 'shot').since >= 4);
   await step(0.6);
   assert.equal((await peer(host)).alive, false, 'the host sees the guest dead');

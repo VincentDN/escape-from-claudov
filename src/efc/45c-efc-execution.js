@@ -21,7 +21,7 @@ function efcExecSees(b, v) {
   const d = b.pos.distanceTo(v.pos);
   return d <= EFC.cfg.execRange && lineClear(entEye(b, new V3()), entChest(v, new V3()));
 }
-function efcExecLog(k, job, extra) { if (EFC_EXEC.log) EFC_EXEC.log.push(Object.assign({ k, t: MATCH.time, bot: job.bot.name || '', victim: job.victim.name || '' }, extra || {})); }
+function efcExecLog(k, job, extra) { if (k === 'abort' && extra && extra.why === 'off' && EFC_EXEC.log) extra.state = MATCH.state + (efcIsHost() ? '' : ' guest'); if (EFC_EXEC.log) EFC_EXEC.log.push(Object.assign({ k, t: MATCH.time, bot: job.bot.name || '', victim: job.victim.name || '' }, extra || {})); }
 
 function efcExecStart(b, v) {
   const job = { bot: b, victim: v, phase: 'taunt', t0: MATCH.time, at: MATCH.time, shotAt: Infinity, saved: null, hurt: b.lastHitT, repath: 0 };
@@ -38,7 +38,7 @@ function efcExecEnd(job, why) {
   if (job.saved) { b.weapon = job.saved.weapon; b.arms = job.saved.arms; if (b.model && b.model.gunKey !== b.weapon.key) setSoldierGun(b.model, b.weapon.key); }
   b.efcExec = null; b.path = null; b.goal = null;
   if (EFC_EXEC.jobs.get(job.victim) === job) EFC_EXEC.jobs.delete(job.victim);
-  if (why !== 'done') EFC_EXEC.retry.set(job.victim, MATCH.time + EFC.cfg.execRetry);
+  EFC_EXEC.retry.set(job.victim, MATCH.time + EFC.cfg.execRetry); // also after a shot: a guest's death may still be on its way
   efcExecLog(why === 'done' ? 'done' : 'abort', job, { why });
 }
 function efcExecDraw(job) {
@@ -68,7 +68,7 @@ function efcExecTick() {
     let why = '';
     if (!b.alive || b.off || b.out) why = 'bot';
     else if (!v.alive) why = job.phase === 'shot' ? 'done' : 'dead';
-    else if (job.phase === 'shot' && now > job.shotAt + 3) why = 'done'; // a guest's death arrives over the network; do not wait for ever
+    else if (job.phase === 'shot' && now > job.shotAt + 6) why = 'done'; // a guest's death arrives over the network; do not wait for ever
     else if (!v.efcDowned) why = 'revived';
     else if (b.lastHitT !== job.hurt) why = 'hurt';
     else if (efcExecGuarded(v)) why = 'guard';

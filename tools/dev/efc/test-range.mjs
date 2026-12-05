@@ -19,7 +19,7 @@ try {
     }).map((g) => g.wkey);
     return {
       map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off)).length,
-      guns: EFC_RANGE.guns.length, weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
+      banner: document.getElementById('msg').textContent + '|' + document.getElementById('msg').className, guns: EFC_RANGE.guns.length, weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
       yaw: Math.round((PL.efcRangeYaw = PL.yaw) * 100) / 100, weapon: EFC.inv && EFC.inv.slots.primary && EFC.inv.slots.primary.id, pos: [PL.ent.pos.x, PL.ent.pos.z].map((v) => Math.round(v * 10) / 10),
     };
   });
@@ -29,6 +29,7 @@ try {
   assert.deepEqual(boot.off, [], 'every weapon rests on the cabinet top');
   assert.equal(boot.savedMap, 'claudov', 'the saved map is the player\'s own');
   assert.equal(boot.weapon, 'w_sks', 'the free kit');
+  assert.ok(!/Raid, \d+ minutes/.test(boot.banner) && !/show/.test(boot.banner), 'no raid clock banner: ' + boot.banner);
   ok(`#range boots the range: ${boot.guns} weapons on the table, no hostiles, free kit, saved settings untouched`);
 
   // look at each weapon in turn from in front of the table, press F, it is in hand

@@ -288,7 +288,18 @@ function efcRangeLoop() {
   try { efcRangePick(); } catch (e) { console.error('[efc] range', e); }
   requestAnimationFrame(efcRangeLoop);
 }
-efcOn('tick', (dt) => { if (EFC_RANGE.active && (EFC_RANGE.t += dt) >= 0.5) { EFC_RANGE.t = 0; efcRangeAmmo(); } });
+efcOn('tick', (dt) => {
+  if (!EFC_RANGE.active) return;
+  efcRangeNoRaidBanner();
+  if ((EFC_RANGE.t += dt) >= 0.5) { EFC_RANGE.t = 0; efcRangeAmmo(); }
+});
+/* The start of a raid announces its clock ("Raid, N minutes to get out", 09y-decompte.js); the range is an all-day raid with no
+   clock that matters, so the message is taken down whenever it shows */
+function efcRangeNoRaidBanner() {
+  const el = document.getElementById('msg');
+  if (!el || !/^Raid, \d+ minutes/.test(el.textContent)) return;
+  el.textContent = ''; el.className = 'msg'; HUD.msgT = 0;
+}
 
 /* ---------- HUD: the take prompt under the crosshair and a hint in the corner ---------- */
 function efcRangeHud() {

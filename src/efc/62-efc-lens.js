@@ -10,11 +10,11 @@
 const EFC_LENS = {
   k: 0.16, // barrel strength at full setting (plan: 0.12 to 0.2)
   adsKeep: 0.3, // share of the distortion kept at full aim
-  vigRadius: 0.75, vigSoft: 0.45, vigStrength: 0.55, vigAds: 0.08, // vignette, and how much it tightens at full aim
+  vigRadius: 0.97, vigSoft: 0.22, vigStrength: 0.55, vigAds: 0.05, // vignette (owner 5 Dec: pushed out to the screen edges), and how much it tightens at full aim
   fringePx: 0.6, // chromatic fringing at the corners, in screen pixels
   grain: 0.035, grainPx: 1.7, grainFps: 24, // BUG-1205-2 film grain: amount, clump size in pixels at 1080p, new pattern per film frame
   maskR: 0.94, maskSoft: 0.025, rim: [0.25, 0.5, 1.0], rimA: 0.55, // C22-6 mask radius (corners = 1), edge and blue rim
-  blurK: 0.012, blurMax: 0.025, // C22-6 blur length in screen units per radian per second of turn, and its cap
+  blurK: 0.0012, blurMax: 0.0025, blurMinRate: 4, // C22-6 blur length in screen units per rad/s of turn past blurMinRate, and its cap (owner 5 Dec: 10 %, very fast turns only)
   prev: null, blur: [0, 0],
   pass: null, zoomed: false, last: { k: 0, vig: 0 },
 };
@@ -130,9 +130,10 @@ function efcLensBlurStep() {
 }
 /* Pure: turn rates (rad/s) to a blur vector; yaw left (positive) moves the image right */
 function efcLensBlurVec(wYaw, wPitch) {
-  const K = EFC_LENS.blurK, bx = -wYaw * K, by = wPitch * K, l = Math.hypot(bx, by), m = EFC_LENS.blurMax;
-  const sc = l > m ? m / l : 1, dead = l < 0.002 ? 0 : 1;
-  return [bx * sc * dead || 0, by * sc * dead || 0];
+  const w = Math.hypot(wYaw, wPitch), over = w - EFC_LENS.blurMinRate; // only very rapid turns blur
+  if (over <= 0) return [0, 0];
+  const l = Math.min(EFC_LENS.blurMax, over * EFC_LENS.blurK), sc = l / w;
+  return [-wYaw * sc || 0, wPitch * sc || 0];
 }
 
 efcOn('tick', efcLensSync);

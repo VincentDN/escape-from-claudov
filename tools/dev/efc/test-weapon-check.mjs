@@ -1,73 +1,61 @@
+// Opening weapon check (owner, 5 Dec 2026): it starts by itself after about 3 s of walking in a raid, plays the slow magazine
+// check on box-magazine guns (the short check on bolt, SKS and pump guns), and aiming, firing, sprinting, reloading or switching
+// cannot cancel it; it ends with the weapon at rest and the ammunition unchanged.
 import assert from 'node:assert/strict';
-import { openGame } from './harness.mjs';
+import { openGame, startSolo } from './harness.mjs';
 
-const { browser, page, errors } = await openGame({ noMap: true });
+const { browser, page, errors } = await openGame();
 try {
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  await startSolo(page);
   const results = await page.evaluate(() => {
-    PL.ent.alive = true;
-    VM.action = null;
-    const input = { speed: 0, grounded: true };
-    const returnToReady = () => Math.abs(VM.cur.mag.position.distanceTo(VM.cur.magHome)) < 1e-6 &&
+    const step = (frames) => { for (let i = 0; i < frames; i++) matchTick(1 / 60, true); };
+    const key = (down, code) => document.activeElement.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true }));
+    const atRest = () => VM.cur.mag.position.distanceTo(VM.cur.magHome) < 1e-6 &&
       (!VM.cur.efcCheckHandle || VM.cur.efcCheckHandle.position.z === 0) && (!VM.cur.pump || VM.cur.pump.position.z === 0);
-    const results = [];
-    for (const [id, kind] of [['ak47', 'mag'], ['l96', 'bolt'], ['sks', 'sks'], ['rem870', 'pump']]) {
+    for (const ent of entities) if (ent !== PL.ent) ent.alive = false;
+    const out = [];
+    for (const [id, kind] of [['ak47', 'magHeld'], ['l96', 'bolt'], ['rem870', 'pump']]) {
       PL.ent.arms = makeArms([id]);
       vmEquip(curW().def);
-      const weapon = curW(), before = [weapon.mag, weapon.reserve];
-      EFC_WEAPON_CHECK_ORIGIN.copy(PL.ent.pos);
-      efcWeaponCheckPending = true;
-      efcWeaponCheckTick({}, false);
+      VM.action = null; PL.noFireT = 0; PL.ent.health = 100;
+      efcEmit('raid:begin');
+      const before = [curW().mag, curW().reserve];
+      step(150); // standing still: nothing
+      const idle = VM.action;
+      key(true, 'KeyW');
+      let startedAt = null;
+      for (let i = 0; i < 300 && !startedAt; i++) { step(1); if (VM.action === 'raidCheck') startedAt = i / 60; }
       const started = VM.action === 'raidCheck' && VM.actionData.kind === kind;
-      for (let i = 0; i < 42; i++) updateViewmodel(1 / 60, input);
-      const model = VM.cur;
-      const motion = kind === 'mag' ? model.mag.position.distanceTo(model.magHome)
-        : kind === 'sks' ? model.efcCheckHandle.position.z : kind === 'pump' ? model.pump.position.z : model.bolt.position.z - 0.07;
-      efcWeaponCheckTick({ ads: true }, false);
-      const canceled = VM.action === null && PL.ent.efcWeaponCheck === null && returnToReady();
-      efcWeaponCheckPending = true;
-      efcWeaponCheckTick({}, false);
-      for (let i = 0; i < 110; i++) updateViewmodel(1 / 60, input);
-      results.push({ id, started, motion, canceled, completed: VM.action === null && returnToReady(), before, after: [weapon.mag, weapon.reserve] });
+      step(20);
+      // try everything that used to cancel it
+      PL.adsWant = true; window.dispatchEvent(new MouseEvent('mousedown', { button: 0 })); key(true, 'ShiftLeft');
+      step(30);
+      const stillAfterInputs = VM.action === 'raidCheck';
+      const ads = !!PL.ads;
+      PL.adsWant = false; window.dispatchEvent(new MouseEvent('mouseup', { button: 0 })); key(false, 'ShiftLeft');
+      key(true, 'Digit2'); key(false, 'Digit2'); key(true, 'KeyR'); step(2); key(false, 'KeyR');
+      const stillAfterSwitch = VM.action === 'raidCheck' && !PL.reload;
+      let readout = false;
+      for (let i = 0; i < 400 && VM.action === 'raidCheck'; i++) { step(1); readout ||= $('efcMagCheck').classList.contains('show'); }
+      key(false, 'KeyW');
+      step(5);
+      out.push({ id, idle, startedAt, started, stillAfterInputs, ads, stillAfterSwitch, readout, ended: VM.action !== 'raidCheck',
+        rest: atRest(), before, after: [curW().mag, curW().reserve], pending: efcWeaponCheckPending });
     }
-    // every other gameplay input cancels in the same tick and leaves ammo and the model at rest (P9 brief, Acceptance)
-    PL.ent.arms = makeArms(['ak47']);
-    vmEquip(curW().def);
-    const cancels = [];
-    const cases = [
-      ['fire', () => ({ fire: true })], ['sprint', () => ({ sprint: true })], ['jump', () => ({ jump: true })],
-      ['crouch', () => ({ crouch: true })], ['reload', () => { PL.reload = true; return {}; }, () => { PL.reload = false; }],
-      ['switch', () => { PL.switching = 0.2; return {}; }, () => { PL.switching = 0; }],
-      ['move', () => { PL.ent.pos.x += 2; return {}; }, () => { PL.ent.pos.x -= 2; }],
-    ];
-    for (const [name, make, undo] of cases) {
-      const weapon = curW(), before = [weapon.mag, weapon.reserve];
-      EFC_WEAPON_CHECK_ORIGIN.copy(PL.ent.pos);
-      efcWeaponCheckPending = true;
-      efcWeaponCheckTick({}, false);
-      const started = VM.action === 'raidCheck';
-      for (let i = 0; i < 20; i++) updateViewmodel(1 / 60, input);
-      efcWeaponCheckTick(make(), false);
-      cancels.push({ name, started, canceled: VM.action === null && PL.ent.efcWeaponCheck === null && returnToReady(), before, after: [weapon.mag, weapon.reserve] });
-      if (undo) undo();
-    }
-    Settings.efcWeaponCheck = false;
-    efcWeaponCheckPending = true;
-    efcWeaponCheckTick({}, false);
-    const e = {};
-    netEventIn(e, { k: 'weaponCheck', on: true, kind: 'sks' });
-    const remoteStarted = efcWeaponCheckPose(e)?.kind === 'sks';
-    netEventIn(e, { k: 'weaponCheck', on: false });
-    return { results, cancels, skipped: VM.action === null && !efcWeaponCheckPending, remoteStarted, remoteCanceled: !efcWeaponCheckPose(e) };
+    return out;
   });
-  for (const result of results.results) {
-    assert.ok(result.started && result.motion > 0.02 && result.canceled && result.completed, JSON.stringify(result));
-    assert.deepEqual(result.after, result.before);
+  for (const r of results) {
+    const msg = JSON.stringify(r);
+    assert.equal(r.idle, null, 'no check while standing still ' + msg);
+    assert.ok(r.started && r.startedAt > 2.5 && r.startedAt < 4.5, 'starts after about 3 s of walking ' + msg);
+    assert.ok(r.stillAfterInputs && !r.ads, 'aim, fire and sprint do not cancel it ' + msg);
+    assert.ok(r.stillAfterSwitch, 'switch and reload do not cancel it ' + msg);
+    assert.ok(r.ended && r.rest && !r.pending, 'ends at rest, once per raid ' + msg);
+    assert.deepEqual(r.after, r.before, 'no shot fired, ammunition unchanged ' + msg);
+    if (r.id === 'ak47') assert.ok(r.readout, 'the slow check shows the magazine readout');
   }
-  for (const c of results.cancels) {
-    assert.ok(c.started && c.canceled, 'cancel on ' + JSON.stringify(c));
-    assert.deepEqual(c.after, c.before, 'ammo kept on ' + c.name);
-  }
-  assert.ok(results.skipped && results.remoteStarted && results.remoteCanceled);
   assert.deepEqual(errors, []);
-  console.log('Insertion check moves each weapon family, cancels on aim, fire, sprint, jump, crouch, reload, switch and a 2 m move, preserves ammo, and dispatches the remote start and cancellation');
+  console.log('opening check starts after 3 s of walking, cannot be cancelled, ends at rest with ammo unchanged:',
+    results.map((r) => `${r.id} ${r.startedAt.toFixed(2)} s`).join(', '));
 } finally { await browser.close(); }

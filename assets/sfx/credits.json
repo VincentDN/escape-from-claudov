@@ -1029,6 +1029,13 @@
    "licence": "CC0 1.0",
    "url": "https://freesound.org/people/saturdaysoundguy/sounds/388019/",
    "preuve": "licence donnée par l'API de Freesound (apiv2/sounds/388019) : creativecommons.org/publicdomain/zero/1.0"
+  },
+  "elevenlabs-magcheck": {
+   "nom": "Magazine check and reload foley",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/gOgAtO1tgojA3S1eBzX4",
+   "preuve": "Owner asked for loud close-mic magazine check foley and approved ElevenLabs credits on 5 December 2026. Generation IDs and prompts in docs/audio/c21/magcheck.json"
   }
  },
  "sons": [
@@ -10257,6 +10264,202 @@
    "source": "fs-388019",
    "fichier": "freesound/388019.mp3",
    "detail": "unfrozen celery snapped in half ; aperçu HQ, 0,17-0,77 s, passe-haut 80 Hz, fondus, crête -1,2 dBFS"
+  },
+  {
+   "id": "c21_m1-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "y14rxmIC5WbXFUwdoCLc",
+   "detail": "Extreme close-mic ASMR Foley: thumb slowly pressing a stiff steel rifle magazine release button, crisp metallic click, faint spring creak, dry, no reverb"
+  },
+  {
+   "id": "c21_m1-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "cygD546rEHgKSkrm3dcC",
+   "detail": "Extreme close-mic ASMR Foley: thumb slowly pressing a stiff steel rifle magazine release button, crisp metallic click, faint spring creak, dry, no reverb"
+  },
+  {
+   "id": "c21_m1-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "S3vYEEKx8oOZWt3XKS4U",
+   "detail": "Extreme close-mic ASMR Foley: thumb slowly pressing a stiff steel rifle magazine release button, crisp metallic click, faint spring creak, dry, no reverb"
+  },
+  {
+   "id": "c21_m1-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "EfS6j5uRgmZeqkfgnmRO",
+   "detail": "Extreme close-mic ASMR Foley: thumb slowly pressing a stiff steel rifle magazine release button, crisp metallic click, faint spring creak, dry, no reverb"
+  },
+  {
+   "id": "c21_m2-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "W5Qx9tzODfdn0vwd0HSL",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine slowly dragged out of the magazine well, gritty metal-on-metal scrape, latch clack as it frees, cartridges rattling inside, dry"
+  },
+  {
+   "id": "c21_m2-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "cyIlUbs5tf0I2zHChQpX",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine slowly dragged out of the magazine well, gritty metal-on-metal scrape, latch clack as it frees, cartridges rattling inside, dry"
+  },
+  {
+   "id": "c21_m2-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "WonbHPhXtNhPi4e3H7pZ",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine slowly dragged out of the magazine well, gritty metal-on-metal scrape, latch clack as it frees, cartridges rattling inside, dry"
+  },
+  {
+   "id": "c21_m2-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "XvdpgIOjXHF1UYgtW4Sz",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine slowly dragged out of the magazine well, gritty metal-on-metal scrape, latch clack as it frees, cartridges rattling inside, dry"
+  },
+  {
+   "id": "c21_m3-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "gJ1ru74IPpFj7j8hteIa",
+   "detail": "Extreme close-mic ASMR Foley: loaded rifle magazine tilted in a gloved hand, brass cartridges shifting and settling against the spring, small metallic ticks, soft spring creak, dry"
+  },
+  {
+   "id": "c21_m3-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "8M9YjldTCV24pd02V5cm",
+   "detail": "Extreme close-mic ASMR Foley: loaded rifle magazine tilted in a gloved hand, brass cartridges shifting and settling against the spring, small metallic ticks, soft spring creak, dry"
+  },
+  {
+   "id": "c21_m3-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "FjyU5GEZyc7vYmyvZPQ5",
+   "detail": "Extreme close-mic ASMR Foley: loaded rifle magazine tilted in a gloved hand, brass cartridges shifting and settling against the spring, small metallic ticks, soft spring creak, dry"
+  },
+  {
+   "id": "c21_m3-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "RqywiffVIk9vZOPyCHrh",
+   "detail": "Extreme close-mic ASMR Foley: loaded rifle magazine tilted in a gloved hand, brass cartridges shifting and settling against the spring, small metallic ticks, soft spring creak, dry"
+  },
+  {
+   "id": "c21_m4-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "0YlfbGRbIjM2nANmZtnD",
+   "detail": "Extreme close-mic ASMR Foley: thumb pressing down on the top cartridge of a loaded rifle magazine, magazine spring compressing with a creak, brass clicking, then released, dry"
+  },
+  {
+   "id": "c21_m4-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "6pfaChn6OdfN8BoxlnTV",
+   "detail": "Extreme close-mic ASMR Foley: thumb pressing down on the top cartridge of a loaded rifle magazine, magazine spring compressing with a creak, brass clicking, then released, dry"
+  },
+  {
+   "id": "c21_m4-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "1egYTGL5KHnspiOsSact",
+   "detail": "Extreme close-mic ASMR Foley: thumb pressing down on the top cartridge of a loaded rifle magazine, magazine spring compressing with a creak, brass clicking, then released, dry"
+  },
+  {
+   "id": "c21_m4-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "rHeosgNjMELXRbiQR07l",
+   "detail": "Extreme close-mic ASMR Foley: thumb pressing down on the top cartridge of a loaded rifle magazine, magazine spring compressing with a creak, brass clicking, then released, dry"
+  },
+  {
+   "id": "c21_m5-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "mTAvttqDsciiNCQa2mWW",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel magazine guided back up into a rifle magazine well, metal sliding and scraping, then a solid latch click as it locks, dry"
+  },
+  {
+   "id": "c21_m5-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "AL1T0gZ04ro4W2omQKoI",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel magazine guided back up into a rifle magazine well, metal sliding and scraping, then a solid latch click as it locks, dry"
+  },
+  {
+   "id": "c21_m5-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "fUwA2e6fcsOCSIw5HYcS",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel magazine guided back up into a rifle magazine well, metal sliding and scraping, then a solid latch click as it locks, dry"
+  },
+  {
+   "id": "c21_m5-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "eE438jDPstGEC2gcBRoc",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel magazine guided back up into a rifle magazine well, metal sliding and scraping, then a solid latch click as it locks, dry"
+  },
+  {
+   "id": "c21_m6-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "c3QxpdEasAcDMmcr9VSk",
+   "detail": "Close-mic Foley: gloved palm hard-slapping the bottom of a rifle magazine to seat it, heavy thud with a sharp metallic clack, rifle rattling, dry"
+  },
+  {
+   "id": "c21_m6-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "qVjwZKK2WcczE3BjSvV2",
+   "detail": "Close-mic Foley: gloved palm hard-slapping the bottom of a rifle magazine to seat it, heavy thud with a sharp metallic clack, rifle rattling, dry"
+  },
+  {
+   "id": "c21_m6-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "6REizXnIKCjVtV2oI8b7",
+   "detail": "Close-mic Foley: gloved palm hard-slapping the bottom of a rifle magazine to seat it, heavy thud with a sharp metallic clack, rifle rattling, dry"
+  },
+  {
+   "id": "c21_m6-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "ZDmzhaeMHp6fOWz5oXXl",
+   "detail": "Close-mic Foley: gloved palm hard-slapping the bottom of a rifle magazine to seat it, heavy thud with a sharp metallic clack, rifle rattling, dry"
+  },
+  {
+   "id": "c21_m7-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "c5HFvO0WlhosuNj38nEC",
+   "detail": "Extreme close-mic Foley: tactical gloves tightening on a rifle handguard, rifle tilted, nylon sling and jacket cloth rustle, small metal creaks, dry"
+  },
+  {
+   "id": "c21_m7-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "1EfFpJ4jVNgR3bgCvunW",
+   "detail": "Extreme close-mic Foley: tactical gloves tightening on a rifle handguard, rifle tilted, nylon sling and jacket cloth rustle, small metal creaks, dry"
+  },
+  {
+   "id": "c21_m7-3",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "R5207JDX2MoegFZmIgWV",
+   "detail": "Extreme close-mic Foley: tactical gloves tightening on a rifle handguard, rifle tilted, nylon sling and jacket cloth rustle, small metal creaks, dry"
+  },
+  {
+   "id": "c21_m7-4",
+   "pack": "realism_body",
+   "source": "elevenlabs-magcheck",
+   "fichier": "iRxfdJnpo3DRLSDU3pWS",
+   "detail": "Extreme close-mic Foley: tactical gloves tightening on a rifle handguard, rifle tilted, nylon sling and jacket cloth rustle, small metal creaks, dry"
   }
  ]
 }

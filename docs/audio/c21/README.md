@@ -122,3 +122,25 @@ is `tools/sfx/freesound-c21.json`. All 224 realism takes pass the loudness check
 ## Open for the owner
 
 - Listen to the takes, the Real guns by distance section and the Scenes section (distance, rooms, walls, wounds): the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).
+
+## Magazine check and reload foley (5 December 2026)
+
+The owner asked for a much slower, more intense hold-R magazine check with loud close-mic ASMR foley, and for every reload to be
+closer and louder. 28 takes (cues M1 to M7, four each) were generated with ElevenLabs Sound Effects v3 in the same flow; prompts
+and generation ids are in `magcheck.json`, levels in `magcheck-levels.csv`. `tools/sfx/c21_magcheck.py <folder>` cuts each take to
+its sound, levels it to -20 LUFS under a -1.2 dBTP ceiling and encodes it into `realism_body` as `c21_m<n>-<take>` (every MP3 at or
+under -1 dBTP; loudest -1.5 dBTP). Ledger source `elevenlabs-magcheck`. All takes are on the #c21 page under "Magazine check and
+reloads".
+
+| Cue | Sound | Played by |
+| --- | --- | --- |
+| M1 | magazine release button | slow check at 0.86 s; layered on every reload's magazine-out |
+| M2 | magazine dragged out of the well | slow check at 1.0 s |
+| M3 | rounds shifting | slow check at 1.75 s, then every 3.4 s while held |
+| M4 | thumb on the top round | 0.4 s after the magazine reaches the lens |
+| M5 | magazine guided back in, latch | start of the return |
+| M6 | palm slap | slow check at 3.03 s; layered on every reload's slap |
+| M7 | glove and sling rustle | start of the check |
+
+Code: `src/efc/10-efc-raid-magcheck.js` (cues and timing), `src/efc/10-efc-weapon-check.js` (the `magHeld` pose timeline, the
+opening check after 3 s of walking), `src/efc/74-efc-reload-close.js` (reload close-up pose and gain).

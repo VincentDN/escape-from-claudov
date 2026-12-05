@@ -39,7 +39,7 @@ try {
     step(4);
     const holding = status();
     const initialReadout = readout();
-    step(75);
+    step(150); // the slow check reaches the lens at 2.3 s
     const sustained = status();
     const rough = readout();
     const heldPose = VM.rlS;
@@ -55,7 +55,7 @@ try {
     key(false);
     const released = status();
     const releasedReadout = readout(), returning = VM.action === 'raidCheck';
-    step(30);
+    step(110); // reseat, latch, slap and back to the grip (1.7 s)
     const home = VM.cur.mag.position.distanceTo(VM.cur.magHome);
 
     const interrupt = (action, reset) => {
@@ -105,7 +105,7 @@ try {
   assert.equal(result.rough, 'About half');
   assert.equal(result.exact, `${result.ready.mag} rounds`);
   assert.equal(result.small, '1 round');
-  assert.equal(result.heldPose, result.sameHeldPose);
+  assert.ok(Math.abs(result.heldPose - result.sameHeldPose) < 0.08, 'held at the lens (only breathing and the thumb dip move it)');
   assert.ok(result.detached > 0.02);
   assert.equal(result.releasedReadout, '');
   assert.equal(result.returning, true);

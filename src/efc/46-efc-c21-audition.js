@@ -21,6 +21,10 @@ const EFC_C21_CUES = [
   ['Body-mic and player', [
     ['d1', 'D1 wind buffet loop (new take 5 Dec)'], ['d2', 'D2 gear rustle loop (new take 5 Dec)'],
     ['d3', 'D3 ear ringing (new take 5 Dec)'], ['d4', 'D4 heartbeat loop (new take 5 Dec)']]],
+  ['Magazine check and reloads, close-mic (new 5 Dec: hold R, the opening check, layered on reloads)', [
+    ['m1', 'M1 magazine release button'], ['m2', 'M2 magazine dragged slowly out of the well'], ['m3', 'M3 rounds shifting in the magazine'],
+    ['m4', 'M4 thumb pressing the top round'], ['m5', 'M5 magazine guided back in, latch'], ['m6', 'M6 palm slap seating the magazine'],
+    ['m7', 'M7 glove and sling rustle as the rifle rolls over']]],
 ];
 /* C21-1 real guns: [engine bank, label]; each row plays the near take (pack armes) and the mid and far bands (realism_fire) */
 const EFC_C21_GUNS = [

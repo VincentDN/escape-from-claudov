@@ -4,9 +4,8 @@ The owner's full Discord brief "Claudov BODYCAM rebuild" of 3 December 2026, add
 owner's request, with the tasks it adds. The V4R drill that followed on 4 December is [C25](2026-12-05-v4r-shooting-drill.md);
 the "Bodycam FPS kit" demo named below is the same V4R demo.
 
-**Screenshots.** The five screenshots are third-party or AI images of uncertain rights and this repository is public, so they are
-linked from the owner's private `vdn-internal` repository rather than copied here (you need to be signed in to GitHub as the owner
-to open them). They are reference only: nothing in them ships.
+**Screenshots.** The five screenshots from the brief are in [`docs/bodycam-rebuild/`](../bodycam-rebuild/) (copied in on the
+owner's decision of 5 December 2026). They are third-party or AI images kept as reference only: nothing in them ships in the game.
 
 ## The brief, in full
 
@@ -18,15 +17,27 @@ to open them). They are reference only: nothing in them ships.
 > Add Bodycam FPS kit to possible sources and engine ideas https://www.fab.com/listings/cc66e2c7-0a79-4436-a204-b6cdf9614960
 > I have the demo locally, you could play it to ingest the animation feel information from screen.
 >
-> Screenshot 1, the strict visual target: [https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1125_4626_1_image.png](https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1125_4626_1_image.png)
+> Screenshot 1, the strict visual target:
+>
+> ![Screenshot 1](../bodycam-rebuild/1-target-art-style-2026-12-03.webp)
+>
+>
 > (sun-bleached desert alley, flat low-poly shapes, warm sand and cool shade, wide lens with dark vignette and edge fringing,
 > gloved hands and rifle low in frame, round timer in small centred type at the top).
 >
-> **11:49** Screenshot 2: [https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1149_0734_1_image.png](https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1149_0734_1_image.png)
+> **11:49** Screenshot 2:
+>
+> ![Screenshot 2](../bodycam-rebuild/2-camera-overlay-idea-2026-12-03.webp)
+>
+>
 > (washed-out, overexposed courtyard through a very wide camera with chromatic fringing; a drone-style overlay in a thin
 > monospaced face: FOV, tilt, battery voltages, speed, distance, a centre reticle and a small bottom gauge).
 >
-> **12:04** Screenshot 3: [https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1204_5736_1_image.png](https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1204_5736_1_image.png)
+> **12:04** Screenshot 3:
+>
+> ![Screenshot 3](../bodycam-rebuild/3-operator-screen-idea-2026-12-03.webp)
+>
+>
 > (an operator selection screen titled "Bodycam": dark panel, thin red accents, helmeted operator with camera, skin cards).
 >
 > **12:06** https://youtu.be/HGfmtgoG2xc ingest these panic reload animations as well.
@@ -34,11 +45,19 @@ to open them). They are reference only: nothing in them ships.
 > **12:08** Add Gmod bodycam collection to our sources and references:
 > https://steamcommunity.com/sharedfiles/filedetails/?id=3423515384
 >
-> **15:20** Screenshot 4: [https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1520_0654_1_v2_81f6a2fdf047435e8af8ef94480955d05091053_img_gif.png](https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1520_0654_1_v2_81f6a2fdf047435e8af8ef94480955d05091053_img_gif.png)
+> **15:20** Screenshot 4:
+>
+> ![Screenshot 4](../bodycam-rebuild/4-balance-running-gamev-2026-12-03.webp)
+>
+>
 > (three characters running and keeping their balance, from a GAMEV write-up).
 >
 > **15:21** Grab the ragdoll physics examples and tipping features from this writeup and put them in roadmap.
-> Screenshot 5: [https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1521_0307_1_image.png](https://github.com/VincentDN/vdn-internal/blob/main/inbound/discord/sheepdog-images/2026-12-03_1521_0307_1_image.png)
+> Screenshot 5:
+>
+> ![Screenshot 5](../bodycam-rebuild/5-ragdoll-writeup-gamev-2026-12-03.webp)
+>
+>
 > (the write-up: characters driven by physics rather than pre-made animations; on damage that affects balance but does not
 > disable movement, such as non-fatal gunshot wounds, shrapnel or knife wounds, they react like people subconsciously trying to
 > stay balanced, or with muscle spasms from severe pain).

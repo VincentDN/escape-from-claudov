@@ -43,8 +43,8 @@ EFC_WEAPON_CHECK_TIMELINES.magHeld = {
     [2.9, -0.05, 0.09, 0.04, 0.12, 0.3, 0.5], [3.06, -0.048, 0.1, 0.04, 0.115, 0.29, 0.48], [3.45, -0.022, 0.035, 0.015, 0.05, 0.12, 0.2],
     [4.0, 0, 0, 0, 0, 0, 0]],
   lh: [[0, 0, 0, 0, 3, 0, 0, 0], [0.62, 0, -0.02, 0, 1, 1, 1, 0], [0.86, 0, 0, 0, 1, 1, 1, 0], [0.92, 0, 0, 0, 1, 1, 1, 1],
-    [1.15, 0, -0.012, 0.002, 1, 1, 1, 1], [1.6, -0.035, -0.08, 0.02, 1, 1, 1, 1], [2.3, -0.075, -0.125, 0.065, 1, 1, 1, 1],
-    [2.6, -0.03, -0.05, 0.02, 1, 1, 1, 1], [2.86, 0, -0.006, 0, 1, 1, 1, 1], [2.9, 0, 0, 0, 1, 1, 1, 1], [2.91, 0, 0, 0, 1, 1, 1, 0],
+    [1.15, 0, -0.012, 0.002, 1, 1, 1, 1], [1.6, -0.04, -0.07, 0.03, 1, 1, 1, 1], [2.3, -0.08, -0.02, 0.05, 1, 1, 1, 1],
+    [2.6, -0.03, -0.045, 0.02, 1, 1, 1, 1], [2.86, 0, -0.006, 0, 1, 1, 1, 1], [2.9, 0, 0, 0, 1, 1, 1, 1], [2.91, 0, 0, 0, 1, 1, 1, 0],
     [2.98, 0, -0.045, 0, 1, 1, 1, 0], [3.04, 0, 0.002, 0, 1, 1, 1, 0], [3.2, 0, -0.04, 0.01, 1, 1, 1, 0], [3.65, 0, 0, 0, 3, 0, 0, 0]],
 };
 /* Opening check: plays on its own once the player has walked this long in a raid, and nothing but death, the end of the raid
@@ -81,7 +81,10 @@ function efcWeaponCheckLockInput(input) {
   PL.queued = false; PL.runShot = false;
 }
 function efcWeaponCheckTick(input, hold) {
-  if (VM.action === 'raidCheck' && !VM.actionData.magazine) { efcWeaponCheckLockInput(input); return; }
+  if (VM.action === 'raidCheck' && !VM.actionData.magazine) {
+    if (PL.ent.efcDowned) efcWeaponCheckCancel(); else efcWeaponCheckLockInput(input);
+    return;
+  }
   if (VM.action === 'raidCheck' || efcRaidMagCheck) return;
   if (!efcWeaponCheckPending) return;
   if (Settings.efcWeaponCheck === false) { efcWeaponCheckPending = false; return; }
@@ -89,7 +92,7 @@ function efcWeaponCheckTick(input, hold) {
   W.last = MATCH.time;
   if (!hold && PL.onGround && hyp(PL.ent.vel.x, PL.ent.vel.z) > 0.8) W.t += dt;
   if (W.t < EFC_WEAPON_CHECK_MOVE_SECS || hold || VM.action || input.ads || input.fire || input.firePressed || input.sprint ||
-    PL.sprinting || PL.reload || PL.boltT > 0 || PL.switching > 0 || PL.knifeOut || busy() || efcCall('ui:busy')) return;
+    PL.sprinting || PL.reload || PL.ent.efcDowned || PL.boltT > 0 || PL.switching > 0 || PL.knifeOut || busy() || efcCall('ui:busy')) return;
   efcWeaponCheckPending = false;
   const kind = efcWeaponCheckKind(curW().def);
   if (kind === 'mag') { efcRaidMagCheckAuto(); return; }

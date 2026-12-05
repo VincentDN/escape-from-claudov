@@ -340,7 +340,7 @@ function sfxGun(kind, pos, who) {
   const alt = enhanced && !platform && S.pov2 && sfxHas(S.pov2) ? S.pov2 : null;
   if (!sfxHas(id) && !platform && !alt) return sfxGunSynth(kind, pos, d);
   if (!auAfford(pos ? 5 : 7, pos ? d : 0)) return;
-  const ctx = AU.ctx, t = ctx.currentTime + (pos ? Math.min(d / 343, 0.5) : 0), far = clamp(d / 80, 0, 1);
+  const ctx = AU.ctx, t = ctx.currentTime + (pos ? (typeof efcGunDelay === 'function' ? efcGunDelay(d) : Math.min(d / 343, 0.5)) : 0), far = clamp(d / 80, 0, 1); // C21-7: delay up to 1.8 s in raids (src/efc/58-efc-gunfire-bands.js)
   // à l'intérieur (peu de ciel au-dessus du joueur) : la queue extérieure enregistrée s'éteint plus tôt et la salle prend le relais
   const inside = 1 - clamp(VM.sky === undefined ? 1 : VM.sky, 0, 1);
   const H = (!pos || d < GUN_NEAR) && !S.sup ? S.heavy : null; // poids des armes lourdes (GUN_HEAVY)
@@ -356,6 +356,7 @@ function sfxGun(kind, pos, who) {
   if (H && H.roll && !pos && !alt && sfxHas('g_far_' + S.cls)) sfxPlay('g_far_' + S.cls, g0, t + H.roll[1], { gain: H.roll[0], rate: rand(0.97, 1.03) });
   if (pos) {
     out.connect(auOut(pos, lerp(GUN_VERB.world, GUN_VERB.inside, inside) * vk, 1, 0.8, 5, AU.wpn));
+    if (typeof efcGunCrack === 'function') efcGunCrack(S, pos, who); // C21-7: supersonic crack before the report
     if (S.brass && d < 10 && Math.random() < 0.35 && CURMAP.def) { const sf = surfaceAt(pos); if (sf !== 'water') sfxCasing(sf, pos, t + rand(0.35, 0.5)); }
   } else { out.connect(AU.fpBus); const vb = ctx.createGain(); vb.gain.value = lerp(GUN_VERB.pov, GUN_VERB.inside, inside) * vk; g0.connect(vb); vb.connect(AU.verb); }
   const e = ctx.createGain(); e.gain.value = S.echo * GUN_VERB.echo * vk * (pos ? 0.5 + far * 0.8 : 1) * (1 - inside * 0.7); g0.connect(e); e.connect(AU.echo);

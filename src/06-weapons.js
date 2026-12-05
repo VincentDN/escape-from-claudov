@@ -494,9 +494,11 @@ function updateViewmodel(dt, S) {
   // reste un peu plus basse ; additionnées, la bascule du sprint et celle du rechargement couchaient l'arme en travers du milieu
   // de l'écran, devant la visée (retour du propriétaire)
   const spA = sp * (1 - fk); VM.sprK = spA;
-  const SPR = m.kind === 'pistol' ? VM_SPRINT_NONE : VM_SPRINT;
+  const SPR = m.kind === 'pistol' ? VM_SPRINT_NONE : (typeof efcVmSprintPose === 'function' && efcVmSprintPose()) || VM_SPRINT; // C25-3b port arms (69-efc-vm-poses.js)
   x += SPR[0] * spA; y += SPR[1] * spA; z += SPR[2] * spA;
   rx += SPR[3] * spA; ry += SPR[4] * spA; rz += SPR[5] * spA;
+  const efcRun = typeof efcVmRunPose === 'function' ? efcVmRunPose(dt, S, a, sp, m.kind) : null; // C25-3b low ready on the run
+  if (efcRun) { const rk = 1 - fk; x += efcRun[0] * rk; y += efcRun[1] * rk; z += efcRun[2] * rk; rx += efcRun[3] * rk; ry += efcRun[4] * rk; rz += efcRun[5] * rk; }
   if (m.kind !== 'pistol') { y -= 0.025 * sp * fk; rx -= 0.08 * sp * fk; }
   if (sp > 0.01) {
     const s1 = Math.sin(VM.bobT), s2 = Math.sin(2 * VM.bobT), k = lerp(spA, sp * 0.5, fk) * Math.min(1, VM.bobAmt);

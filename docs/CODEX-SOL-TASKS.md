@@ -1039,3 +1039,4 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C26 (2) and (3) | Bodycam HUD: compass only in raid, status during Check Mag | done (5 Dec 2026, `64-efc-bodycam-hud.js`); C26 (1) art style open |
 | C25-5, C25-4b | V4R muzzle smoke and spark streaks (no new tracers, owner 5 Dec) | done (5 Dec 2026, `67-efc-shot-fx.js`) |
 | C25-3a | V4R recoil springs: soft push back, ringing twist, burst roll | done (5 Dec 2026, `68-efc-recoil-v4r.js`) |
+| C25-3b | V4R run (low ready) and sprint (port arms) poses | done (5 Dec 2026, `69-efc-vm-poses.js`) |

@@ -9,4 +9,5 @@ User-visible changes on `beta`, newest first.
 - **Shot effects after V4R (C25).** Dense muzzle smoke that builds into a cloud over a burst, and fans of orange spark streaks from the muzzle and hard impacts. Video setting: Dense smoke and spark streaks in raids.
 - **Recoil feel after V4R (C25-3a).** The gun pushes back softly and wobbles after each shot, and the camera rolls more over a long burst. Game setting: V4R recoil feel in raids.
 - **CRT bodycam HUD (C26-4).** The raid HUD now looks like the camera's own screen: our own pixel type with colour fringing, scanlines and a slight curve, inverted key boxes for prompts, and status labels in the invented Yantis script.
+- **Run and sprint poses after V4R (C25-3b).** Sprinting carries a long gun at port arms, muzzle up on the right; running at full pace lowers it to low ready until you fire or aim. Game setting: V4R run and sprint poses.
 - **Bodycam HUD (C26).** In raids the only HUD is a small compass at the top; holding R for a magazine check adds weapon, ammunition type, health and time. Game setting: Bodycam HUD in raids.

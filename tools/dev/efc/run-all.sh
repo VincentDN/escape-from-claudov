@@ -49,6 +49,7 @@ run node tools/dev/efc/test-lens.mjs
 run node tools/dev/efc/test-bodycam-hud.mjs
 run node tools/dev/efc/test-shot-fx.mjs
 run node tools/dev/efc/test-recoil-v4r.mjs
+run node tools/dev/efc/test-vm-poses.mjs
 run node tools/dev/efc/test-c21-page.mjs
 run node tools/dev/efc/test-bench.mjs
 run node tools/dev/efc/test-artlab.mjs

@@ -108,3 +108,10 @@ players learn that the first means "someone is coming for the downed one" and th
 | `execute_final` | "You had a good run, meatbag." and three more | `bark_w_execute_final_1..4` ulvesh mor ta, ulvesh mori ren, ulvesh mor ren, ulvesh mori ta | `bark_s_execute_final_1..4` ulvesh mor ka, ulvesh mori lek, ulvesh mor lek, ulvesh mori ka | `bark_x_execute_final_1..4` ulvesh mor tho, ulvesh mori vek, ulvesh mor vek, ulvesh mori tho |
 
 During combat, firing and reload warnings use their full lead even while ordinary chatter is on cooldown. Each hostile announces its own burst. Sustained fire shares the same warning.
+
+## Recording log (C16-5 to C16-8, 5 Dec 2026)
+
+- Recorded: 204 takes (51 banks: 17 cues x 3 groups x 4 takes) with ElevenLabs eleven_v4, 8,017 credits, flow NHO6gNtb2WRoVt5GmgGy. Owner approved the five-line sample sheet and the full batch on 5 Dec.
+- Voices: Wardens "Akh - Strong & Sharp" (u8J6IRF3HyYJ3965FyUk), Scavengers "Q. Patrick" (7oES1ORyeFJLVrsZXtP7), specials "Rich - Raspy/deep rough" (ZPQIhmOU6dxcnhcAjNkS). Elite Warden posts speak as specials.
+- Processing: `python3 tools/sfx/c16_barks.py <download folder>` (radio band 300 to 3,400 Hz, soft clip, squelch, -16 LUFS, MP3 capped at -1 dBTP; measured peaks -1.3 dBTP at most). Per-take table: docs/audio/c16/durations.csv; prompts: docs/audio/c16/manifest.json. Masters stay in assets-incoming/ (not committed).
+- Playback: src/efc/45d-efc-bark-voice.js. Listen on the #c21 page, section "Enemy radio barks". Settings.efcBarkVoice = false mutes the voices; captions stay.

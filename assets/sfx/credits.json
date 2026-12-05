@@ -1030,6 +1030,13 @@
    "url": "https://freesound.org/people/saturdaysoundguy/sounds/388019/",
    "preuve": "licence donnée par l'API de Freesound (apiv2/sounds/388019) : creativecommons.org/publicdomain/zero/1.0"
   },
+  "elevenlabs-c16": {
+   "nom": "C16 enemy radio barks",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/NHO6gNtb2WRoVt5GmgGy",
+   "preuve": "Owner approved the five-line sample sheet on 5 December 2026. Generation IDs, voices and prompts in docs/audio/c16/manifest.json; batch log in docs/barks.md"
+  },
   "elevenlabs-magcheck": {
    "nom": "Magazine check and reload foley",
    "auteur": "ElevenLabs for Escape From Claudov",
@@ -10264,6 +10271,1434 @@
    "source": "fs-388019",
    "fichier": "freesound/388019.mp3",
    "detail": "unfrozen celery snapped in half ; aperçu HQ, 0,17-0,77 s, passe-haut 80 Hz, fondus, crête -1,2 dBFS"
+  },
+  {
+   "id": "bark_s_all_clear-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "wRpOPh3KnIVT3ZyJ5eWS",
+   "detail": "[hurried, breathless] LOren... ka."
+  },
+  {
+   "id": "bark_s_all_clear-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "SKb1ojPSQGw1pQuqBewM",
+   "detail": "[hurried, breathless] LOrek... lek."
+  },
+  {
+   "id": "bark_s_all_clear-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "UZtMaNeeVFUc2xS8EQve",
+   "detail": "[hurried, breathless] LOren... lek."
+  },
+  {
+   "id": "bark_s_all_clear-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "bkn1YnIDJ3Dy0EXQJzES",
+   "detail": "[hurried, breathless] LOrek... ka."
+  },
+  {
+   "id": "bark_s_execute_final-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "4YRoETPnI25reuyB6yzq",
+   "detail": "[quiet, cold, unhurried] ULvesh mor... ka."
+  },
+  {
+   "id": "bark_s_execute_final-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "hSRBzHkOb7rhh2vUAJ0s",
+   "detail": "[quiet, cold, unhurried] ULvesh mori... lek."
+  },
+  {
+   "id": "bark_s_execute_final-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "PCn56keQCIuQ8athmOQb",
+   "detail": "[quiet, cold, unhurried] ULvesh mor... lek."
+  },
+  {
+   "id": "bark_s_execute_final-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "fr2DaoYsSzmlituD4vu9",
+   "detail": "[quiet, cold, unhurried] ULvesh mori... ka."
+  },
+  {
+   "id": "bark_s_execute_taunt-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "xiKrTeV5YCqHhRXqCpp7",
+   "detail": "[slow, cold, mocking] GHOrun... ka."
+  },
+  {
+   "id": "bark_s_execute_taunt-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "FSxze8OPWJ5mf3XyWfmg",
+   "detail": "[slow, cold, mocking] GHOruk... lek."
+  },
+  {
+   "id": "bark_s_execute_taunt-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "4zfpwYwJRNDsPLnHqBrM",
+   "detail": "[slow, cold, mocking] GHOrun... lek."
+  },
+  {
+   "id": "bark_s_execute_taunt-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "lt4KjXtXDELUIslgCc4Q",
+   "detail": "[slow, cold, mocking] GHOruk... ka."
+  },
+  {
+   "id": "bark_s_fall_back-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Vy7ziDz9RwKegBxK8pYV",
+   "detail": "[hurried, breathless] DArosh... ka!"
+  },
+  {
+   "id": "bark_s_fall_back-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "VLZ2SbIyALH4VIwOWJrA",
+   "detail": "[hurried, breathless] DArok... lek!"
+  },
+  {
+   "id": "bark_s_fall_back-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "SIfihHFwXHfIB3de0Vxj",
+   "detail": "[hurried, breathless] DArosh... lek!"
+  },
+  {
+   "id": "bark_s_fall_back-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ZEViW4QYAMpcDMqNDRGd",
+   "detail": "[hurried, breathless] DArok... ka!"
+  },
+  {
+   "id": "bark_s_flank_left-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "C4vjo4Tmghsm8XMhM6Ao",
+   "detail": "[hurried, breathless] TAvor sen... ka!"
+  },
+  {
+   "id": "bark_s_flank_left-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "bjVuPcJKO5Na1r8PtkVt",
+   "detail": "[hurried, breathless] TAvri sen... lek!"
+  },
+  {
+   "id": "bark_s_flank_left-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "bvsxx131bNGDK6EPxOp3",
+   "detail": "[hurried, breathless] TAvor sen... lek!"
+  },
+  {
+   "id": "bark_s_flank_left-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "8tOTMXIAGyRMDFTNE3IP",
+   "detail": "[hurried, breathless] TAvri sen... ka!"
+  },
+  {
+   "id": "bark_s_flank_right-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "AwqgAqXcuWTk0WYIyeRP",
+   "detail": "[hurried, breathless] TAvor dor... ka!"
+  },
+  {
+   "id": "bark_s_flank_right-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "d07hM9gmXZCJl3XpVJoI",
+   "detail": "[hurried, breathless] TAvri dor... lek!"
+  },
+  {
+   "id": "bark_s_flank_right-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "LQBy2iIhRnIlHuBPM8Ml",
+   "detail": "[hurried, breathless] TAvor dor... lek!"
+  },
+  {
+   "id": "bark_s_flank_right-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "L8uOxOrq3QudB18dsXJR",
+   "detail": "[hurried, breathless] TAvri dor... ka!"
+  },
+  {
+   "id": "bark_s_flash-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "o8Glo5WsqvurxW4zw51i",
+   "detail": "[shouting a warning, hurried] ZHEvik shen... ka!"
+  },
+  {
+   "id": "bark_s_flash-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "n9QdU1AjeLQAKrV3kHZL",
+   "detail": "[shouting a warning, hurried] ZHEvik shek... lek!"
+  },
+  {
+   "id": "bark_s_flash-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "zUFX2D6MnJTQZYsbmrcU",
+   "detail": "[shouting a warning, hurried] ZHEvik shen... lek!"
+  },
+  {
+   "id": "bark_s_flash-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "2z1EIZIjfCxBquRmqNRJ",
+   "detail": "[shouting a warning, hurried] ZHEvik shek... ka!"
+  },
+  {
+   "id": "bark_s_frag-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "m0x1qbOvCuxXPaIGW7R5",
+   "detail": "[shouting a warning, hurried] ZHEvik karo... ka!"
+  },
+  {
+   "id": "bark_s_frag-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "syDUjrPPnzEhBqUZXAuQ",
+   "detail": "[shouting a warning, hurried] ZHEvik kari... lek!"
+  },
+  {
+   "id": "bark_s_frag-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "LcKUTf5o6g9hm8vxqqCn",
+   "detail": "[shouting a warning, hurried] ZHEvik karo... lek!"
+  },
+  {
+   "id": "bark_s_frag-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Ba5xp3MSk0y4R8n8L0A2",
+   "detail": "[shouting a warning, hurried] ZHEvik kari... ka!"
+  },
+  {
+   "id": "bark_s_help-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "mZIvXZcxfaXsTTIt8rgu",
+   "detail": "[hurried, breathless] RAkum... ka!"
+  },
+  {
+   "id": "bark_s_help-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Dcyrrs1Q5q844ZfnAewY",
+   "detail": "[hurried, breathless] RAkri... lek!"
+  },
+  {
+   "id": "bark_s_help-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Xl9Qq3azuoOCMasZirzC",
+   "detail": "[hurried, breathless] RAkum... lek!"
+  },
+  {
+   "id": "bark_s_help-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "aXa8qGD37HL0Ep9mI78o",
+   "detail": "[hurried, breathless] RAkri... ka!"
+  },
+  {
+   "id": "bark_s_lost-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "jIYJPm3A1BjPqkBHSE49",
+   "detail": "[annoyed, muttering] NEshu... ka."
+  },
+  {
+   "id": "bark_s_lost-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "xrSGBFDKVXj8sZ2PWGLG",
+   "detail": "[annoyed, muttering] NElak... lek."
+  },
+  {
+   "id": "bark_s_lost-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "dUIxsM9g5bjEO4NNq1rl",
+   "detail": "[annoyed, muttering] NEshu... lek."
+  },
+  {
+   "id": "bark_s_lost-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "4hnWk41GySZU2QGXpeto",
+   "detail": "[annoyed, muttering] NElak... ka."
+  },
+  {
+   "id": "bark_s_man_down-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "2O7rr4PMlxfPi5Yj9JvF",
+   "detail": "[hurried, breathless] MAvren... ka!"
+  },
+  {
+   "id": "bark_s_man_down-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "FvF8vbtoA8EwnMZBZnyA",
+   "detail": "[hurried, breathless] MAvrek... lek!"
+  },
+  {
+   "id": "bark_s_man_down-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "vwmV95Jdjgvz9OLzRJXb",
+   "detail": "[hurried, breathless] MAvren... lek!"
+  },
+  {
+   "id": "bark_s_man_down-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ugNLQkDBgOfU3vJlqdl4",
+   "detail": "[hurried, breathless] MAvrek... ka!"
+  },
+  {
+   "id": "bark_s_move_up-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "OS7ng3OWXj0MAA5yOc9m",
+   "detail": "[hurried, breathless] SOvek... ka!"
+  },
+  {
+   "id": "bark_s_move_up-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "gg2EXqhmdc3sUN7RykPn",
+   "detail": "[hurried, breathless] SOvri... lek!"
+  },
+  {
+   "id": "bark_s_move_up-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "4zGnHLKp9llEupA5x9dl",
+   "detail": "[hurried, breathless] SOvek... lek!"
+  },
+  {
+   "id": "bark_s_move_up-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "5hKUoYCLQlj9IxL4QoYp",
+   "detail": "[hurried, breathless] SOvri... ka!"
+  },
+  {
+   "id": "bark_s_reload-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ucsMENhmuDD4jKCqfbMv",
+   "detail": "[hurried, breathless] NEraku... ka!"
+  },
+  {
+   "id": "bark_s_reload-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "qKgYuIVrmMcjgKOH8uxs",
+   "detail": "[hurried, breathless] NEraki... lek!"
+  },
+  {
+   "id": "bark_s_reload-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "P2kHfQaVxdtz3CaT43WS",
+   "detail": "[hurried, breathless] NEraku... lek!"
+  },
+  {
+   "id": "bark_s_reload-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "w9tRs7JkHgTU6wSbCCGg",
+   "detail": "[hurried, breathless] NEraki... ka!"
+  },
+  {
+   "id": "bark_s_search-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "IcQULEQlc0vQXECrIcB5",
+   "detail": "[hurried, breathless] SHAvor... ka."
+  },
+  {
+   "id": "bark_s_search-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "usSEIpV9Y4kMdOkHQUb6",
+   "detail": "[hurried, breathless] SHAvri... lek."
+  },
+  {
+   "id": "bark_s_search-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "pXKAOnQ9ibbqmZ0koAYl",
+   "detail": "[hurried, breathless] SHAvor... lek."
+  },
+  {
+   "id": "bark_s_search-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "k7krka19j7q2qWxVF9xJ",
+   "detail": "[hurried, breathless] SHAvri... ka."
+  },
+  {
+   "id": "bark_s_smoke-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "V483vIgt1bn2vS2zjy7l",
+   "detail": "[shouting a warning, hurried] ZHEvik moru... ka!"
+  },
+  {
+   "id": "bark_s_smoke-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "jWlvExaL79rdqXIiGF3v",
+   "detail": "[shouting a warning, hurried] ZHEvik mora... lek!"
+  },
+  {
+   "id": "bark_s_smoke-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "T7jCuNRmh1JOZ0cnlLkQ",
+   "detail": "[shouting a warning, hurried] ZHEvik moru... lek!"
+  },
+  {
+   "id": "bark_s_smoke-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "zA6rj07BcIFEQtTvEgt5",
+   "detail": "[shouting a warning, hurried] ZHEvik mora... ka!"
+  },
+  {
+   "id": "bark_s_spot-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "d69qMua7Tg6c7oa7ozy0",
+   "detail": "[hurried, breathless] VEkar... ka!"
+  },
+  {
+   "id": "bark_s_spot-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "PcJHR2JXyjPYWLh2UMxY",
+   "detail": "[hurried, breathless] VEkri... lek!"
+  },
+  {
+   "id": "bark_s_spot-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "yFTPPENcZXVgQIvQgf0I",
+   "detail": "[hurried, breathless] VEkar... lek!"
+  },
+  {
+   "id": "bark_s_spot-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "grkBesQV5u9bI8U1NPuy",
+   "detail": "[hurried, breathless] VEkri... ka!"
+  },
+  {
+   "id": "bark_s_suppress-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "D7sSt5r1FxQKVrZbEPWx",
+   "detail": "[hurried, breathless] KRAvel... ka!"
+  },
+  {
+   "id": "bark_s_suppress-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "9djYzLhnvFlx9sgyLboH",
+   "detail": "[hurried, breathless] KRAvri... lek!"
+  },
+  {
+   "id": "bark_s_suppress-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "zGaFDhCqWyjs7Tz5scuS",
+   "detail": "[hurried, breathless] KRAvel... lek!"
+  },
+  {
+   "id": "bark_s_suppress-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "wkqDfdScbVkBp4kKk8hI",
+   "detail": "[hurried, breathless] KRAvri... ka!"
+  },
+  {
+   "id": "bark_w_all_clear-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "l5gXRQSZ5SYZTkexZJkQ",
+   "detail": "[urgent, clipped radio call] LOren... ta."
+  },
+  {
+   "id": "bark_w_all_clear-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "zxEP3NIh0wDBN0vC1TCp",
+   "detail": "[urgent, clipped radio call] LOrek... ren."
+  },
+  {
+   "id": "bark_w_all_clear-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "hysqHF6ZEEKqVHjVfqvd",
+   "detail": "[urgent, clipped radio call] LOren... ren."
+  },
+  {
+   "id": "bark_w_all_clear-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "J1X9H7JL4lUWl2zYDKgT",
+   "detail": "[urgent, clipped radio call] LOrek... ta."
+  },
+  {
+   "id": "bark_w_execute_final-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "aC9S2tV5moR05cXaEgQe",
+   "detail": "[quiet, cold, unhurried] ULvesh mor... ta."
+  },
+  {
+   "id": "bark_w_execute_final-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Dn7F3YYnzlkjF8fYUU2S",
+   "detail": "[quiet, cold, unhurried] ULvesh mori... ren."
+  },
+  {
+   "id": "bark_w_execute_final-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "EkOXvOGZCWeXQWLVnOtC",
+   "detail": "[quiet, cold, unhurried] ULvesh mor... ren."
+  },
+  {
+   "id": "bark_w_execute_final-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "6IrMECYxZc2LhJqMDaSg",
+   "detail": "[quiet, cold, unhurried] ULvesh mori... ta."
+  },
+  {
+   "id": "bark_w_execute_taunt-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "kmAug5kyhK4EJT2vsVTX",
+   "detail": "[slow, cold, mocking] GHOrun... ta."
+  },
+  {
+   "id": "bark_w_execute_taunt-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "mFra4vub8oytlMiG7Nk0",
+   "detail": "[slow, cold, mocking] GHOruk... ren."
+  },
+  {
+   "id": "bark_w_execute_taunt-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "3s8ZqnUMcDCpU6bFWVYx",
+   "detail": "[slow, cold, mocking] GHOrun... ren."
+  },
+  {
+   "id": "bark_w_execute_taunt-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "1aw8yzMLGQWqBrBNSgTO",
+   "detail": "[slow, cold, mocking] GHOruk... ta."
+  },
+  {
+   "id": "bark_w_fall_back-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "EBXgHt0ltWHyFEX7xNuu",
+   "detail": "[urgent, clipped radio call] DArosh... ta!"
+  },
+  {
+   "id": "bark_w_fall_back-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "DefK1pHJnyc4Zdfoh5Qc",
+   "detail": "[urgent, clipped radio call] DArok... ren!"
+  },
+  {
+   "id": "bark_w_fall_back-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "7wz2bvRiCPjQ4y7VNw0N",
+   "detail": "[urgent, clipped radio call] DArosh... ren!"
+  },
+  {
+   "id": "bark_w_fall_back-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "kQyAUrWSA0M6J2NOs4R3",
+   "detail": "[urgent, clipped radio call] DArok... ta!"
+  },
+  {
+   "id": "bark_w_flank_left-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "r8i5HRY9JQTgNwnpgbZl",
+   "detail": "[urgent, clipped radio call] TAvor sen... ta!"
+  },
+  {
+   "id": "bark_w_flank_left-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "2r1n13AQyga8BSFAKvvN",
+   "detail": "[urgent, clipped radio call] TAvri sen... ren!"
+  },
+  {
+   "id": "bark_w_flank_left-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "N26oMr2luT2wcTEPHtef",
+   "detail": "[urgent, clipped radio call] TAvor sen... ren!"
+  },
+  {
+   "id": "bark_w_flank_left-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "28JxFpQNPDbERBcHBqPx",
+   "detail": "[urgent, clipped radio call] TAvri sen... ta!"
+  },
+  {
+   "id": "bark_w_flank_right-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "rdLGeUJxmyDMHQ7v0SZB",
+   "detail": "[urgent, clipped radio call] TAvor dor... ta!"
+  },
+  {
+   "id": "bark_w_flank_right-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "3IpyGOeoT128lcp7Fjje",
+   "detail": "[urgent, clipped radio call] TAvri dor... ren!"
+  },
+  {
+   "id": "bark_w_flank_right-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "nj5FxDTDpX3v3m9GEqxL",
+   "detail": "[urgent, clipped radio call] TAvor dor... ren!"
+  },
+  {
+   "id": "bark_w_flank_right-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "N4U6j7QdLIhSuxAmw74U",
+   "detail": "[urgent, clipped radio call] TAvri dor... ta!"
+  },
+  {
+   "id": "bark_w_flash-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "RL5RJM0EAOntk9ue17wz",
+   "detail": "[shouting a warning] ZHEvik shen... ta!"
+  },
+  {
+   "id": "bark_w_flash-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "WKrXUhiToffhId7LsGAr",
+   "detail": "[shouting a warning] ZHEvik shek... ren!"
+  },
+  {
+   "id": "bark_w_flash-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "71RPNtTVdSKh1Jpg7Jul",
+   "detail": "[shouting a warning] ZHEvik shen... ren!"
+  },
+  {
+   "id": "bark_w_flash-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Ec6Lhn4LM7WoLEKLyONC",
+   "detail": "[shouting a warning] ZHEvik shek... ta!"
+  },
+  {
+   "id": "bark_w_frag-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "f3L2FhBlPgSbNAFHhctJ",
+   "detail": "[shouting a warning] ZHEvik karo... ta!"
+  },
+  {
+   "id": "bark_w_frag-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "sdbq7swnvj6Tm2PgBZqn",
+   "detail": "[shouting a warning] ZHEvik kari... ren!"
+  },
+  {
+   "id": "bark_w_frag-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "vWotFGB8nUsIDnGn0ib1",
+   "detail": "[shouting a warning] ZHEvik karo... ren!"
+  },
+  {
+   "id": "bark_w_frag-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "0mg06ANR4XuFyo40XkYS",
+   "detail": "[shouting a warning] ZHEvik kari... ta!"
+  },
+  {
+   "id": "bark_w_help-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "mxCEf54ojfCo6LzMbb8w",
+   "detail": "[urgent, clipped radio call] RAkum... ta!"
+  },
+  {
+   "id": "bark_w_help-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "vvcTMrwDkvYRMAfgU7N0",
+   "detail": "[urgent, clipped radio call] RAkri... ren!"
+  },
+  {
+   "id": "bark_w_help-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "pxLAdJMVbXPYzXvBh23t",
+   "detail": "[urgent, clipped radio call] RAkum... ren!"
+  },
+  {
+   "id": "bark_w_help-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "pMRwKRtRbExM0RIj7vyn",
+   "detail": "[urgent, clipped radio call] RAkri... ta!"
+  },
+  {
+   "id": "bark_w_lost-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "8FrDkUrGYccHa7omugsE",
+   "detail": "[urgent, clipped radio call] NEshu... ta."
+  },
+  {
+   "id": "bark_w_lost-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "shvCtFfa5ybQlByOFctC",
+   "detail": "[urgent, clipped radio call] NElak... ren."
+  },
+  {
+   "id": "bark_w_lost-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "wqoUjJC0E7kedTa6ObiH",
+   "detail": "[urgent, clipped radio call] NEshu... ren."
+  },
+  {
+   "id": "bark_w_lost-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "0nW7RnFaPRCJAOiyyywW",
+   "detail": "[urgent, clipped radio call] NElak... ta."
+  },
+  {
+   "id": "bark_w_man_down-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "IczdiAVSZgRFhSI3ozQp",
+   "detail": "[urgent, clipped radio call] MAvren... ta!"
+  },
+  {
+   "id": "bark_w_man_down-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "m4zdkOR0ybOCMztv2K7W",
+   "detail": "[urgent, clipped radio call] MAvrek... ren!"
+  },
+  {
+   "id": "bark_w_man_down-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "IkJJd7yaKlnk3EUQMc8e",
+   "detail": "[urgent, clipped radio call] MAvren... ren!"
+  },
+  {
+   "id": "bark_w_man_down-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "v9sHKz027qhqiLuhebq7",
+   "detail": "[urgent, clipped radio call] MAvrek... ta!"
+  },
+  {
+   "id": "bark_w_move_up-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "J3UsFrfW4avngeJQZQFL",
+   "detail": "[urgent, clipped radio call] SOvek... ta!"
+  },
+  {
+   "id": "bark_w_move_up-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "T0HSxn5zTz2yaXjmxVNg",
+   "detail": "[urgent, clipped radio call] SOvri... ren!"
+  },
+  {
+   "id": "bark_w_move_up-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ubNBzwgxCNBrgiOatHZn",
+   "detail": "[urgent, clipped radio call] SOvek... ren!"
+  },
+  {
+   "id": "bark_w_move_up-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "5TJ2dwa9l9zopJsYgfVG",
+   "detail": "[urgent, clipped radio call] SOvri... ta!"
+  },
+  {
+   "id": "bark_w_reload-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "XdpmdHkK8xFAdrtsA6pa",
+   "detail": "[urgent, clipped radio call] NEraku... ta!"
+  },
+  {
+   "id": "bark_w_reload-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "dURI74xvgBeHWhuPrVrj",
+   "detail": "[urgent, clipped radio call] NEraki... ren!"
+  },
+  {
+   "id": "bark_w_reload-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ScprV1jOwgERqkjzYgWz",
+   "detail": "[urgent, clipped radio call] NEraku... ren!"
+  },
+  {
+   "id": "bark_w_reload-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "A74oHgYxz3mD16iu3PcL",
+   "detail": "[urgent, clipped radio call] NEraki... ta!"
+  },
+  {
+   "id": "bark_w_search-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "4EFlGkTcg0YwbfkpNzxe",
+   "detail": "[urgent, clipped radio call] SHAvor... ta."
+  },
+  {
+   "id": "bark_w_search-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "8BMwlRfNmJkyj49DOJZi",
+   "detail": "[urgent, clipped radio call] SHAvri... ren."
+  },
+  {
+   "id": "bark_w_search-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "SOoE1Kt3mHmDYTSDC07u",
+   "detail": "[urgent, clipped radio call] SHAvor... ren."
+  },
+  {
+   "id": "bark_w_search-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "dDLvbax45T7msuSa97Xc",
+   "detail": "[urgent, clipped radio call] SHAvri... ta."
+  },
+  {
+   "id": "bark_w_smoke-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "srXWeAQj0phv5CjzoULL",
+   "detail": "[shouting a warning] ZHEvik moru... ta!"
+  },
+  {
+   "id": "bark_w_smoke-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "uHyDJ04f4pFgvUL79ObJ",
+   "detail": "[shouting a warning] ZHEvik mora... ren!"
+  },
+  {
+   "id": "bark_w_smoke-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "qgiudzShl3wz38BfbiPI",
+   "detail": "[shouting a warning] ZHEvik moru... ren!"
+  },
+  {
+   "id": "bark_w_smoke-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "1PNxgr8ihwuJYHEKdQ2v",
+   "detail": "[shouting a warning] ZHEvik mora... ta!"
+  },
+  {
+   "id": "bark_w_spot-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "gaaqT1JThzpL5tX1ipA1",
+   "detail": "[urgent, clipped radio call] VEkar... ta!"
+  },
+  {
+   "id": "bark_w_spot-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "f6BnYCtY5gapGKhwSbht",
+   "detail": "[urgent, clipped radio call] VEkri... ren!"
+  },
+  {
+   "id": "bark_w_spot-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "w1HkD9nMUDoEMilqeqqp",
+   "detail": "[urgent, clipped radio call] VEkar... ren!"
+  },
+  {
+   "id": "bark_w_spot-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "bBDrSQVE6GNP6N3PqCvS",
+   "detail": "[urgent, clipped radio call] VEkri... ta!"
+  },
+  {
+   "id": "bark_w_suppress-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "OYzgr6tBNAooJsdmbZov",
+   "detail": "[urgent, clipped radio call] KRAvel... ta!"
+  },
+  {
+   "id": "bark_w_suppress-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "dfIMtnBhsNsRUYQqX5YL",
+   "detail": "[urgent, clipped radio call] KRAvri... ren!"
+  },
+  {
+   "id": "bark_w_suppress-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "EkCpUcVlzfzJsJJpARLZ",
+   "detail": "[urgent, clipped radio call] KRAvel... ren!"
+  },
+  {
+   "id": "bark_w_suppress-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "U299TvTJTBO2fQcuA6p8",
+   "detail": "[urgent, clipped radio call] KRAvri... ta!"
+  },
+  {
+   "id": "bark_x_all_clear-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "iqErvJ3Ea8Tz4o1y0NAO",
+   "detail": "[low, measured, firm] LOren... tho."
+  },
+  {
+   "id": "bark_x_all_clear-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "zclZSjyTAQiQv8xAZRkO",
+   "detail": "[low, measured, firm] LOrek... vek."
+  },
+  {
+   "id": "bark_x_all_clear-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "puH7ok5FL9EMUiEHSAHM",
+   "detail": "[low, measured, firm] LOren... vek."
+  },
+  {
+   "id": "bark_x_all_clear-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "DhnOmKSh8imTEmtWK0n6",
+   "detail": "[low, measured, firm] LOrek... tho."
+  },
+  {
+   "id": "bark_x_execute_final-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ENnYSLfiytkrVnmlZrT9",
+   "detail": "[quiet, cold, unhurried] ULvesh mor... tho."
+  },
+  {
+   "id": "bark_x_execute_final-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "BdFhgheobsQiIrWY0BuQ",
+   "detail": "[quiet, cold, unhurried] ULvesh mori... vek."
+  },
+  {
+   "id": "bark_x_execute_final-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "MVIeCCQNAIIZtDRHsSr3",
+   "detail": "[quiet, cold, unhurried] ULvesh mor... vek."
+  },
+  {
+   "id": "bark_x_execute_final-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "xIJz2R7FDrqUz0VWIKGF",
+   "detail": "[quiet, cold, unhurried] ULvesh mori... tho."
+  },
+  {
+   "id": "bark_x_execute_taunt-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "vX6Z27IdhSL1U49KUkOf",
+   "detail": "[slow, cold, mocking] GHOrun... tho."
+  },
+  {
+   "id": "bark_x_execute_taunt-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Db4MzUWrjPMYFslOePba",
+   "detail": "[slow, cold, mocking] GHOruk... vek."
+  },
+  {
+   "id": "bark_x_execute_taunt-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "VbIZpB0mczAvEPvqdv2Q",
+   "detail": "[slow, cold, mocking] GHOrun... vek."
+  },
+  {
+   "id": "bark_x_execute_taunt-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "bwyrnlWR0jxHp2bE0JjI",
+   "detail": "[slow, cold, mocking] GHOruk... tho."
+  },
+  {
+   "id": "bark_x_fall_back-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "gHnnH0Rv03wlbTJ9kzBa",
+   "detail": "[low, measured, firm] DArosh... tho!"
+  },
+  {
+   "id": "bark_x_fall_back-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "U2MdWoTscqhZlGgh0OGG",
+   "detail": "[low, measured, firm] DArok... vek!"
+  },
+  {
+   "id": "bark_x_fall_back-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "VFFJw8AqOrKbZQT74Pe7",
+   "detail": "[low, measured, firm] DArosh... vek!"
+  },
+  {
+   "id": "bark_x_fall_back-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "zd7pfDDsZ3jJ2gCq02PG",
+   "detail": "[low, measured, firm] DArok... tho!"
+  },
+  {
+   "id": "bark_x_flank_left-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "IHfGqNE336Oq5vPWgjFH",
+   "detail": "[low, measured, firm] TAvor sen... tho!"
+  },
+  {
+   "id": "bark_x_flank_left-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "OaapDnixIchMnXH7X0B8",
+   "detail": "[low, measured, firm] TAvri sen... vek!"
+  },
+  {
+   "id": "bark_x_flank_left-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Fy1xnxkJS45QD3E1VNKj",
+   "detail": "[low, measured, firm] TAvor sen... vek!"
+  },
+  {
+   "id": "bark_x_flank_left-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "s1yyUCxtvPLh95nU1aWm",
+   "detail": "[low, measured, firm] TAvri sen... tho!"
+  },
+  {
+   "id": "bark_x_flank_right-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "4pw2h5pvXvNjfpP31iBB",
+   "detail": "[low, measured, firm] TAvor dor... tho!"
+  },
+  {
+   "id": "bark_x_flank_right-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Mcrbty6lgt4HKvZhsHrP",
+   "detail": "[low, measured, firm] TAvri dor... vek!"
+  },
+  {
+   "id": "bark_x_flank_right-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "KnbAJbtJLKrBKNPKQMRM",
+   "detail": "[low, measured, firm] TAvor dor... vek!"
+  },
+  {
+   "id": "bark_x_flank_right-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "MGj5OJkcKv4MrKp2PKIt",
+   "detail": "[low, measured, firm] TAvri dor... tho!"
+  },
+  {
+   "id": "bark_x_flash-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "7qDeetJc2IiXS0uzx7aa",
+   "detail": "[low, firm warning shout] ZHEvik shen... tho!"
+  },
+  {
+   "id": "bark_x_flash-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "jD3zG6ZhsTJzN97R5QxX",
+   "detail": "[low, firm warning shout] ZHEvik shek... vek!"
+  },
+  {
+   "id": "bark_x_flash-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "r4SK4rftUqsiz55NIX3D",
+   "detail": "[low, firm warning shout] ZHEvik shen... vek!"
+  },
+  {
+   "id": "bark_x_flash-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "yxSDd18PeaI820tODOWa",
+   "detail": "[low, firm warning shout] ZHEvik shek... tho!"
+  },
+  {
+   "id": "bark_x_frag-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "7wIVgFKH75CQwQqzNAJS",
+   "detail": "[low, firm warning shout] ZHEvik karo... tho!"
+  },
+  {
+   "id": "bark_x_frag-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "nYWb4McdFR80ets03JwF",
+   "detail": "[low, firm warning shout] ZHEvik kari... vek!"
+  },
+  {
+   "id": "bark_x_frag-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "1AeVlYDBv9tWmYwFhfD3",
+   "detail": "[low, firm warning shout] ZHEvik karo... vek!"
+  },
+  {
+   "id": "bark_x_frag-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "AONCwQuL4fSMAWO03vfy",
+   "detail": "[low, firm warning shout] ZHEvik kari... tho!"
+  },
+  {
+   "id": "bark_x_help-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "oeUP0R28iLCa3FiE3QS4",
+   "detail": "[low, measured, firm] RAkum... tho!"
+  },
+  {
+   "id": "bark_x_help-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "3OQRphPbxiR1pjRXkbCp",
+   "detail": "[low, measured, firm] RAkri... vek!"
+  },
+  {
+   "id": "bark_x_help-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "RxSEmL1zbgkwmKRwZTKC",
+   "detail": "[low, measured, firm] RAkum... vek!"
+  },
+  {
+   "id": "bark_x_help-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "MYxIzousOH1PJ5biNmGz",
+   "detail": "[low, measured, firm] RAkri... tho!"
+  },
+  {
+   "id": "bark_x_lost-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "CxCmJi8lgUovmepA9lQY",
+   "detail": "[low, measured, firm] NEshu... tho."
+  },
+  {
+   "id": "bark_x_lost-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Pt0BriWUFbwpgAC6ptWr",
+   "detail": "[low, measured, firm] NElak... vek."
+  },
+  {
+   "id": "bark_x_lost-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "PSX1mHiNEdMMq5hNEotX",
+   "detail": "[low, measured, firm] NEshu... vek."
+  },
+  {
+   "id": "bark_x_lost-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "cgjlkRwK0jD5uguFQvUh",
+   "detail": "[low, measured, firm] NElak... tho."
+  },
+  {
+   "id": "bark_x_man_down-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "uD61NmhV6PgQAB8ar7y2",
+   "detail": "[low, measured, firm] MAvren... tho!"
+  },
+  {
+   "id": "bark_x_man_down-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "A9KHug5CzDG08lztTFS4",
+   "detail": "[low, measured, firm] MAvrek... vek!"
+  },
+  {
+   "id": "bark_x_man_down-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "gWua9mjvbJBzQQ32gjq7",
+   "detail": "[low, measured, firm] MAvren... vek!"
+  },
+  {
+   "id": "bark_x_man_down-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "8Eb3e3YNBEKwPaXI92Vg",
+   "detail": "[low, measured, firm] MAvrek... tho!"
+  },
+  {
+   "id": "bark_x_move_up-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Irbqjtp71XDNOyKBw2tW",
+   "detail": "[low, measured, firm] SOvek... tho!"
+  },
+  {
+   "id": "bark_x_move_up-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "bfBsMkq3uasjbYaLO7oZ",
+   "detail": "[low, measured, firm] SOvri... vek!"
+  },
+  {
+   "id": "bark_x_move_up-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "eUrifqsGKzBFpmaNKz9i",
+   "detail": "[low, measured, firm] SOvek... vek!"
+  },
+  {
+   "id": "bark_x_move_up-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "AyFuxo1TTNS2rAWDlmQ9",
+   "detail": "[low, measured, firm] SOvri... tho!"
+  },
+  {
+   "id": "bark_x_reload-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "EXsUYIJDrxHEpa4r6hSt",
+   "detail": "[low, measured, firm] NEraku... tho!"
+  },
+  {
+   "id": "bark_x_reload-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "sE1btybZGe7T8uDLxxJF",
+   "detail": "[low, measured, firm] NEraki... vek!"
+  },
+  {
+   "id": "bark_x_reload-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "L0hyNRAgZNRYMeoVZbkG",
+   "detail": "[low, measured, firm] NEraku... vek!"
+  },
+  {
+   "id": "bark_x_reload-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "QCUax8KDBRMRvepuOm9U",
+   "detail": "[low, measured, firm] NEraki... tho!"
+  },
+  {
+   "id": "bark_x_search-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "iIAqtH8XVRRV5f6UbGWK",
+   "detail": "[low, measured, firm] SHAvor... tho."
+  },
+  {
+   "id": "bark_x_search-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "295X7yRMh4iJBlcjZssq",
+   "detail": "[low, measured, firm] SHAvri... vek."
+  },
+  {
+   "id": "bark_x_search-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "J6cenfeT9ms2SA0P2ZYd",
+   "detail": "[low, measured, firm] SHAvor... vek."
+  },
+  {
+   "id": "bark_x_search-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "Me1S6HNudNcpzARgDkNZ",
+   "detail": "[low, measured, firm] SHAvri... tho."
+  },
+  {
+   "id": "bark_x_smoke-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "2kvDY1waWB7Sz03gbC8D",
+   "detail": "[low, firm warning shout] ZHEvik moru... tho!"
+  },
+  {
+   "id": "bark_x_smoke-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ydbYx7ZQPlbnTDgjvdWZ",
+   "detail": "[low, firm warning shout] ZHEvik mora... vek!"
+  },
+  {
+   "id": "bark_x_smoke-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "KSVV95vjWG3qgqtJdvwW",
+   "detail": "[low, firm warning shout] ZHEvik moru... vek!"
+  },
+  {
+   "id": "bark_x_smoke-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "XBXK1ctkjUr2IP9riVTE",
+   "detail": "[low, firm warning shout] ZHEvik mora... tho!"
+  },
+  {
+   "id": "bark_x_spot-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "IafBYMZS7WFjNM5R40v8",
+   "detail": "[low, measured, firm] VEkar... tho!"
+  },
+  {
+   "id": "bark_x_spot-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "NHVwOpSzXIurMRBNYzyT",
+   "detail": "[low, measured, firm] VEkri... vek!"
+  },
+  {
+   "id": "bark_x_spot-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ALkUJUc3S9r7UTSbi8EJ",
+   "detail": "[low, measured, firm] VEkar... vek!"
+  },
+  {
+   "id": "bark_x_spot-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "vTr0xsfm7yqbT5ebyQsM",
+   "detail": "[low, measured, firm] VEkri... tho!"
+  },
+  {
+   "id": "bark_x_suppress-1",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "sIFEPCumzyEzFxdWN2Rx",
+   "detail": "[low, measured, firm] KRAvel... tho!"
+  },
+  {
+   "id": "bark_x_suppress-2",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "pQBw6PyXBd3dSjTBgrA1",
+   "detail": "[low, measured, firm] KRAvri... vek!"
+  },
+  {
+   "id": "bark_x_suppress-3",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "ETqh2X9SQmZXsqYDMYS6",
+   "detail": "[low, measured, firm] KRAvel... vek!"
+  },
+  {
+   "id": "bark_x_suppress-4",
+   "pack": "barks",
+   "source": "elevenlabs-c16",
+   "fichier": "XVEyaau4uraumX1oLXLn",
+   "detail": "[low, measured, firm] KRAvri... tho!"
   },
   {
    "id": "c21_m1-1",

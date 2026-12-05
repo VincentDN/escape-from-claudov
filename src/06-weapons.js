@@ -649,6 +649,7 @@ function updateViewmodel(dt, S) {
   const L = lightAt(camera.position.x, camera.position.y - 0.25, camera.position.z);
   VM.sky = damp(VM.sky === undefined ? L[0] : VM.sky, L[0], 3, dt);
   const skc = skyCurve(VM.sky); WMU.uSkyC.value.z = skc; // ciel vu à la caméra : brume des lieux couverts (WM_AO)
+  if (typeof efcReticleLag === 'function') efcReticleLag(dt); // C25-3d: the reflex dot trails its housing in aim (src/efc/74-efc-reticle-lag.js)
   vmHemi.intensity = lerp(0.55, 0.75, VM.sunVis) * lerp(0.42 * WMU.uSkyC.value.y, 1, skc);
   // sous une lampe du décor, l'arme prend sa lumière (couches des lampes de l'éclairage cuit)
   vmLamp.color.lerp(lampAt(camera.position.x, camera.position.y - 0.25, camera.position.z, _vmLampC), 1 - Math.exp(-3 * dt));

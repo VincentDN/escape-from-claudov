@@ -68,6 +68,7 @@ run node tools/dev/efc/test-partisan-rifles.mjs
 run node tools/dev/efc/test-stg44.mjs
 run node tools/dev/efc/test-preview-close.mjs
 run node tools/dev/efc/test-simoun-sun.mjs
+run node tools/dev/efc/test-reticle-lag.mjs
 run node tools/dev/efc/test-scavengers.mjs
 run node tools/dev/efc/test-migration.mjs
 run node tools/dev/efc/test-container-collision.mjs

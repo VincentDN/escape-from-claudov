@@ -4,6 +4,7 @@ User-visible changes on `beta`, newest first.
 
 ## 5 December 2026 (beta)
 
+- **Reticle lag (C25-3d).** While aiming, the red dot and holographic reticle trail their housing slightly when you walk or turn, as in V4R. Game setting: Reticle lag while aiming.
 - **Bolder shots.** Spark streaks are thicker and brighter, each shot leaves a short white-hot trail, guns are louder in raids (your own about 4 dB, others about 3 dB), and the muzzle smoke is 60 % fainter.
 - **Hit markers, take two.** In raids the hit marker is now a clean white X that pops in, with a crunchy hit sound; headshots add a ringing armour tink; kills show a bigger red X over a heavy, longer crunch. Our own synthesis, shaped after the owner's reference clips.
 - **Range steel answers (C28-4).** The steel plates on the shooting range swing back when hit and rock back into place, ring (lower for the big plates), and flash a white hit marker where the round landed.

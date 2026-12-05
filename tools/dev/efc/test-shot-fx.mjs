@@ -12,9 +12,9 @@ try {
   await startSolo(page);
   const run = await page.evaluate(() => {
     const w = armsW(PL.ent); w.mag = 30; PL.ent.arms.fireCd = 0;
-    const s0 = FX.smoke.n, a0 = FX.add.n;
+    const s0 = efcSmokePool().n, a0 = FX.add.n;
     ctlShoot(PL.ent, MATCH.time);
-    const on = { smoke: FX.smoke.n - s0, sparks: FX.add.n - a0, streaks: EFC_SHOTFX.n, tracers: EFC_SHOTFX.log.tracers };
+    const on = { smoke: efcSmokePool().n - s0, sparks: FX.add.n - a0, streaks: EFC_SHOTFX.n, tracers: EFC_SHOTFX.log.tracers };
     efcImpactStreaks(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 1, 0), 'metal', false);
     const impact = EFC_SHOTFX.n - on.streaks;
     for (let i = 0; i < 20; i++) efcEmit('tick', 0.05);

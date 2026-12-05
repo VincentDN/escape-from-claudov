@@ -112,3 +112,22 @@ Weapons and arms are skinned meshes, and their bones only update when `renderer.
 `matchTick` plus `renderFrame` (as `tools/dev/efc/test-lens.mjs` does) renders a stale hip pose with no arms. Call
 `renderer.info.reset(); renderer.info.render.frame++` before each captured render, and call `updateFx(dt)` per tick for
 particles. The "full aim" tile in test-lens is probably affected.
+
+## 4. C25-7 FX drill, 5 December 2026 evening
+
+Owner priority (Sheepdog, 4 Dec): smoke puffs, bullet trails and muzzle flashes at 90 % or more likeness to V4R. The demo PC was
+offline, so the drill compares against the V4R frames of the 5 Dec contact sheet (kept outside the repo). New rig:
+`node tools/dev/efc/v4r-fx-drill.mjs [outDir]` renders hip fire with the M16 at the range's long wall (a dark panel over it to match
+the demo's dark concrete) in the reference beats: shot frame, mid burst (6 rounds), long burst (15), 0.5 s after.
+
+Changes (`67-efc-shot-fx.js`, `70-efc-flash.js`, data in `EFC_SHOTFX.spark`, `EFC_SHOTFX.smoke`, `EFC_FLASH.tint`):
+- **Streaks to embers.** The white starburst at the muzzle became short, thin orange-gold embers (18 to 32 per shot) that fade in
+  as they leave the muzzle, fly 8 to 28 m/s forward and to one side, and live 0.2 to 0.5 s, so they scatter over the wall
+  like V4R's. Side jets and impact sparks use the same embers. The owner's white-hot trail per shot stays.
+- **Smoke as lit billows.** Own particle pool with a shaded billow texture (bright tops, grey undersides, lumpy edges), spawned on
+  the muzzle, rising and drifting; fainter while aiming. Density stays at the owner's 60 % fainter setting (`smokeK` 0.4,
+  reconfirmed by the owner on 5 Dec evening), so it is lighter than V4R's on purpose.
+- **Warm flash.** Rosette tinted orange-gold and a warmer wall pulse, instead of white.
+
+Rough likeness after the change (eyeballed side by side): sparks about 80 %, flash about 70 % (V4R's is a soft glow, ours still a
+small rosette), smoke shape about 75 % (density lower by owner choice). The rest of the gap is the hip pose and framing (animation).

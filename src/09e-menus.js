@@ -305,6 +305,7 @@ const OPT_TABS = [
     ['check', 'efcSpaces', 'Room acoustics (reverb follows the room)'],
     ['check', 'efcBodyMic', 'Body-mic colour on your own shots', () => efcMixSettings()],
     ['check', 'efcEarRing', 'Ear ringing after loud shots'],
+    ['check', 'efcHdr', 'Loud shots mask quiet sounds'],
   ]],
   [_t('Vidéo'), [
     ['head', _t('Image')],

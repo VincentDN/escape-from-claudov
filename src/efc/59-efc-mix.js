@@ -3,7 +3,7 @@
    adds to an exposure meter (own shots 1, indoors twice; other shots by distance under 15 m, three times at point blank);
    above the threshold the world and weapon buses lose their highs (-12 dB shelf at 4 kHz) and a thin ringing tone (3.5 to
    6 kHz, -24 dB) fades over 3 to 8 s. More shots extend it, never louder. Settings in Audio: Body-mic colour, Ear ringing.
-   The engine's master limiter (-1.5 dBFS, src/05-audio.js) stays the last node. Still open from the plan: the HDR window. */
+   The engine's master limiter (-1.5 dBFS, src/05-audio.js) stays the last node. The HDR window is in 65-efc-hdr.js. */
 Settings.efcBodyMic ??= true;
 Settings.efcEarRing ??= true;
 Settings.efcCries ??= true;

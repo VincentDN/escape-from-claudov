@@ -43,6 +43,7 @@ run node tools/dev/efc/test-wounds.mjs
 run node tools/dev/efc/test-spaces.mjs
 run node tools/dev/efc/test-gunfire.mjs
 run node tools/dev/efc/test-mix.mjs
+run node tools/dev/efc/test-hdr.mjs
 run node tools/dev/efc/test-lens.mjs
 run node tools/dev/efc/test-bodycam-hud.mjs
 run node tools/dev/efc/test-c21-page.mjs

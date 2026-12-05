@@ -1,5 +1,5 @@
 /* Escape From Claudov C21 listening page for the owner: every ElevenLabs take of the C21-5 batch (packs realism_fire and
-   realism_body), take by take, dry through the game's loader. Open the built game with the address ending in #c21.
+   realism_body), take by take, dry through the game's loader, and the real gun recordings by distance (C21-1: near, mid, far, very far). Open the built game with the address ending in #c21.
    Batch log and retake list: docs/audio/c21/README.md. Inactive unless the address ends in #c21. */
 const EFC_C21_CUES = [
   ['Gunfire sweeteners (blended under real recordings, never alone)', [
@@ -15,13 +15,23 @@ const EFC_C21_CUES = [
   ['Player and through walls', [
     ['b13', 'B13 player breathing after being shot (new take 5 Dec)'], ['b14', 'B14 panicked shouting through a wall (new take 5 Dec)']]],
   ['Gore and body', [
-    ['c1', 'C1 bullet into a body, wet impact, cloth tearing'], ['c2', 'C2 headshot crack (new take 5 Dec)'], ['c3', 'C3 bone snapping'],
+    ['c1', 'C1 bullet into a body, wet impact, cloth tearing (takes 2 and 3: Freesound CC0 meat impacts)'], ['c2', 'C2 headshot crack (new take 5 Dec)'], ['c3', 'C3 bone snapping (takes 2 to 4: Freesound CC0 celery bone breaks)'],
     ['c4', 'C4 blood spatter on concrete'], ['c5', 'C5 dripping loop (new take 5 Dec)'], ['c6', 'C6 body in gear collapsing on concrete'],
     ['c7', 'C7 body collapsing on mud and leaves'], ['c8', 'C8 shotgun blast into a body']]],
   ['Body-mic and player', [
     ['d1', 'D1 wind buffet loop (new take 5 Dec)'], ['d2', 'D2 gear rustle loop (new take 5 Dec)'],
     ['d3', 'D3 ear ringing (new take 5 Dec)'], ['d4', 'D4 heartbeat loop (new take 5 Dec)']]],
 ];
+/* C21-1 real guns: [engine bank, label]; each row plays the near take (pack armes) and the mid and far bands (realism_fire) */
+const EFC_C21_GUNS = [
+  ['ak', 'AK-47, also SKS and StG 44 (AK-47 7.62x39)'], ['rifle', 'M4 (AR-15 5.56)'], ['famas', 'FAMAS (AR-15, pitched up)'],
+  ['battle', 'SCAR-H (Springfield 1917 .30-06)'], ['smg', 'MP5 (Carl Gustav M45 9 mm)'], ['mp7', 'MP7 (M45, pitched up)'],
+  ['smg45', 'UMP-45 (PPSh)'], ['vector', 'Vector (PPSh)'], ['dmr', 'SVD (Mosin-Nagant 7.62x54R)'], ['sniper', 'L96 (Tikka T3 .30-06)'],
+  ['sniper50', 'Barrett (Mosin-Nagant, pitched down)'], ['shotgun', 'M1014 and 870 (Benelli Nova 12 ga)'], ['aa12', 'AA-12 (Winchester Model 12)'],
+  ['pistol', 'M9 (Walther PPQ 9 mm)'], ['glock', 'Glock 18 (Bersa .380)'], ['pistol45', 'USP .45 (1911 .45 ACP)'],
+  ['pistol50', 'Desert Eagle (S&W 642, pitched down)'],
+];
+const EFC_C21_VFAR = [['rifle', 'Rifles'], ['sniper', 'Sniper rifles'], ['shotgun', 'Shotguns']];
 const EFC_C21_PACKS = ['realism_fire', 'realism_body', 'realism_space']; // C21-11 scenes need the IRs too (63-efc-c21-scenes.js)
 let efcC21Src = null;
 
@@ -39,11 +49,31 @@ function efcC21Start() {
 }
 function efcC21Play(bank, i) {
   if (!AU.ready) efcC21Start();
-  const takes = SFX.bank.get('c21_' + bank);
+  const id = efcC21Id(bank), takes = SFX.bank.get(id);
   if (!takes || !takes[i]) return efcC21Status('still loading');
   if (efcC21Src) try { efcC21Src.s.stop(); } catch (e) { /* already ended */ }
-  efcC21Src = sfxPlay('c21_' + bank, AU.ctx.destination, AU.ctx.currentTime, { e: takes[i], gain: 0.8 });
-  efcC21Status(`playing c21_${bank}-${i + 1}, ${takes[i].d.toFixed(2)} s`);
+  efcC21Src = sfxPlay(id, AU.ctx.destination, AU.ctx.currentTime, { e: takes[i], gain: 0.8 });
+  efcC21Status(`playing ${id} take ${i + 1}, ${takes[i].d.toFixed(2)} s`);
+}
+/* Bank ids: the gun rows name engine banks (g_...), the ElevenLabs rows their cue (a1 -> c21_a1) */
+function efcC21Id(bank) { return bank.startsWith('g_') ? bank : 'c21_' + bank; }
+function efcC21Btns(bank, prefix = '') {
+  const takes = (typeof SFX !== 'undefined' && SFX.bank.get(efcC21Id(bank))) || [];
+  return takes.length ? takes.map((t, i) => `<button data-a="${bank}:${i}">${prefix}${i + 1} (${t.d.toFixed(1)} s)</button>`).join('')
+    : `<button disabled>${prefix}press Start audio</button>`;
+}
+function efcC21GunsHtml() {
+  let h = '<h1 style="margin-top:28px">Real guns by distance</h1><p>Free Firearm Sound Library recordings (CC0) of each gun from the '
+    + 'shooter\'s side (near, under 40 m, the take enemies close by already used), the mid microphone (40 to 120 m) and the far microphone '
+    + '(120 m to the gun\'s range). Dry: in a raid the game adds the distance delay, air, room and walls (see Scenes). Track list: '
+    + 'docs/audio/ffsl-map.md.</p><table>';
+  for (const [bank, label] of EFC_C21_GUNS) {
+    h += `<tr><th>${label}</th><td>${efcC21Btns('g_' + bank + '_near', 'near ')} ${efcC21Btns('g_' + bank + '_mid', 'mid ')} `
+      + `${efcC21Btns('g_' + bank + '_far', 'far ')}</td></tr>`;
+  }
+  h += '</table><h2>Very far (past the old cut-off, up to 450 to 900 m)</h2><table>';
+  for (const [cls, label] of EFC_C21_VFAR) h += `<tr><th>${label} (last take: a real distant shot from Freesound, CC0)</th><td>${efcC21Btns('g_vfar_' + cls)}</td></tr>`;
+  return h + '</table>';
 }
 function efcC21Html() {
   let h = '<h1>Escape From Claudov: C21 combat sound takes</h1><p>Every ElevenLabs take of the C21-5 batch, dry (no room, no distance). '
@@ -53,13 +83,11 @@ function efcC21Html() {
   for (const [title, cues] of EFC_C21_CUES) {
     h += `<h2>${title}</h2><table>`;
     for (const [bank, label] of cues) {
-      const takes = (typeof SFX !== 'undefined' && SFX.bank.get('c21_' + bank)) || [];
-      const btns = takes.length ? takes.map((t, i) => `<button data-a="${bank}:${i}">${i + 1} (${t.d.toFixed(1)} s)</button>`).join('')
-        : '<button disabled>press Start audio</button>';
-      h += `<tr><th>${label}</th><td>${btns}</td></tr>`;
+      h += `<tr><th>${label}</th><td>${efcC21Btns(bank)}</td></tr>`;
     }
     h += '</table>';
   }
+  h += efcC21GunsHtml();
   if (typeof efcC21ScenesHtml === 'function') h += efcC21ScenesHtml();
   return h;
 }

@@ -112,6 +112,13 @@ files pass: no sound take peaks above -1 dBTP, and every vocal sits between -26 
 under the -18 LUFS target because the -1.2 dBTP cap holds their peaks (screams are peaky); they are noted in the CSV, and the
 listening session decides whether any needs a gain lift in the game instead. The six impulse responses are only measured.
 
+## Real guns by distance and Freesound, 5 December 2026 (C21-1, C21-3)
+
+110 FFSL takes (mid, far and very far for every gun bank, [ffsl-map.md](../ffsl-map.md), [bands.csv](bands.csv)) and 7 Freesound
+CC0 takes ([freesound.csv](freesound.csv): `g_vfar_rifle-11`, `g_vfar_sniper-11`, `c21_c1-11` and `-12`, `c21_c3-11` to `-13`).
+Freesound runs only inside GitHub Actions (`.github/workflows/freesound-fetch.yml`, secret `FREESOUND_API_KEY`); the search list
+is `tools/sfx/freesound-c21.json`. All 224 realism takes pass the loudness check (no peak above -1 dBTP).
+
 ## Open for the owner
 
-- Listen to the takes and the Scenes section (distance, rooms, walls, wounds): the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).
+- Listen to the takes, the Real guns by distance section and the Scenes section (distance, rooms, walls, wounds): the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).

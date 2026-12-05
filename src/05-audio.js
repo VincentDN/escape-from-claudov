@@ -103,12 +103,12 @@ function sfxGate(on) {
 
 /* Sortie spatialisée : renvoie un nœud d'entrée. L'air absorbe les aigus de plus en plus vite avec la distance
    (loi exponentielle : 5 kHz à 45 m, 1,4 kHz à 90 m) ; roll et ref règlent la portée (armes : plus lointaines) ; bus : AU.wpn pour les armes */
-function auOut(pos, verb = 0.3, gain = 1, roll = 1.1, ref = 4, bus = AU.bus) {
+function auOut(pos, verb = 0.3, gain = 1, roll = 1.1, ref = 4, bus = AU.bus, air = 1) {
   const ctx = AU.ctx, g = ctx.createGain(); g.gain.value = gain;
   let last = g;
   if (pos) {
     const d = pos.distanceTo(camera.position);
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000 * Math.pow(1400 / 18000, clamp(d / 90, 0, 1));
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000 * Math.pow(1400 / 18000, clamp(d * air / 90, 0, 1)); // air < 1 : enregistrement déjà pris à distance (C21-1)
     const p = ctx.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = ref; p.rolloffFactor = roll; p.maxDistance = 400;
     if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y, pos.z);
     g.connect(lp); lp.connect(p); last = p;
@@ -332,8 +332,9 @@ const GUN_VOICE = new WeakMap(), GUN_ME = {};
 function sfxGun(kind, pos, who) {
   if (!AU.ready) return;
   const S = gunSndOf(kind) || GUNSND.rifle, d = pos ? pos.distanceTo(camera.position) : 0;
-  if (d > S.maxD) return;
-  const id = S.sup ? (pos ? (d < GUN_NEAR ? 'g_sup_near' : 'g_sup_far') : (S.cls === 'pistol' || S.cls === 'smg' ? 'g_sup_pistol_pov' : 'g_sup_rifle_pov'))
+  const B = pos && typeof efcGunBank === 'function' ? efcGunBank(S, d) : null; // C21-1: recorded mid, far and very-far bands in raids (src/efc/58-efc-gunfire-bands.js)
+  if (d > S.maxD && !B) return;
+  const id = B ? B.id : S.sup ? (pos ? (d < GUN_NEAR ? 'g_sup_near' : 'g_sup_far') : (S.cls === 'pistol' || S.cls === 'smg' ? 'g_sup_pistol_pov' : 'g_sup_rifle_pov'))
     : pos ? (d < GUN_NEAR ? 'g_' + S.bank + '_near' : 'g_far_' + S.cls) : 'g_' + S.bank + '_pov';
   const enhanced = !pos && !S.sup && typeof EFC_SND !== 'undefined' && EFC_SND.on;
   const platform = enhanced && sfxHas('g_c19_' + S.bank + '_pov') ? 'g_c19_' + S.bank + '_pov' : null;
@@ -344,7 +345,7 @@ function sfxGun(kind, pos, who) {
   // à l'intérieur (peu de ciel au-dessus du joueur) : la queue extérieure enregistrée s'éteint plus tôt et la salle prend le relais
   const inside = 1 - clamp(VM.sky === undefined ? 1 : VM.sky, 0, 1);
   const H = (!pos || d < GUN_NEAR) && !S.sup ? S.heavy : null; // poids des armes lourdes (GUN_HEAVY)
-  const g0 = ctx.createGain(); g0.gain.value = (pos ? S.world * (d < GUN_NEAR ? GUN_SMP.near : GUN_SMP.far) : S.fp * GUN_SMP.pov) * (S.smp || 1) * (GUN_CLS_GAIN[S.cls] || 1) * (H ? H.drive : 1) * rand(0.93, 1.0);
+  const g0 = ctx.createGain(); g0.gain.value = (pos ? S.world * (d < GUN_NEAR ? GUN_SMP.near : GUN_SMP.far) : S.fp * GUN_SMP.pov) * (S.smp || 1) * (GUN_CLS_GAIN[S.cls] || 1) * (H ? H.drive : 1) * (B ? B.gain : 1) * rand(0.93, 1.0);
   const sampleGain = alt ? S.pov2Gain : 1;
   const v = sfxPlay(platform || alt || id, g0, t, { rate: rand(0.97, 1.03) * (S.rate || 1), gain: sampleGain }); if (!v) return;
   let out = g0;
@@ -355,7 +356,7 @@ function sfxGun(kind, pos, who) {
   const vk = H && H.verb || 1;
   if (H && H.roll && !pos && !alt && sfxHas('g_far_' + S.cls)) sfxPlay('g_far_' + S.cls, g0, t + H.roll[1], { gain: H.roll[0], rate: rand(0.97, 1.03) });
   if (pos) {
-    const dst = auOut(pos, lerp(GUN_VERB.world, GUN_VERB.inside, inside) * vk, 1, 0.8, 5, AU.wpn);
+    const dst = auOut(pos, lerp(GUN_VERB.world, GUN_VERB.inside, inside) * vk, 1, 0.8, 5, AU.wpn, B ? B.air : 1);
     out.connect(typeof efcGunOcclude === 'function' ? efcGunOcclude(pos, who, dst) : dst); // C21-8: walls between muffle the shot (src/efc/57-efc-spaces.js)
     if (typeof efcGunCrack === 'function') efcGunCrack(S, pos, who); // C21-7: supersonic crack before the report
     if (S.brass && d < 10 && Math.random() < 0.35 && CURMAP.def) { const sf = surfaceAt(pos); if (sf !== 'water') sfxCasing(sf, pos, t + rand(0.35, 0.5)); }

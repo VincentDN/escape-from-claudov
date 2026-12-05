@@ -70,7 +70,7 @@ Plans in [`docs/plans/2026-12-03-realism-pivot.md`](plans/2026-12-03-realism-piv
 | P1 | C22 | Bodycam lens: vignette with a fisheye feel | medium |
 | P2 | C23 | Animation feel. **Base reference: the V4R drill (C25)**, owner, 4 December 2026; the bodycam frame review is secondary | large |
 | P2 | C25 | **V4R shooting drill.** A scripted `#drill` compared motion for motion with the owner's UE4 V4R demo; match its animation style, smoke puffs, bullet trails and muzzle flashes to 90 % or more. Style only: no weapons, sounds or other assets copied from the demo | large |
-| P2 | C26 | **Bodycam art style and overlay HUD:** the art style of the brief's target screenshot, a small compass as the only raid HUD, ammo type and health only during Check Mag (HUD parts done 5 Dec 2026; CRT overlay type, Yantis labels and prompts done as C26-4 on 5 Dec; world art style open) | medium |
+| P2 | C26 | **Bodycam art style and overlay HUD:** the art style of the brief's target screenshot, a small compass as the only raid HUD, ammo type and health only during Check Mag (HUD parts done 5 Dec 2026; round-2 OSD with Yantis decode done as C26-4/C26-5 on 5 Dec; world art style open) | medium |
 | P2 | C27 | **Balance and tipping hit reactions:** non-fatal hits make soldiers stagger, fight to stay upright or spasm; hard hits tip them over (partial powered ragdoll) | large |
 | P2 | C28 | **Shooting range** (`#range`, main menu): every weapon on a table, laid out like the V4R demo's range; the animation test level. C28-1 and C28-2 (F12 animation debug panel) done 5 Dec 2026, C28-3..4 open ([plan](plans/2026-12-05-shooting-range.md)) | medium |
 | P3 | C24 | Optional realism re-adds: slow prone, mantle, free-look | medium |

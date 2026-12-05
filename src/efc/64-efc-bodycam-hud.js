@@ -1,92 +1,144 @@
-/* C26: the bodycam HUD, drawn as the camera's own CRT overlay. Owner's briefs of 3 and 4 December 2026: in a raid the only
-   thing on screen is a small compass centred at the top; holding R for a magazine check (C15) also shows weapon, ammunition type,
-   health and raid time until the check ends. C26-4 gives it a real screen feel: our own 5x7 pixel type (EFC OSD, built by
-   tools/build_osd_fonts.py), white with a red and blue chromatic fringe that widens towards the screen edges, faint scanlines, a
-   slight curve as if printed on bulging glass, and inverted key boxes for button prompts (F, R). Status labels are set in the
-   invented Yantis script (EFC Yantis, a letter-for-letter substitution, so the text stays English for screen readers and tests).
-   Interaction prompts, progress bars, inventory panels, scope overlays and bark captions stay, restyled where they are ours to
-   style from here. Settings, Game, Interface: "Bodycam HUD"; off gives back the C15 Minimal HUD or the full one.
-   Reduced motion: no flicker. North is the map's -z axis. */
+/* C26 bodycam HUD (C26-4 and C26-5): the raid GUI drawn as the camera's own on-screen display, after the owner's round-2 proposal
+   (vdn-internal outbound/claudov-bodycam-gui/HANDOFF.md, 5 December 2026). His rules: very minimal and small, one font pixel is two
+   screen pixels at 1080p; gameplay elements only (no REC, date or unit flavour); no centre crosshair; our own 5x7 OSD type
+   (EFC OSD) with light key caps; a slight curve and chromatic fringing on the GUI layer; text first appears in the invented Yantis
+   script (EFC Yantis) and decodes to English letter by letter, while digits and key caps are never encoded.
+   Layout: the compass sits at the top centre and a key hint ("R CHECK") bottom left. Holding R for a magazine check (C15) adds the
+   raid clock and the nearest extract top right, health bottom left, and weapon, fire mode, ammunition and extract distance bottom
+   right. Prompts (search, extraction) show in the centre, healing bottom left. Health also shows when it is critical. The source
+   elements other packages own (#efcPrompt, #efcHeal, #efcMagCheck, #efcRaidBar) are read, hidden and redrawn here, never edited.
+   Settings, Game, Interface: "Bodycam HUD"; off gives back the C15 Minimal HUD or the full one. Reduced motion: no decode.
+   Fonts: tools/build_osd_fonts.py. North is the map's -z axis. */
 Settings.efcHudBodycam ??= true;
-const EFC_BHUD = { el: null, strip: null, head: null, deg: null, info: null, px: 2.2 };
+const EFC_BHUD = {
+  el: null, strip: null, head: null, deg: null, ppd: 2, // compass: font pixels per degree
+  osd: {}, check: null, t: 0, seen: new Set(), dec: new Set(),
+  hold: 0.45, dur: 0.7, stagger: 0.09, // decode: seconds fully in Yantis, seconds per element, delay between elements
+  replay: 'once', // 'once': a text decodes the first time it appears in a raid; 'always': every time it reappears
+  lowHp: 35,
+};
+const EFC_BHUD_NAMES = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
 
 const EFC_BHUD_CSS = `
 @font-face { font-family: "EFC OSD"; src: url("assets/fonts/efc-osd/EFC-OSD.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "EFC Yantis"; src: url("assets/fonts/efc-osd/EFC-Yantis.woff2") format("woff2"); font-display: block; }
-#hud.efc-raid.efc-hud-bodycam > :not(#efcCompass, #efcPrompt, #efcHeal, #efcMagCheck, #efcRaidBar, #efcRaidMsg, #efcInv, #efcLoot, #scope, #smokeFx, #iemFx, #efcBarkCaptions, #chatBox, #msg, #cd, #efcCheckInfo) { visibility: hidden; }
+#hud.efc-raid.efc-hud-bodycam > :not(#efcCompass, .efc-osd, #efcRaidMsg, #efcInv, #efcLoot, #scope, #smokeFx, #iemFx, #efcBarkCaptions, #chatBox, #msg, #cd) { visibility: hidden; }
 body:has(#tacmap.show) #hud.efc-raid.efc-hud-bodycam > #efcRaidHud { visibility: visible; }
-#hud.efc-raid.efc-hud-bodycam {
-  --osd: "EFC OSD", ui-monospace, Menlo, Consolas, monospace; --osd-ink: #f4f6f2; --osd-u: calc(var(--hu, 1px) * 3.4); /* one font pixel is a tenth of the font size */
-  --ca: 1.4; /* fringe width in screen pixels, raised for elements near the edges */
-  --osd-ts: calc(-1px * var(--ca)) 0 0 rgba(255,96,48,.62), calc(1px * var(--ca)) 0 0 rgba(64,150,255,.62), 0 0 calc(3 * var(--hu, 1px)) rgba(255,255,255,.28), 0 0 1px rgba(0,0,0,.7), 0 0 calc(6 * var(--hu, 1px)) rgba(0,0,0,.32);
-  --scan: repeating-linear-gradient(180deg, #000 0 calc(2 * var(--hu, 1px)), rgba(0,0,0,.74) calc(2 * var(--hu, 1px)) calc(3 * var(--hu, 1px)));
-  perspective: calc(1400 * var(--hu, 1px)); }
-#hud.efc-raid.efc-hud-bodycam :is(#efcCompass, #efcPrompt, #efcHeal, #efcMagCheck, #efcCheckInfo, #efcRaidBar, #efcRaidMsg, #msg) {
-  font-family: var(--osd); font-weight: 400; color: var(--osd-ink); text-shadow: var(--osd-ts); letter-spacing: .06em;
-  -webkit-mask-image: var(--scan); mask-image: var(--scan); animation: efc-crt-flicker 4.7s steps(1) infinite; }
-@keyframes efc-crt-flicker { 0%, 100% { opacity: 1; } 31% { opacity: .9; } 32% { opacity: 1; } 77% { opacity: .94; } 78% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { #hud.efc-hud-bodycam * { animation: none !important; } }
-#efcCompass { display: none; position: absolute; left: 50%; top: calc(14 * var(--hu, 1px)); width: calc(380 * var(--hu, 1px)); height: calc(84 * var(--hu, 1px));
-  transform: translateX(-50%) rotateX(16deg); transform-origin: 50% 0; overflow: hidden; pointer-events: none; font-size: calc(6 * var(--osd-u)) !important; line-height: 1; }
-#hud.efc-raid.efc-hud-bodycam #efcCompass { display: block;
-  -webkit-mask-image: var(--scan), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); -webkit-mask-composite: source-in;
-  mask-image: var(--scan), linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-composite: intersect; }
-#efcCompass .s { position: absolute; left: 0; top: 0; height: calc(40 * var(--hu, 1px)); will-change: transform; }
-#efcCompass .s i { position: absolute; top: calc(8 * var(--hu, 1px)); width: calc(3.4 * var(--hu, 1px)); height: calc(3.4 * var(--hu, 1px)); margin-left: calc(-1.7 * var(--hu, 1px)); background: currentColor; opacity: .8; }
-#efcCompass .s b { position: absolute; top: 0; transform: translateX(-50%); font-weight: 400; }
-#efcCompass .s b.n { opacity: .6; font-size: 60%; top: .2em; }
-#efcCompass .m { position: absolute; left: 50%; top: calc(34 * var(--hu, 1px)); width: calc(12 * var(--hu, 1px)); height: calc(12 * var(--hu, 1px)); margin-left: calc(-6 * var(--hu, 1px));
-  border: calc(3 * var(--hu, 1px)) solid currentColor; transform: rotate(45deg); box-sizing: border-box; }
-#efcCompass .h { position: absolute; left: 50%; top: calc(56 * var(--hu, 1px)); transform: translateX(-50%); font-size: 70%; opacity: .85; }
-#efcCompass .m::before, #efcCompass .m::after { content: ""; position: absolute; top: 50%; width: calc(3 * var(--hu, 1px)); height: calc(3 * var(--hu, 1px)); background: currentColor; transform: translate(-50%, -50%) rotate(-45deg); }
-#efcCompass .m::before { left: calc(-9 * var(--hu, 1px)); top: calc(20 * var(--hu, 1px)); } #efcCompass .m::after { left: calc(20 * var(--hu, 1px)); top: calc(-9 * var(--hu, 1px)); }
-#efcCheckInfo { visibility: hidden; position: absolute; left: 7%; bottom: 22%; display: grid; gap: calc(14 * var(--hu, 1px)); pointer-events: none; --ca: 2.2;
-  font-size: calc(7 * var(--osd-u)); line-height: 1; transform: rotateY(14deg); transform-origin: 0 50%; white-space: nowrap; }
-#hud.efc-raid.efc-hud-bodycam:has(#efcMagCheck.show) #efcCheckInfo { visibility: visible; }
-#hud.efc-raid:not(.efc-hud-bodycam) #efcCheckInfo { display: none; }
-#efcCheckInfo > div { display: flex; align-items: center; gap: .6em; }
-#efcCheckInfo .y { font-family: "EFC Yantis", var(--osd); font-size: 70%; opacity: .8; min-width: 6.6em; text-transform: uppercase; }
-#efcCheckInfo .w { font-size: 72%; opacity: .9; }
-#efcCheckInfo .bat { position: relative; display: inline-block; width: .55em; height: 1em; border: calc(1.5 * var(--hu, 1px)) solid currentColor; box-sizing: border-box; }
-#efcCheckInfo .bat::before { content: ""; position: absolute; left: 22%; right: 22%; top: calc(-4 * var(--hu, 1px)); height: calc(2.5 * var(--hu, 1px)); background: currentColor; }
-#efcCheckInfo .bat i { position: absolute; left: 1px; right: 1px; bottom: 1px; background: currentColor; box-shadow: var(--osd-ts); }
-#hud.efc-raid.efc-hud-bodycam :is(#efcPrompt, #efcHeal, #efcMagCheck) { background: none; border: 0; padding: 0; gap: calc(10 * var(--hu, 1px));
-  font-size: calc(6 * var(--osd-u)); text-transform: uppercase; letter-spacing: .14em; --ca: 1.8; }
-#hud.efc-raid.efc-hud-bodycam #efcMagCheck.show { flex-direction: row; align-items: center; }
-#hud.efc-raid.efc-hud-bodycam #efcPrompt #efcPromptT { display: flex; align-items: center; }
-#hud.efc-raid.efc-hud-bodycam #efcPrompt { transform: translateX(-50%) rotateX(-6deg); }
-#hud.efc-raid.efc-hud-bodycam :is(#efcHeal, #efcMagCheck) { transform: translateX(-50%) rotateX(-12deg); --ca: 1.6; }
-#hud.efc-raid.efc-hud-bodycam #efcPrompt b, #hud.efc-raid.efc-hud-bodycam #efcMagCheck::before {
-  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; margin-right: .7em; padding: 0 .3em; box-sizing: border-box; vertical-align: middle;
-  color: #101210; background: #e6e8e3; text-shadow: none; letter-spacing: 0; font-weight: 400;
-  box-shadow: calc(-1px * var(--ca)) 0 0 rgba(255,96,48,.55), calc(1px * var(--ca)) 0 0 rgba(64,150,255,.55); }
-#hud.efc-raid.efc-hud-bodycam #efcMagCheck::before { content: "R"; }
-#hud.efc-raid.efc-hud-bodycam .efc-pbar { width: calc(200 * var(--hu, 1px)); height: calc(5 * var(--hu, 1px)); background: none; outline: 1px solid rgba(244,246,242,.45); outline-offset: 2px;
-  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(6 * var(--hu, 1px)), transparent calc(6 * var(--hu, 1px)) calc(8 * var(--hu, 1px)));
-  mask-image: repeating-linear-gradient(90deg, #000 0 calc(6 * var(--hu, 1px)), transparent calc(6 * var(--hu, 1px)) calc(8 * var(--hu, 1px))); }
-#hud.efc-raid.efc-hud-bodycam .efc-pbar > i, #hud.efc-raid.efc-hud-bodycam #efcRaidBar i { background: var(--osd-ink); }
-#hud.efc-raid.efc-hud-bodycam #efcRaidBar { font-size: calc(6 * var(--osd-u)); text-transform: uppercase; }
-#hud.efc-raid.efc-hud-bodycam #efcRaidBar div { height: calc(4 * var(--hu, 1px)); background: rgba(244,246,242,.18); }
-#hud.efc-raid.efc-hud-bodycam :is(#efcRaidMsg, #msg) { font-size: calc(8 * var(--osd-u)); letter-spacing: .16em; text-transform: uppercase; --ca: 2; }
-#hud.efc-raid.efc-hud-bodycam #msg * { font: inherit; color: inherit; text-shadow: inherit; background: none; }`;
+#hud.efc-raid.efc-hud-bodycam { --p: calc(var(--app-h, 100vh) / 540); --ink: #f6f4ec; perspective: calc(1100 * var(--p)); }
+#hud.efc-raid.efc-hud-bodycam :is(#efcCompass, .efc-osd, #efcRaidMsg, #msg) {
+  --ca: 1; font: 400 calc(10 * var(--p))/calc(14 * var(--p)) "EFC OSD", ui-monospace, monospace; letter-spacing: 0; color: var(--ink); white-space: pre;
+  text-shadow: calc(-.5 * var(--ca) * var(--p)) 0 0 rgba(235,52,40,.8), calc(.5 * var(--ca) * var(--p)) 0 0 rgba(70,140,255,.8),
+    0 0 calc(1.3 * var(--p)) rgba(0,0,0,.75), 0 0 calc(2.5 * var(--p)) rgba(246,244,236,.16); }
+#hud.efc-raid.efc-hud-bodycam :is(#efcRaidMsg, #msg) { text-transform: uppercase; }
+#hud.efc-raid.efc-hud-bodycam #msg * { font: inherit; color: inherit; text-shadow: inherit; background: none; }
+.efc-osd { display: none; position: absolute; pointer-events: none; }
+#hud.efc-raid.efc-hud-bodycam .efc-osd.show { display: block; }
+.efc-osd > div { height: calc(14 * var(--p)); display: flex; align-items: center; gap: calc(3 * var(--p)); }
+.efc-osd > div:empty, .efc-osd > div.off { display: none; }
+.efc-osd .efcb-f { opacity: .58; }
+.efc-osd .efcb-y { font-family: "EFC Yantis", "EFC OSD", monospace; }
+.efc-osd .efcb-g { opacity: .7; }
+.efc-osd .efcb-k { display: inline-block; min-width: calc(7 * var(--p)); height: calc(11 * var(--p)); padding: 0 calc(2 * var(--p)); line-height: calc(11 * var(--p)); text-align: center;
+  color: #101010; background: #e6e6e0; text-shadow: none; box-shadow: calc(-.5 * var(--ca) * var(--p)) 0 0 rgba(235,52,40,.6), calc(.5 * var(--ca) * var(--p)) 0 0 rgba(70,140,255,.6); }
+.efc-osd .efcb-bat { position: relative; display: inline-block; width: calc(5 * var(--p)); height: calc(7 * var(--p)); box-sizing: border-box; border: var(--p) solid currentColor; margin-top: var(--p); }
+.efc-osd .efcb-bat::before { content: ""; position: absolute; left: var(--p); right: var(--p); top: calc(-2 * var(--p)); height: var(--p); background: currentColor; }
+.efc-osd .efcb-bat i { position: absolute; left: 0; right: 0; bottom: 0; background: currentColor; }
+.efc-osd .efcb-bar { display: block; width: calc(100 * var(--p)); height: calc(3 * var(--p)); background: rgba(246,244,236,.22);
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(3 * var(--p)), transparent calc(3 * var(--p)) calc(4 * var(--p)));
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(3 * var(--p)), transparent calc(3 * var(--p)) calc(4 * var(--p))); }
+.efc-osd .efcb-bar i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+.efc-osd .efcb-tk { gap: 0; }
+.efc-osd .efcb-ticks { display: block; height: calc(7 * var(--p)); background: repeating-linear-gradient(90deg, var(--ink) 0 var(--p), transparent var(--p) calc(3 * var(--p))); }
+.efc-osd .efcb-ticks.e { opacity: .3; }
+#efcOsdTL, #efcOsdBL { left: calc(44 * var(--p)); bottom: calc(36 * var(--p)); --ca: 2; transform: rotateX(-5deg) rotateY(6deg); transform-origin: 0 100%; }
+#efcOsdTR { right: calc(44 * var(--p)); top: calc(36 * var(--p)); --ca: 2; transform: rotateX(5deg) rotateY(-6deg); transform-origin: 100% 0; }
+#efcOsdBR { right: calc(44 * var(--p)); bottom: calc(36 * var(--p)); --ca: 2; transform: rotateX(-5deg) rotateY(-6deg); transform-origin: 100% 100%; }
+:is(#efcOsdTR, #efcOsdBR) > div { justify-content: flex-end; }
+#efcOsdC { left: 50%; top: 54%; transform: translateX(-50%); --ca: .8; }
+#efcOsdC > div { justify-content: center; }
+#efcCompass { display: none; position: absolute; left: 50%; top: calc(33 * var(--p)); width: calc(184 * var(--p)); height: calc(30 * var(--p)); overflow: hidden; pointer-events: none;
+  transform: translateX(-50%) rotateX(6deg); transform-origin: 50% 0; --ca: .7;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.2), #000 40%, #000 60%, rgba(0,0,0,.2)); mask-image: linear-gradient(90deg, rgba(0,0,0,.2), #000 40%, #000 60%, rgba(0,0,0,.2)); }
+#hud.efc-raid.efc-hud-bodycam #efcCompass { display: block; }
+#efcCompass .s { position: absolute; left: 0; top: 0; height: calc(9 * var(--p)); will-change: transform; }
+#efcCompass .s i { position: absolute; top: calc(4 * var(--p)); width: calc(.5 * var(--p)); height: var(--p); background: currentColor; }
+#efcCompass .s i.l { top: calc(2 * var(--p)); height: calc(4 * var(--p)); }
+#efcCompass .s b { position: absolute; top: 0; transform: translateX(-50%); font-weight: 400; line-height: 1; }
+#efcCompass .s b .efcb-y { font-family: "EFC Yantis", "EFC OSD", monospace; } #efcCompass .s b .efcb-g { opacity: .7; }
+#efcCompass .h { position: absolute; left: 50%; top: calc(9 * var(--p)); transform: translateX(-50%); text-align: center; line-height: calc(9 * var(--p)); }`;
+
+function efcBhudCalm() { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function efcBhudLetter(ch) { return /\p{L}/u.test(ch); }
+
+/* Sets a node's text. A text whose letters are new this raid (digits ignored) first shows in Yantis, then decodes left to right;
+   digits, punctuation and spaces are never encoded, so a ticking number updates without replaying the decode. */
+function efcBhudText(node, text, delay = 0) {
+  text = String(text || '');
+  if (node.__bt === text) return;
+  const key = text.replace(/[0-9]/g, '#'), dec = node.__dec;
+  node.__bt = text;
+  if (dec && dec.key === key) { dec.text = text; [...text].forEach((ch, i) => { if (!efcBhudLetter(ch)) dec.spans[i].textContent = ch; }); return; }
+  const fresh = /\p{L}/u.test(text) && !efcBhudCalm()
+    && (EFC_BHUD.replay === 'always' ? node.__bk !== key : !EFC_BHUD.seen.has(key));
+  node.__bk = key; if (text) EFC_BHUD.seen.add(key);
+  if (!fresh) { node.__dec = null; EFC_BHUD.dec.delete(node); node.textContent = text; return; }
+  node.textContent = '';
+  const spans = [...text].map((ch) => {
+    const s = document.createElement('span'); s.textContent = ch;
+    if (efcBhudLetter(ch)) s.className = 'efcb-y';
+    node.appendChild(s); return s;
+  });
+  node.__dec = { t: -delay, text, key, spans, step: -1 };
+  EFC_BHUD.dec.add(node);
+}
+
+function efcBhudDecode(dt) {
+  const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', pick = () => L[(Math.random() * 26) | 0];
+  for (const node of EFC_BHUD.dec) {
+    const d = node.__dec; if (!d) { EFC_BHUD.dec.delete(node); continue; }
+    d.t += dt;
+    const prog = (d.t - EFC_BHUD.hold) / EFC_BHUD.dur, step = Math.floor(prog * 40);
+    if (prog >= 1) { node.__dec = null; EFC_BHUD.dec.delete(node); node.textContent = d.text; continue; }
+    if (prog < 0 || step === d.step) continue;
+    d.step = step;
+    const chars = [...d.text], n = chars.length;
+    chars.forEach((ch, i) => {
+      if (!efcBhudLetter(ch)) return;
+      const s = d.spans[i], start = (i / n) * 0.7;
+      if (prog >= start + 0.3) { s.className = ''; s.textContent = ch; }
+      else if (prog >= start) { const y = Math.random() < 0.6; s.className = y ? 'efcb-y' : 'efcb-g'; s.textContent = pick(); }
+    });
+  }
+}
 
 function efcBhudBuild() {
   if (EFC_BHUD.el || typeof document === 'undefined' || !$('hud')) return;
   const st = document.createElement('style'); st.id = 'efcBhudCss'; st.textContent = EFC_BHUD_CSS;
   document.head.appendChild(st);
   const el = document.createElement('div'); el.id = 'efcCompass'; el.setAttribute('aria-hidden', 'true');
-  const names = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
   let h = '';
-  for (let d = -360; d <= 720; d += 15) {
-    const a = ((d % 360) + 360) % 360, x = (d + 360) * EFC_BHUD.px;
-    if (names[a] !== undefined) h += `<b style="left:${x}px">${names[a]}</b>`;
-    else if (a % 45 === 0) h += `<b class="n" style="left:${x}px">${a}</b>`;
-    else h += `<i style="left:${x}px"></i>`;
+  for (let d = -360; d <= 720; d += 5) {
+    const a = ((d % 360) + 360) % 360, x = `calc(${(d + 360) * EFC_BHUD.ppd} * var(--p))`;
+    h += EFC_BHUD_NAMES[a] !== undefined ? `<b data-a="${a}" style="left:${x}"></b>` : `<i class="${a % 15 ? '' : 'l'}" style="left:${x}"></i>`;
   }
-  el.innerHTML = `<div class="s">${h}</div><div class="m"></div><div class="h">000</div>`;
+  el.innerHTML = `<div class="s">${h}</div><div class="h">^<br>000</div>`;
   $('hud').appendChild(el);
-  const info = document.createElement('div'); info.id = 'efcCheckInfo'; info.setAttribute('aria-live', 'polite'); $('hud').appendChild(info);
-  Object.assign(EFC_BHUD, { el, strip: el.firstChild, head: el.lastChild, info });
+  const mk = (id, lines) => {
+    const o = document.createElement('div'); o.id = id; o.className = 'efc-osd'; o.setAttribute('aria-live', 'polite');
+    o.innerHTML = lines.map((c) => `<div class="${c}"></div>`).join(''); $('hud').appendChild(o);
+    return [...o.children];
+  };
+  const [hint] = mk('efcOsdTL', ['efcb-hint']);
+  const [clock, ext] = mk('efcOsdTR', ['efcb-clock', 'efcb-ext efcb-f']);
+  const [state, stateBar, hp] = mk('efcOsdBL', ['efcb-state', 'efcb-sbar', 'efcb-hp']);
+  const [wpn, ammo, ticks, dist] = mk('efcOsdBR', ['efcb-wpn', 'efcb-ammo', 'efcb-tk', 'efcb-dist efcb-f']);
+  const [title, prompt, bar] = mk('efcOsdC', ['efcb-title', 'efcb-prompt', 'efcb-pbar']);
+  Object.assign(EFC_BHUD, { el, strip: el.firstChild, head: el.lastChild, osd: { hint, clock, ext, state, stateBar, hp, wpn, ammo, ticks, dist, title, prompt, bar } });
+  efcBhudCompassLabels();
+}
+
+function efcBhudCompassLabels() {
+  for (const b of EFC_BHUD.strip.querySelectorAll('b')) { b.__bt = null; b.__dec = null; efcBhudText(b, EFC_BHUD_NAMES[b.dataset.a], 0); }
 }
 
 /* Heading in degrees, clockwise from north (-z); the camera yaw turns anticlockwise */
@@ -97,27 +149,79 @@ function efcBhudSync() {
   if ($('hud')) $('hud').classList.toggle('efc-hud-bodycam', Settings.efcHudBodycam !== false);
 }
 
-/* One status line: a Yantis label (the English word set in the Yantis script) and its value in OSD type */
-function efcBhudLine(label, value, extra = '') { return `<div><span class="y">${esc(label)}</span>${extra}<span>${esc(value)}</span></div>`; }
+/* A key cap (never encoded) and a label that decodes, on one line */
+function efcBhudKey(line, key, label, delay) {
+  if (line.__key !== key) { line.__key = key; line.innerHTML = key ? `<span class="efcb-k">${esc(key)}</span><span></span>` : '<span></span>'; }
+  efcBhudText(line.lastChild, label, delay);
+}
+function efcBhudBar(line, frac) {
+  if (frac == null) { if (line.firstChild) line.innerHTML = ''; return; }
+  if (!line.firstChild) line.innerHTML = '<span class="efcb-bar"><i></i></span>';
+  hudStyle(line.firstChild.firstChild, 'transform', `scaleX(${Math.max(0, Math.min(1, frac)).toFixed(3)})`);
+}
+function efcBhudScale(el) { const m = el && /scaleX\(([\d.]+)\)/.exec(el.style.transform); return m ? Number(m[1]) : 0; }
+function efcBhudShow(id, on) { const o = $(id); if (o) hudCls(o, 'show', !!on); }
 
-efcOn('tick', () => {
-  if (!EFC_BHUD.strip || Settings.efcHudBodycam === false) return;
+function efcBhudUpdate() {
+  const O = EFC_BHUD.osd, S = efcCall('raid:state') || {}, check = EFC_BHUD.check;
+  const hpText = $('hpN') ? $('hpN').textContent : '', hp = Number(hpText) || 0, low = !!hpText && hp <= EFC_BHUD.lowHp;
+  const healing = !!$('efcHeal') && $('efcHeal').classList.contains('show');
+  const extracting = S.state === 'live' && !!S.holdId;
+  const byD = (S.extracts || []).slice().sort((a, b) => a.d - b.d), ex = byD.find((x) => x.open) || byD[0];
+  const reload = typeof bindOf === 'function' && typeof keyLabel === 'function' ? keyLabel(bindOf('reload')) : 'R';
+  efcBhudKey(O.hint, reload, 'CHECK', 0);
+  efcBhudText(O.clock, S.left != null ? `${Math.ceil(S.left / 60)} min` : '', 0);
+  efcBhudText(O.ext, ex ? ex.name.toUpperCase() : '', EFC_BHUD.stagger);
+  efcBhudText(O.state, healing ? ($('efcHealT').textContent.replace(/^Using\s+/i, '') || 'MED').toUpperCase() : '', 0);
+  efcBhudBar(O.stateBar, healing ? efcBhudScale($('efcHealBar')) : null);
+  if (O.hp.__hp !== hp) { O.hp.__hp = hp; O.hp.innerHTML = `<span class="efcb-bat"><i style="height:${Math.max(0, Math.min(100, hp))}%"></i></span><span></span>`; }
+  efcBhudText(O.hp.lastChild, hpText ? `${hp} HP` : '', EFC_BHUD.stagger * 2);
+  if (check) {
+    const def = check.def || {}, exact = Settings.efcMagCount === 'exact', n = Math.min(40, def.mag || 0), m = Math.min(n, check.mag || 0);
+    efcBhudText(O.wpn, `${String(def.name || def.id || '').toUpperCase()}  ${def.auto ? 'AUTO' : 'SEMI'}`, 0);
+    const rough = ($('efcMagCheck') && $('efcMagCheck').textContent) || '';
+    efcBhudText(O.ammo, exact ? (Number.isFinite(check.res) ? `${check.mag}/${check.res}` : `${check.mag}`) : rough.toUpperCase(), EFC_BHUD.stagger);
+    const tk = exact && n ? `<span class="efcb-ticks" style="width:calc(${3 * m} * var(--p))"></span><span class="efcb-ticks e" style="width:calc(${3 * (n - m)} * var(--p))"></span>` : '';
+    if (O.ticks.__h !== tk) { O.ticks.__h = tk; O.ticks.innerHTML = tk; }
+    efcBhudText(O.dist, ex ? `${ex.name.split(' ').pop().toUpperCase()} ${Math.round(ex.d)}m` : '', EFC_BHUD.stagger * 2);
+  }
+  const pr = $('efcPrompt'), promptOn = !!pr && pr.classList.contains('show');
+  if (extracting) {
+    const x = (S.extracts || []).find((e) => e.id === S.holdId) || ex;
+    efcBhudText(O.title, x ? `${x.name.toUpperCase()} ${Math.round(x.d)}m` : '', 0);
+    efcBhudKey(O.prompt, '', 'EXTRACTING', EFC_BHUD.stagger);
+    efcBhudBar(O.bar, S.hold / ((EFC.cfg && EFC.cfg.extractHold) || 1));
+  } else if (promptOn) {
+    const t = $('efcPromptT'), k = t.querySelector('b'), key = k ? k.textContent : '';
+    efcBhudText(O.title, '', 0);
+    efcBhudKey(O.prompt, key, t.textContent.slice(key.length).trim().toUpperCase(), 0);
+    const pb = pr.querySelector('.efc-pbar');
+    efcBhudBar(O.bar, pb && pb.style.display !== 'none' ? efcBhudScale($('efcPromptBar')) : null);
+  }
+  efcBhudShow('efcOsdTL', !check && !healing && !low);
+  efcBhudShow('efcOsdTR', check || extracting);
+  efcBhudShow('efcOsdBL', check || healing || low);
+  hudCls(O.hp, 'off', !(check || low));
+  efcBhudShow('efcOsdBR', check);
+  efcBhudShow('efcOsdC', promptOn || extracting);
+}
+
+efcOn('tick', (dt) => {
+  if (!EFC_BHUD.strip || Settings.efcHudBodycam === false || !$('hud').classList.contains('efc-raid')) return;
+  efcBhudDecode(dt || 0);
+  if ((EFC_BHUD.t -= dt || 0) <= 0) { EFC_BHUD.t = 0.05; efcBhudUpdate(); }
   const deg = Math.round(efcBhudHeading(PL.yaw) * 2) / 2;
   if (deg === EFC_BHUD.deg) return;
   EFC_BHUD.deg = deg;
-  const half = EFC_BHUD.el.clientWidth / 2;
-  EFC_BHUD.strip.style.transform = `translateX(${half - (deg + 360) * EFC_BHUD.px}px)`;
-  EFC_BHUD.head.textContent = String(Math.round(deg) % 360).padStart(3, '0');
+  const p = $('hud').clientHeight / 540, half = EFC_BHUD.el.clientWidth / 2;
+  EFC_BHUD.strip.style.transform = `translateX(${half - (deg + 360) * EFC_BHUD.ppd * p}px)`;
+  EFC_BHUD.head.innerHTML = '^<br>' + String(Math.round(deg) % 360).padStart(3, '0');
 });
-efcOn('mag:readout', (weapon) => {
-  if (!EFC_BHUD.info) return;
-  if (!weapon) { EFC_BHUD.info.innerHTML = ''; return; }
-  const def = weapon.def || {}, ammo = efcItemDef('ammo_' + def.fam);
-  const hp = $('hpN') ? $('hpN').textContent : '', time = $('timer') ? $('timer').textContent : '';
-  const fill = Math.max(0, Math.min(100, Number(hp) || 0));
-  EFC_BHUD.info.innerHTML = efcBhudLine('Weapon', def.name || def.id || '') + efcBhudLine('Ammo', ammo ? ammo.name : 'rounds')
-    + (hp ? efcBhudLine('Health', hp, `<span class="bat"><i style="height:calc(${fill}% - 2px)"></i></span>`) : '')
-    + (time ? efcBhudLine('Time', time) : '');
+efcOn('mag:readout', (weapon) => { EFC_BHUD.check = weapon || null; EFC_BHUD.t = 0; });
+efcOn('raid:begin', () => {
+  efcBhudSync(); EFC_BHUD.deg = null; EFC_BHUD.check = null; EFC_BHUD.seen.clear(); EFC_BHUD.dec.clear();
+  if (!EFC_BHUD.strip) return;
+  for (const n of Object.values(EFC_BHUD.osd)) { n.__bt = null; n.__key = undefined; n.__hp = undefined; n.__h = undefined; n.innerHTML = ''; }
+  efcBhudCompassLabels();
 });
-efcOn('raid:begin', () => { efcBhudSync(); EFC_BHUD.deg = null; });
 efcOn('ui:init', efcBhudSync);

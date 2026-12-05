@@ -119,7 +119,9 @@ function efcHandlingPlay(kind, delay, pos, fam) {
   const bank = key && (key !== 'pickup' || fam) && efcWeaponFoleyBank(efcWeaponFoleyCue(key, W.def), W.fam);
   if (!key || (!bank && !efcHandlingReady(key))) return false;
   const out = pos ? auOut(pos, 0.1, 1, 1.1, 3) : auOut(null, 0.05, 1);
-  efcHandlingLayers(key, out, AU.ctx.currentTime + (delay || 0), { rate: efcSndWeightRate(W.kg), bank });
+  const t = AU.ctx.currentTime + (delay || 0);
+  const gain = !pos && typeof efcReloadFoley === 'function' ? efcReloadFoley(kind, t) : 1; // reloads up close and loud (74-efc-reload-close.js)
+  efcHandlingLayers(key, out, t, { rate: efcSndWeightRate(W.kg), bank, gain });
   return true;
 }
 /* Inventory and looting sound (respects the effects volume and mute: it goes through the game's mix like every effect) */

@@ -17,7 +17,7 @@ try {
     out[a] = await page.evaluate((n) => ({ cracks: EFC_GUNFIRE.log.length - n, st: document.getElementById('efcC21St').textContent,
       out: EFC_SPACE.slots && EFC_SPACE.slots.out.id, in: EFC_SPACE.slots && EFC_SPACE.slots.in && EFC_SPACE.slots.in.id, mode: MATCH.mode }), before);
   }
-  assert.equal(takes, 101 + 5 + 17 * 8 + 10, 'every C21 take (ElevenLabs and Freesound), and near, mid, far and very-far gun takes, has a button');
+  assert.equal(takes, 101 + 5 + 28 + 17 * 8 + 10, 'every C21 take (ElevenLabs and Freesound), and near, mid, far and very-far gun takes, has a button');
   assert.equal(scenes.length, 22);
   for (const [a, r] of Object.entries(out)) assert.ok(!/still loading/.test(r.st), a + ' ' + JSON.stringify(r));
   assert.equal(out['sc:d230'].cracks, 1, 'aimed at you from 230 m: one crack');

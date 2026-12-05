@@ -2,15 +2,12 @@
    that works natively in the Claudov engine). Same anchors as the old raid model (grips, magazine, muzzle, mounts), so the
    hands, reloads, attachments and recoil tables carry over: stamped steel receiver with the gas cylinder above the barrel,
    tangent rear sight, hooded front post, curved 30-round magazine (the 25-round default is the same body, shorter),
-   bakelite pistol grip and a fixed wooden stock. Attachment swaps that need source sockets still go through the Partisan
-   body (efcPartisanBuild), as before. The Tripo GLB path (49-efc-stg44.js) stays only as a developer fallback behind
-   Settings.efcStgTripo and is no longer used by default. */
-const EFC_STG_TRIPO = GUN_MODELS.stg44;
+   bakelite pistol grip and a fixed wooden stock. Owner, 5 Dec 2026: this is the only StG 44. The Tripo GLB (49-efc-stg44.js), the
+   Partisan StG 44 bodies (classic, Neuro-Bash, Astra A and B) and their variants were removed; old saves map to w_stg44
+   (EFC_ITEM_ALIAS in 20-efc-items.js). It takes the engine attachments on its own mounts, not the Partisan parts. */
 
 defineGun('stg44', 'rifle', (c) => {
   const { g, M, info, A } = c;
-  if (Settings.efcStgTripo === true && EFC_STG_TRIPO && document.querySelector('meta[name="efc-stg44"]')) { EFC_STG_TRIPO.build(c); return; }
-  if (Object.values(A).some((key) => ATT[key]?.extPart)) { efcPartisanBuild(EFC_PARTISAN_MODELS[EFC_PARTISAN_NEURO], c); return; }
   const y = 0.113, rz = -0.15; // sight line and rear notch
   info.sightY = y; info.adsZ = 0.22; // the eye sits behind the receiver, over the stock comb
   // lower receiver and trigger housing (stamped, flat sides), upper receiver box with its dust cover rib
@@ -82,3 +79,5 @@ defineGun('stg44', 'rifle', (c) => {
   };
   info.trigDef = { at: [0.004, -0.016, 0.01], xTip: -0.005, guard: [] };
 });
+// the hideout workbench's iframe bench page (AK only now: 50-efc-ui-workbench.js keeps the StG 44 on the in-game preview)
+EFC_EXT.benchPreview = 'showcase/workbench/stg44/raid-preview.html';

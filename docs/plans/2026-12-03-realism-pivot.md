@@ -145,6 +145,8 @@ C21-1 to C21-5 (sourcing, tools, ElevenLabs pilots) can run in parallel since th
 | P0, in parallel | C21 | [Realistic combat sound](2026-12-03-realistic-combat-sound.md). |
 | **P1** | **C22** | **Bodycam lens: vignette with a fisheye feel.** First thing after C20. |
 | P2 | C23 | Animation feel: chaotic, real, grounded, from the owner's annotated frame review. |
+| P2 | C25 | [V4R shooting drill](2026-12-05-v4r-shooting-drill.md): the base reference for C23 and for smoke puffs, bullet trails and muzzle flashes (owner, 4 December 2026). |
+| P2 | C26, C27 | From the owner's [BODYCAM rebuild brief](2026-12-03-bodycam-rebuild.md): art style and compass-only HUD (C26), balance and tipping hit reactions (C27). |
 | P3 | C24 | Optional realism re-adds (D2 to D4): slow prone, mantle, free-look. |
 
 ### C22 Bodycam lens (P1)
@@ -165,7 +167,10 @@ the bark captions sit outside the pass (drawn after it), so text is never distor
 
 ### C23 Animation feel (P2)
 
-Input: the owner's annotated slow-motion frame review of bodycam-style reference footage, produced in the project thread
+**Base reference (owner, 4 December 2026): the V4R shooting drill, see [C25](2026-12-05-v4r-shooting-drill.md).** The owner
+prefers its more arcade movement to real bodycam footage; where the two disagree, V4R wins.
+
+Secondary input: the owner's annotated slow-motion frame review of bodycam-style reference footage, produced in the project thread
 "Build bodycam combat animation reference sheet". Each clip has Claude's frame-by-frame analysis next to it and the owner's
 own "how it feels" prose, editable, meant to be reused as prompts. C23 cards are written **from that review once the owner
 has annotated it**, not before.

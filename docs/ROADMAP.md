@@ -56,6 +56,24 @@ Cards in [`docs/plans/2026-11-27-omnimovement-2.md`](plans/2026-11-27-omnimoveme
 | C17 | The player always sees their own legs and feet in first person, in every stance and move (C17-1 to C17-4) | medium |
 | C18 | Omnimovement 2, aimed at the feel of Black Ops 6: hold-to-dive in any direction, landings by direction (backward dive lands on the back), free look and firing in the air, momentum chains, per-phase camera and weapon choreography, our own authored body clips made in a new `#omnilab` editor, online replication (C18-1 to C18-16) | very large |
 
+## Realism pivot: C20 to C27 (owner, 3 to 4 December 2026)
+
+Plans in [`docs/plans/2026-12-03-realism-pivot.md`](plans/2026-12-03-realism-pivot.md),
+[`docs/plans/2026-12-03-realistic-combat-sound.md`](plans/2026-12-03-realistic-combat-sound.md),
+[`docs/plans/2026-12-05-v4r-shooting-drill.md`](plans/2026-12-05-v4r-shooting-drill.md) and the owner's full
+[Claudov BODYCAM rebuild brief](plans/2026-12-03-bodycam-rebuild.md) (with its screenshots and sources).
+
+| Priority | Task | What | Size |
+| --- | --- | --- | --- |
+| P0 | C20 | Roll back omnimovement to Riposte movement; omni kept on `omnimovement-development-paused` | medium |
+| P0 | C21 | Realistic combat sound | large |
+| P1 | C22 | Bodycam lens: vignette with a fisheye feel | medium |
+| P2 | C23 | Animation feel. **Base reference: the V4R drill (C25)**, owner, 4 December 2026; the bodycam frame review is secondary | large |
+| P2 | C25 | **V4R shooting drill.** A scripted `#drill` compared motion for motion with the owner's UE4 V4R demo; match its animation style, smoke puffs, bullet trails and muzzle flashes to 90 % or more. Style only: no weapons, sounds or other assets copied from the demo | large |
+| P2 | C26 | **Bodycam art style and overlay HUD:** the art style of the brief's target screenshot, a small compass as the only raid HUD, ammo type and health only during Check Mag | medium |
+| P2 | C27 | **Balance and tipping hit reactions:** non-fatal hits make soldiers stagger, fight to stay upright or spasm; hard hits tip them over (partial powered ragdoll) | large |
+| P3 | C24 | Optional realism re-adds: slow prone, mantle, free-look | medium |
+
 ## Waiting on the owner
 
 These cannot be done by an agent in a cloud sandbox:
@@ -71,6 +89,9 @@ These cannot be done by an agent in a cloud sandbox:
 5. **Repository settings.** Make `main` the default branch and allow it in the Pages environment, so pushes to `main` deploy.
 6. **Public-server squads.** The engine's public lobby server is not in this repository; squads work in private lobbies only.
    Decide whether a server is in scope at all.
+7. **Record the V4R reference drill (C25).** The demo is on your PC (`C:\Games\bkitV4Rdemo`). Play the six-step drill in
+   section 0 of the [C25 plan](plans/2026-12-05-v4r-shooting-drill.md) and capture it at 60 fps, 1080p. C25-2 and the
+   C25 score wait on that capture. A Remote Control session on your PC can do the capture if you prefer.
 
 ## Out of scope until the owner says otherwise
 

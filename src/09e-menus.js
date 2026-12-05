@@ -285,6 +285,7 @@ const OPT_TABS = [
     ['check', 'padVib', _t('Vibrations de la manette')],
     ['head', _t('Interface')],
     ['check', 'efcHudMinimal', _t('ATH minimal en raid'), efcUirHudSync],
+    ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],
     ['select', 'efcMagCount', _t('Affichage du contenu du chargeur'), [['rough', _t('Approximatif')], ['exact', _t('Exact')]]],
     ['check', 'efcWeaponCheck', 'Raid-start weapon check'],
     ['check', 'efcBarkCaptions', 'Enemy bark captions', efcBarkCaptionUpdate],

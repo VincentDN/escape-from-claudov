@@ -1036,3 +1036,4 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C21-11 | Audition page for bands, spaces, wounds | done (5 Dec 2026, Scenes on `#c21`) |
 | C21-12 | Verify and owner listening | open |
 | C22-1 to C22-5 | Bodycam lens: pass, barrel distortion, vignette and fringing, aim, settings | done (5 Dec 2026, `62-efc-lens.js`) |
+| C26 (2) and (3) | Bodycam HUD: compass only in raid, status during Check Mag | done (5 Dec 2026, `64-efc-bodycam-hud.js`); C26 (1) art style open |

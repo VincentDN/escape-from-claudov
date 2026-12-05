@@ -300,7 +300,7 @@ function efcRangeHud() {
     + 'text-transform:uppercase;z-index:40;pointer-events:none;text-shadow:0 1px 2px #000}';
   document.head.append(css);
   EFC_RANGE.prompt = Object.assign(document.createElement('div'), { className: 'efc-range-p', role: 'status' });
-  EFC_RANGE.hint = Object.assign(document.createElement('div'), { className: 'efc-range-h', textContent: 'Shooting range · look at a weapon and press F to take it · Esc to leave' });
+  EFC_RANGE.hint = Object.assign(document.createElement('div'), { className: 'efc-range-h', textContent: 'Shooting range · look at a weapon and press F to take it · F12 animation debug · Esc to leave' });
   document.body.append(EFC_RANGE.prompt, EFC_RANGE.hint);
 }
 

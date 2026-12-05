@@ -61,6 +61,49 @@ try {
   assert.equal(ammo.reserve, ammo.max);
   ok('ammunition never runs out');
 
+  // C28-2 animation debug panel
+  const dbg = await page.evaluate(() => {
+    const out = {};
+    PL.ent.pos.set(0, 0, 8); PL.ent.vel.set(0, 0, 0); PL.yaw = Math.PI; // facing +z, open floor ahead
+    dispatchEvent(new KeyboardEvent('keydown', { code: 'F12', key: 'F12', bubbles: true }));
+    out.open = !!EFC_RDBG.panel && !EFC_RDBG.panel.hidden;
+    out.fields = EFC_RDBG.fields.length;
+    const kind = VM.cur.kind, f = EFC_RDBG.fields.find((x) => x.root === 'hip' && x.path[1] === 0);
+    const before = VM_HIP[kind][0];
+    f.input.value = String(before + 0.05); f.input.dispatchEvent(new Event('input'));
+    out.hipChanged = Math.abs(VM_HIP[kind][0] - before - 0.05) < 1e-9;
+    out.saved = Object.keys(JSON.parse(localStorage.getItem('efc_range_tune_v1') || '{}'));
+    const z0 = PL.ent.pos.z;
+    efcRdbgSetPreview('run');
+    for (let k = 0; k < 30; k++) matchTick(1 / 30, false);
+    out.moved = Math.round((PL.ent.pos.z - z0) * 100) / 100;
+    efcRdbgSetPreview('loop');
+    efcRdbgSetPreview('aim'); for (let k = 0; k < 20; k++) matchTick(1 / 30, false);
+    out.aim = PL.adsWant;
+    efcRdbgSetPreview('aim');
+    const shots0 = PL.shots;
+    efcRdbgSetPreview('recoil'); let peak = 0;
+    for (let k = 0; k < 30; k++) { matchTick(1 / 30, false); peak = Math.max(peak, Math.abs(VM.rec.z) + Math.abs(VM.rec.rx)); }
+    out.kick = peak > 0; out.kickShots = PL.shots - shots0;
+    efcRdbgSetPreview('fx');
+    for (let k = 0; k < 45; k++) matchTick(1 / 30, false);
+    out.fxShots = PL.shots - shots0; out.magFull = curW().mag >= curW().def.mag - 1;
+    efcRdbgSetPreview('fx');
+    efcRdbgReset();
+    out.reset = Math.abs(VM_HIP[kind][0] - before) < 1e-9 && localStorage.getItem('efc_range_tune_v1') === '{}';
+    efcRdbgToggle(false);
+    return out;
+  });
+  console.log(JSON.stringify(dbg));
+  assert.ok(dbg.open && dbg.fields > 20, 'F12 opens the panel with the values');
+  assert.ok(dbg.hipChanged && dbg.saved.length === 1, 'an edit reaches the live value and is saved');
+  assert.ok(dbg.moved > 1, 'the run loop moves the player');
+  assert.ok(dbg.aim, 'aim preview holds aim');
+  assert.ok(dbg.kick && dbg.kickShots === 0, 'recoil preview kicks the viewmodel without firing');
+  assert.ok(dbg.fxShots > 0 && dbg.magFull, 'recoil with effects fires real shots with the magazine kept full');
+  assert.ok(dbg.reset, 'reset puts the game values back and clears the saved edits');
+  ok('F12 animation debug panel: previews, live values, saved edits, reset');
+
   if (shot) {
     // three views: the spawn heading (the table), along the table towards the firing line, and downrange from the line
     const views = [[2.2, 4.2, null, -0.3], [3.2, 0.5, Math.PI - 0.32, -0.12], [1.2, 18.8, Math.PI, -0.04]]; // spawn, table end, behind the line
@@ -75,6 +118,11 @@ try {
       await page.screenshot({ path: file });
       ok('screenshot ' + file);
     }
+    await page.evaluate(() => { PL.ent.pos.set(1, 0, 6); PL.yaw = Math.PI - 0.3; PL.pitch = -0.1; efcRdbgToggle(true); efcRdbgSetPreview('run'); efcRdbgSetPreview('aim'); efcRdbgSetPreview('fx'); });
+    await page.waitForTimeout(2500);
+    const file = shot.replace(/\.png$/, '') + '-panel.png';
+    await page.screenshot({ path: file });
+    ok('screenshot ' + file);
   }
   assert.deepEqual(errors, []);
   ok('no page errors');

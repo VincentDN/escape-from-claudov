@@ -132,7 +132,7 @@ function efcPartisanBuiltInOptic(meshes) {
 function efcPartisanIrons({ g, M, info, A }, model, muzzle, max, meshes) {
   const rear = Math.min(max[2] - 0.12, info.gripR.z - 0.045);
   const front = Math.min(muzzle[2] + 0.095, rear - 0.18);
-  const center = model.name.toLowerCase().includes('bren') ? -0.049 : muzzle[0]; // the Bren's sights sit left of its top magazine
+  const center = model.name.toLowerCase().includes('bren') ? -0.066 : muzzle[0]; // the Bren's sights sit left of its top magazine
   const eyeRelief = info.kind === 'smg' ? 0.135 : 0.19;
   const own = !A.optic && meshes ? efcPartisanBuiltInOptic(meshes) : null;
   if (own) { // aim through the model's own optic: the window sits in the upper part of its housing

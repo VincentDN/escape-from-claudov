@@ -299,6 +299,11 @@ const OPT_TABS = [
     ['range', 'music', _t('Musique des menus'), 0, 1, 0.05, (v) => Math.round(v * 100) + PCT],
     ['select', 'menuTrack', _t('Piste de la radio'), Object.entries(EFC_MENU_TRACKS).map(([id, track]) => [id, track.title]), efcMenuTrackChange],
     ['check', 'voice', _t('Annonces vocales (séries, objectifs)')],
+    ['head', 'Raid realism'],
+    ['check', 'efcCries', 'Wounded cries'],
+    ['check', 'efcSpaces', 'Room acoustics (reverb follows the room)'],
+    ['check', 'efcBodyMic', 'Body-mic colour on your own shots', () => efcMixSettings()],
+    ['check', 'efcEarRing', 'Ear ringing after loud shots'],
   ]],
   [_t('Vidéo'), [
     ['head', _t('Image')],

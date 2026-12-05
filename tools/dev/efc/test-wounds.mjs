@@ -32,17 +32,19 @@ try {
     const bot = entities.find((e) => !e.isPlayer && e.alive);
     bot.protT = 0; bot.health = 100;
     const hit = (dmg, head) => applyDamage(bot, dmg, PL.ent, 'test', head, new V3(0, 0, -1));
+    const rnd = Math.random; Math.random = () => 0.1; // a light hit is quiet three times in ten: pin the dice
     hit(55, false);
     const afterHard = EFC_WOUND.log.slice();
     bot.health = 100; hit(10, false); // within the gap: no new vocal
     const withinGap = EFC_WOUND.log.filter((r) => r.v).length;
     MATCH.time += 1.5; bot.health = 100; hit(10, true); // headshot: no vocal whatever the gap
     const headVocal = EFC_WOUND.log.filter((r) => r.v).length;
-    return { afterHard, withinGap, headVocal };
+    Math.random = rnd;
+    return { afterHard, withinGap, headVocal, all: EFC_WOUND.log, t: MATCH.time };
   });
   assert.equal(live.afterHard.length, 1, 'one reaction for one hit');
   assert.match(live.afterHard[0].v || '', /^c21_b(1|2|6|7|8|12)$/, 'a surviving hit gets a hit vocal (armour may lower the damage)');
-  assert.equal(live.withinGap, 1, 'no second vocal within 1.2 s');
+  assert.equal(live.withinGap, 1, 'no second vocal within 1.2 s ' + JSON.stringify(live));
   assert.equal(live.headVocal, 1, 'headshot adds no vocal');
   // with audio running, the pack loads at raid start and a reaction plays
   const played = await page.evaluate(async () => {

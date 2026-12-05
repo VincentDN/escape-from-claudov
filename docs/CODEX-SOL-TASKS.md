@@ -1040,7 +1040,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C21-9 | Mix, body-mic bus, ear damage, settings | done for the slice (body-mic, ear damage, HDR window, settings); rustle and wind layers open |
 | C21-10 | Wound vocals, gore, body falls, no hit marker | done (downed rows wait for C16-9) |
 | C21-11 | Audition page for bands, spaces, wounds | done (5 Dec 2026, Scenes on `#c21`) |
-| C21-12 | Verify and owner listening | done except the owner's listening session (routing tests, `loudness_check.py`, `CHANGELOG.md`) |
+| C21-12 | Verify and owner listening | done (owner approved all C21 audio, 5 Dec 2026, incl. barks and mag-check foley) |
 | C22-1 to C22-5 | Bodycam lens: pass, barrel distortion, vignette and fringing, aim, settings | done (5 Dec 2026, `62-efc-lens.js`) |
 | C26 (2) and (3) | Bodycam HUD: compass only in raid, status during Check Mag | done (5 Dec 2026, `64-efc-bodycam-hud.js`); C26 (1) art style open |
 | C25-5, C25-4b | V4R muzzle smoke and spark streaks (no new tracers, owner 5 Dec) | done (5 Dec 2026, `67-efc-shot-fx.js`) |

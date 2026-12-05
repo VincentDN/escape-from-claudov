@@ -4,6 +4,8 @@ User-visible changes on `beta`, newest first.
 
 ## 5 December 2026 (beta)
 
+- **Gentler bodycam lens.** The motion blur on turns is a tenth as strong and only appears on very fast turns; the vignette only darkens the very edges of the screen.
+- **Radio on the shooting range.** An old valve radio on a crate in the back corner, by the combat-room door, plays our own Yantis anthem, *Yantis Vardo*, sung in Yantesian. It picks one of three takes at random, then another, with static between songs. It sounds like an old broadcast set: a narrow band, valve grit, hiss and crackle, and now and then the signal drifts. Look at it and press F to switch it off or on. No raid music beds on the range.
 - **One StG 44.** Our own in-engine StG 44 is now the only one: the Tripo-generated model and the Partisan StG 44 variants (classic, Astra A and B) are gone. An old save that holds one of them gets our StG 44 instead. The StG 44 takes the engine attachments (red dot, 40-round magazine and the rest) on its own mounts.
 - Enemies now speak their bark lines (C16-5 to C16-8): 204 ElevenLabs radio takes in our invented language, three voices (Wardens, Scavengers, elite specials), played from the speaker and heard by guests too. Grenade and execution warnings always play. Listen on #c21.
 - **Low-priority fixes (BUG-1205-1 to 3).** The item preview card no longer floats on screen after you close the inventory or a crate; the bodycam grain is now soft film grain (mid-tones and shadows, 24 fps) instead of pixel noise; Simoun raids stay in the sunny afternoon, without the sandstorm fog.

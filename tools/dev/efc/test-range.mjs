@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { openGame } from './harness.mjs';
 
 const shot = process.argv[2];
+const EFC_RADIO_IDS = ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'];
 const { browser, page, errors } = await openGame({ hash: '#range', noMap: true, w: 960, h: 540, settings: { map: 'claudov', mode: 'raid', quality: 'low' } });
 const ok = (name) => console.log('ok   ' + name);
 try {
@@ -167,6 +168,34 @@ try {
   assert.ok(dbg.fxShots > 0 && dbg.magFull, 'recoil with effects fires real shots with the magazine kept full');
   assert.ok(dbg.reset, 'reset puts the game values back and clears the saved edits');
   ok('F12 animation debug panel: previews, live values, saved edits, reset');
+
+  // the radio in the back corner: one of the three anthem takes, F switches it off and on, never a raid bed on the range
+  const radio = await page.evaluate(() => {
+    const it = EFC_RANGE.guns.find((g) => g.kind === 'radio'), st0 = efcCall('range:radio');
+    const p = new THREE.Box3(); for (const m of it.meshes) p.expandByObject(m, true);
+    PL.ent.pos.set(-4.9, 0, -1.4); PL.ent.vel.set(0, 0, 0);
+    const c = p.getCenter(new THREE.Vector3());
+    PL.yaw = Math.atan2(-(c.x - PL.ent.pos.x), -(c.z - PL.ent.pos.z));
+    for (let k = 0; k < 10; k++) matchTick(1 / 30, false);
+    camera.updateMatrixWorld(); PL.pitch = Math.atan2(c.y - camera.position.y, Math.hypot(c.x - camera.position.x, c.z - camera.position.z));
+    for (let k = 0; k < 4; k++) matchTick(1 / 30, false);
+    const hov = efcRangePick(), prompt = EFC_RANGE.prompt.textContent;
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', bubbles: true }));
+    const off = efcCall('range:radio').on;
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', bubbles: true }));
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', bubbles: true }));
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', bubbles: true }));
+    const urls = EFC_RADIO.tracks.map((id) => !!efcMusicUrl(id));
+    return { st0, urls, onTop: p.min.y >= EFC_RADIO.crate.h - 0.01 && p.min.y < EFC_RADIO.crate.h + 0.05, hov: hov === it, prompt, off, on: efcCall('range:radio').on, beds: EFCM.live };
+  });
+  console.log(JSON.stringify(radio));
+  assert.deepEqual(radio.urls, [true, true, true], 'the three anthem takes are in the music table');
+  assert.ok(EFC_RADIO_IDS.includes(radio.st0.track), 'a take is on the radio: ' + radio.st0.track);
+  assert.ok(radio.onTop, 'the radio sits on its crate');
+  assert.ok(radio.hov && /Switch/.test(radio.prompt), 'looking at the radio offers F: ' + radio.prompt);
+  assert.equal(radio.off, false, 'F switches it off'); assert.equal(radio.on, true, 'and on again');
+  assert.equal(radio.beds, false, 'no raid music beds on the range');
+  ok(`radio plays ${radio.st0.track}, F switches it off and on, no raid beds`);
 
   if (shot) {
     // three views: the spawn heading (the table), along the table towards the firing line, and downrange from the line

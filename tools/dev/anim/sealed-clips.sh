@@ -15,8 +15,13 @@ case "${1:-}" in
     echo "sealed $(stat -c %s "$SEALED") bytes into $SEALED" ;;
   open)
     if [[ -z "${EFC_ANIM_KEY:-}" || ! -f "$SEALED" ]]; then echo "sealed clips: skipped (no key or no $SEALED), procedural soldiers"; exit 0; fi
-    mkdir -p assets/anim
-    openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:EFC_ANIM_KEY -in "$SEALED" | tar -C assets -xf - anim/clips.bin anim/clips.json
+    tmp=$(mktemp)
+    if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:EFC_ANIM_KEY -in "$SEALED" -out "$tmp" 2>/dev/null \
+      || ! mkdir -p assets/anim || ! tar -C assets -xf "$tmp" anim/clips.bin anim/clips.json 2>/dev/null; then
+      rm -f "$tmp" assets/anim/clips.bin assets/anim/clips.json
+      echo "::warning::sealed clips: could not open $SEALED (wrong EFC_ANIM_KEY?), procedural soldiers"; exit 0
+    fi
+    rm -f "$tmp"
     echo "sealed clips: opened $(python3 -c 'import json;print(len(json.load(open("assets/anim/clips.json"))["clips"]))') clips" ;;
   *) echo "usage: $0 seal|open" >&2; exit 2 ;;
 esac

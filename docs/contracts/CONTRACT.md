@@ -70,7 +70,7 @@ raid when their `squad` is equal. `e.team` keeps its engine meaning and stays 0 
 | `world:list` | WORLD | `() -> Container[]` | Replicated copy on every machine |
 | `world:near` | WORLD | `({x,y,z}, r) -> Container or null` | Nearest within r |
 | `world:place` | WORLD | `(id, idx, x, y, rotated?, count?, expectedRevision?) -> boolean` | Sends a revision-checked placement or split request. Rejects a locally stale selection when the caller supplies its revision. Host validates reach and occupancy before broadcasting. |
-| `world:take` | WORLD | `(id, idx)` | Asks the host; on success the taker gets event `loot:give` |
+| `world:take` | WORLD | `(id, idx, placement?)` | Asks the host; on success the taker gets event `loot:give`. `placement` may carry `rev`, `cell`, `count`, `settle` and `slot` (an equipment slot to swap the item into) |
 | `world:put` | WORLD | `(idOrNull, item)` | Puts into a container, or drops at the local player's feet (`drop` container) |
 | `raid:state` | RAID | `() -> { state, t, left, extracts, hold, holdId }` | `state`: `'idle'|'live'|'out'|'dead'|'mia'` |
 | `ui:busy` | UI | `() -> boolean` | True while an inventory or loot panel is open (the player must not fire or turn) |
@@ -87,7 +87,7 @@ raid when their `squad` is equal. `e.team` keeps its engine meaning and stays 0 
 | `loadout` | RAID | `()` | The local player's weapons were (re)built from `EFC.inv` |
 | `inv:changed` | whoever mutates `EFC.inv` | `()` | UI refreshes; RAID rebuilds weapons when a weapon slot changed |
 | `world:changed` | WORLD | `(id)` | A container was added, removed or its items changed |
-| `loot:give` | WORLD | `(item, containerId)` | The host granted the local player an item; the listener adds it to `EFC.inv` or puts it back |
+| `loot:give` | WORLD | `(item, containerId, cell?, slot?)` | The host granted the local player an item; the listener adds it to `EFC.inv` (at `cell`, or into equipment `slot`, dropping the old item on the ground) or puts it back |
 
 ## Mod layer and host contract (platform extension points)
 

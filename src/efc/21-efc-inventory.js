@@ -121,8 +121,16 @@ efcProvide('inv:weapons', efcInvWeapons);
 efcProvide('inv:weaponItems', efcInvWeaponItems);
 
 /* The host granted the local player an item from a container: keep it, or put it back and say why */
-efcOn('loot:give', (item, containerId, cell) => {
+efcOn('loot:give', (item, containerId, cell, slot) => {
   if (!item) return;
+  const swap = slot && slot !== 'pack' && efcInvOk(EFC.inv) && efcItemNorm(item);
+  if (swap && efcSlotFor(swap.id) === slot) { // dragged onto an equipment slot: equip it, the old item goes on the ground
+    const old = EFC.inv.slots[slot];
+    EFC.inv.slots[slot] = swap;
+    if (old) efcCall('world:put', null, old);
+    efcEmit('inv:changed');
+    return;
+  }
   const placed = cell ? efcCall('inv:receiveAt', EFC.inv, item, cell) : efcInvAdd(EFC.inv, item);
   if (placed) { efcEmit('inv:changed'); return; }
   efcCall('world:put', containerId === undefined ? null : containerId, efcItemNorm(item) || item);

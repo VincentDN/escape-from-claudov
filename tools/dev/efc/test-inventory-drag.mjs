@@ -164,6 +164,25 @@ try {
   assert.ok(await inWorld(droppedId) > worldBefore, 'the dropped item is in the world ' + JSON.stringify({ worldBefore, world: await inWorld(droppedId), bagBefore, bag: await bagCount() }));
   ok('released on the ground zone: dropped into the world');
 
+  // 9. a rifle dragged from the crate straight onto the occupied primary slot: it is equipped, the old rifle goes on the ground
+  const swapId = await page.evaluate((cid) => {
+    const id = efcCall('item:all').find(d => d.kind === 'weapon' && !d.noLoot && d.weapon.slot === 'primary' && d.id !== EFC.inv.slots.primary?.id)?.id;
+    efcCall('world:put', cid, efcItemNorm({ id, n: 1 }));
+    return id;
+  }, crate.id);
+  await simRun(page, 0.5, KEEP);
+  const oldPrimary = await page.evaluate(() => EFC.inv.slots.primary?.id);
+  const oldInWorld = await inWorld(oldPrimary);
+  const primarySlot = page.locator('#efcLoot [data-op-target="slot"][data-op-key="primary"]');
+  await drag(item('#efcOpLootGrid', swapId), () => centreOnScreen(primarySlot),
+    async () => assert.equal(await primarySlot.getAttribute('data-op-drop'), 'valid', 'the occupied primary slot lights green'));
+  await simRun(page, 0.5, KEEP);
+  const swapped = await page.evaluate(() => ({ primary: EFC.inv.slots.primary?.id, bag: EFC.inv.bag.map(i => i.id) }));
+  assert.equal(swapped.primary, swapId, 'the crate rifle is in the primary slot ' + JSON.stringify(swapped));
+  assert.ok(!swapped.bag.includes(oldPrimary), 'the old rifle is not in the bag');
+  assert.equal(await inWorld(oldPrimary), oldInWorld + 1, 'the old rifle is on the ground');
+  ok('crate rifle onto the occupied primary slot: swapped, old one on the ground');
+
   assert.deepEqual(errors, []);
   console.log(`inventory drag ok (${passed.length} checks)`);
 } finally { await browser.close(); }

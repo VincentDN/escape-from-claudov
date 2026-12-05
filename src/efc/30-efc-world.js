@@ -125,7 +125,7 @@ efcNetOnHost('w:take', (d, from) => {
   if (!taken) { efcWorldPlacementReply(from, d.request, false); return; }
   if (c.kind === 'drop' && !taken.grid.entries.length) efcNetToAll('w:del', { id: c.id });
   else efcWorldSendGrid(c, taken.grid);
-  efcNetTo(from, 'w:give', { item: taken.item, id: c.id, cell: d.cell });
+  efcNetTo(from, 'w:give', { item: taken.item, id: c.id, cell: d.cell, slot: d.slot });
   efcWorldPlacementReply(from, d.request, true);
 });
 /* Move or split in one host transaction. A stale preview cannot overwrite a newer layout. */
@@ -216,7 +216,7 @@ efcNetOnClient('w:upd', (d) => {
 });
 efcNetOnClient('w:give', (d) => {
   const it = d && efcWorldItem(d.item); if (!it) return;
-  efcEmit('loot:give', it, d.id, d.cell);
+  efcEmit('loot:give', it, d.id, d.cell, typeof d.slot === 'string' ? d.slot : undefined);
 });
 let efcWorldPlacementRequest = 0;
 const EFC_WORLD_PENDING_PLACEMENTS = new Map();
@@ -263,7 +263,7 @@ efcProvide('world:near', (p, r) => {
 efcProvide('world:take', (id, idx, placement) => {
   const c = EFC_W.map.get(id), it = c && c.items[idx];
   if (!it || (placement && placement.rev !== c.rev)) return false;
-  efcNetToHost('w:take', { id, idx, item: it.id, rev: c.rev, cell: placement?.cell, count: placement?.count,
+  efcNetToHost('w:take', { id, idx, item: it.id, rev: c.rev, cell: placement?.cell, count: placement?.count, slot: placement?.slot,
     request: efcWorldRequestPlacement(placement?.settle) });
   return true;
 });

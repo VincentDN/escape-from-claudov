@@ -5,13 +5,15 @@ const { browser, page, errors } = await openGame({ settings: { map: 'claudov' } 
 try {
   const geometry = await page.evaluate(() => {
     const fp = buildGunModel('stg44'), world = buildWorldGun('stg44');
-    let triangles = 0;
-    fp.group.traverse(mesh => { if (mesh.isMesh) triangles += mesh.geometry.index.count / 3; });
-    return { triangles, fpMagazine: fp.mag.children.length, worldHi: world.group.children.some(m => m.userData.gunLod === 'hi'),
-      worldLo: world.group.children.some(m => m.userData.gunLod === 'lo'), sight: fp.sightY, item: efcCall('item:def', 'w_stg44'),
+    const count = (group) => { let n = 0; group.traverse(mesh => { if (mesh.isMesh) n += (mesh.geometry.index ? mesh.geometry.index.count : mesh.geometry.attributes.position.count) / 3; }); return n; };
+    const triangles = count(fp.group), engineAk = count(buildGunModel('ak47').group);
+    return { triangles, engineAk, fpMagazine: fp.mag.children.length, worldHi: world.group.children.some(m => m.userData.gunLod === 'hi'),
+      worldLo: world.group.children.some(m => m.userData.gunLod === 'lo'), sight: fp.sightY, native: !!fp.efcIron?.native, item: efcCall('item:def', 'w_stg44'),
       loot: efcWeaponIds(['ar']).includes('w_stg44') };
   });
-  assert.ok(geometry.triangles <= 4200 && geometry.triangles > 3000);
+  // our own in-engine model (72-efc-stg44-native.js) replaced the Tripo mesh on 5 Dec 2026: a low, bounded triangle count
+  assert.ok(geometry.triangles > 300 && geometry.triangles <= Math.max(12000, geometry.engineAk * 1.3), `triangles ${geometry.triangles} (engine AK-47 ${geometry.engineAk})`);
+  assert.equal(geometry.native, true, 'the native StG 44 builds by default');
   assert.ok(geometry.fpMagazine && geometry.worldHi && geometry.worldLo && geometry.sight > 0);
   assert.equal(geometry.item.weapon.fam, 'rifle');
   assert.ok(geometry.loot);

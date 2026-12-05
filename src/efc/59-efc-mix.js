@@ -1,14 +1,15 @@
 /* C21-9: the player's mix in raids. Body-mic colour: the player's own shots pass a band-pass (90 Hz to 9 kHz) like a small
-   body-worn microphone, on top of the engine's existing duck of the world after each shot (duckMix). Ear damage: every shot
-   adds to an exposure meter (own shots 1, indoors twice; other shots by distance under 15 m, three times at point blank);
-   above the threshold the world and weapon buses lose their highs (-12 dB shelf at 4 kHz) and a thin ringing tone (3.5 to
-   6 kHz, -24 dB) fades over 3 to 8 s. More shots extend it, never louder. Settings in Audio: Body-mic colour, Ear ringing.
+   body-worn microphone, on top of the engine's existing duck of the world after each shot (duckMix). Ear damage: only an
+   explosion close to the listener rings the ears (owner, 5 Dec 2026: gunfire, even a rifle indoors, never does). A blast
+   within 14 m (scaled by its size, indoors counts as 1.5 times closer) dulls the world and weapon buses (-12 dB shelf at
+   4 kHz) and plays a thin ringing tone (3.5 to 6 kHz, -24 dB) for 3 to 8 s, longer the closer it was. More blasts extend
+   it, never louder. The exposure meter and its shot dose (efcMixDose) remain for the log only. Settings in Audio: Body-mic colour, Ear ringing.
    The engine's master limiter (-1.5 dBFS, src/05-audio.js) stays the last node. The HDR window is in 65-efc-hdr.js. */
 Settings.efcBodyMic ??= true;
 Settings.efcEarRing ??= true;
 Settings.efcCries ??= true;
 Settings.efcSpaces ??= true;
-const EFC_MIX = { nodes: null, exp: 0, ring: null, ringUntil: 0, seen: new WeakSet(), log: [], limit: 8, decay: 1, bm: null };
+const EFC_MIX = { nodes: null, exp: 0, ring: null, ringUntil: 0, seen: new WeakSet(), log: [], limit: 8, decay: 1, bm: null, blastR: 14 };
 
 /* Our nodes, spliced in once per audio context: fpBus -> hp -> lp -> AU.wpn, and AU.world -> shelf -> AU.master */
 function efcMixNodes() {
@@ -81,7 +82,16 @@ efcOn('tick', (dt) => {
     add += efcMixDose(own ? 0 : ev.pos.distanceTo(l), own, indoor, ev.quiet);
   }
   if (!add) return;
-  const before = EFC_MIX.exp; EFC_MIX.exp += add;
-  if (EFC_MIX.exp >= EFC_MIX.limit) efcMixDeafen(clamp(3 + (EFC_MIX.exp - EFC_MIX.limit) * 0.8, 3, 8));
-  else if (before >= EFC_MIX.limit) efcMixDeafen(3);
+  EFC_MIX.exp += add; // logged only: gunfire no longer rings the ears
 });
+
+/* An explosion at p of size k (explosionFx, src/04-fx.js): seconds of ringing for the listener at distance d, pure */
+function efcMixBlastSecs(d, k, indoor) {
+  const r = EFC_MIX.blastR * Math.sqrt(k) * (indoor ? 1.5 : 1);
+  return d >= r ? 0 : clamp(3 + (1 - d / r) * 6, 3, 8);
+}
+function efcMixBlast(p, k) {
+  if (!AU.ready || !efcRaidMode() || typeof camera === 'undefined' || !efcMixNodes()) return;
+  const secs = efcMixBlastSecs(camera.position.distanceTo(p), k, (AU.inside || 0) > 0.5);
+  if (secs) efcMixDeafen(secs);
+}

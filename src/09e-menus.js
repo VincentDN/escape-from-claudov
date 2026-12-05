@@ -285,6 +285,7 @@ const OPT_TABS = [
     ['check', 'padVib', _t('Vibrations de la manette')],
     ['head', _t('Interface')],
     ['check', 'efcHudMinimal', _t('ATH minimal en raid'), efcUirHudSync],
+    ['check', 'efcRecoilV4R', 'V4R recoil feel in raids (soft push, ringing twist)'],
     ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],
     ['select', 'efcMagCount', _t('Affichage du contenu du chargeur'), [['rough', _t('Approximatif')], ['exact', _t('Exact')]]],
     ['check', 'efcWeaponCheck', 'Raid-start weapon check'],
@@ -304,7 +305,7 @@ const OPT_TABS = [
     ['check', 'efcCries', 'Wounded cries'],
     ['check', 'efcSpaces', 'Room acoustics (reverb follows the room)'],
     ['check', 'efcBodyMic', 'Body-mic colour on your own shots', () => efcMixSettings()],
-    ['check', 'efcEarRing', 'Ear ringing after loud shots'],
+    ['check', 'efcEarRing', 'Ear ringing near explosions'],
     ['check', 'efcHdr', 'Loud shots mask quiet sounds'],
   ]],
   [_t('Vidéo'), [

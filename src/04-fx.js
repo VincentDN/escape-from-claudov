@@ -324,6 +324,7 @@ function updateRings(dt) {
    noire puis nuage qui s'étale, tache de brûlé, lumière qui s'éteint en deux temps. k = ampleur (1 : grenade) ; replay : rejouée par la
    killcam (sa brûlure est déjà au sol : sans en poser une seconde) */
 function explosionFx(p, k = 1, replay = false) {
+  if (!replay && typeof efcMixBlast === 'function') efcMixBlast(p, k); // C21-9: ear ringing only near explosions (59-efc-mix.js)
   const surf = waterSurfaceAt(p.x, p.z);
   if (surf !== null && p.y < surf + 0.3) { waterBlastFx(p, 1); flashLight(new V3(p.x, surf + 0.5, p.z), 4, 10, 0.2, 0xb0d0ff); return; } // sous l'eau : gerbe
   // de l'eau tout près (un bassin, la mer au pied du quai) : le souffle la creuse, des anneaux en partent (02mb-ondes.js ; le masque de l'eau

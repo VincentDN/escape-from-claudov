@@ -324,6 +324,8 @@ const OPT_TABS = [
     ['check', 'efcFlashV4R', 'V4R muzzle flash in raids (small, brief, light-led)'],
     ['check', 'efcShotFx', 'Dense smoke and spark streaks in raids'],
     ['range', 'efcLensK', 'Bodycam lens strength', 0, 1, 0.05, (v) => Math.round(v * 100) + PCT, () => efcLensSync()],
+    ['check', 'efcLensMask', 'Bodycam lens mask (round lens, black corners)', () => efcLensSync()],
+    ['check', 'efcLensBlur', 'Bodycam motion blur when turning'],
     ['head', _t('Affichage et dépannage')],
     ['check', 'perf', _t('Afficher les performances'), () => { $('perf').classList.toggle('hidden', !Settings.perf); if (!Settings.perf) pfrStop(); else if (!PFR.on && ['playing', 'paused', 'finish', 'killcam'].includes(MATCH.state)) pfrStart(); }],
     ['button', _t('Rapport de performances'), () => pfrShow()], // chaque image de la dernière partie jouée avec les performances affichées (09zo-perfs.js)

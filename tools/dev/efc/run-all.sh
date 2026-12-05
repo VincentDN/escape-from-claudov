@@ -46,6 +46,7 @@ run node tools/dev/efc/test-gunfire.mjs
 run node tools/dev/efc/test-mix.mjs
 run node tools/dev/efc/test-hdr.mjs
 run node tools/dev/efc/test-lens.mjs
+run node tools/dev/efc/test-lens-mask.mjs
 run node tools/dev/efc/test-bodycam-hud.mjs
 run node tools/dev/efc/test-shot-fx.mjs
 run node tools/dev/efc/test-recoil-v4r.mjs

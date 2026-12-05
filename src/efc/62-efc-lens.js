@@ -3,21 +3,29 @@
    grain. The barrel pass magnifies the centre by (1 + k), so the world and weapon cameras are zoomed out by the same factor
    (camera.zoom): the centre keeps its scale and stays on the crosshair, only the edges stretch. Aiming down sights eases the
    distortion to 30 % so iron sights read straight. Settings (Video): Bodycam lens on or off, and its strength. Reduced motion:
-   the grain stops moving. Menus, the killcam and every other mode never see the pass. All values live in EFC_LENS. */
+   the grain stops moving. Menus, the killcam and every other mode never see the pass. All values live in EFC_LENS.
+   C22-6 (after the V4R drill): an optional hard circular mask with black corners and a thin blue rim (Video setting Bodycam
+   lens mask, off by default), and a camera-turn motion blur along the screen direction of the turn (Bodycam motion blur, on
+   by default, always off with reduced motion). */
 const EFC_LENS = {
   k: 0.16, // barrel strength at full setting (plan: 0.12 to 0.2)
   adsKeep: 0.3, // share of the distortion kept at full aim
   vigRadius: 0.75, vigSoft: 0.45, vigStrength: 0.55, vigAds: 0.08, // vignette, and how much it tightens at full aim
   fringePx: 0.6, // chromatic fringing at the corners, in screen pixels
   grain: 0.035,
+  maskR: 0.94, maskSoft: 0.025, rim: [0.25, 0.5, 1.0], rimA: 0.55, // C22-6 mask radius (corners = 1), edge and blue rim
+  blurK: 0.012, blurMax: 0.025, // C22-6 blur length in screen units per radian per second of turn, and its cap
+  prev: null, blur: [0, 0],
   pass: null, zoomed: false, last: { k: 0, vig: 0 },
 };
 Settings.efcLens ??= true;
 Settings.efcLensK ??= 1;
+Settings.efcLensMask ??= false;
+Settings.efcLensBlur ??= true;
 
 const EFC_LENS_FRAG = `
   uniform sampler2D tDiffuse; uniform vec4 uRS; uniform vec2 uRes;
-  uniform float uK, uVigR, uVigS, uVigA, uFringe, uGrain, uTime;
+  uniform float uK, uVigR, uVigS, uVigA, uFringe, uGrain, uTime, uMask, uMaskR, uMaskS, uRimA; uniform vec3 uRim; uniform vec2 uBlur;
   varying vec2 vUv;
   ${RS_GLSL}
   vec3 src(vec2 u){ return texture2D(tDiffuse, rsUv(u, uRS)).rgb; }
@@ -28,9 +36,17 @@ const EFC_LENS_FRAG = `
     vec2 uv = 0.5 + d * (1.0 + uK * r2) / (1.0 + uK); // barrel: corners stay put, the centre is magnified by (1 + k)
     vec2 ca = (uv - 0.5) * r2 * uFringe / (0.5 * uRes);
     vec3 col = vec3(src(uv - ca).r, src(uv).g, src(uv + ca).b);
+    if (dot(uBlur, uBlur) > 1e-8) { // camera-turn blur: four more taps along the turn, centre weighted
+      col = col * 0.36 + (src(uv + uBlur * 0.5) + src(uv - uBlur * 0.5)) * 0.2 + (src(uv + uBlur) + src(uv - uBlur)) * 0.12;
+    }
     float r = sqrt(r2);
     col *= 1.0 - uVigA * smoothstep(uVigR - uVigS, uVigR + uVigS * 0.5, r);
     col += (hash(gl_FragCoord.xy + uTime * 61.0) - 0.5) * uGrain;
+    if (uMask > 0.5) { // hard circular lens edge: a thin blue rim, then black
+      float e = smoothstep(uMaskR - uMaskS, uMaskR, r);
+      col = mix(col, uRim * uRimA, e * (1.0 - smoothstep(uMaskR, uMaskR + uMaskS, r)));
+      col *= 1.0 - smoothstep(uMaskR, uMaskR + uMaskS * 0.6, r);
+    }
     gl_FragColor = vec4(col, 1.0);
   }`;
 
@@ -40,7 +56,7 @@ class EFCLensPass extends THREE.Pass {
     this.needsSwap = false; // draws to the screen or the next target itself, like the art lab pass
     const f = (x) => ({ value: x });
     this.mat = new THREE.ShaderMaterial({
-      uniforms: { tDiffuse: f(null), uRS: RS.u, uRes: f(new THREE.Vector2(1, 1)), uK: f(0), uVigR: f(0.75), uVigS: f(0.45), uVigA: f(0), uFringe: f(0), uGrain: f(0), uTime: f(0) },
+      uniforms: { tDiffuse: f(null), uRS: RS.u, uRes: f(new THREE.Vector2(1, 1)), uK: f(0), uVigR: f(0.75), uVigS: f(0.45), uVigA: f(0), uFringe: f(0), uGrain: f(0), uTime: f(0), uMask: f(0), uMaskR: f(0.94), uMaskS: f(0.025), uRimA: f(0.5), uRim: f(new THREE.Vector3(0.25, 0.5, 1)), uBlur: f(new THREE.Vector2(0, 0)) },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: EFC_LENS_FRAG, depthTest: false, depthWrite: false,
     });
@@ -89,8 +105,27 @@ function efcLensSync() {
   const v = efcLensValues(Settings.efcLensK, typeof VM !== 'undefined' ? VM.ads : 0), u = P.mat.uniforms;
   u.uK.value = v.k; u.uVigA.value = v.vig; u.uVigR.value = v.vigR; u.uVigS.value = EFC_LENS.vigSoft;
   u.uFringe.value = EFC_LENS.fringePx * clamp(Settings.efcLensK, 0, 1); u.uGrain.value = EFC_LENS.grain * clamp(Settings.efcLensK, 0, 1);
+  u.uMask.value = Settings.efcLensMask ? 1 : 0; u.uMaskR.value = EFC_LENS.maskR; u.uMaskS.value = EFC_LENS.maskSoft; u.uRimA.value = EFC_LENS.rimA;
+  u.uRim.value.set(...EFC_LENS.rim);
+  const b = efcLensBlurStep(); u.uBlur.value.set(b[0], b[1]);
   EFC_LENS.last = v;
   efcLensZoom(v.k);
+}
+
+/* Blur vector (screen units) from the camera's turn rate since the last sync; zero with reduced motion or the setting off */
+function efcLensBlurStep() {
+  const now = performance.now() / 1000, yaw = PL.yaw, pitch = PL.pitch, p = EFC_LENS.prev;
+  EFC_LENS.prev = { now, yaw, pitch };
+  if (!p || Settings.efcLensBlur === false || efcLensMotionReduced()) return (EFC_LENS.blur = [0, 0]);
+  const dt = Math.max(now - p.now, 1 / 240);
+  if (dt > 0.2) return (EFC_LENS.blur = [0, 0]);
+  return (EFC_LENS.blur = efcLensBlurVec((yaw - p.yaw) / dt, (pitch - p.pitch) / dt));
+}
+/* Pure: turn rates (rad/s) to a blur vector; yaw left (positive) moves the image right */
+function efcLensBlurVec(wYaw, wPitch) {
+  const K = EFC_LENS.blurK, bx = -wYaw * K, by = wPitch * K, l = Math.hypot(bx, by), m = EFC_LENS.blurMax;
+  const sc = l > m ? m / l : 1, dead = l < 0.002 ? 0 : 1;
+  return [bx * sc * dead || 0, by * sc * dead || 0];
 }
 
 efcOn('tick', efcLensSync);

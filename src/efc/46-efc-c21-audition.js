@@ -22,7 +22,7 @@ const EFC_C21_CUES = [
     ['d1', 'D1 wind buffet loop (new take 5 Dec)'], ['d2', 'D2 gear rustle loop (new take 5 Dec)'],
     ['d3', 'D3 ear ringing (new take 5 Dec)'], ['d4', 'D4 heartbeat loop (new take 5 Dec)']]],
 ];
-const EFC_C21_PACKS = ['realism_fire', 'realism_body'];
+const EFC_C21_PACKS = ['realism_fire', 'realism_body', 'realism_space']; // C21-11 scenes need the IRs too (63-efc-c21-scenes.js)
 let efcC21Src = null;
 
 function efcC21Status(msg) {
@@ -33,6 +33,7 @@ function efcC21Status(msg) {
 function efcC21Start() {
   if (typeof initAudio !== 'function') return;
   initAudio(); if (typeof sfxGate === 'function' && AU.ctx) sfxGate(true);
+  if (typeof sfxBootGame === 'function') sfxBootGame(); // the weapon pack: real gunshots and the engine reverbs for the scenes
   for (const k of EFC_C21_PACKS) if (SFX_PACKS[k]) sfxLoad(k).then(() => { efcC21Status(); efcC21Render(); });
   efcC21Status();
 }
@@ -59,12 +60,14 @@ function efcC21Html() {
     }
     h += '</table>';
   }
+  if (typeof efcC21ScenesHtml === 'function') h += efcC21ScenesHtml();
   return h;
 }
 function efcC21Render() { const el = document.getElementById('efcC21'); if (el) { el.innerHTML = efcC21Html(); efcC21Status(); } }
 function efcC21Click(e) {
   const b = e.target.closest && e.target.closest('button'); if (!b || !b.dataset.a) return;
   if (b.dataset.a === 'start') return efcC21Start();
+  if (b.dataset.a.startsWith('sc:')) return efcC21Scene(b.dataset.a.slice(3));
   const [bank, i] = b.dataset.a.split(':'); efcC21Play(bank, +i);
 }
 function efcC21Open() {

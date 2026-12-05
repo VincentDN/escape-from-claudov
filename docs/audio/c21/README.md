@@ -107,4 +107,4 @@ MP3 at or under -1 dBTP). `manifest.json` marks each row with its batch; `durati
 
 ## Open for the owner
 
-- Listen to the takes: the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).
+- Listen to the takes and the Scenes section (distance, rooms, walls, wounds): the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).

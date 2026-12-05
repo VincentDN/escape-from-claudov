@@ -44,6 +44,7 @@ run node tools/dev/efc/test-spaces.mjs
 run node tools/dev/efc/test-gunfire.mjs
 run node tools/dev/efc/test-mix.mjs
 run node tools/dev/efc/test-lens.mjs
+run node tools/dev/efc/test-c21-page.mjs
 run node tools/dev/efc/test-bench.mjs
 run node tools/dev/efc/test-artlab.mjs
 run node tools/dev/efc/test-sks.mjs

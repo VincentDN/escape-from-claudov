@@ -153,3 +153,17 @@ The owner asked for a hit marker with a hit sound and a distinct kill sound. The
 -3 dBFS and encoded into `realism_body` as `c21_h<n>-<take>` (every MP3 under -1 dBTP; loudest -2.5 dBTP). Ledger source
 `efc-synth-hitmarker`. Played with the raid X marker by `src/efc/75-efc-hitmarker.js` (setting "Hit marker and kill confirm in
 raids"); this replaces the C21-10 rule of no hit-marker sound in raids. On the #c21 page under "Hit marker and kill confirm".
+
+## Own gunshots, M4, AK and MP5 (5 December 2026)
+
+Owner, 5 Dec: "A2 and A3 are better than most firing sounds in the game right now, these two are much more intense. Can we refactor
+the main M4, AK and MP5 sounds to use something like this, louder and with more reverb". 24 ElevenLabs SFX v3 takes in flow
+gOgAtO1tgojA3S1eBzX4, cues G1 to G6 (per gun an open-air take with a long rolling echo and a narrow-street take with slapback and
+flutter); prompts and generation ids in `gunshots.json`, levels in `gunshots-levels.csv`. `tools/sfx/c21_gunshots.py <folder>`
+keeps each tail (3.2 s open, 2.2 to 2.6 s street), levels to -22 LUFS with a 0.5 ms limiter under -1.5 dBFS (all MP3s at or under
+-1 dBTP) and encodes into realism_fire as `c21_g<n>-<take>`. Four thin, distant-sounding takes (over 14 dB of make-up gain) are
+skipped, so 20 ship. Ledger source `elevenlabs-gunshots`.
+
+Code: `src/efc/77-efc-own-shot.js` (bank by gun and by listener space: open take under the sky, street take in streets and
+indoors; reverb send 1.8x, echo 1.5x, indoor tail held 0.9 s instead of 0.16 s), hook in `sfxGun` (src/05-audio.js). Setting
+"Intense own gunshots". Other guns and suppressed shots are unchanged. Test: `tools/dev/efc/test-own-shot.mjs`.

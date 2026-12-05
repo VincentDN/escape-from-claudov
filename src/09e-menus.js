@@ -289,6 +289,7 @@ const OPT_TABS = [
     ['check', 'efcReticleLag', 'Reticle lag while aiming (red dot and holographic)'],
     ['check', 'efcVmPoses', 'V4R run and sprint poses in raids (low ready, port arms)'],
     ['check', 'efcReloadClose', 'Close-up, loud reloads (gun pulled to the lens, close-mic foley)'],
+    ['check', 'efcOwnShot', 'Intense own gunshots (M4, AK, MP5: long open-air or street echo, louder, more reverb)'],
     ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],
     ['check', 'efcHitMarker', 'Hit marker and kill confirm in raids (small X at centre, tick and confirm sounds)'],
     ['select', 'efcMagCount', _t('Affichage du contenu du chargeur'), [['rough', _t('Approximatif')], ['exact', _t('Exact')]]],

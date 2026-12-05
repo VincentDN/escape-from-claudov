@@ -1,0 +1,170 @@
+[
+ {
+  "cue": "G1",
+  "id": "kybP7b6ObaBbS5xsNJjV",
+  "session": "LEFbZArN6zIqu0iaPGVc",
+  "prompt": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G1",
+  "id": "qFKkp5sYVZmYrqd7TG6M",
+  "session": "wlpLxbs8A053pHrra6YO",
+  "prompt": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G1",
+  "id": "6zlOWsZgSNQjkMXDHLJ6",
+  "session": "xrwOY8QMZCmcUd6ULDmW",
+  "prompt": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G1",
+  "id": "b4aqqtnVjF2W1M5XSz8Z",
+  "session": "LFVv5C9IdQX68wXbywvw",
+  "prompt": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G2",
+  "id": "kSBVJg6LMAze6NHpTSm3",
+  "session": "FNPFL7PVnWaVdEyZr3oQ",
+  "prompt": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G2",
+  "id": "eZvRQFwnsqGDblRMagsa",
+  "session": "uuBJzenns2TYgYhabePR",
+  "prompt": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G2",
+  "id": "0KDdTyYngxCYG0K3N6iO",
+  "session": "Zf1raIwTSq4yVeCD9R3m",
+  "prompt": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G2",
+  "id": "fhKoXQKXKNyYyilr6TCp",
+  "session": "SEb5pdXThb6fEnC8b6BL",
+  "prompt": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G3",
+  "id": "GfFuIBcNn21L4hjfPiKW",
+  "session": "tGPZiYg3YLM4XcOl9QmA",
+  "prompt": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G3",
+  "id": "Ca8bM2AqL1Bv93zzANiO",
+  "session": "mfmGmxMyKsYkJw7IhF5q",
+  "prompt": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G3",
+  "id": "mecmJzOkOKwUGzzLBUGW",
+  "session": "Q5xUsdGjHldEKUcetsNb",
+  "prompt": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G3",
+  "id": "zLnBvUpmUkZouIJkG4Pg",
+  "session": "KXWElnR29gVvMMNBrQsf",
+  "prompt": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G4",
+  "id": "P859LKBafCyHOI5WL34r",
+  "session": "aLE6rJEn8aUt7Cdn1gaV",
+  "prompt": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G4",
+  "id": "6chlnoNRYce2r9302GoX",
+  "session": "U8hBTUGgjyneOckLFNtH",
+  "prompt": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G4",
+  "id": "BqrYH50C2gxg4Pbf9Qt9",
+  "session": "Uf24bpbm1r9OKUehaqiz",
+  "prompt": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G4",
+  "id": "mH3VshIlFgh1YKKUmcLd",
+  "session": "IQx4w83I1UqzwPaKjyt5",
+  "prompt": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G5",
+  "id": "MQQjDseULckijtXbosEa",
+  "session": "JXbf900TGkT0sydHm34Z",
+  "prompt": "2 s single 9mm submachine gun shot outdoors from the shooter's position, loud sharp snappy bang, punchy blast, rolling echo off buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G5",
+  "id": "iwjXVry8BnKfhfbWyu7w",
+  "session": "fFcoCZhykjdZxeWfZQQw",
+  "prompt": "2 s single 9mm submachine gun shot outdoors from the shooter's position, loud sharp snappy bang, punchy blast, rolling echo off buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G5",
+  "id": "a2z30W7KUlnKj3knCyCx",
+  "session": "D7KAAA6KJdj3iT8Md5Cq",
+  "prompt": "2 s single 9mm submachine gun shot outdoors from the shooter's position, loud sharp snappy bang, punchy blast, rolling echo off buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G5",
+  "id": "ksR3wu0fkP3jpTlDlGwR",
+  "session": "C1ZclXgArI92s76gq5fq",
+  "prompt": "2 s single 9mm submachine gun shot outdoors from the shooter's position, loud sharp snappy bang, punchy blast, rolling echo off buildings. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G6",
+  "id": "8WktHv6dPccX3vdrRWon",
+  "session": "yHrbE6Uy8qeYdu8s2adw",
+  "prompt": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G6",
+  "id": "TwfTo7s6TuQhnH2iVhpa",
+  "session": "R7b5CsZCToELdYi2G4HS",
+  "prompt": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G6",
+  "id": "VfOCZWM76GYr9N3tw1Q8",
+  "session": "EWfwOyRT7mECvtvPUb5R",
+  "prompt": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ },
+ {
+  "cue": "G6",
+  "id": "6vN92EB5Ey9RdRVpMYSB",
+  "session": "v0H3500wfRslqRVfDYsk",
+  "prompt": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over.",
+  "model": "eleven_text_to_sound_v3"
+ }
+]

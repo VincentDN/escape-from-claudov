@@ -1050,6 +1050,13 @@
    "licence": "Own work",
    "url": "https://github.com/VincentDN/escape-from-claudov/blob/beta/tools/sfx/c21_hitmarker.py",
    "preuve": "Owner asked for a hit marker with a hit sound and a kill sound on 5 December 2026. Generated from code only: filtered noise, sine partials and a pitch sweep; no recordings or samples."
+  },
+  "elevenlabs-gunshots": {
+   "nom": "Own-shot gun reports, M4 AK MP5",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/gOgAtO1tgojA3S1eBzX4",
+   "preuve": "Owner asked for louder, more intense M4, AK and MP5 shots in the style of the C21 A2/A3 takes on 5 December 2026 (ElevenLabs credits approved the same day). Generation IDs and prompts in docs/audio/c21/gunshots.json"
   }
  },
  "sons": [
@@ -11965,6 +11972,146 @@
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
    "detail": "kill: heavy held crunch over a sub, low rumble tail and a second knock (v2, 5 Dec)"
+  },
+  {
+   "id": "c21_g1-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "kybP7b6ObaBbS5xsNJjV",
+   "detail": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g1-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "qFKkp5sYVZmYrqd7TG6M",
+   "detail": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g1-3",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "6zlOWsZgSNQjkMXDHLJ6",
+   "detail": "2.5 s single 5.56 assault rifle shot outdoors from the shooter's position, deafening sharp crack and concussive blast, long rolling echo off buildings and hills. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g2-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "kSBVJg6LMAze6NHpTSm3",
+   "detail": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g2-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "eZvRQFwnsqGDblRMagsa",
+   "detail": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g2-3",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "0KDdTyYngxCYG0K3N6iO",
+   "detail": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g2-4",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "fhKoXQKXKNyYyilr6TCp",
+   "detail": "2 s single 5.56 assault rifle shot in a narrow concrete street, deafening sharp report, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g3-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "GfFuIBcNn21L4hjfPiKW",
+   "detail": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g3-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "Ca8bM2AqL1Bv93zzANiO",
+   "detail": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g3-3",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "mecmJzOkOKwUGzzLBUGW",
+   "detail": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g3-4",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "zLnBvUpmUkZouIJkG4Pg",
+   "detail": "2.5 s single 7.62 AK rifle shot outdoors from the shooter's position, deep heavy booming report, concussive blast, long rolling echo off hills and buildings. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g4-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "P859LKBafCyHOI5WL34r",
+   "detail": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g4-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "6chlnoNRYce2r9302GoX",
+   "detail": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g4-3",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "BqrYH50C2gxg4Pbf9Qt9",
+   "detail": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g4-4",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "mH3VshIlFgh1YKKUmcLd",
+   "detail": "2 s single 7.62 AK rifle shot in a narrow concrete street, deep heavy boom, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g5-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "iwjXVry8BnKfhfbWyu7w",
+   "detail": "2 s single 9mm submachine gun shot outdoors from the shooter's position, loud sharp snappy bang, punchy blast, rolling echo off buildings. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g5-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "ksR3wu0fkP3jpTlDlGwR",
+   "detail": "2 s single 9mm submachine gun shot outdoors from the shooter's position, loud sharp snappy bang, punchy blast, rolling echo off buildings. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g6-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "TwfTo7s6TuQhnH2iVhpa",
+   "detail": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g6-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "VfOCZWM76GYr9N3tw1Q8",
+   "detail": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "c21_g6-3",
+   "pack": "realism_fire",
+   "source": "elevenlabs-gunshots",
+   "fichier": "6vN92EB5Ey9RdRVpMYSB",
+   "detail": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
   }
  ]
 }

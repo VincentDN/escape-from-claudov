@@ -157,6 +157,7 @@ const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
   hemi: [0xc8d4e2, 0x6a4a40, 0.75], vmHemi: [0xc8d4e2, 0x5a4038],
   hdri: null, lit: true, lamps: 0, winLit: 0,
   grade: { lo: [1, 1, 1.04], hi: [1.02, 1, 0.98], exp: 1.0, sat: 0.9, con: 1.05 },
+  wind: [380, 0], // no synthesised wind indoors: the hideout bed is the only ambience
 });
 const EFC_RANGE_INSERT = { x: EFC_RANGE_SPAWN.x, z: EFC_RANGE_SPAWN.z, yaw: -Math.PI / 2, line: [-1, 0] }; // facing +x (the engine faces -sin, -cos of the yaw): the table
 MAP_DEFS.range = {
@@ -167,7 +168,7 @@ MAP_DEFS.range = {
   kit: () => portKit(),
   // the floor: painted steel's texture, almost no grime, glossy (rough 0.32) so the sun and the walls reflect in it
   materials: (M) => { makePortMaterials(M); M('efcEpoxy', { tex: 'hull', metal: 0.05, rough: 0.32, env: 1.1, macro: 0, grime: 0, dust: 0, streak: 0 }); },
-  sound: { pack: 'amb_embruns', bed: 0.15, spots: [] },
+  ambience(on) { efcHideoutSet(on); }, // the Partisan hideout bed, no harbour water (66-efc-range-hideout.js)
   art: { cam: [-4, 1.7, -1], look: [5, 1, 10], fov: 60 },
   landmarks: [],
   splat: { x0: -40, z0: -40, w: 80, d: 100, ppm: 1 },

@@ -35,6 +35,8 @@ What remains under its own terms:
      by congusbongus (https://opengameart.org/content/string-and-piano-horror-stings); *Light Through a Pale Window* from
      *Background Drones Vol 1* by Tsorthan Grove (https://opengameart.org/content/background-drones-vol-1)
    - Claudov harbour chains: *Chain winch sounds* by bart (https://opengameart.org/content/chain-winch-sounds)
+   - Shooting-range hideout bed (`range-hideout-*.ogg`): 15 CC0 Freesound recordings (room tone, walla, lamp hum, radio calls and
+     squelches) from the Partisan Project warehouse set; title, author and Freesound page per file in `assets/music/credits.json`.
 
 6. **Kotwica emblem** (`assets/brand/kotwica.svg`): the anchor sign of Polska Walcząca, the Polish Underground State (1942). The
    drawing used here is *Kotwica jako symbol Polski Walczącej* by Paweł Kruczyński, from Wikimedia Commons

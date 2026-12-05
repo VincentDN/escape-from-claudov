@@ -75,6 +75,14 @@ Two rooms of equal size (13.75 x 18 m) behind the range's back wall, entered thr
 - **Test.** `tools/dev/efc/test-range.mjs`: the Wardens shoot the player (hits counted, health stays 100), stay in the room, the reset
   brings all of them back; the room views are in the screenshots.
 
+## C28-7 Hideout ambience (owner, 5 Dec 2026; done the same day)
+
+The harbour water bed (`amb_embruns`) and the synthesised wind are gone from the range. In their place, the Partisan Project hideout
+bed (`src/efc/66-efc-range-hideout.js`): a large-room tone, distant walla and a lamp hum looped, and a squelch, radio call, squelch every
+7 to 20 s, band-limited and panned across the building. 15 CC0 Freesound recordings from Partisan's warehouse set, converted to
+`assets/music/range-hideout-*.ogg` (2.3 MB) and credited per file in `assets/music/credits.json` and NOTICE.md item 5. Levels sit under
+the anthem radio. The test checks no sound pack, no wind, three beds playing and a radio call.
+
 ## Open
 
 - **C28-4 Steel that answers**: plates ring and swing when hit, a hit marker at the plate.

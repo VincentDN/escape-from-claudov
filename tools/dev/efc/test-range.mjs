@@ -197,6 +197,23 @@ try {
   assert.equal(radio.beds, false, 'no raid music beds on the range');
   ok(`radio plays ${radio.st0.track}, F switches it off and on, no raid beds`);
 
+  // the hideout bed replaces the harbour water: no map sound pack, no synthesised wind, the beds load and a radio call plays
+  const hide = await page.evaluate(async () => {
+    const urls = ['amb-room-1', 'voices-1', 'hum-1', 'radio-chatter-1', 'radio-squelch-1'].every((id) => !!efcMusicUrl('range-hideout-' + id));
+    const out = { urls, pack: AMB.pack, wind: CURMAP.def.atmo.wind[1], ctx: !!AU.ctx };
+    if (AU.ctx) {
+      efcHideoutSet(false); efcHideoutSet(true);
+      for (let k = 0; k < 50 && efcCall('range:hideout').beds < 3; k++) await new Promise((r) => setTimeout(r, 200));
+      await efcHideoutCall();
+    }
+    return Object.assign(out, efcCall('range:hideout'));
+  });
+  console.log(JSON.stringify(hide));
+  assert.ok(hide.urls, 'the hideout files are in the music table');
+  assert.equal(hide.pack, null, 'no harbour sound pack on the range'); assert.equal(hide.wind, 0, 'no synthesised wind');
+  if (hide.ctx) { assert.ok(hide.playing && hide.beds === 3, 'the three hideout beds play'); assert.ok(hide.calls >= 1, 'a radio call plays'); }
+  ok(`hideout bed: ${hide.beds} beds, ${hide.calls} radio call(s), no harbour water${hide.ctx ? '' : ' (no audio context in this browser)'}`);
+
   if (shot) {
     // three views: the spawn heading (the table), along the table towards the firing line, and downrange from the line
     const views = [[2.2, 4.2, null, -0.3], [3.2, 0.5, Math.PI - 0.32, -0.12], [1.2, 18.8, Math.PI, -0.04], [-1.5, 7.5, -Math.PI / 2, 0.22], [2, 30, -Math.PI / 2 - 0.5, 0.12], [-1.2, 3.5, 0.3, 0.16], [-1.5, -8, 1.2, 0.02], [3.6, -4.6, 0.75, -0.05], [6, -4.5, -0.3, 0.02]]; // spawn, table end, line, projected rules, right wall, combat door, combat room, movement room x2

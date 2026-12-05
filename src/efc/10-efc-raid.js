@@ -96,7 +96,7 @@ function efcRaidUpdate(dt) {
     efcRaidKitTick(dt);
     let inside = null;
     for (const x of efcRaidExtracts()) if (x.open && x.d <= x.r) { inside = x; break; }
-    if (!inside) { R.hold = 0; R.holdId = ''; }
+    if (!inside || me.efcDowned) { R.hold = 0; R.holdId = ''; } // downed: no extraction
     else {
       if (R.holdId !== inside.id) { R.holdId = inside.id; R.hold = 0; }
       R.hold += dt;

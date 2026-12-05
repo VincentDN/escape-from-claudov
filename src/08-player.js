@@ -352,6 +352,7 @@ function updatePlayer(dt, now) {
   if (!canShoot) PL.runShot = false;
   I.mz = fw; I.mx = st; I.sprint = run && !lockMove && !(canShoot && (PL.held || PL.runShot)); I.crouch = PL.crouchToggle || !!KEYS.ControlLeft; I.jump = !!KEYS.Space && !lockMove;
   I.ads = PL.adsWant && !hold && !healing; I.fire = (PL.held || PL.runShot) && !hold; I.firePressed = PL.queued && !hold;
+  efcDownedInput(e, I); // raid: downed, crawling, no shot (src/efc/23a-efc-downed.js)
   efcWeaponCheckTick(I, hold);
   efcRaidMagCheckTick(I, hold);
   if (hold) PL.queued = false; // un tir demandé pendant le décompte ne part pas au départ (une gâchette tenue, si)
@@ -474,7 +475,7 @@ function updatePlayer(dt, now) {
   const sm = e.model;
   if (sm) {
     if (sm.gunKey !== d.key) setSoldierGun(sm, d.key);
-    e.recoil = 0; poseSoldier(e, dt); layoutSoldier(sm, true);
+    e.recoil = 0; efcDownedPrePose(e); poseSoldier(e, dt); efcDownedPose(e, dt); layoutSoldier(sm, true);
     efcSelfLegsTick(e);
     sm.root.visible = false; // l'ombre du corps invisible créait une silhouette noire parasite devant le joueur
   }
@@ -541,6 +542,7 @@ function applyCamera(dt, now, scoped) {
   vmCamera.rotation.x = vmCamera.rotation.y = 0; // la tête tournée (Alt) l'écarte, voir efcFreeLookCamera
   efcLeanCam(); // se pencher : l'œil se décale et la vue roule (src/efc/42-efc-lean.js)
   efcFreeLookCamera();
+  efcDownedCam(dt); // raid: downed, the view low to the ground (src/efc/23a-efc-downed.js)
   PL.yawReal = PL.yaw;
   PL.fovK = damp(PL.fovK || 0, 0, 7, dt);
   const fovT = Settings.fov * lerp(1, d.adsFov, smoothstep(0, 1, EFC_FREE_LOOK.active ? 0 : VM.ads)) * (1 + 0.085 * sw + (e.slideAmt || 0) * 0.09) + PL.fovK * lerp(1, 0.35, VM.ads);

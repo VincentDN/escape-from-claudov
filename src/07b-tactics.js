@@ -247,6 +247,7 @@ function updateBot(b, dt, now) {
     const I = b.input; I.mx = 0; I.mz = 0; I.sprint = false; I.jump = false; I.fire = false; I.firePressed = false; I.ads = false;
     ctlMove(b, dt); animSoldier(b, dt); return;
   }
+  if (efcCall('exec:update', b, dt, now)) return; // raid: walking up to execute a downed player (src/efc/45c-efc-execution.js)
   if (efcCall('scav:update', b, dt, now)) return;
   const D = botDiff(b), def = b.weapon;
   b.senseT -= dt; if (b.senseT <= 0) { b.senseT = rand(0.12, 0.22); botSense(b, now); }

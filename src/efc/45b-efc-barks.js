@@ -15,6 +15,9 @@ const EFC_BARKS = {
   man_down: { lead: 0.6, cooldown: 5, priority: 3, range: 45, captions: ['Man down!', 'We lost one!'] },
   search: { lead: 0.6, cooldown: 7, priority: 1, range: 45, captions: ['Checking the area.', 'I’ll look around.'] },
   all_clear: { lead: 0.6, cooldown: 8, priority: 1, range: 45, captions: ['All clear.', 'Nothing here.'] },
+  // C16-11 execution of a downed player (owner's lines first, then three in the same tone); never dropped (priority 4)
+  execute_taunt: { lead: 0.6, cooldown: 0, priority: 4, range: 45, captions: ['Got you, you bastard.', 'There you are, you rat.', 'Not crawling far, are you?', 'Look who\u2019s on the floor now.'] },
+  execute_final: { lead: 1.5, cooldown: 0, priority: 4, range: 45, captions: ['You had a good run, meatbag.', 'End of the line, meatbag.', 'Nothing personal, friend.', 'Lights out, hero.'] },
 };
 const EFC_BARK_BOT_COOLDOWN = 4;
 const EFC_BARK_WARNING_PRIORITY = 4;

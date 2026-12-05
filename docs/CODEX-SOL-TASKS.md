@@ -214,11 +214,11 @@ before starting).
 | C16-6 | Radio processing and packaging | S | C16-5 | open |
 | C16-7 | Voice playback in the game | S | C16-6, C16-2 | open |
 | C16-8 | Online barks and closing test | S | C16-7, C16-3 | open |
-| C16-9 | Downed state for players in raids | M | C16-8, C9-4 | open (owner: defaults in the card) |
-| C16-10 | Teammate revive online | S | C16-9 | open |
-| C16-11 | Execution: walk up, taunt, draw pistol, last line, finishing shot | M | C16-9 | open |
-| C16-12 | The downed player's view of it | S | C16-11 | open |
-| C16-13 | Execution online and closing test | S | C16-11, C16-10 | open |
+| C16-9 | Downed state for players in raids | M | C16-8, C9-4 | done (defaults confirmed by the owner 5 Dec) |
+| C16-10 | Teammate revive online | S | C16-9 | done |
+| C16-11 | Execution: walk up, taunt, draw pistol, last line, finishing shot | M | C16-9 | done |
+| C16-12 | The downed player's view of it | S | C16-11 | done |
+| C16-13 | Execution online and closing test | S | C16-11, C16-10 | done (C16 stays open for the voice, C16-5 to C16-8) |
 | C2-1 | Port Partisan's rail and compatibility rules | M | C16-13 | open |
 | C2-2 | Roster stats table and niche stats for batch 1 | S | C2-1 | open |
 | C2-3 | One parametrised weapon test | S | C2-2 | open |
@@ -859,7 +859,8 @@ tone; the voice is the invented language) and their lines to the C16-4 script.
   that would kill a human player sets `efcDowned = { since, by }` instead, health stays at 1; headshots still kill at once
   (one-shot rule). Downed: prone pose, crawl at a fifth of walk speed, no firing, no inventory; bleed out after
   `EFC.cfg.downedBleed` (30 s) through the normal death path (`efcEmit('died', …)` in `src/09-game.js` line 131). Further
-  damage while downed kills. **Owner** defaults to confirm: 30 s bleed-out, no shooting while downed, solo players go down too.
+  damage while downed kills. **Owner** defaults confirmed by Vincent on 5 Dec 2026 ("1 ok" in the project chat): 30 s bleed-out,
+  no shooting while downed, solo players go down too.
   Test `test-downed.mjs`: lethal body shot downs, headshot kills, bleed-out kills at 30 s, no shots fire while downed.
 - **C16-10. Revive (S).** A squadmate within 1.5 m holds the interact key 5 s to revive (back to 25 health); moving or
   taking damage cancels. Host decides; replicated. Test with `net2.mjs`: the guest revives the host's downed player.
@@ -874,6 +875,11 @@ tone; the voice is the invented language) and their lines to the C16-4 script.
 - **C16-12. The downed player's view (S).** While downed: the camera low, a slow heartbeat and a darkened edge (no flashing;
   reduced motion keeps it static), the bleed-out time as a thin bar, and the executioner's captions shown large so the player
   reads them. One screenshot to `docs/barks/execution.png`.
+  *Built 5 Dec 2026:* `src/efc/23a-efc-downed.js` (state, revive, hit volumes and pose on the ground), `src/efc/45c-efc-execution.js`
+  (executioner, bark relay to guests), `src/efc/50-efc-ui-downed.js` (dark edge, bleed bar, large lines, revive prompt). The victim's
+  machine decides the down and the bleed-out, because the engine applies every hit on a player on that player's machine; the host
+  relays it (`dn`, `dnS`), validates revives (`rv`) and runs every executioner. Bots ignore a downed player as a target (`botSense`);
+  only the executioner comes. Downed players cannot extract. Tests: `test-downed.mjs`, `test-downed-net.mjs`.
 - **C16-13. Online and closing (S).** Host runs the sequence; guests see the walk, the draw and the captions and hear the lines;
   a guest can interrupt it by shooting the executioner or reviving. `net2.mjs` test for both. Close C16 in `ROADMAP.md`.
 

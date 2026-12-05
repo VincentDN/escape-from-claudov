@@ -203,7 +203,7 @@ function botSense(b, now) {
   let best = null, bd = 1e9, glance = null, gw = 0;
   for (const e of entities) {
     if (!e.alive || e.off || e.inMecha || allied(e, b)) continue; // (un pilote à bord ne se voit pas : on tire sur le mecha, mechaBotsShoot)
-    if (efcRaidMode() && efcWardenGrace(e)) { b.aw.delete(e); continue; } // raid: insertion grace, a Warden neither sees nor hears it (src/efc/40-efc-wardens.js)
+    if (efcRaidMode() && (efcWardenGrace(e) || e.efcDowned)) { b.aw.delete(e); continue; } // downed: not a target; one hostile may come to execute (src/efc/45c-efc-execution.js) // raid: insertion grace, a Warden neither sees nor hears it (src/efc/40-efc-wardens.js)
     const dx = e.pos.x - b.pos.x, dz = e.pos.z - b.pos.z, d = hyp(dx, dz);
     let aw = b.aw.get(e) || 0;
     if (d > 100) { if (aw > 0) b.aw.set(e, Math.max(0, aw - D.see * sdt)); continue; }

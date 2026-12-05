@@ -1,0 +1,99 @@
+# C21-5 batch log: ElevenLabs combat sound takes
+
+Batch for card C21-5 of [the C21 plan](../../plans/2026-12-03-realistic-combat-sound.md), section 4.3 (groups A to D).
+Generated on the owner's ElevenLabs account in the flow `https://elevenlabs.io/app/flows/gOgAtO1tgojA3S1eBzX4` (ElevenLabs
+Sound Effects v2), recovered from the export after the generating run stopped, then levelled and encoded into two packs.
+
+## What is here
+
+| File | What it holds |
+| --- | --- |
+| `manifest.json` | 85 takes for 32 cues: cue, generation id, session id and the prompt actually sent |
+| `levels.csv` | per take: gain applied, source loudness (LUFS) and source true peak (dBTP) |
+| `durations.csv` | per take: pack key and exact length in seconds |
+| `verification.json` | the recovery check: 85 of 85 takes decoded, 20 FFSL source files present |
+
+The packs are `assets/sfx/realism_fire` (group A) and `assets/sfx/realism_body` (groups B, C, D), keys `c21_<cue>-<n>`.
+Ledger: source `elevenlabs-c21` in `assets/sfx/credits.json`, one entry per take with its generation id and prompt.
+No game code plays these yet; C21-7 to C21-10 wire them in.
+
+## How to rebuild
+
+The recovery folder (kept outside the repository, `inbound/c21-recovered-audio/c21-recovered-audio/` in the main clone)
+holds the recovered MP3s, the levelled 48 kHz masters (`masters/`) and the FFSL WAVs fetched for C21-1 (`ffsl/`, mirror
+revision in `ffsl/source-revision.txt`). From the repository root:
+
+```
+python3 tools/sfx/c21_recovery.py <recovery folder>
+python3 build.py && python3 tools/dev/check_decl.py && node tools/dev/efc/smoke.mjs
+```
+
+The script encodes every master, re-encodes any take whose MP3 true peak goes over -1 dBTP with the gain trimmed, writes
+the pack `meta.json` files, refreshes this folder and rewrites the `elevenlabs-c21` ledger entries. `realism_fire` and
+`realism_body` are in `COMMITTED_PACKS` of `tools/build_sfx.py`, so a full `build_sfx.py` run keeps their credits.
+
+## Levels
+
+Masters: vocals (group B) at -18 LUFS integrated, everything capped at -1.2 dBTP. After MP3 encoding all 85 takes measure
+at or under -1 dBTP (`ffmpeg ebur128=peak=true`, 5 December 2026). Eight takes needed a small trim after encoding:
+`c21_c1-1` -0.2 dB, `c21_b4-6` -1.9 dB, `c21_b2-1` -0.3 dB, `c21_b6-1` -0.2 dB, `c21_b7-3` -0.3 dB, `c21_b9-5` -0.2 dB,
+`c21_b12-3` -0.2 dB, `c21_b10-2` -1.0 dB. Quiet beds (A2, A3, D1, D2, C5) were raised by 9 to 17 dB to reach the peak
+ceiling; listen for hiss.
+
+## Prompt changes against the plan
+
+The prompts were rewritten from the plan's wording, apparently to pass moderation (the plan allows clinical rephrasing):
+"adult actor" or "adult performer portraying a wounded character" for the vocals, "fictional game rifle report" for A1,
+"celery and soft fruit prop Foley" for C2 and C3, "heavy cloth-covered impact" for C1, and "Original video game sound
+effect" on later rows. The exact prompt for each take is in `manifest.json`. A5 asks for a "pass-by snap" rather than the
+plan's supersonic crack.
+
+## Take review (requested against delivered)
+
+Durations were not set per row when generating, so many takes ignore the plan's lengths. Status: **ok** usable as is;
+**TRIM** usable after an edit; **MORE TAKES** below the plan's 6 to 8 takes; **RETAKE** not usable for its job (mostly loops
+that are far too short to loop). The owner approved the pilot on 4 December 2026; the full batch still needs a listening pass.
+
+| Cue | Asked (s) | Takes | Delivered (s) | Status | Note |
+| --- | --- | --- | --- | --- | --- |
+| A1 | 1.5 | 1 | 1 | ok |  |
+| A2 | 1.8 | 1 | 1 | ok |  |
+| A3 | 4 | 1 | 1 | RETAKE | shorter than asked |
+| A4 | 10 loop | 1 | 1 | RETAKE | loop too short |
+| A5 | 0.6 | 1 | 2 | TRIM | much longer than asked, trim |
+| A6 | 1.2 | 1 | 1 | ok |  |
+| B1 | 1 | 6 | 1, 1, 0.48, 1, 2, 2 | ok |  |
+| B2 | 3 | 6 | 2, 2, 4, 1, 2, 1 | ok |  |
+| B3 | 4 | 6 | 1, 0.48, 1, 1, 2, 0.48 | ok | short; fine as the bursts of section 5, not as a 4 s bed |
+| B4 | 3 | 6 | 1, 1, 2, 2, 3, 6 | ok |  |
+| B5 | 8 loop | 6 | 2, 2, 1, 2, 3, 2 | RETAKE | loop too short |
+| B6 | 2 | 5 | 8, 1, 2, 3, 2 | MORE TAKES | 5 takes, plan asks 6 to 8 |
+| B7 | 1 | 5 | 2, 2, 2, 2, 2 | MORE TAKES | 5 takes, plan asks 6 to 8 |
+| B8 | 3 | 5 | 2, 1, 3, 1, 2 | MORE TAKES | 5 takes, plan asks 6 to 8 |
+| B9 | 4 | 5 | 1, 3, 2, 2, 1 | MORE TAKES | 5 takes, plan asks 6 to 8 |
+| B10 | 3 | 5 | 2, 1, 1, 2, 5 | MORE TAKES | 5 takes, plan asks 6 to 8 |
+| B11 | 8 loop | 5 | 0.48, 1, 3, 1, 2 | RETAKE | 5 takes, plan asks 6 to 8; loop too short |
+| B12 | 2 | 5 | 1, 1, 2, 2, 2 | MORE TAKES | 5 takes, plan asks 6 to 8 |
+| B13 | 6 loop | 1 | 1 | RETAKE | loop too short |
+| B14 | 4 | 1 | 1 | RETAKE | shorter than asked |
+| C1 | 0.6 | 1 | 0.48 | ok |  |
+| C2 | 0.5 | 1 | 6 | TRIM | much longer than asked, trim |
+| C3 | 0.6 | 1 | 0.48 | ok |  |
+| C4 | 1 | 1 | 1 | ok |  |
+| C5 | 4 loop | 1 | 1 | RETAKE | loop too short |
+| C6 | 2 | 1 | 1 | ok |  |
+| C7 | 2 | 1 | 1 | ok |  |
+| C8 | 0.8 | 1 | 2 | ok |  |
+| D1 | 6 loop | 1 | 1 | RETAKE | loop too short |
+| D2 | 4 loop | 1 | 1 | RETAKE | loop too short |
+| D3 | 5 | 1 | 1 | RETAKE | shorter than asked |
+| D4 | 4 loop | 1 | 2 | RETAKE | loop too short |
+
+Summary: 11 cues need a retake with the duration set explicitly (A3, A4, B5, B11, B13, B14, C5, D1, D2, D3, D4), 7 vocal
+rows need one to three extra takes (B6 to B12), and A5 and C2 need trimming to their asked length. At about 17 credits a
+generation (the C19 rate) that is roughly 25 generations, near 400 credits. Do not generate before the owner agrees.
+
+## Open for the owner
+
+- Listen to the takes: the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).
+- Approve the retakes and extra takes above, or accept the takes as they are.

@@ -3,6 +3,10 @@
 Update this file and push after every step of a card (rules: section 0 of [`CODEX-SOL-TASKS.md`](CODEX-SOL-TASKS.md)). A
 fresh session reads this first and continues from **Next step**. Keep it short: the current card block plus a one-line log.
 
+## December 5 update
+
+C21-4 and C21-5 (ElevenLabs pilot and batch): 85 takes for 32 cues generated, recovered, levelled and encoded into `realism_fire` and `realism_body`, credited as `elevenlabs-c21`; every take at or under -1 dBTP. Not committed yet (branch `codex/c21-audio`). The [batch log](audio/c21/README.md) lists what is left: retakes for 11 cues whose loops or lengths are wrong, extra takes for B6 to B12, and the owner's listening pass (page `#c21`). C21-1 (FFSL map) is still open: the 20 FFSL WAVs are fetched but `docs/audio/ffsl-map.md` is not written.
+
 ## December 4 update
 
 C20-1 through C20-6 complete. Protocol 17 restores forward sprint, crouch-slide, jump, scoped aim and standing/crouched hit volumes. First-person legs and weapon handling remain active. Browser checks passed for the restored movements, self legs, bandaging, magazine checks (local and network), Wardens, Scavengers, lean and private lobbies. See the [movement contact sheet](../outbound/2026-12-04-realism-movement.jpg). The next track is C21 realistic combat audio.

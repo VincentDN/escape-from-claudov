@@ -241,8 +241,8 @@ any other: at 150 m you may not hear that you hit someone.
 | C21-1 | FFSL inventory: list every track, map each to profile and band, write `docs/audio/ffsl-map.md` | S | none |
 | C21-2 | Sourcing tools: `tools/sfx/freesound_cc0.py` (search, licence check from the API, download, ledger stub), `tools/sfx/ir_synth.py` (six IRs) | M | owner's Freesound token |
 | C21-3 | Audit existing gore and impact banks; Freesound CC0 additions; reject list | S | C21-2 |
-| C21-4 | ElevenLabs pilot: A1, A5, B1, B3, C1, C6, D1; owner listens and signs off | S | none |
-| C21-5 | ElevenLabs batch (sections 4.3 A to D), edit, level (-1 dBTP peaks, vocals -18 LUFS short-term), credit | M | C21-4 sign-off, credits |
+| C21-4 | ElevenLabs pilot: A1, A5, B1, B3, C1, C6, D1; owner listens and signs off (owner approved 4 Dec 2026) | S | none |
+| C21-5 | ElevenLabs batch (sections 4.3 A to D), edit, level (-1 dBTP peaks, vocals -18 LUFS short-term), credit. **Partly done 5 Dec 2026:** 85 takes in, retakes open, see [batch log](../audio/c21/README.md) | M | C21-4 sign-off, credits |
 | C21-6 | Packs: `realism_fire` (bands, cracks), `realism_body` (vocals, gore), `realism_space` (IRs) via `tools/build_sfx.py` | M | C21-1, 3, 5 |
 | C21-7 | `src/efc/52-efc-gunfire-bands.js`: distance bands, speed-of-sound delay, crack-thump; one hook in the engine shot function | M | C21-6, C20 |
 | C21-8 | `src/efc/53-efc-spaces.js`: space probe, IR per space, slapback, indoor/outdoor leak, occlusion | L | C21-6 |

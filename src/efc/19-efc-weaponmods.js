@@ -1,6 +1,6 @@
 /* A9 attachment items use the same game keys for stats, first-person models and network snapshots. */
 const EFC_A9_WEAPONS = ['stg44', 'ak47'];
-const EFC_MOD_WEAPONS = [...EFC_A9_WEAPONS, ...EFC_PARTISAN_WEAPON_MODELS.keys()];
+const EFC_MOD_WEAPONS = [...EFC_A9_WEAPONS, ...EFC_EXT_WEAPON_MODELS.keys()];
 const EFC_MOD_SLOTS = { optic: 'Optic', muzzle: 'Muzzle', under: 'Underbarrel', side: 'Side rail', mag: 'Magazine' };
 const EFC_MOD_FINISHES = { stock: 'Factory finish', foret: 'Forest', urbain: 'Urban', desert: 'Desert' };
 const EFC_MOD_FIELD = ['optic', 'side'];
@@ -21,7 +21,7 @@ const EFC_MOD_PARTS = Object.fromEntries([
 ].map(([key, name, w, value, size, bench, weapons = EFC_A9_WEAPONS]) => {
   const id = 'part_' + key;
   return [id, { id, name, kind: 'attachment', w, value, size, part: { key, bench, weapons } }];
-}).concat(EFC_PARTISAN_ITEM_PARTS));
+}).concat(EFC_EXT_ITEM_PARTS));
 
 // Reuse the normal game model and stat paths for the additional catalogue entries.
 ATT.laser_old = { ...ATT.laser, id: 'laser_old', name: 'Older-pattern aiming laser', mods: { ...ATT.laser.mods, hip: 0.78 } };
@@ -57,9 +57,9 @@ function efcModSlots(item) {
   const base = efcModBase(item);
   if (!base || item.free) return [];
   const mounted = efcModNorm(item, item.mods)?.parts || [];
-  const slots = Object.entries(EFC_PARTISAN_SLOT_LABELS).filter(([slot]) =>
+  const slots = Object.entries(EFC_EXT_SLOT_LABELS).filter(([slot]) =>
     (EFC_A9_WEAPONS.includes(base.id) && Object.hasOwn(EFC_MOD_SLOTS, slot)) ||
-    EFC_PARTISAN_ITEM_PARTS.some(([, def]) => def.part.weapons.includes(base.id) && ATT[def.part.key].slot === slot));
+    EFC_EXT_ITEM_PARTS.some(([, def]) => def.part.weapons.includes(base.id) && ATT[def.part.key].slot === slot));
   return slots.map(([slot, label]) => {
     const id = mounted.find(id => efcModFit(item, id) === slot);
     return { slot, label, item: id ? { id, n: 1 } : null, field: EFC_MOD_FIELD.includes(slot) };

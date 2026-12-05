@@ -32,7 +32,7 @@ try {
       const base = { id: 'w_' + item.part.weapons[0], n: 1 };
       const mounted = { ...base, mods: { parts: [id], finish: 'stock' } };
       const def = efcCall('weaponmods:definition', mounted);
-      const art = ATT[item.part.key].partisan;
+      const art = ATT[item.part.key].extPart;
       const gun = buildGunModel(def.key);
       let seen = false;
       gun.group.traverse(node => { if (node.geometry === efcPartisanPartMesh(art)) seen = true; });

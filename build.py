@@ -22,8 +22,13 @@ if relay and not re.fullmatch(r"wss?://[^\s\"<>]+",relay):
 if not relay: # PeerJS local : connexions WebRTC entre joueurs (voir src/09c-net.js), empreinte contrôlée par SRI
     tags+='\n<script src="assets/vendor/peerjs-1.5.5.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>'
 # Escape From Claudov: the game code in src/efc/*.js is joined after the engine, just before src/99-start.js (which starts the game)
+# Mod layer (docs/contracts/CONTRACT.md, "Mod layer"): mods/<name>/src/*.js join after src/efc/ and before 99-start.js, so a mod can
+# re-provide a service (last provider wins) without editing a platform file. No mods/ folder: the build is unchanged.
 _eng=sorted(glob.glob("src/*.js")); _efc=sorted(glob.glob("src/efc/*.js"))
-_files=[f for f in _eng if not f.endswith("99-start.js")]+_efc+[f for f in _eng if f.endswith("99-start.js")]
+_mod_names=sorted(os.path.basename(os.path.dirname(os.path.normpath(d))) for d in glob.glob("mods/*/mod.json"))
+_mods=[f for m in _mod_names for f in sorted(glob.glob("mods/"+m+"/src/*.js"))]
+if _mod_names: print("mods :",", ".join(_mod_names),"("+str(len(_mods))+" scripts)")
+_files=[f for f in _eng if not f.endswith("99-start.js")]+_efc+_mods+[f for f in _eng if f.endswith("99-start.js")]
 js="\n".join(open(f,encoding="utf-8").read() for f in _files)
 # Filtre des mots (noms, discussion) : le même fichier sert au serveur des comptes (module) ; joint au jeu sans ses « export »
 js=re.sub(r"^export ","",open("api/_lib/filtre.js",encoding="utf-8").read(),flags=re.M)+"\n"+js
@@ -304,6 +309,9 @@ for path in sorted(glob.glob("assets/sfx/handling/hf_*.mp3")):
     showcase_foley.setdefault(category,[]).append(filename)
 with open("dist/showcase/assets/audio/foley/manifest.json","w",encoding="utf-8") as f:
     json.dump(showcase_foley,f)
+# Mod layer: each mod's assets/ folder is served beside the page as dist/mods/<name>/ (relative URLs, loaded by the mod's own code)
+for m in _mod_names:
+    if os.path.isdir("mods/"+m+"/assets"): shutil.copytree("mods/"+m+"/assets","dist/mods/"+m,dirs_exist_ok=True)
 
 # Serveur de jeu (serveur/, voir serveur/README.md) : son code est publié avec le jeu dans dist/serveur/ (le serveur s'y met à
 # jour seul, riposte-maj), et serveur/installer.sh, le script à coller à la création du serveur, est refait ici : il embarque

@@ -89,6 +89,29 @@ raid when their `squad` is equal. `e.team` keeps its engine meaning and stays 0 
 | `world:changed` | WORLD | `(id)` | A container was added, removed or its items changed |
 | `loot:give` | WORLD | `(item, containerId)` | The host granted the local player an item; the listener adds it to `EFC.inv` or puts it back |
 
+## Mod layer and host contract (platform extension points)
+
+A game built on this platform adds its own files in `mods/<name>/` and never edits a platform file. `build.py` picks up every folder
+that has a `mods/<name>/mod.json`:
+
+- `mods/<name>/src/*.js` joins the single script after `src/efc/` and before `src/99-start.js`, in name order. A mod can
+  `efcProvide` a service again (last provider wins) or listen to events. Top-level names use the mod's own prefix (Partisan: `pt` /
+  `PT`); `tools/dev/check_decl.py` checks `mods/*/src/*.js` with the rest.
+- `mods/<name>/assets/` is copied to `dist/mods/<name>/`; the mod loads it with relative URLs.
+- No `mods/` folder: the build output is byte-identical to a build without this feature.
+
+**Host contract.** An embedding game (the host) changes what goes into a raid and what comes home by re-providing these services from
+its mod. Without a host the platform behaves exactly as now.
+
+| Service | Today | Host use |
+| --- | --- | --- |
+| `raid:kit` | ITEMS, from the stash | The host's operator kit, translated into an `Inventory` |
+| `raid:commit` | ITEMS, banks on `extracted` | The host writes its own result (`extracted` / `dead` / `mia`) and keeps its save the source of truth |
+| `host:raid` | not yet called (phase 2) | `() -> { map, enemies, extracts, timer, seed } or null`; null means the platform's own raid setup |
+| `host:exit` | not yet called (phase 2) | `(summary) -> url or null`; where to go after the raid summary instead of the hideout |
+
+Plan and owners: `docs/plans/2026-12-05-partisan-split.md`. The lead owns `build.py` and this section.
+
 ## Engine files and who may edit them
 
 | Package | Engine files it may edit | Its `src/efc/` files |

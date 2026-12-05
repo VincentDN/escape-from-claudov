@@ -1,0 +1,38 @@
+# C28 Shooting range (owner, 5 December 2026)
+
+> "On the V4R drill, I would like you to rebuild a shooting range with all weapons on a table almost identical to the layout of V4R,
+> available from main menu. This will be good as an animation test level." (Vincent, 5 Dec 2026)
+
+Reference: the range of the owner's UE4 V4R bodycam demo, captured on 5 Dec 2026 by the V4R drill thread (layout notes and frames in
+the project files, `v4r-range/`; the frames are the demo's own render and stay out of this repository). We copy the layout only. The
+geometry, text, materials and HUD are our own.
+
+## C28-1 The range (done, 5 Dec 2026)
+
+`src/efc/66-efc-range.js`, route `#range`, main menu entry **Shooting range** under Settings.
+
+- Open-roof concrete enclosure 13 m wide, 49 m long, walls 4.6 m, hard daylight. Glossy rust-red epoxy floor, yellow edge stripes and
+  kickplates.
+- The weapon table runs along the left long wall: grey steel tool cabinets (3 m each, 0.9 m high, 1 m deep, drawers on the front),
+  as many as the weapons need (12 at the time of writing: 34 weapons). Every weapon in `WEAPONS` lies flat on its side, muzzle to the
+  wall: pistols two deep at the spawn end, then SMGs, rifles, shotguns and marksman rifles, long guns angled to fit the top.
+- Stencilled range rules on the wall above the table. Cardboard boxes past the end of the table.
+- Firing line at 20 m from the spawn end: steel booth frames with shelves and partitions, the end booth on the right open to walk
+  downrange. A raised steel platform with a ramp and a rail on the right before the line.
+- Downrange: steel plates at 7, 12 and 20 m, tall plates at 15 m, a berm at the foot of the bare far wall (26 m from the line).
+- The player spawns 2.7 m in front of the pistols, facing the table, as in the reference.
+- Look at a weapon within 2.6 m: it lights up and **F Take NAME** shows under the crosshair. F puts a fresh weapon in the primary slot
+  (pistols: sidearm) and in hand. Reserves are topped up twice a second: ammunition never runs out.
+- Technically a raid on map `range` (registered only on the `#range` route) with no Wardens, Scavengers, extracts or containers,
+  a day on the clock and the free kit, as the art lab: the stored loadout never goes in and nothing reaches the stash. Leaving the
+  match (pause menu) reloads the main menu.
+- Test: `tools/dev/efc/test-range.mjs` (boots the route, checks every weapon rests on the top, takes every weapon with F, ammo, saved
+  settings untouched, three screenshots).
+
+## Open
+
+- **C28-2 Animation debug panel (F12).** The reference's best idea for an animation test level: buttons that loop walk, run, sprint,
+  aim and recoil (with and without effects) on the held weapon, and the procedural pose and recoil values of the held weapon as live
+  fields. Ours: a panel in the style of the art lab, values from `06ab-anim.js` and the weapon's `recoil`, copy and paste as JSON.
+- **C28-3 Grenades and the knife on the table**, at the spawn end, as in the reference (they are not items today).
+- **C28-4 Steel that answers**: plates ring and swing when hit, a hit marker at the plate.

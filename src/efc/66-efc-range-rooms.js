@@ -147,3 +147,6 @@ function efcRoomsReset() {
   if (typeof sfxUi === 'function') sfxUi('click');
   return EFC_ROOMS.wardens.filter((e) => e.alive).length;
 }
+
+/* Enemy radio stays in the combat room: their bark voices and captions only reach a player standing inside it (filter 'bark:audible') */
+efcOn('bark:audible', (ok) => (EFC_RANGE.active && PL.ent && !efcRoomsIn(PL.ent, 0) ? false : undefined));

@@ -24,6 +24,7 @@ function efcBarkVoicePlan(bark, now) {
 
 efcOn('bark', (bark) => {
   if (!efcRaidMode() || !bark || (typeof Settings !== 'undefined' && Settings.efcBarkVoice === false)) return;
+  if (efcFilter('bark:audible', true, bark) === false) return; // a map can keep its voices in one place (the range's combat room)
   const now = MATCH.time, P = efcBarkVoicePlan(bark, now); if (!P) return;
   const row = { bank: P.bank, id: bark.id, warn: P.warn, t: now, played: false };
   if (EFC_BARKV.log) EFC_BARKV.log.push(row);

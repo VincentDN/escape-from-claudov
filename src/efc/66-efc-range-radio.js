@@ -1,11 +1,11 @@
-/* Shooting range radio (owner, 5 December 2026): an old valve radio on a crate in the back corner plays one of the three takes of
+/* Shooting range radio (owner, 5 December 2026): an old valve radio on a crate on the shooting platform plays one of the three takes of
    our own Yantis anthem ("Yantis Must Be Free", ElevenLabs Music, assets/music/radio-yantis-*.ogg), picked at random when the range
    opens, then another at random when it ends. The sound is spatialised at the set and dressed as old broadcast radio: a narrow
    300 Hz to 3.4 kHz band, a nasal mid bump, valve saturation, a bed of static with crackles, and now and then the signal drifts and
    the static swells. F on the set switches it off and on. The raid music beds are kept off on the range so the two never overlap. */
 const EFC_RADIO = {
   tracks: ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'],
-  crate: { x0: -6.45, x1: -5.75, z0: -2.95, z1: -2.35, h: 0.72 }, // back corner, clear of the combat-room door (x -4.6 to -2.6)
+  crate: { x0: -6.4, x1: -5.7, z0: 18.5, z1: 19.1, y0: 0.7, h: 1.42 }, // on the shooting platform by the firing line (owner, 5 Dec), far from the combat room; h: top
   size: [0.46, 0.3, 0.2], // the set: width, height, depth
   gain: 0.9, staticGain: 0.035, ref: 1.6, roll: 1.25, verb: 0.12,
   drift: [18, 45], // seconds between two signal drifts
@@ -15,7 +15,7 @@ const EFCR = { on: true, track: '', played: [], el: null, nodes: null, blocked: 
 /* ---------- The set: a walnut case, cloth grille, an amber dial, two knobs, a wire aerial ---------- */
 function efcRadioLevel() {
   const C = EFC_RADIO.crate;
-  box('crate', C.x0, C.x1, 0, C.h, C.z0, C.z1, { m: 'wood' });
+  box('crate', C.x0, C.x1, C.y0 || 0, C.h, C.z0, C.z1, { m: 'wood' });
 }
 function efcRadioYaw() { // turned a little towards the spawn so the dial faces the player
   const C = EFC_RADIO.crate, x = (C.x0 + C.x1) / 2, z = (C.z0 + C.z1) / 2;

@@ -7,14 +7,22 @@ function efcBarkCaptionInit() {
   const state = EFC_BARK_CAPTIONS;
   const style = document.createElement('style');
   style.textContent = `
-    #efcBarkCaptions { position: absolute; inset: 0; pointer-events: none; }
-    #efcBarkCaptionFeed { position: absolute; right: 2.5vw; bottom: 23%; display: grid; justify-items: end; gap: 6px; }
-    .efc-bark-caption { padding: 5px 10px; color: var(--paper); background: rgba(10,11,9,.88); border-left: 2px solid var(--acc);
-      font: 600 clamp(15px, 1.4vw, 21px)/1.2 var(--hud); text-shadow: 0 1px 2px #000; animation: efc-bark-enter .12s ease-out; }
-    .efc-bark-caption[data-mode="speaker"] { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; }
-    .efc-bark-caption b { display: inline-block; margin-right: 8px; color: var(--acc); }
+    /* small DOS / CRT printout in the bodycam OSD type (64-efc-bodycam-hud.js): pixel font, caps, red-blue fringe, faint scanlines */
+    #efcBarkCaptions { position: absolute; inset: 0; pointer-events: none; --bp: var(--p, calc(var(--app-h, 100vh) / 540)); }
+    #efcBarkCaptionFeed { position: absolute; right: calc(44 * var(--bp)); bottom: 27%; display: grid; justify-items: end; gap: calc(3 * var(--bp)); }
+    .efc-bark-caption { padding: calc(1.5 * var(--bp)) calc(4 * var(--bp)); color: #f6f4ec; opacity: .82; white-space: pre;
+      font: 400 calc(7 * var(--bp))/calc(9 * var(--bp)) "EFC OSD", ui-monospace, monospace; letter-spacing: 0; text-transform: uppercase;
+      background: repeating-linear-gradient(rgba(8,9,8,.62) 0 calc(1 * var(--bp)), rgba(8,9,8,.5) calc(1 * var(--bp)) calc(2 * var(--bp)));
+      box-shadow: inset 0 0 0 calc(.5 * var(--bp)) rgba(246,244,236,.22);
+      text-shadow: calc(-.5 * var(--bp)) 0 0 rgba(235,52,40,.8), calc(.5 * var(--bp)) 0 0 rgba(70,140,255,.8), 0 0 calc(1.3 * var(--bp)) rgba(0,0,0,.75);
+      animation: efc-bark-enter .18s steps(3, end); }
+    .efc-bark-caption::before { content: '> '; opacity: .6; }
+    .efc-bark-caption[data-mode="speaker"] { position: absolute; transform: translate(-50%, -100%); }
+    .efc-bark-caption b { display: inline-block; width: 0; height: 0; margin-right: calc(4 * var(--bp)); vertical-align: middle;
+      border-left: calc(2.5 * var(--bp)) solid transparent; border-right: calc(2.5 * var(--bp)) solid transparent;
+      border-bottom: calc(4 * var(--bp)) solid rgba(246,244,236,.7); }
     .efc-bark-caption[data-mode="speaker"] b { display: none; }
-    @keyframes efc-bark-enter { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes efc-bark-enter { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: .82; clip-path: inset(0 0 0 0); } }
     @media (prefers-reduced-motion: reduce) { .efc-bark-caption { animation: none; } }
   `;
   document.head.append(style);
@@ -83,11 +91,11 @@ function efcBarkCaptionUpdate() {
 function efcBarkCaptionShow(bark) {
   const state = EFC_BARK_CAPTIONS;
   if (!state.root || !efcBarkCaptionVisible()) return;
+  if (efcFilter('bark:audible', true, bark) === false) return; // same rule as the voices (45d-efc-bark-voice.js)
   if (state.rows.length >= state.limit) state.rows.shift().element.remove();
   const element = document.createElement('div'), arrow = document.createElement('b');
   element.className = 'efc-bark-caption';
   arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '▲';
   element.append(arrow, bark.line);
   state.rows.push({ bark, element, arrow, expires: MATCH.time + state.duration });
   efcBarkCaptionUpdate();

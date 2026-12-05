@@ -106,7 +106,12 @@ try {
     PL.ent.pos.set(-7, 0, -8); PL.ent.vel.set(0, 0, 0); PL.ent.health = 100;
     for (let k = 0; k < 30 * 25; k++) { matchTick(1 / 30, false); PL.ent.pos.x = -7; PL.ent.pos.z = -8; }
     out.hits = hits; out.health = PL.ent.health; out.alive = PL.ent.alive;
+    const bk = { id: W[0].id, kind: 'contact', line: 'Contact!', pos: [W[0].pos.x, W[0].pos.y, W[0].pos.z] };
+    out.audIn = efcFilter('bark:audible', true, bk);
+    efcBarkCaptionShow(bk); const cap = document.querySelector('.efc-bark-caption');
+    out.capFont = cap ? getComputedStyle(cap).fontFamily : ''; out.capSize = cap ? parseFloat(getComputedStyle(cap).fontSize) : 0;
     PL.ent.pos.set(0, 0, 3);
+    out.audOut = efcFilter('bark:audible', true, { id: W[0].id, kind: 'contact', line: 'x', pos: [0, 0, 0] });
     for (let k = 0; k < 30 * 20; k++) { matchTick(1 / 30, false); PL.ent.pos.x = 0; PL.ent.pos.z = 3; }
     out.inside = W.filter((e) => e.alive).every((e) => efcRoomsIn(e, 0.3));
     for (const e of W) if (e.alive) killEnt(e, PL.ent, PL.ent.weapon, false, new THREE.Vector3(0, 0, -1));
@@ -122,7 +127,7 @@ try {
   console.log(JSON.stringify(combat));
   assert.ok(combat.hits > 0, 'the Wardens shot at the player');
   assert.ok(combat.health === 100 && combat.alive, 'their rounds did no harm');
-  assert.ok(combat.inside, 'nobody left the room'); assert.ok(combat.doors, 'both doorways are open from the range');
+  assert.ok(combat.inside, 'nobody left the room'); assert.ok(combat.audIn === true && combat.audOut === false, 'enemy radio only inside the combat room'); assert.ok(/EFC OSD/.test(combat.capFont) && combat.capSize < 20, 'bark caption is a small OSD printout: ' + combat.capFont + ' ' + combat.capSize); assert.ok(combat.doors, 'both doorways are open from the range');
   assert.equal(combat.dead, 0); assert.equal(combat.back, combat.n); assert.equal(combat.buttons, 2);
   ok(`combat room: ${combat.n} Wardens shoot (${combat.hits} hits, no damage), stay in the room, the reset button brings them all back`);
 
@@ -169,11 +174,11 @@ try {
   assert.ok(dbg.reset, 'reset puts the game values back and clears the saved edits');
   ok('F12 animation debug panel: previews, live values, saved edits, reset');
 
-  // the radio in the back corner: one of the three anthem takes, F switches it off and on, never a raid bed on the range
+  // the radio on the shooting platform by the firing line: one of the three anthem takes, F switches it off and on, never a raid bed on the range
   const radio = await page.evaluate(() => {
     const it = EFC_RANGE.guns.find((g) => g.kind === 'radio'), st0 = efcCall('range:radio');
     const p = new THREE.Box3(); for (const m of it.meshes) p.expandByObject(m, true);
-    PL.ent.pos.set(-4.9, 0, -1.4); PL.ent.vel.set(0, 0, 0);
+    PL.ent.pos.set(-4.7, 0.7, 17.3); PL.ent.vel.set(0, 0, 0);
     const c = p.getCenter(new THREE.Vector3());
     PL.yaw = Math.atan2(-(c.x - PL.ent.pos.x), -(c.z - PL.ent.pos.z));
     for (let k = 0; k < 10; k++) matchTick(1 / 30, false);

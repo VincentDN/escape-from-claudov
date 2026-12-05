@@ -352,6 +352,7 @@ function vmEquip(def) {
 
 function vmKick(def, ads) {
   const r = def.recoil;
+  const efcRec0 = typeof efcVmKick === 'function' ? { vz: VM.rec.vz, vy: VM.rec.vy, z: VM.rec.z } : null; // C25-3a (68-efc-recoil-v4r.js)
   const F = def.feel || FEEL.m4;
   // Keep the receiver from swinging across the sight picture. This scales the rendered weapon only.
   const ironSight = ads && !def.scope && !def.att?.some(id => ATT[id]?.slot === 'optic');
@@ -371,6 +372,7 @@ function vmKick(def, ads) {
   FXT.flashF.offset.set(randi(0, 1) * 0.5, randi(0, 1) * 0.5); FXT.flashS.offset.set(jet ? 0.5 : 0, randi(0, 1) * 0.5);
   if (VM.cur && VM.cur.slide) VM.slideK = 1;
   vmFlash.intensity = def.silent ? 0.8 : 4.5 * Math.max(1, F.flash);
+  if (efcRec0) efcVmKick(def, ads, efcRec0);
 }
 function vmShell(def) {
   const s = VM.shells[VM.shellIdx]; VM.shellIdx = (VM.shellIdx + 1) % VM.shells.length;
@@ -445,7 +447,7 @@ function updateViewmodel(dt, S) {
   VM.swayTX = damp(VM.swayTX, 0, 6, dt); VM.swayTY = damp(VM.swayTY, 0, 6, dt);
   const R = VM.rec;
   const SP = (def.feel || FEEL.m4).spring, sk = SP[0] / 240, sc = SP[1] / 19;
-  spring(R, 'z', 'vz', 260 * sk, 20 * sc, dt); spring(R, 'rx', 'vrx', 220 * sk, 17 * sc, dt); spring(R, 'ry', 'vry', 200 * sk, 16 * sc, dt); spring(R, 'rz', 'vrz', 180 * sk, 14 * sc, dt); spring(R, 'y', 'vy', 200 * sk, 18 * sc, dt);
+  if (!(typeof efcVmSprings === 'function' && efcVmSprings(R, dt))) { spring(R, 'z', 'vz', 260 * sk, 20 * sc, dt); spring(R, 'rx', 'vrx', 220 * sk, 17 * sc, dt); spring(R, 'ry', 'vry', 200 * sk, 16 * sc, dt); spring(R, 'rz', 'vrz', 180 * sk, 14 * sc, dt); spring(R, 'y', 'vy', 200 * sk, 18 * sc, dt); }
   VM.slideK = Math.max(0, (VM.slideK || 0) - dt * 22);
   if (m.slide) m.slide.position.z = Math.max(VM.slideK, (VM.slideHold || (S.empty && m.kind === 'pistol')) ? 1 : 0) * (m.slideTravel || 0.034);
   VM.vland += (-120 * VM.land - 12 * VM.vland) * dt; VM.land += VM.vland * dt;

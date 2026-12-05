@@ -46,7 +46,6 @@ for (const [slot, label] of Object.entries(EFC_PARTISAN_SLOT_LABELS)) {
 for (const part of Object.values(EFC_PARTISAN_PARTS)) {
   const id = part.id, slot = efcPartisanPartSlot(part.slot);
   const models = EFC_PARTISAN_PROFILES.filter(([, source]) => part.models.includes(source)).map(([key]) => key);
-  if (part.models.includes(EFC_PARTISAN_NEURO)) models.push('stg44');
   if (!models.length) continue;
   for (const model of models) if (!WEAPONS[model].slots.includes(slot)) WEAPONS[model].slots.push(slot);
   ATT[id] = { id, slot, name: part.name, lvl: 1, fam: ['rifle', 'smg', 'sniper'], models,

@@ -8,11 +8,11 @@
 const EFC_OWN_SHOT = {
   banks: { rifle: ['c21_g1', 'c21_g2'], ak: ['c21_g3', 'c21_g4'], smg: ['c21_g5', 'c21_g6'] },
   // The G takes sit at -22 LUFS with peaks near -1.2 dBFS; the engine's own-shot takes sit at about -27 LUFS, -4 dBFS. At 1.0 the
-  // G takes are the asked "louder" (about +3 dB at the crack, +5 dB of body, then the long tail). The HDR window and the bus limiter
+  // G takes were the first "louder" pass (about +3 dB at the crack, +5 dB of body, then the long tail). The HDR window and the bus limiter
   // keep the sum in check.
-  gain: { rifle: 1.0, ak: 1.0, smg: 1.0 },
-  verb: 1.8, // reverb send, times the engine's (owner: "more reverb")
-  echo: 1.5, // echo send, times the engine's
+  gain: { rifle: 0.6, ak: 0.6, smg: 0.6 }, // owner, 5 Dec 23:50: "a little too intense, take them down by 40 %" (was 1.0)
+  verb: 1.08, // reverb send, times the engine's (owner asked more reverb, then 40 % less: was 1.8)
+  echo: 0.9, // echo send, times the engine's (was 1.5, 40 % less)
   hold: 0.9, // indoors the engine cuts a sample's tail at 0.16 s; the G tail is the point, so it rings this long first
   street: ['urban', 'corridor', 'hall', 'concrete', 'room_s'],
   log: [],

@@ -165,5 +165,5 @@ keeps each tail (3.2 s open, 2.2 to 2.6 s street), levels to -22 LUFS with a 0.5
 skipped, so 20 ship. Ledger source `elevenlabs-gunshots`.
 
 Code: `src/efc/77-efc-own-shot.js` (bank by gun and by listener space: open take under the sky, street take in streets and
-indoors; reverb send 1.8x, echo 1.5x, indoor tail held 0.9 s instead of 0.16 s), hook in `sfxGun` (src/05-audio.js). Setting
+indoors; reverb send 1.08x, echo 0.9x, gain 0.6 (owner: 40 % down from the first pass 1.8x, 1.5x, 1.0), indoor tail held 0.9 s instead of 0.16 s), hook in `sfxGun` (src/05-audio.js). Setting
 "Intense own gunshots". Other guns and suppressed shots are unchanged. Test: `tools/dev/efc/test-own-shot.mjs`.

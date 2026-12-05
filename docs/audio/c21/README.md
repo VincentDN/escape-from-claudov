@@ -105,6 +105,13 @@ length, loop and prompt influence (0.6) set as model parameters this time, two p
 Packed by `tools/sfx/c21_retakes.py` (levelled like the first batch: vocals to -18 LUFS, the rest to a -1.2 dBTP peak, every
 MP3 at or under -1 dBTP). `manifest.json` marks each row with its batch; `durations.csv` lists the 101 takes now shipped.
 
+## Loudness check, 5 December 2026 (C21-12)
+
+`python3 tools/sfx/loudness_check.py` measures every take with ffmpeg `ebur128` and writes [loudness.csv](loudness.csv). All 107
+files pass: no sound take peaks above -1 dBTP, and every vocal sits between -26 and -15 LUFS. Thirteen vocals land 3 to 7 LU
+under the -18 LUFS target because the -1.2 dBTP cap holds their peaks (screams are peaky); they are noted in the CSV, and the
+listening session decides whether any needs a gain lift in the game instead. The six impulse responses are only measured.
+
 ## Open for the owner
 
 - Listen to the takes and the Scenes section (distance, rooms, walls, wounds): the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).

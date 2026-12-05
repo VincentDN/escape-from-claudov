@@ -1,0 +1,108 @@
+pack,file,integrated_lufs,true_peak_dbtp,issue,note
+realism_fire,c21_a1-1.mp3,-28.7,-1.5,,
+realism_fire,c21_a2-1.mp3,-22.3,-1.2,,
+realism_fire,c21_a3-1.mp3,-16.1,-1.3,,
+realism_fire,c21_a3-2.mp3,-17.2,-1.7,,
+realism_fire,c21_a4-1.mp3,-23.7,-1.3,,
+realism_fire,c21_a4-2.mp3,-22.0,-1.2,,
+realism_fire,c21_a5-1.mp3,-28.0,-1.2,,
+realism_fire,c21_a5-2.mp3,-26.8,-1.2,,
+realism_fire,c21_a6-1.mp3,-18.4,-1.2,,
+realism_body,c21_b1-1.mp3,-17.9,-4.3,,
+realism_body,c21_b1-2.mp3,-17.9,-5.8,,
+realism_body,c21_b1-3.mp3,-17.9,-3.6,,
+realism_body,c21_b1-4.mp3,-18.0,-4.4,,
+realism_body,c21_b1-5.mp3,-17.9,-3.1,,
+realism_body,c21_b1-6.mp3,-17.9,-1.7,,
+realism_body,c21_b10-1.mp3,-18.0,-4.5,,
+realism_body,c21_b10-2.mp3,-22.0,-1.2,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b10-3.mp3,-20.8,-1.1,,
+realism_body,c21_b10-4.mp3,-18.0,-5.1,,
+realism_body,c21_b10-5.mp3,-23.6,-1.2,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b10-6.mp3,-19.3,-1.5,,
+realism_body,c21_b10-7.mp3,-21.0,-3.0,,
+realism_body,c21_b11-1.mp3,-21.2,-5.5,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b11-2.mp3,-19.9,-7.5,,
+realism_body,c21_b12-1.mp3,-18.0,-4.2,,
+realism_body,c21_b12-2.mp3,-20.7,-1.1,,
+realism_body,c21_b12-3.mp3,-22.7,-1.2,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b12-4.mp3,-18.0,-7.2,,
+realism_body,c21_b12-5.mp3,-18.0,-4.4,,
+realism_body,c21_b12-6.mp3,-21.0,-6.3,,
+realism_body,c21_b12-7.mp3,-21.0,-4.7,,
+realism_body,c21_b13-1.mp3,-21.1,-1.4,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b13-2.mp3,-21.3,-1.3,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b14-1.mp3,-20.8,-6.5,,
+realism_body,c21_b14-2.mp3,-20.6,-6.4,,
+realism_body,c21_b2-1.mp3,-18.3,-1.2,,
+realism_body,c21_b2-2.mp3,-18.0,-6.4,,
+realism_body,c21_b2-3.mp3,-18.2,-2.9,,
+realism_body,c21_b2-4.mp3,-17.9,-4.8,,
+realism_body,c21_b2-5.mp3,-18.0,-4.7,,
+realism_body,c21_b2-6.mp3,-17.9,-8.1,,
+realism_body,c21_b3-1.mp3,-17.7,-5.3,,
+realism_body,c21_b3-2.mp3,-17.9,-5.1,,
+realism_body,c21_b3-3.mp3,-21.1,-1.1,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b3-4.mp3,-17.7,-3.4,,
+realism_body,c21_b3-5.mp3,-17.7,-3.0,,
+realism_body,c21_b3-6.mp3,-17.8,-6.2,,
+realism_body,c21_b4-1.mp3,-19.2,-1.6,,
+realism_body,c21_b4-2.mp3,-18.7,-1.2,,
+realism_body,c21_b4-3.mp3,-18.0,-3.7,,
+realism_body,c21_b4-4.mp3,-18.5,-1.1,,
+realism_body,c21_b4-5.mp3,-21.0,-1.0,,
+realism_body,c21_b4-6.mp3,-19.9,-2.7,,
+realism_body,c21_b5-1.mp3,-20.0,-1.0,,
+realism_body,c21_b5-2.mp3,-20.6,-3.2,,
+realism_body,c21_b6-1.mp3,-25.2,-1.3,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b6-2.mp3,-17.9,-1.8,,
+realism_body,c21_b6-3.mp3,-19.0,-1.2,,
+realism_body,c21_b6-4.mp3,-19.1,-1.2,,
+realism_body,c21_b6-5.mp3,-21.8,-1.1,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b6-6.mp3,-21.2,-3.2,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b6-7.mp3,-21.0,-2.9,,
+realism_body,c21_b7-1.mp3,-18.0,-6.4,,
+realism_body,c21_b7-2.mp3,-18.3,-1.0,,
+realism_body,c21_b7-3.mp3,-20.4,-1.3,,
+realism_body,c21_b7-4.mp3,-18.0,-2.0,,
+realism_body,c21_b7-5.mp3,-21.2,-1.0,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b7-6.mp3,-21.0,-11.6,,
+realism_body,c21_b7-7.mp3,-21.0,-4.6,,
+realism_body,c21_b8-1.mp3,-18.0,-8.2,,
+realism_body,c21_b8-2.mp3,-17.9,-8.5,,
+realism_body,c21_b8-3.mp3,-18.0,-6.6,,
+realism_body,c21_b8-4.mp3,-18.0,-10.0,,
+realism_body,c21_b8-5.mp3,-18.0,-7.7,,
+realism_body,c21_b8-6.mp3,-19.1,-5.2,,
+realism_body,c21_b8-7.mp3,-19.3,-5.0,,
+realism_body,c21_b9-1.mp3,-18.3,-1.1,,
+realism_body,c21_b9-2.mp3,-22.7,-1.2,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b9-3.mp3,-24.8,-1.3,,"under -18 LUFS, held by the peak cap"
+realism_body,c21_b9-4.mp3,-18.7,-1.3,,
+realism_body,c21_b9-5.mp3,-19.4,-1.3,,
+realism_body,c21_b9-6.mp3,-19.4,-4.0,,
+realism_body,c21_b9-7.mp3,-20.1,-1.1,,
+realism_body,c21_c1-1.mp3,-20.7,-1.4,,
+realism_body,c21_c2-1.mp3,-25.7,-1.1,,
+realism_body,c21_c2-2.mp3,-27.3,-1.5,,
+realism_body,c21_c3-1.mp3,-26.3,-1.6,,
+realism_body,c21_c4-1.mp3,-24.9,-1.2,,
+realism_body,c21_c5-1.mp3,-28.2,-1.3,,
+realism_body,c21_c5-2.mp3,-29.6,-1.1,,
+realism_body,c21_c6-1.mp3,-22.8,-1.3,,
+realism_body,c21_c7-1.mp3,-21.7,-1.1,,
+realism_body,c21_c8-1.mp3,-29.8,-1.4,,
+realism_body,c21_d1-1.mp3,-24.6,-1.1,,
+realism_body,c21_d1-2.mp3,-26.3,-1.2,,
+realism_body,c21_d2-1.mp3,-22.5,-1.5,,
+realism_body,c21_d2-2.mp3,-19.0,-1.2,,
+realism_body,c21_d3-1.mp3,-7.8,-1.1,,
+realism_body,c21_d3-2.mp3,-6.6,-1.3,,
+realism_body,c21_d4-1.mp3,-20.2,-1.1,,
+realism_body,c21_d4-2.mp3,-21.2,-1.3,,
+realism_space,ir_concrete-1.mp3,-24.2,-1.8,,"IR, convolver normalises"
+realism_space,ir_corridor-1.mp3,-22.3,-1.9,,"IR, convolver normalises"
+realism_space,ir_hall-1.mp3,-19.9,-0.3,,"IR, convolver normalises"
+realism_space,ir_open-1.mp3,-21.2,-1.2,,"IR, convolver normalises"
+realism_space,ir_room_s-1.mp3,-22.0,-1.2,,"IR, convolver normalises"
+realism_space,ir_urban-1.mp3,-19.2,-0.8,,"IR, convolver normalises"

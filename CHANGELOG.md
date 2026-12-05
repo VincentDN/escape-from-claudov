@@ -10,4 +10,5 @@ User-visible changes on `beta`, newest first.
 - **Recoil feel after V4R (C25-3a).** The gun pushes back softly and wobbles after each shot, and the camera rolls more over a long burst. Game setting: V4R recoil feel in raids.
 - **CRT bodycam HUD (C26-4).** The raid HUD now looks like the camera's own screen: our own pixel type with colour fringing, scanlines and a slight curve, inverted key boxes for prompts, and status labels in the invented Yantis script.
 - **Run and sprint poses after V4R (C25-3b).** Sprinting carries a long gun at port arms, muzzle up on the right; running at full pace lowers it to low ready until you fire or aim. Game setting: V4R run and sprint poses.
+- **Muzzle flash after V4R (C25-4).** A small, brief flash that reads as light on the gun and nearby walls, with a few side jets. Video setting: V4R muzzle flash.
 - **Bodycam HUD (C26).** In raids the only HUD is a small compass at the top; holding R for a magazine check adds weapon, ammunition type, health and time. Game setting: Bodycam HUD in raids.

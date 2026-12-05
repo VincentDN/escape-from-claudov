@@ -64,6 +64,7 @@ function efcStreakUpdate(dt) {
 
 /* The player's shot: called from playerShotFx (src/08-player.js); true means the engine skips its own smoke and sparks */
 function efcShotFx(d, f, muzzle, ads) {
+  if (muzzle && typeof efcFlashWorld === 'function') efcFlashWorld(muzzle.clone().addScaledVector(f, 0.08), f, d); // C25-4 light pulse and side jets
   if (!efcShotFxOn() || !muzzle) return false;
   const m = muzzle.clone().addScaledVector(f, 0.08), quiet = !!d.silent, aim = ads > 0.5;
   const puffs = quiet ? 2 : d.loud ? 6 : 5, a0 = (quiet ? 0.35 : 0.85) * (aim ? 0.6 : 1);

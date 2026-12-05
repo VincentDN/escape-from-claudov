@@ -35,6 +35,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Open the sealed soldier clips
+        env:
+          EFC_ANIM_KEY: ${{ secrets.EFC_ANIM_KEY }}
+        run: |
+          for tree in production staging; do
+            if [[ -f "$tree/tools/dev/anim/sealed-clips.sh" ]]; then bash "$tree/tools/dev/anim/sealed-clips.sh" open; fi
+          done
       - run: python3 build.py
         working-directory: production
       - run: python3 build.py

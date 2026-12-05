@@ -13,13 +13,13 @@ try {
   const boot = await page.evaluate(() => {
     for (let k = 0; k < 60; k++) matchTick(1 / 30, false);
     const keys = efcRangeWeaponKeys(), top = EFC_RANGE.cab.h, C = EFC_RANGE.cab;
-    const off = EFC_RANGE.guns.filter((g) => {
+    const off = EFC_RANGE.guns.filter((g) => g.kind === 'weapon').filter((g) => {
       const b = new THREE.Box3().setFromObject(g.obj.children[0].children[0], true);
       return b.min.y < top - 0.01 || b.min.y > top + 0.05 || b.min.x < C.x0 - 0.15 || b.max.x > C.x1 + 0.15 || b.max.z > C.z0 + C.n * C.len;
     }).map((g) => g.wkey);
     return {
       map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off)).length,
-      guns: EFC_RANGE.guns.length, weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
+      banner: document.getElementById('msg').textContent + '|' + document.getElementById('msg').className, guns: EFC_RANGE.guns.filter((g) => g.kind === 'weapon').length, extras: EFC_RANGE.guns.filter((g) => g.kind !== 'weapon').map((g) => g.kind + ':' + g.wkey), weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
       yaw: Math.round((PL.efcRangeYaw = PL.yaw) * 100) / 100, weapon: EFC.inv && EFC.inv.slots.primary && EFC.inv.slots.primary.id, pos: [PL.ent.pos.x, PL.ent.pos.z].map((v) => Math.round(v * 10) / 10),
     };
   });
@@ -29,12 +29,13 @@ try {
   assert.deepEqual(boot.off, [], 'every weapon rests on the cabinet top');
   assert.equal(boot.savedMap, 'claudov', 'the saved map is the player\'s own');
   assert.equal(boot.weapon, 'w_sks', 'the free kit');
+  assert.ok(!/Raid, \d+ minutes/.test(boot.banner) && !/show/.test(boot.banner), 'no raid clock banner: ' + boot.banner);
   ok(`#range boots the range: ${boot.guns} weapons on the table, no hostiles, free kit, saved settings untouched`);
 
   // look at each weapon in turn from in front of the table, press F, it is in hand
   const takes = await page.evaluate(async () => {
     const out = [];
-    for (const gun of EFC_RANGE.guns) {
+    for (const gun of EFC_RANGE.guns.filter((g) => g.kind === 'weapon')) {
       const c = new THREE.Box3().setFromObject(gun.hit, true).getCenter(new THREE.Vector3());
       PL.ent.pos.set(EFC_RANGE.cab.x0 - 0.9, 0, c.z); PL.ent.vel.set(0, 0, 0);
       const eye = new THREE.Vector3(PL.ent.pos.x, 1.62, c.z);
@@ -60,6 +61,41 @@ try {
   });
   assert.equal(ammo.reserve, ammo.max);
   ok('ammunition never runs out');
+
+  // grenades and knives on the table, the Yantis wall texts
+  const extra = await page.evaluate(() => {
+    const out = { take: {} };
+    for (const it of EFC_RANGE.guns.filter((g) => g.kind !== 'weapon')) {
+      const c = new THREE.Box3().setFromObject(it.hit, true).getCenter(new THREE.Vector3());
+      PL.ent.pos.set(EFC_RANGE.cab.x0 - 0.8, 0, c.z);
+      camera.position.set(EFC_RANGE.cab.x0 - 0.8, 1.62, c.z); camera.lookAt(c); camera.updateMatrixWorld();
+      const p = efcRangePick();
+      if (!p || p.kind !== it.kind || p.wkey !== it.wkey) { out.take[it.kind + ':' + it.wkey] = 'picked ' + (p && p.kind + ':' + p.wkey); continue; }
+      efcRangeTakeItem(it);
+      for (let k = 0; k < 20; k++) matchTick(1 / 30, false);
+      out.take[it.kind + ':' + it.wkey] = it.kind === 'nade' ? (PL.nadeType === it.wkey && PL.nades === 3) : PL.knifeOut;
+      if (PL.knifeOut) switchWeapon(0);
+      for (let k = 0; k < 20; k++) matchTick(1 / 30, false);
+    }
+    // wall texts: look straight at each one, it decodes; look away, it goes back
+    out.walls = EFC_WALL.texts.map((T) => {
+      T.mesh.updateMatrixWorld(true);
+      const c = T.mesh.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(T.mesh.getWorldQuaternion(new THREE.Quaternion()));
+      camera.position.copy(c).addScaledVector(n, 6); camera.position.y = 1.7; camera.lookAt(c); camera.updateMatrixWorld();
+      const p0 = T.p; let mid = '';
+      for (let k = 0; k < 40; k++) { efcWallFrame(1 / 30); if (k === 12) mid = T.sig; }
+      const decoded = T.sig.split(',').every((x) => x === 'l'), scramble = /x/.test(mid);
+      camera.lookAt(c.clone().addScaledVector(n, 10).setY(30)); camera.updateMatrixWorld();
+      for (let k = 0; k < 40; k++) efcWallFrame(1 / 30);
+      return { text: T.o.lines.join(' '), p0, decoded, scramble, back: T.sig.split(',').every((x) => x === 'y') };
+    });
+    return out;
+  });
+  console.log(JSON.stringify(extra));
+  assert.ok(Object.keys(extra.take).length >= 5 && Object.values(extra.take).every((v) => v === true), 'every grenade and knife can be taken');
+  assert.equal(extra.walls.length, 3);
+  for (const w of extra.walls) assert.ok(w.p0 === 0 && w.decoded && w.scramble && w.back, 'wall text decodes and re-encodes: ' + JSON.stringify(w));
+  ok('grenades and knives can be taken; the three wall texts read Yantis, decode to English when looked at and go back');
 
   // C28-2 animation debug panel
   const dbg = await page.evaluate(() => {
@@ -106,7 +142,7 @@ try {
 
   if (shot) {
     // three views: the spawn heading (the table), along the table towards the firing line, and downrange from the line
-    const views = [[2.2, 4.2, null, -0.3], [3.2, 0.5, Math.PI - 0.32, -0.12], [1.2, 18.8, Math.PI, -0.04]]; // spawn, table end, behind the line
+    const views = [[2.2, 4.2, null, -0.3], [3.2, 0.5, Math.PI - 0.32, -0.12], [1.2, 18.8, Math.PI, -0.04], [-1.5, 7.5, -Math.PI / 2, 0.22], [2, 30, -Math.PI / 2 - 0.5, 0.12]]; // spawn, table end, behind the line, the projected rules, the right wall
     for (const [i, [x, z, yaw, pitch]] of views.entries()) {
       await page.evaluate(([x, z, yaw, pitch]) => {
         PL.ent.pos.set(x, 0, z); PL.ent.vel.set(0, 0, 0);

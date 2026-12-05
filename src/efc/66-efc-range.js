@@ -26,7 +26,7 @@ function efcRangeWeaponKeys() {
    Returns { slots: [{ wkey, x, z, pistol }], len } where len is the table length the slots need. */
 function efcRangeSlots() {
   const C = EFC_RANGE.cab, keys = efcRangeWeaponKeys(), slots = [];
-  let z = C.z0 + 0.55, row = 0;
+  let z = C.z0 + EFC_RANGE_EXTRA_LEN + 0.45, row = 0; // grenades and knives first (efcRangeExtras)
   for (const k of keys) {
     const pistol = WEAPONS[k].cat === 'pistol';
     if (pistol) {
@@ -41,6 +41,19 @@ function efcRangeSlots() {
     }
   }
   return { slots, len: z - C.z0 + 0.3 };
+}
+
+/* Grenades and knives at the spawn end of the table, as in the reference: [what, engine id, name, x, z, yaw] */
+const EFC_RANGE_EXTRA_LEN = 1.4;
+const EFC_RANGE_EXTRA_NAMES = { frag: 'Frag grenade', flash: 'Flashbang', smoke: 'Smoke grenade', knife: 'Throwing knife' };
+function efcRangeExtras() {
+  const C = EFC_RANGE.cab, out = [];
+  const nades = (typeof NADE_IDS !== 'undefined' ? NADE_IDS : []).filter((id) => EFC_RANGE_EXTRA_NAMES[id]);
+  nades.forEach((id, i) => {
+    for (let k = 0; k < 2; k++) out.push(['nade', id, EFC_RANGE_EXTRA_NAMES[id], C.x0 + 0.22 + k * 0.17 + (i % 2) * 0.05, C.z0 + 0.25 + i * 0.24 + k * 0.05, i * 0.9 + k * 2.1]);
+  });
+  out.push(['blade', 'combat', 'Combat knife', C.x0 + 0.62, C.z0 + 0.7, 0.3]);
+  return out;
 }
 
 /* ---------- The map ---------- */
@@ -136,22 +149,6 @@ function efcRangeLevel() {
   efcRangePlatform();
   efcRangeGround();
 }
-/* Stencilled range rules on the long wall above the table (our own text), a canvas texture on a plane */
-function efcRangeStencil() {
-  const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 512;
-  const g = cv.getContext('2d');
-  g.fillStyle = 'rgba(220,222,218,0.82)'; g.font = 'bold 118px "Arial Narrow", Arial, sans-serif'; g.textBaseline = 'top';
-  g.fillText('RANGE 1  /  LIVE FIRE', 40, 40);
-  g.font = 'bold 78px "Arial Narrow", Arial, sans-serif';
-  g.fillText('MUZZLE DOWNRANGE. FINGER OFF THE TRIGGER.', 40, 200);
-  g.fillText('CLEAR YOUR WEAPON BEFORE YOU LEAVE THE LINE.', 40, 310);
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.9, depthWrite: false }));
-  mesh.position.set(EFC_RANGE_W - 0.01, 3.1, EFC_RANGE.cab.z0 + 6.5); mesh.rotation.y = -Math.PI / 2;
-  mesh.name = 'range stencil';
-  return mesh;
-}
-
 const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
   sun: [0.45, 0.78, 0.35], sunColor: 0xfff2e0, sunI: 2.6, vmSun: 0xfff2e0,
   fog: [0.7, 0.74, 0.78], fogD: 0.002, fogSun: 0.3,
@@ -174,8 +171,8 @@ MAP_DEFS.range = {
   splat: { x0: -40, z0: -20, w: 80, d: 80, ppm: 1 },
   far: 200,
   build() { efcRangeLevel(); },
-  after() { MAPL.root.add(efcRangeStencil()); },
-  unload() { efcRangeGunsClear(); },
+  after() { MAPL.root.add(efcRangeWallTexts()); }, // the projected and painted Yantis texts (66-efc-range-script.js)
+  unload() { efcRangeGunsClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
   spawns: [[EFC_RANGE_SPAWN.x, EFC_RANGE_SPAWN.z]],
   poi: [[0, 0, 8, 'M'], [-3, 0, 2, 'L'], [3, 0, 12, 'E'], [0, 0, 16, 'M', 1], [-4, 0.7, 17, 'L', 1]],
   dom: [[0, 2], [0, 10], [0, 17]],
@@ -223,11 +220,36 @@ function efcRangeGunPlace(slot) {
   holder.name = 'range gun ' + slot.wkey;
   return { wkey: slot.wkey, name: WEAPONS[slot.wkey].name, pistol: slot.pistol, obj: holder, hit, meshes: g.children.filter((m) => m.isMesh) };
 }
+/* A grenade or a knife lying on the top: the engine's own hand models (06c-models.js), materials cloned for the highlight */
+function efcRangeExtraPlace([kind, id, name, x, z, yaw]) {
+  const M = gunMaterials(), model = kind === 'blade' ? buildKnifeModel(M) : buildGrenadeModel(M, id);
+  model.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.castShadow = true; m.receiveShadow = true; m.layers.enableAll(); } });
+  model.visible = true;
+  const local = new THREE.Box3().setFromObject(model, true);
+  const holder = new THREE.Group(), lay = new THREE.Group();
+  lay.add(model); holder.add(lay);
+  if (kind === 'blade' || id === 'knife') lay.rotation.x = Math.PI / 2; // knives lie flat
+  else if (id !== 'frag') lay.rotation.z = Math.PI / 2; // cans on their side
+  holder.rotation.y = yaw;
+  holder.updateMatrixWorld(true);
+  _efcRangeBox.setFromObject(holder, true);
+  const c = _efcRangeBox.getCenter(_efcRangeV);
+  holder.position.set(x - c.x, EFC_RANGE.cab.h - _efcRangeBox.min.y + 0.002, z - c.z);
+  const size = local.getSize(new THREE.Vector3());
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(size.x + 0.05, size.y + 0.05, size.z + 0.05), new THREE.MeshBasicMaterial());
+  local.getCenter(hit.position); hit.visible = false; lay.add(hit);
+  holder.name = 'range ' + kind + ' ' + id;
+  const meshes = []; model.traverse((m) => { if (m.isMesh) meshes.push(m); });
+  return { kind, wkey: id, name, pistol: false, obj: holder, hit, meshes };
+}
 function efcRangeGunsBuild() {
   efcRangeGunsClear();
   const grp = new THREE.Group(); grp.name = 'range guns';
   for (const s of efcRangeSlots().slots) {
-    try { const gun = efcRangeGunPlace(s); grp.add(gun.obj); gun.hit.userData.gun = gun; EFC_RANGE.guns.push(gun); } catch (e) { console.error('[efc] range: could not lay out', s.wkey, e); }
+    try { const gun = efcRangeGunPlace(s); gun.kind = 'weapon'; grp.add(gun.obj); gun.hit.userData.gun = gun; EFC_RANGE.guns.push(gun); } catch (e) { console.error('[efc] range: could not lay out', s.wkey, e); }
+  }
+  for (const x of efcRangeExtras()) {
+    try { const it = efcRangeExtraPlace(x); grp.add(it.obj); it.hit.userData.gun = it; EFC_RANGE.guns.push(it); } catch (e) { console.error('[efc] range: could not lay out', x[1], e); }
   }
   scene.add(grp); EFC_RANGE.group = grp;
 }
@@ -245,7 +267,7 @@ function efcRangeHoverSet(gun) {
   for (const g of [EFC_RANGE.hover, gun]) if (g) for (const m of g.meshes) m.material.emissive?.setRGB(g === gun ? 0.22 : 0, g === gun ? 0.18 : 0, g === gun ? 0.08 : 0);
   EFC_RANGE.hover = gun;
   const p = EFC_RANGE.prompt;
-  if (p) { p.classList.toggle('show', !!gun); if (gun) p.innerHTML = `<b>F</b><span>Take</span> ${esc(gun.name)}`; }
+  if (p) { p.classList.toggle('show', !!gun); if (gun) p.innerHTML = `<b>F</b><span>Take</span> ${esc(gun.name)}${gun.kind === 'nade' ? ' <span>(G throws)</span>' : ''}`; }
 }
 /* The weapon under the crosshair within reach (2.6 m), every frame */
 function efcRangePick() {
@@ -270,25 +292,46 @@ function efcRangeTake(wkey) {
   if (typeof sfxUi === 'function') sfxUi('click');
   return true;
 }
+/* Takes what lies on the table: a weapon (efcRangeTake), a grenade type (G throws it; three, always refilled) or the combat knife (in hand) */
+function efcRangeTakeItem(it) {
+  if (it.kind === 'weapon') return efcRangeTake(it.wkey);
+  if (it.kind === 'nade') { PL.nadeType = it.wkey; PL.nades = 3; EFC_RANGE.nade = it.wkey; if (typeof updateStreakHud === 'function') updateStreakHud(); }
+  else if (it.kind === 'blade') knifeDraw();
+  if (typeof sfxUi === 'function') sfxUi('click');
+  return true;
+}
 /* Ammunition never runs out: reserves back to the weapon's maximum */
 function efcRangeAmmo() {
   const slots = PL.ent.arms && PL.ent.arms.slots; if (!slots) return;
   for (const s of slots) if (s.def && s.reserve < s.def.reserve) s.reserve = s.def.reserve;
+  if (EFC_RANGE.nade && PL.nadeType === EFC_RANGE.nade && PL.nades < 3 && !PL.nadeState) PL.nades = 3;
 }
 function efcRangeKey(e) {
   if (!EFC_RANGE.active || e.code !== 'KeyF' || CHAT.open || MATCH.state !== 'playing') return;
   const gun = EFC_RANGE.hover; if (!gun) return;
   e.preventDefault(); e.stopImmediatePropagation();
-  if (e.type === 'keydown' && !e.repeat) efcRangeTake(gun.wkey);
+  if (e.type === 'keydown' && !e.repeat) efcRangeTakeItem(gun);
 }
 addEventListener('keydown', efcRangeKey, true);
 addEventListener('keyup', efcRangeKey, true);
-function efcRangeLoop() {
+function efcRangeLoop(now) {
   if (!EFC_RANGE.active) return;
-  try { efcRangePick(); } catch (e) { console.error('[efc] range', e); }
+  const dt = Math.min(0.1, EFC_RANGE.last ? (now - EFC_RANGE.last) / 1000 : 0); EFC_RANGE.last = now;
+  try { efcRangePick(); efcWallFrame(dt); } catch (e) { console.error('[efc] range', e); }
   requestAnimationFrame(efcRangeLoop);
 }
-efcOn('tick', (dt) => { if (EFC_RANGE.active && (EFC_RANGE.t += dt) >= 0.5) { EFC_RANGE.t = 0; efcRangeAmmo(); } });
+efcOn('tick', (dt) => {
+  if (!EFC_RANGE.active) return;
+  efcRangeNoRaidBanner();
+  if ((EFC_RANGE.t += dt) >= 0.5) { EFC_RANGE.t = 0; efcRangeAmmo(); }
+});
+/* The start of a raid announces its clock ("Raid, N minutes to get out", 09y-decompte.js); the range is an all-day raid with no
+   clock that matters, so the message is taken down whenever it shows */
+function efcRangeNoRaidBanner() {
+  const el = document.getElementById('msg');
+  if (!el || !/^Raid, \d+ minutes/.test(el.textContent)) return;
+  el.textContent = ''; el.className = 'msg'; HUD.msgT = 0;
+}
 
 /* ---------- HUD: the take prompt under the crosshair and a hint in the corner ---------- */
 function efcRangeHud() {

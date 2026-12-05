@@ -85,6 +85,7 @@ efcOn('tick', (dt) => {
   EFC_SPACE.probeT -= dt; if (EFC_SPACE.probeT > 0) return;
   EFC_SPACE.probeT = 0.25;
   const p = camera.position, sp = efcSpaceAt(p.x, p.y, p.z);
+  EFC_SPACE.last = sp;
   if (sp.id === EFC_SPACE.cur) return;
   EFC_SPACE.cur = sp.id;
   EFC_SPACE.log.push({ id: sp.id, roof: sp.roof === null ? null : +sp.roof.toFixed(1), near: +sp.near.toFixed(1), far: +sp.far.toFixed(1) });

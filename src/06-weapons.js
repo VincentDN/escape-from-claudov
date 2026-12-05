@@ -352,7 +352,7 @@ function vmEquip(def) {
 
 function vmKick(def, ads) {
   const r = def.recoil;
-  const efcRec0 = typeof efcVmKick === 'function' ? { vz: VM.rec.vz, vy: VM.rec.vy, z: VM.rec.z } : null; // C25-3a (68-efc-recoil-v4r.js)
+  const efcRec0 = typeof efcVmKick === 'function' ? { vz: VM.rec.vz, vy: VM.rec.vy, z: VM.rec.z, vrx: VM.rec.vrx, vry: VM.rec.vry, vrz: VM.rec.vrz, rx: VM.rec.rx } : null; // C25-3a (68-efc-recoil-v4r.js)
   const F = def.feel || FEEL.m4;
   // Keep the receiver from swinging across the sight picture. This scales the rendered weapon only.
   const ironSight = ads && !def.scope && !def.att?.some(id => ATT[id]?.slot === 'optic');

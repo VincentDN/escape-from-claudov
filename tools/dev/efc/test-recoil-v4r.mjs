@@ -1,5 +1,6 @@
-// C25-3a V4R recoil springs: constants from omega and zeta, rotation rings and settles, location settles slowly without
-// overshooting much, a twist per shot, the setting off gives the engine springs back.
+// C25-3a V4R recoil springs: constants from omega and zeta; since the 5 Dec 2026 hotfix ("a straight jackhammer") the rotation is
+// near critically damped (no ringing, settles fast), the engine's rotation impulse is cut to rotScale, location barely overshoots,
+// a small twist per shot remains, the setting off gives the engine springs back.
 import assert from 'node:assert/strict';
 import { openGame, startSolo } from './harness.mjs';
 
@@ -26,14 +27,18 @@ try {
     Settings.efcRecoilV4R = true;
     const w = armsW(PL.ent); w.mag = 30; PL.ent.arms.fireCd = 0;
     VM.rec.vry = 0; VM.rec.vrz = 0;
-    let twisted = 0;
-    for (let i = 0; i < 6; i++) { const a = VM.rec.vry; vmKick(w.def, false); if (Math.abs(VM.rec.vry - a) > 0.01) twisted++; }
-    return { kc, on, off, twisted };
+    let twisted = 0, dRx = 0;
+    for (let i = 0; i < 6; i++) { const a = VM.rec.vry, b = VM.rec.vrx; vmKick(w.def, false); if (Math.abs(VM.rec.vry - a) > 0.001) twisted++; dRx += VM.rec.vrx - b; }
+    Settings.efcRecoilV4R = false; let dRx0 = 0;
+    for (let i = 0; i < 6; i++) { const b = VM.rec.vrx; vmKick(w.def, false); dRx0 += VM.rec.vrx - b; }
+    Settings.efcRecoilV4R = true;
+    return { kc, on, off, twisted, pitchShare: +(dRx / dRx0).toFixed(3) };
   });
   assert.deepEqual(r.kc, [81, 3.96]);
-  assert.ok(r.on.cross >= 4, 'rotation rings (crosses zero several times): ' + JSON.stringify(r.on));
-  assert.ok(r.on.settle > 1 && r.on.settle < 3.5, 'rotation settles within about 2 to 3 s: ' + JSON.stringify(r.on));
-  assert.ok(r.on.zOver < 0.01, 'location barely overshoots (zeta 0.85)');
+  assert.ok(r.on.cross <= 1, 'rotation does not ring (crosses zero at most once): ' + JSON.stringify(r.on));
+  assert.ok(r.on.settle < 0.6, 'rotation settles within about half a second: ' + JSON.stringify(r.on));
+  assert.ok(r.on.zOver < 0.01, 'location barely overshoots');
+  assert.ok(Math.abs(r.pitchShare - 0.3) < 0.02, 'muzzle pitch impulse cut to rotScale: ' + r.pitchShare);
   assert.equal(r.off, null, 'setting off: the engine springs run');
   assert.ok(r.twisted >= 5, 'each shot twists the gun');
   assert.deepEqual(errors, []);

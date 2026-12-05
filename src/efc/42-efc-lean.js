@@ -16,6 +16,8 @@ const EFC_LEAN = {
   last: 0, // hold mode: the side pressed last (both held: that one wins)
   w: 0, // eased lean before the wall check (-1..1)
 };
+/* Toggle lean is the default (owner, 5 Dec 2026); hold stays an option in Options, Controls. One-time switch for saved settings. */
+if (!Settings.efcLeanDef2) { Settings.leanToggle = true; Settings.efcLeanDef2 = true; }
 /* Key press of a lean action (dir -1 left, 1 right), from onKey */
 function efcLeanPress(dir) {
   EFC_LEAN.last = dir;

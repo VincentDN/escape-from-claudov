@@ -7,7 +7,8 @@
    walk: the step bob, scaled by speed: x and y travel (m), pitch, yaw and roll (radians); adsKeep as above.
    idle: breathing. amp (m) and freq of the vertical rise and fall; pitch (radians) of a slow barrel drift at half that rate. */
 const EFC_VM_SWAY = {
-  look: { gain: 0.0006, vgain: 1, max: 0.12, follow: 10, settle: 6, pitch: 0.9, yaw: 1.2, roll: 0.6, x: 0.08, adsKeep: 0.2 },
+  look: { gain: 0.0006, vgain: 1, max: 0.12, follow: 12, settle: 9, pitch: 0.7, yaw: 1.0, roll: 0.25, // 5 Dec hotfix: was follow 10, settle 6, pitch 0.9, yaw 1.2, roll 0.6
+    x: 0.08, adsKeep: 0.2 },
   walk: { x: 0.012, y: 0.013, pitch: 0.01, yaw: 0.012, roll: 0.02, adsKeep: 0.15 },
   idle: { amp: 0.0018, freq: 1.6, pitch: 0, adsKeep: 0 },
 };

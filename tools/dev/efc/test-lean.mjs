@@ -211,7 +211,7 @@ if (process.env.NET !== '0') {
     const code = await createLobby(rig.host, { map: MAP, mode: 'raid' });
     await joinLobby(rig.guest, code); await launch(rig.host);
     await Promise.all([waitInMatch(rig.host), waitInMatch(rig.guest)]);
-    await stepBoth([rig.host, rig.guest], 1, 'PL.ent.health = 100;');
+    await stepBoth([rig.host, rig.guest], 1, 'PL.ent.health = 100; Settings.leanToggle = false;'); // held key below (toggle is the default)
     const gid = await rig.guest.evaluate(() => NET.me);
     const before = await rig.host.evaluate((gid) => { const e = NET.remotes.get(gid); return e ? e.leanX || 0 : null; }, gid);
     // the guest leans; both pages stepped in two-tick slices (guest first): game time from the press until the guest's lean is complete

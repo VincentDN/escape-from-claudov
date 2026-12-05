@@ -3,13 +3,17 @@
    (omega 5, zeta 0.85, a slow push back), rotation loose and ringing (omega 9, zeta 0.22, the gun wobbles for about 2 s).
    Each shot adds a random yaw and roll twist of up to about 7 degrees (30 % of it while aiming down sights, so the sight
    stays usable), the push back is scaled to keep the same travel on the softer spring, and the camera rolls a little more with
-   every round of a burst. Values are data (EFC_RECOIL_V4R); Settings, Game: "V4R recoil feel". Off outside raids. */
+   every round of a burst. Values are data (EFC_RECOIL_V4R); Settings, Game: "V4R recoil feel". Off outside raids.
+   Hotfix 5 Dec 2026 (owner: "the weapon tip and butt wobble too much when firing ... more like a straight jackhammer driving the
+   gun back towards the view"): location spring stiffer and stronger (a sharp straight punch back, then home), rotation spring
+   near critical damping, the engine's pitch/yaw/roll impulses cut to rotScale per shot, random twist and camera roll small. */
 Settings.efcRecoilV4R ??= true;
 const EFC_RECOIL_V4R = {
-  loc: { w: 5, z: 0.85 }, rot: { w: 9, z: 0.22 },
-  locScale: 0.42, // impulse scale on z and y so the softer spring travels about as far as the engine's
-  twist: 0.12, adsTwist: 0.3, // radians of random yaw and roll per shot (about 7 degrees), share kept at full aim
-  roll: 0.05, rollMax: 0.3, // camera roll impulse per round of a burst, and its cap
+  loc: { w: 11, z: 0.8 }, rot: { w: 14, z: 0.95 }, // was loc 5/0.85, rot 9/0.22 (rang for about 2 s)
+  locScale: 0.85, // impulse scale on z and y: the rearward punch (was 0.42)
+  rotScale: 0.3, // share of the engine's pitch, yaw and roll impulse kept per shot (new; 1 = engine)
+  twist: 0.015, adsTwist: 0.3, // radians of random yaw and roll per shot (was 0.12, about 7 degrees), share kept at full aim
+  roll: 0.012, rollMax: 0.05, // camera roll impulse per round of a burst, and its cap (was 0.05 and 0.3)
 };
 
 function efcRecoilOn() { return Settings.efcRecoilV4R !== false && efcRaidLive(); }
@@ -32,6 +36,8 @@ function efcVmKick(def, ads, before) {
   if (!efcRecoilOn()) return;
   const C = EFC_RECOIL_V4R, R = VM.rec, s = C.locScale;
   R.vz = before.vz + (R.vz - before.vz) * s; R.vy = before.vy + (R.vy - before.vy) * s; R.z = before.z + (R.z - before.z) * s;
+  const q = C.rotScale ?? 1; // jackhammer: keep the kick straight back, little muzzle and stock rotation
+  if (before.vrx !== undefined) for (const k of ['vrx', 'vry', 'vrz', 'rx']) R[k] = before[k] + (R[k] - before[k]) * q;
   const tw = C.twist * C.rot.w * (ads ? C.adsTwist : 1) * (def.silent ? 0.8 : 1);
   R.vry += rand(-1, 1) * tw; R.vrz += rand(-1, 1) * tw;
   const n = (PL.ent && PL.ent.arms && PL.ent.arms.burstN) || 0;

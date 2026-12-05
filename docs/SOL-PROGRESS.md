@@ -40,6 +40,7 @@ C1-2 hand contact quality on the contact sheets (`docs/weapon-check/`) needs the
 
 ## Log (one line per finished card, newest first)
 
+- 2026-12-05 Claude: HOTFIX-1205-R jackhammer recoil (rotation spring near critical, engine rotation impulse x0.3, twist and camera roll cut, stiffer rearward punch, calmer look lag) and toggle lean as the default.
 - 2026-12-05 Claude: C16-9 to C16-13 downed state, revive, execution with telegraphed barks, online relay and the downed view.
 
 - 2026-11-28 Codex Sol: C18-15 routed slide and dive sounds through movement transitions and added the movement Foley recording list.

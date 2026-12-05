@@ -50,7 +50,7 @@ function efcRdbgFieldList() {
   if (typeof EFC_RECOIL_V4R !== 'undefined') {
     F.push(['Recoil springs (V4R)', 'location omega', 'springs', ['loc', 'w'], 0.1], ['Recoil springs (V4R)', 'location zeta', 'springs', ['loc', 'z'], 0.01],
       ['Recoil springs (V4R)', 'rotation omega', 'springs', ['rot', 'w'], 0.1], ['Recoil springs (V4R)', 'rotation zeta', 'springs', ['rot', 'z'], 0.01]);
-    for (const k of ['locScale', 'twist', 'adsTwist', 'roll', 'rollMax']) F.push(['Recoil springs (V4R)', k, 'springs', [k], 0.01]);
+    for (const k of ['locScale', 'rotScale', 'twist', 'adsTwist', 'roll', 'rollMax']) F.push(['Recoil springs (V4R)', k, 'springs', [k], 0.01]);
   }
   return F;
 }

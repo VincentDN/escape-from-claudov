@@ -82,8 +82,11 @@ function efcItemDef(id) { return typeof id === 'string' && Object.prototype.hasO
 function efcStackMax(id) { const d = efcItemDef(id); return d && d.stack > 1 ? d.stack : 1; }
 
 /* Copy of a valid item with a clean count, and mag/res filled for weapons (full magazine, half the reserve). null when invalid. */
+/* Removed items in old saves and their replacements (owner, 5 Dec 2026: one StG 44 only) */
+const EFC_ITEM_ALIAS = { w_stg44classic: 'w_stg44', w_stg44astraa: 'w_stg44', w_stg44astrab: 'w_stg44' };
 function efcItemNorm(item) {
   if (!item || typeof item !== 'object') return null;
+  if (EFC_ITEM_ALIAS[item.id]) item = { ...item, id: EFC_ITEM_ALIAS[item.id] };
   const d = efcItemDef(item.id); if (!d) return null;
   const out = { id: d.id, n: Math.max(1, Math.floor(Number.isFinite(+item.n) ? +item.n : 1)) };
   if (d.stack > 1) out.n = Math.min(out.n, 1e6); else out.n = 1;

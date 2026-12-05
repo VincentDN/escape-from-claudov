@@ -6,17 +6,13 @@ const EFC_PARTISAN_PROFILES = [
   ['m16', 'm16', 'm4', 20, 735, 0.98],
   ['mk14', 'mk14', 'svd', 20, 400, 1.05],
   ['spear', 'spear', 'scarh', 20, 590, 1.07],
-  ['stg44classic', 'stg44', 'stg44', 30, 500, 0.98],
   ['ppsh41', 'ppsh41', 'mp5', 71, 870, 0.92],
   ['bren', 'bren', 'scarh', 30, 490, 1.04],
   ['chauchat', 'chauchat', 'scarh', 20, 270, 1.08],
   ['rpk', 'rpk', 'ak47', 40, 570, 1.04],
   ['spearretro', 'spear-retro', 'scarh', 20, 590, 1.07],
-  ['stg44astraa', 'stg44-astra-a', 'stg44', 25, 520, 1],
-  ['stg44astrab', 'stg44-astra-b', 'stg44', 25, 520, 1],
 ];
 const EFC_PARTISAN_WEAPON_MODELS = EFC_EXT_WEAPON_MODELS;
-const EFC_PARTISAN_NEURO = 'stg44-neuro-bash';
 const EFC_PARTISAN_GEOMETRY = new Map();
 const EFC_PARTISAN_MATERIALS = new Map();
 

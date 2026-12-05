@@ -5,10 +5,11 @@
    stay exactly as they were. Hands, boots and feet keep their size, and the forearm and shin taper back to 1 at the
    wrist and the boot so gloves and boots still fit.
    head: the head and everything on it (helmet, glasses, mask) scale uniformly from just under the chin, so it grows up and out
-   and stays on the neck (owner ask: 30% bigger to match the frame). The head hit sphere is unchanged.
+   and stays on the neck (owner ask: 15% bigger to match the frame). The head hit sphere is unchanged.
    bulk: { torso: [x, z], pelvis: [x, z], head, neck, upperArm, foreArm, thigh, shin } (radial scale factors; 1 = unchanged). */
-const EFC_BULK_HEAVY = { torso: [1.22, 1.17], pelvis: [1.1, 1.08], head: 1.3, neck: 1.35, upperArm: 1.48, foreArm: 1.36, thigh: 1.28, shin: 1.18 };
-SKINS.assault.bulk = EFC_BULK_HEAVY;
+const EFC_BULK_HEAVY = { torso: [1.22, 1.17], pelvis: [1.1, 1.08], head: 1.15, neck: 1.35, upperArm: 1.48, foreArm: 1.36, thigh: 1.28, shin: 1.18 };
+// Owner sign-off 5 Dec 2026: every outfit the slice can show (base outfits worn by bots and scavengers, challenge outfits the player can wear)
+for (const id of SKIN_IDS.concat(SKIN_DEFI, SKIN_UNIQUE.map((u) => u.id || u))) if (SKINS[id]) SKINS[id].bulk = EFC_BULK_HEAVY;
 
 const efcSoldierGeometryBase = soldierGeometry;
 // eslint-disable-next-line no-global-assign

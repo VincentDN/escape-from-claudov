@@ -85,4 +85,4 @@ the anthem radio. The test checks no sound pack, no wind, three beds playing and
 
 ## Open
 
-- **C28-4 Steel that answers**: plates ring and swing when hit, a hit marker at the plate.
+- ~~C28-4 Steel that answers~~ **done 5 Dec 2026** (`src/efc/66-efc-range-steel.js`, test `test-range-steel.mjs`): each plate is its own mesh hinged at its bottom edge, a hit knocks it back (more for big rounds) and it rocks back on a damped spring; it rings with five synthetic plate modes (lower for bigger plates), delayed by distance; a white hit marker flashes at the hit point for 0.35 s. Hook: `impactFx` in src/04-fx.js.

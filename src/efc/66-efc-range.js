@@ -123,7 +123,7 @@ function efcRangeTargets() {
   const T = EFC_RANGE_TINT, z = EFC_RANGE_LINE;
   const plate = (x, d, w, h, y) => {
     box('steel', x - 0.04, x + 0.04, 0, y, z + d - 0.04, z + d + 0.04, { tint: T.post, m: 'metal' });
-    box('steel', x - w / 2, x + w / 2, y, y + h, z + d, z + d + 0.03, { tint: T.plate, m: 'metal' });
+    efcSteelAdd(x, y, z + d, w, h, 0.03, T.plate); // its own mesh that swings and rings (66-efc-range-steel.js)
   };
   for (const x of [5.2, 2.6, 0, -2.6]) plate(x, 7, 0.3, 0.3, 1.2);
   for (const x of [5.2, 2.6, 0, -2.6]) plate(x, 12, 0.45, 0.45, 1.1);
@@ -142,6 +142,7 @@ function efcRangePlatform() {
   box('steel', x1 - 0.04, x1, h + 0.48, h + 0.52, za + 0.1, zb, { tint: T.stripe, collide: false }); // mid rail
 }
 function efcRangeLevel() {
+  EFC_STEEL.plates = [];
   efcRangeShell();
   efcRangeCabinets();
   efcRangeBooths();
@@ -174,8 +175,8 @@ MAP_DEFS.range = {
   splat: { x0: -40, z0: -40, w: 80, d: 100, ppm: 1 },
   far: 200,
   build() { efcRangeLevel(); },
-  after() { MAPL.root.add(efcRangeWallTexts()); }, // the projected and painted Yantis texts (66-efc-range-script.js)
-  unload() { efcRangeGunsClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
+  after() { MAPL.root.add(efcRangeWallTexts()); efcSteelBuild(MAPL.root); }, // the projected and painted Yantis texts (66-efc-range-script.js)
+  unload() { efcRangeGunsClear(); efcSteelClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
   spawns: [[EFC_RANGE_SPAWN.x, EFC_RANGE_SPAWN.z]],
   poi: [[-11, 0, -7, 'L'], [-4, 0, -8, 'M'], [-11, 0, -18, 'L'], [-6, 0, -17, 'M', 1], [-2, 0, -12, 'E'], [-10, 0, -12, 'L', 1]], // the combat room
   dom: [[0, 2], [0, 10], [0, 17]],

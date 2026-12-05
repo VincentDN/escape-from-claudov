@@ -243,6 +243,7 @@ function impactFx(p, n, m, big, noHole) {
   if (n.y > 0.5 && PONDAREAS.length) { const sy = pondHitAt(p); if (sy !== null) { waterSplashFx({ x: p.x, y: sy, z: p.z }, big); return; } } // tir dans l'eau d'une fontaine
   const nx = n.x, ny = n.y, nz = n.z;
   if (typeof efcImpactStreaks === 'function') efcImpactStreaks(p, n, m, big); // C25-4b spark streaks in raids
+  if (typeof efcSteelHit === 'function') efcSteelHit(p, n, m, big); // C28-4 range steel swings and rings (src/efc/66-efc-range-steel.js)
   if (p.y < 2.4) bendBlast(p.x, p.z, big ? 1.8 : 1.1, big ? 4 : 2.2); // le souffle d'un impact couche les herbes alentour (02n-flore.js)
   if (m !== 'glass' && m !== 'leaf' && !noHole) FX.holes.add(p, n, big ? 1.8 : 1); // pas de trou sur un prop (il bouge) ni sur une haie
   if (m === 'metal') {

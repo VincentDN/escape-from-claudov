@@ -21,6 +21,10 @@ const EFC_C21_CUES = [
   ['Body-mic and player', [
     ['d1', 'D1 wind buffet loop (new take 5 Dec)'], ['d2', 'D2 gear rustle loop (new take 5 Dec)'],
     ['d3', 'D3 ear ringing (new take 5 Dec)'], ['d4', 'D4 heartbeat loop (new take 5 Dec)']]],
+  ['Magazine check and reloads, close-mic (new 5 Dec: hold R, the opening check, layered on reloads)', [
+    ['m1', 'M1 magazine release button'], ['m2', 'M2 magazine dragged slowly out of the well'], ['m3', 'M3 rounds shifting in the magazine'],
+    ['m4', 'M4 thumb pressing the top round'], ['m5', 'M5 magazine guided back in, latch'], ['m6', 'M6 palm slap seating the magazine'],
+    ['m7', 'M7 glove and sling rustle as the rifle rolls over']]],
 ];
 /* C21-1 real guns: [engine bank, label]; each row plays the near take (pack armes) and the mid and far bands (realism_fire) */
 const EFC_C21_GUNS = [
@@ -32,7 +36,7 @@ const EFC_C21_GUNS = [
   ['pistol50', 'Desert Eagle (S&W 642, pitched down)'],
 ];
 const EFC_C21_VFAR = [['rifle', 'Rifles'], ['sniper', 'Sniper rifles'], ['shotgun', 'Shotguns']];
-const EFC_C21_PACKS = ['realism_fire', 'realism_body', 'realism_space']; // C21-11 scenes need the IRs too (63-efc-c21-scenes.js)
+const EFC_C21_PACKS = ['realism_fire', 'realism_body', 'realism_space', 'barks']; // C21-11 scenes need the IRs too (63-efc-c21-scenes.js)
 let efcC21Src = null;
 
 function efcC21Status(msg) {
@@ -55,8 +59,8 @@ function efcC21Play(bank, i) {
   efcC21Src = sfxPlay(id, AU.ctx.destination, AU.ctx.currentTime, { e: takes[i], gain: 0.8 });
   efcC21Status(`playing ${id} take ${i + 1}, ${takes[i].d.toFixed(2)} s`);
 }
-/* Bank ids: the gun rows name engine banks (g_...), the ElevenLabs rows their cue (a1 -> c21_a1) */
-function efcC21Id(bank) { return bank.startsWith('g_') ? bank : 'c21_' + bank; }
+/* Bank ids: the gun rows name engine banks (g_...), the bark rows theirs (bark_...), the ElevenLabs rows their cue (a1 -> c21_a1) */
+function efcC21Id(bank) { return bank.startsWith('g_') || bank.startsWith('bark_') ? bank : 'c21_' + bank; }
 function efcC21Btns(bank, prefix = '') {
   const takes = (typeof SFX !== 'undefined' && SFX.bank.get(efcC21Id(bank))) || [];
   return takes.length ? takes.map((t, i) => `<button data-a="${bank}:${i}">${prefix}${i + 1} (${t.d.toFixed(1)} s)</button>`).join('')
@@ -88,6 +92,7 @@ function efcC21Html() {
     h += '</table>';
   }
   h += efcC21GunsHtml();
+  if (typeof efcC21BarksHtml === 'function') h += efcC21BarksHtml();
   if (typeof efcC21ScenesHtml === 'function') h += efcC21ScenesHtml();
   return h;
 }

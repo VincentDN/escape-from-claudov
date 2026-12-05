@@ -16,7 +16,7 @@ geometry, text, materials and HUD are our own.
 - The weapon table runs along the left long wall: grey steel tool cabinets (3 m each, 0.9 m high, 1 m deep, drawers on the front),
   as many as the weapons need (12 at the time of writing: 34 weapons). Every weapon in `WEAPONS` lies flat on its side, muzzle to the
   wall: pistols two deep at the spawn end, then SMGs, rifles, shotguns and marksman rifles, long guns angled to fit the top.
-- Stencilled range rules on the wall above the table. Cardboard boxes past the end of the table.
+- Range rules above the table (now projected Yantis text, C28-5). Cardboard boxes past the end of the table.
 - Firing line at 20 m from the spawn end: steel booth frames with shelves and partitions, the end booth on the right open to walk
   downrange. A raised steel platform with a ramp and a rail on the right before the line.
 - Downrange: steel plates at 7, 12 and 20 m, tall plates at 15 m, a berm at the foot of the bare far wall (26 m from the line).
@@ -43,7 +43,20 @@ the panel is open. Our own version of the V4R range's debug menu:
   each time the range opens. Copy JSON copies every value; Reset puts the game's values back. The saved edits only apply on the range.
 - Test: the panel part of `tools/dev/efc/test-range.mjs`.
 
+## C28-3 Grenades and knives on the table (done, 5 Dec 2026)
+
+At the spawn end, before the pistols: two each of frag, flashbang, smoke and throwing knife (the engine's hand models), and the combat
+knife. F on a grenade makes it the grenade type (G throws it; three, always refilled); F on the combat knife puts it in hand.
+
+## C28-5 Yantis wall text (owner, 5 Dec 2026, after the sheepdog note on Deathloop-style text on walls; done the same day)
+
+`src/efc/66-efc-range-script.js`. The range rules above the table are projected: warm light with bloom, a soft pool on the wall and
+the table, a faint beam from a projector on the opposite wall, a slow wobble and a flicker. Huge painted letters on the other walls:
+THEY HAVE TAKEN YOUR LAND (right long wall) and YANTIS IS YOUR HOME (far wall, red). All of it reads in the Yantis script and decodes
+to English letter by letter, with a short scramble, while the player looks straight at it (centre ray, within 45 m), and goes back
+when they look away. Letters are brush strokes traced through the cells of our own EFC OSD and EFC Yantis pixel glyph tables
+(tools/build_osd_fonts.py), so the two scripts share one hand.
+
 ## Open
 
-- **C28-3 Grenades and the knife on the table**, at the spawn end, as in the reference (they are not items today).
 - **C28-4 Steel that answers**: plates ring and swing when hit, a hit marker at the plate.

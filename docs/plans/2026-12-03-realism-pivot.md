@@ -146,6 +146,7 @@ C21-1 to C21-5 (sourcing, tools, ElevenLabs pilots) can run in parallel since th
 | **P1** | **C22** | **Bodycam lens: vignette with a fisheye feel.** First thing after C20. |
 | P2 | C23 | Animation feel: chaotic, real, grounded, from the owner's annotated frame review. |
 | P2 | C25 | [V4R shooting drill](2026-12-05-v4r-shooting-drill.md): the base reference for C23 and for smoke puffs, bullet trails and muzzle flashes (owner, 4 December 2026). |
+| P2 | C26, C27 | From the owner's [BODYCAM rebuild brief](2026-12-03-bodycam-rebuild.md): art style and compass-only HUD (C26), balance and tipping hit reactions (C27). |
 | P3 | C24 | Optional realism re-adds (D2 to D4): slow prone, mantle, free-look. |
 
 ### C22 Bodycam lens (P1)

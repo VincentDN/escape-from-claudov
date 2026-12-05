@@ -56,11 +56,12 @@ Cards in [`docs/plans/2026-11-27-omnimovement-2.md`](plans/2026-11-27-omnimoveme
 | C17 | The player always sees their own legs and feet in first person, in every stance and move (C17-1 to C17-4) | medium |
 | C18 | Omnimovement 2, aimed at the feel of Black Ops 6: hold-to-dive in any direction, landings by direction (backward dive lands on the back), free look and firing in the air, momentum chains, per-phase camera and weapon choreography, our own authored body clips made in a new `#omnilab` editor, online replication (C18-1 to C18-16) | very large |
 
-## Realism pivot: C20 to C25 (owner, 3 to 4 December 2026)
+## Realism pivot: C20 to C27 (owner, 3 to 4 December 2026)
 
 Plans in [`docs/plans/2026-12-03-realism-pivot.md`](plans/2026-12-03-realism-pivot.md),
-[`docs/plans/2026-12-03-realistic-combat-sound.md`](plans/2026-12-03-realistic-combat-sound.md) and
-[`docs/plans/2026-12-05-v4r-shooting-drill.md`](plans/2026-12-05-v4r-shooting-drill.md).
+[`docs/plans/2026-12-03-realistic-combat-sound.md`](plans/2026-12-03-realistic-combat-sound.md),
+[`docs/plans/2026-12-05-v4r-shooting-drill.md`](plans/2026-12-05-v4r-shooting-drill.md) and the owner's full
+[Claudov BODYCAM rebuild brief](plans/2026-12-03-bodycam-rebuild.md) (with its screenshots and sources).
 
 | Priority | Task | What | Size |
 | --- | --- | --- | --- |
@@ -69,6 +70,8 @@ Plans in [`docs/plans/2026-12-03-realism-pivot.md`](plans/2026-12-03-realism-piv
 | P1 | C22 | Bodycam lens: vignette with a fisheye feel | medium |
 | P2 | C23 | Animation feel. **Base reference: the V4R drill (C25)**, owner, 4 December 2026; the bodycam frame review is secondary | large |
 | P2 | C25 | **V4R shooting drill.** A scripted `#drill` compared motion for motion with the owner's UE4 V4R demo; match its animation style, smoke puffs, bullet trails and muzzle flashes to 90 % or more. Style only: no weapons, sounds or other assets copied from the demo | large |
+| P2 | C26 | **Bodycam art style and overlay HUD:** the art style of the brief's target screenshot, a small compass as the only raid HUD, ammo type and health only during Check Mag | medium |
+| P2 | C27 | **Balance and tipping hit reactions:** non-fatal hits make soldiers stagger, fight to stay upright or spasm; hard hits tip them over (partial powered ragdoll) | large |
 | P3 | C24 | Optional realism re-adds: slow prone, mantle, free-look | medium |
 
 ## Waiting on the owner

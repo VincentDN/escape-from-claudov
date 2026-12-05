@@ -1035,3 +1035,4 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C21-10 | Wound vocals, gore, body falls, no hit marker | done (downed rows wait for C16-9) |
 | C21-11 | Audition page for bands, spaces, wounds | open |
 | C21-12 | Verify and owner listening | open |
+| C22-1 to C22-5 | Bodycam lens: pass, barrel distortion, vignette and fringing, aim, settings | done (5 Dec 2026, `62-efc-lens.js`) |

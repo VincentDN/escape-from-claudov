@@ -315,6 +315,9 @@ const OPT_TABS = [
     ['check', 'grass', _t('Herbe en relief sur les pelouses'), null, null, null, ecoLock('grass')],
     ['check', 'dynres', _t('Résolution dynamique'), () => { if (!Settings.dynres) RQ.scale = 1; applyResolution(); }, null, null, ecoLock('dynres')],
     ['select', 'fpsMax', _t('Images par seconde au plus'), [['0', _t('Sans limite')], ['120', '120'], ['90', '90'], ['60', '60'], ['30', '30'], ['half', _t('Moitié de l\u0027écran')]], null, null, () => (Settings.eco ? '30' : null)], // limite de cadence (CAP)
+    ['head', 'Bodycam'],
+    ['check', 'efcLens', 'Bodycam lens in raids (wide lens, dark corners)', () => efcLensSync()],
+    ['range', 'efcLensK', 'Bodycam lens strength', 0, 1, 0.05, (v) => Math.round(v * 100) + PCT, () => efcLensSync()],
     ['head', _t('Affichage et dépannage')],
     ['check', 'perf', _t('Afficher les performances'), () => { $('perf').classList.toggle('hidden', !Settings.perf); if (!Settings.perf) pfrStop(); else if (!PFR.on && ['playing', 'paused', 'finish', 'killcam'].includes(MATCH.state)) pfrStart(); }],
     ['button', _t('Rapport de performances'), () => pfrShow()], // chaque image de la dernière partie jouée avec les performances affichées (09zo-perfs.js)

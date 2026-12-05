@@ -151,7 +151,7 @@ C21-1 to C21-5 (sourcing, tools, ElevenLabs pilots) can run in parallel since th
 
 ### C22 Bodycam lens (P1)
 
-The engine renders straight to the screen today (no post-processing pass), so C22 adds the first one. Our own shader, no new
+**Done 5 Dec 2026** as `src/efc/62-efc-lens.js` (56 was taken): the engine already had a composer chain, so the lens is one pass appended after `finalPass` in live raids; the centre scale is kept with `camera.zoom` on the world and weapon cameras. Contact sheet: `outbound/wip-images/2026-12-05_082452-c22-lens.png`. Not done: the mild extra highlight bloom (the engine's own bloom stays) and the sprint tile. Our own shader, no new
 dependency (three.js is already in the build).
 
 | Card | Work | Size |

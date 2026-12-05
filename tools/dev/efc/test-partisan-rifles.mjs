@@ -24,8 +24,9 @@ try {
         loot: efcWeaponIds(['ar', 'smg', 'sniper']).includes('w_' + id),
         validWeight: efcCall('item:def', 'w_' + id)?.w > 0,
         hipMatchesTemplate: shift.add(gun.efcHip).length() < 0.00001,
-        sightClearance: eye && gun.adsZ - eye.rear >= 0.13 && eye.rear - eye.front >= 0.17 &&
-          gun.sightY === eye.line && gun.sightX === eye.center,
+        // BUG-1205-4: a model with its own optic aims through it (no irons); the others keep a clear iron sight line
+        sightClearance: eye && (eye.own ? gun.sightY === eye.y : gun.adsZ - eye.rear >= 0.13 && eye.rear - eye.front >= 0.17 &&
+          gun.sightY === eye.line && gun.sightX === eye.center),
       };
     });
     const parts = EFC_PARTISAN_ITEM_PARTS.map(([id, item]) => {

@@ -12,5 +12,6 @@ User-visible changes on `beta`, newest first.
 - **Bodycam OSD (C26-4, C26-5).** The raid HUD is the camera's own small on-screen display: our own pixel type, light key caps, colour fringing, and text that appears in the invented Yantis script and decodes to English. Hold R for clock, extract, health, weapon and ammunition.
 - **Run and sprint poses after V4R (C25-3b).** Sprinting carries a long gun at port arms, muzzle up on the right; running at full pace lowers it to low ready until you fire or aim. Game setting: V4R run and sprint poses.
 - **Muzzle flash after V4R (C25-4).** A small, brief flash that reads as light on the gun and nearby walls, with a few side jets. Video setting: V4R muzzle flash.
+- **Imported rifles aim properly.** Rifles with their own optic (AK-74M, SPEAR, MCX) aim through it with no extra iron sights; the M16A1 uses its carry-handle sight; the others' added irons sit low on the receiver instead of floating on tall posts.
 - **Alt free-look is back.** Hold Alt in a raid to look around without turning the gun; release to snap back.
 - **Bodycam HUD (C26).** In raids the only HUD is a small compass at the top; holding R for a magazine check adds weapon, ammunition type, health and time. Game setting: Bodycam HUD in raids.

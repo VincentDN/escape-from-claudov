@@ -1043,6 +1043,13 @@
    "licence": "ElevenLabs generated-output terms",
    "url": "https://elevenlabs.io/app/flows/gOgAtO1tgojA3S1eBzX4",
    "preuve": "Owner asked for loud close-mic magazine check foley and approved ElevenLabs credits on 5 December 2026. Generation IDs and prompts in docs/audio/c21/magcheck.json"
+  },
+  "efc-synth-hitmarker": {
+   "nom": "Hit marker and kill confirm sounds",
+   "auteur": "Escape From Claudov (synthesised in tools/sfx/c21_hitmarker.py)",
+   "licence": "Own work",
+   "url": "https://github.com/VincentDN/escape-from-claudov/blob/beta/tools/sfx/c21_hitmarker.py",
+   "preuve": "Owner asked for a hit marker with a hit sound and a kill sound on 5 December 2026. Generated from code only: filtered noise, sine partials and a pitch sweep; no recordings or samples."
   }
  },
  "sons": [
@@ -11895,6 +11902,69 @@
    "source": "elevenlabs-magcheck",
    "fichier": "iRxfdJnpo3DRLSDU3pWS",
    "detail": "Extreme close-mic Foley: tactical gloves tightening on a rifle handguard, rifle tilted, nylon sling and jacket cloth rustle, small metal creaks, dry"
+  },
+  {
+   "id": "c21_h1-1",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "hit tick: bright click with a short metal ping"
+  },
+  {
+   "id": "c21_h1-2",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "hit tick: bright click with a short metal ping"
+  },
+  {
+   "id": "c21_h1-3",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "hit tick: bright click with a short metal ping"
+  },
+  {
+   "id": "c21_h2-1",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "headshot tick: the click with a higher ringing ping"
+  },
+  {
+   "id": "c21_h2-2",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "headshot tick: the click with a higher ringing ping"
+  },
+  {
+   "id": "c21_h2-3",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "headshot tick: the click with a higher ringing ping"
+  },
+  {
+   "id": "c21_h3-1",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "kill confirm: heavy low thock with a falling sub punch under the click"
+  },
+  {
+   "id": "c21_h3-2",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "kill confirm: heavy low thock with a falling sub punch under the click"
+  },
+  {
+   "id": "c21_h3-3",
+   "pack": "realism_body",
+   "source": "efc-synth-hitmarker",
+   "fichier": "tools/sfx/c21_hitmarker.py",
+   "detail": "kill confirm: heavy low thock with a falling sub punch under the click"
   }
  ]
 }

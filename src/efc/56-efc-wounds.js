@@ -70,8 +70,11 @@ function efcWoundBodyFall(pos, k) {
   const sf = surfaceAt(pos), soft = sf === 'dirt' || sf === 'grass' || sf === 'sand' || sf === 'snow' || sf === 'leaf' || sf === 'ground';
   sfxAt(soft ? 'c21_c7' : 'c21_c6', pos, 0.55 * clamp(k, 0.4, 1.2), { ref: 4, roll: 1.2, verb: 0.08 });
 }
-/* Realism: no hit-marker sound in raids; a hit is heard only through the target (the visual marker stays) */
-function efcHitMarkerSound() { return !efcRaidMode(); }
+/* Raids: the engine's hit marker and sound stay off; 'hit:confirm' gives the hit to the raid marker (75-efc-hitmarker.js, owner ask 5 Dec) */
+function efcHitMarkerSound(head, kill, chain) {
+  if (!efcRaidMode()) return true;
+  efcEmit('hit:confirm', !!head, !!kill, chain || 1); return false;
+}
 
 /* The player's own wound: shaky breaths in front of the mix below 60 health, closer together below 30 */
 efcOn('tick', (dt) => {

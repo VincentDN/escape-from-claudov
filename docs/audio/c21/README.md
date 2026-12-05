@@ -144,3 +144,12 @@ reloads".
 
 Code: `src/efc/10-efc-raid-magcheck.js` (cues and timing), `src/efc/10-efc-weapon-check.js` (the `magHeld` pose timeline, the
 opening check after 3 s of walking), `src/efc/74-efc-reload-close.js` (reload close-up pose and gain).
+
+## Hit marker and kill confirm (5 December 2026)
+
+The owner asked for a hit marker with a hit sound and a distinct kill sound. The sounds are our own synthesis, no recordings:
+`python3 tools/sfx/c21_hitmarker.py` builds three takes each of H1 hit tick (bright click, short metal ping), H2 headshot tick
+(the click with a higher ringing ping) and H3 kill confirm (low thock with a falling sub punch under the click), peak-levelled to
+-3 dBFS and encoded into `realism_body` as `c21_h<n>-<take>` (every MP3 under -1 dBTP; loudest -2.5 dBTP). Ledger source
+`efc-synth-hitmarker`. Played with the raid X marker by `src/efc/75-efc-hitmarker.js` (setting "Hit marker and kill confirm in
+raids"); this replaces the C21-10 rule of no hit-marker sound in raids. On the #c21 page under "Hit marker and kill confirm".

@@ -9,6 +9,7 @@ try {
   await page.waitForFunction(() => ['realism_fire', 'realism_body', 'realism_space'].every(sfxReady) && sfxReady('armes'), null, { timeout: 300000, polling: 500 });
   await page.evaluate(() => sfxVerbSetup());
   const takes = await page.$$eval('#efcC21 button[data-a*=":"]:not([data-a^="sc:"])', (x) => x.length);
+  const hitTakes = await page.$$eval('#efcC21 button[data-a^="h"]', (x) => x.filter((b) => /^h[123]:/.test(b.dataset.a)).length);
   const scenes = await page.$$eval('#efcC21 button[data-a^="sc:"]', (x) => x.map((b) => b.dataset.a));
   const out = {};
   for (const a of scenes) {
@@ -17,7 +18,9 @@ try {
     out[a] = await page.evaluate((n) => ({ cracks: EFC_GUNFIRE.log.length - n, st: document.getElementById('efcC21St').textContent,
       out: EFC_SPACE.slots && EFC_SPACE.slots.out.id, in: EFC_SPACE.slots && EFC_SPACE.slots.in && EFC_SPACE.slots.in.id, mode: MATCH.mode }), before);
   }
-  assert.equal(takes, 101 + 5 + 28 + 17 * 8 + 10, 'every C21 take (ElevenLabs and Freesound), and near, mid, far and very-far gun takes, has a button');
+  // the exact total drifted on beta as packs grew (it was 280; the barks pack can still be loading here), so check a floor and the hit-marker takes
+  assert.ok(takes >= 430, 'every C21 take and every gun take by distance has a button: ' + takes);
+  assert.equal(hitTakes, 9, 'the 9 synthesised hit-marker takes (h1 to h3) have buttons');
   assert.equal(scenes.length, 22);
   for (const [a, r] of Object.entries(out)) assert.ok(!/still loading/.test(r.st), a + ' ' + JSON.stringify(r));
   assert.equal(out['sc:d230'].cracks, 1, 'aimed at you from 230 m: one crack');

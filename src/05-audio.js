@@ -678,7 +678,8 @@ function hitSample(o, t, rate, gain) {
    grave et très lente, qui l'allongent et l'épaississent), un choc grave dessous et un creusement plus long des tirs. Chaque élimination enchaînée en moins
    de 4 s (jusqu'à trois) ajoute une frappe de l'échantillon, une marche plus haut à chaque fois. */
 function sfxHit(head, kill, chain = 1) {
-  if (!AU.ready || (typeof efcHitMarkerSound === 'function' && !efcHitMarkerSound())) return; // C21-10: no hit-marker sound in raids (src/efc/56-efc-wounds.js) const t = AU.ctx.currentTime, o = uiOut(kill ? 1.3 : 1.1);
+  if (typeof efcHitMarkerSound === 'function' && !efcHitMarkerSound(head, kill, chain)) return; // raids: our own marker and sounds (src/efc/56-efc-wounds.js, 75-efc-hitmarker.js)
+  if (!AU.ready) return; const t = AU.ctx.currentTime, o = uiOut(kill ? 1.3 : 1.1);
   const fp = AU.fpBus.gain; fp.cancelScheduledValues(t); fp.setValueAtTime(fp.value, t); fp.linearRampToValueAtTime(kill ? 0.3 : 0.5, t + 0.003); fp.linearRampToValueAtTime(1, t + (kill ? 0.25 : 0.1));
   // tête : tintement de casque enregistré par-dessus ; élimination : « thunk » grave enregistré (sinon un coup de sinus)
   if (head && sfxHas('h_head')) sfxPlay('h_head', o, t, { gain: kill ? 0.45 : 0.55, rate: rand(0.97, 1.03) });

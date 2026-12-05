@@ -25,6 +25,8 @@ const EFC_C21_CUES = [
     ['m1', 'M1 magazine release button'], ['m2', 'M2 magazine dragged slowly out of the well'], ['m3', 'M3 rounds shifting in the magazine'],
     ['m4', 'M4 thumb pressing the top round'], ['m5', 'M5 magazine guided back in, latch'], ['m6', 'M6 palm slap seating the magazine'],
     ['m7', 'M7 glove and sling rustle as the rifle rolls over']]],
+  ['Hit marker and kill confirm, synthesised (new 5 Dec: plays with the X at screen centre in raids)', [
+    ['h1', 'H1 hit tick'], ['h2', 'H2 headshot tick'], ['h3', 'H3 kill confirm']]],
 ];
 /* C21-1 real guns: [engine bank, label]; each row plays the near take (pack armes) and the mid and far bands (realism_fire) */
 const EFC_C21_GUNS = [

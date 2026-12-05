@@ -289,6 +289,7 @@ const OPT_TABS = [
     ['check', 'efcVmPoses', 'V4R run and sprint poses in raids (low ready, port arms)'],
     ['check', 'efcReloadClose', 'Close-up, loud reloads (gun pulled to the lens, close-mic foley)'],
     ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],
+    ['check', 'efcHitMarker', 'Hit marker and kill confirm in raids (small X at centre, tick and confirm sounds)'],
     ['select', 'efcMagCount', _t('Affichage du contenu du chargeur'), [['rough', _t('Approximatif')], ['exact', _t('Exact')]]],
     ['check', 'efcWeaponCheck', 'Raid-start weapon check'],
     ['check', 'efcBarkCaptions', 'Enemy bark captions', efcBarkCaptionUpdate],

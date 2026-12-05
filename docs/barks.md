@@ -95,4 +95,16 @@ Low and measured, with a clear first word.
 | `search` | Searching the area | `bark_x_search_1` shavor tho | `bark_x_search_2` shavri vek | `bark_x_search_3` shavor vek | `bark_x_search_4` shavri tho |
 | `all_clear` | Area clear | `bark_x_all_clear_1` loren tho | `bark_x_all_clear_2` lorek vek | `bark_x_all_clear_3` loren vek | `bark_x_all_clear_4` lorek tho |
 
+## Execution cues (C16-11)
+
+Two more cues for the execution of a downed player, slower and colder than combat chatter: the speaker is not in a hurry. The
+captions carry the English meaning (owner's lines first). `ghorun` always opens the taunt and `ulvesh` always opens the last line, so
+players learn that the first means "someone is coming for the downed one" and the second means "the shot is next". These add
+2 cues x 3 groups x 4 takes = **24 generations** (204 in all).
+
+| Cue | Meaning | Wardens | Scavengers | Specials |
+| --- | --- | --- | --- | --- |
+| `execute_taunt` | "Got you, you bastard." and three more | `bark_w_execute_taunt_1..4` ghorun ta, ghoruk ren, ghorun ren, ghoruk ta | `bark_s_execute_taunt_1..4` ghorun ka, ghoruk lek, ghorun lek, ghoruk ka | `bark_x_execute_taunt_1..4` ghorun tho, ghoruk vek, ghorun vek, ghoruk tho |
+| `execute_final` | "You had a good run, meatbag." and three more | `bark_w_execute_final_1..4` ulvesh mor ta, ulvesh mori ren, ulvesh mor ren, ulvesh mori ta | `bark_s_execute_final_1..4` ulvesh mor ka, ulvesh mori lek, ulvesh mor lek, ulvesh mori ka | `bark_x_execute_final_1..4` ulvesh mor tho, ulvesh mori vek, ulvesh mor vek, ulvesh mori tho |
+
 During combat, firing and reload warnings use their full lead even while ordinary chatter is on cooldown. Each hostile announces its own burst. Sustained fire shares the same warning.

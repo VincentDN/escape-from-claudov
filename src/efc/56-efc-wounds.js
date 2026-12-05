@@ -34,7 +34,7 @@ efcOn('damage', (dmg, victim, attacker, weapon, head) => {
   if (!efcRaidMode() || !victim || victim.isPlayer || !(dmg > 0) || !victim.pos) return;
   const R = efcWoundPick(dmg, victim.health, head, efcWoundVoice(victim), Math.random);
   const key = victim.name || victim.id, now = MATCH.time;
-  if (R.vocal && !R.fall && now - (EFC_WOUND.last.get(key) || -9) < EFC_WOUND.gap) R.vocal = null;
+  if (R.vocal && !R.fall && now - (EFC_WOUND.last.get(key) ?? -9) < EFC_WOUND.gap) R.vocal = null;
   if (R.vocal) EFC_WOUND.last.set(key, now);
   if (!R.vocal && !R.gore) return;
   const p = victim.pos;
@@ -53,6 +53,15 @@ efcNetOnClient('c21w', (m) => {
     const v = sfxAt(m.v, pos, 0.9, { delay: clamp(+m.d || 0.15, 0, 0.4), ref: 5, roll: 1.1, verb: 0.12 });
     if (v && m.c > 0) sfxFadeOut(v, AU.ctx.currentTime + m.c, 0.08); // a dying cry cut short
   }
+});
+
+/* C16-9 downed: the downed cry (B5 men, B11 women) where the player went down, on every machine */
+efcOn('downed', (e, on) => {
+  if (!on || !e || !e.pos || !AU.ready || !efcWoundReady() || !efcWoundOn()) return;
+  const v = EFC_WOUND_VOICE[efcWoundVoice(e)][4];
+  if (!sfxHas(v)) return;
+  if (e === PL.ent) sfxPlay(v, uiOut(0.55), AU.ctx.currentTime + 0.1, {});
+  else sfxAt(v, new V3(e.pos.x, e.pos.y + 0.4, e.pos.z), 0.9, { delay: 0.1, ref: 5, roll: 1.1, verb: 0.12 });
 });
 
 /* Bodies in gear hitting the ground: the recorded gear fall under the engine's fall (concrete C6, soft ground C7) */

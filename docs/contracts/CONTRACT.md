@@ -73,6 +73,9 @@ raid when their `squad` is equal. `e.team` keeps its engine meaning and stays 0 
 | `world:take` | WORLD | `(id, idx)` | Asks the host; on success the taker gets event `loot:give` |
 | `world:put` | WORLD | `(idOrNull, item)` | Puts into a container, or drops at the local player's feet (`drop` container) |
 | `raid:state` | RAID | `() -> { state, t, left, extracts, hold, holdId }` | `state`: `'idle'|'live'|'out'|'dead'|'mia'` |
+| `downed:state` | DOWNED (`23a-efc-downed.js`) | `() -> { downed, left, bleed, by, rv: { name, p } or null, near: name or null }` | The local player's downed state and revive prompt (C16-9, C16-10) |
+| `downed:reviveHold` / `downed:is` | DOWNED | `(down) -> boolean` / `(ent) -> boolean` | Starts or stops holding F on the nearest downed squadmate / a soldier is downed and alive |
+| `exec:update` | EXECUTION (`45c-efc-execution.js`) | `(bot, dt, now) -> boolean` | Host: drives a bot that is executing a downed player; `updateBot` returns when true |
 | `ui:busy` | UI | `() -> boolean` | True while an inventory or loot panel is open (the player must not fire or turn) |
 
 ## Events
@@ -87,6 +90,7 @@ raid when their `squad` is equal. `e.team` keeps its engine meaning and stays 0 
 | `loadout` | RAID | `()` | The local player's weapons were (re)built from `EFC.inv` |
 | `inv:changed` | whoever mutates `EFC.inv` | `()` | UI refreshes; RAID rebuilds weapons when a weapon slot changed |
 | `world:changed` | WORLD | `(id)` | A container was added, removed or its items changed |
+| `downed` | DOWNED, every machine | `(ent, on)` | A human player went down (`on` true) or was revived (`false`); `ent.efcDowned = { since, by }` while downed |
 | `loot:give` | WORLD | `(item, containerId)` | The host granted the local player an item; the listener adds it to `EFC.inv` or puts it back |
 
 ## Mod layer and host contract (platform extension points)
@@ -123,7 +127,7 @@ Plan and owners: `docs/plans/2026-12-05-partisan-split.md`. The lead owns `build
 | WARDEN | `src/07-bots.js`, `src/07b-tactics.js`, `src/07c-controller.js`, `src/07d-squad.js`, `src/07e-humain.js` | `40-efc-wardens.js` |
 | UI | `shell.html`, `src/09e-menus.js`, `src/09ea-liste.js`, `src/08a-binds.js`, `i18n/en.txt` | `50-efc-ui-*.js` |
 | MAP | `src/02-map.js`, `src/02z-load.js`, `assets/maps/` | `60-efc-claudov*.js` |
-| RANGE (C28) | none | `66-efc-range.js`, `66-efc-range-debug.js`, `66-efc-range-script.js` (also `tools/dev/efc/test-range.mjs`, `docs/plans/2026-12-05-shooting-range.md`) |
+| RANGE (C28) | none | `66-efc-range.js`, `66-efc-range-debug.js`, `66-efc-range-script.js`, `66-efc-range-rooms.js` (also `tools/dev/efc/test-range.mjs`, `docs/plans/2026-12-05-shooting-range.md`) |
 | ARTLAB (L0) | none | `47-efc-artlab*.js` (also `tools/dev/efc/test-artlab.mjs`, `tools/dev/efc/artlab-contact-sheet.mjs`, `docs/artlab/`) |
 
 Everything else is the lead's. If you need a change outside your files, do not make it: describe it in your handoff note.

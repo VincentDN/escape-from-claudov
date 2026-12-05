@@ -33,8 +33,8 @@ check('(e) player and bot are hostile', r.pb === false, r);
 check('(e) two bots are allied (Wardens)', r.bb === true && r.sq === 'w', r);
 check('(e) the raid\'s Warden number of bots in play (P1: the rest are out)', r.n === r.want && r.want === 7, r); // Simoun: 7
 
-// (b) kill the player through the engine damage path: no respawn, state dead, raid:over 'dead'
-r = await ev(() => { const b = entities.find((e) => !e.isPlayer && e.alive); applyDamage(PL.ent, 500, b, 'test', false); return { alive: PL.ent.alive, state: efcCall('raid:state').state }; });
+// (b) kill the player through the engine damage path (C16-9: the first lethal body hit downs, the second kills): no respawn, state dead, raid:over 'dead'
+r = await ev(() => { const b = entities.find((e) => !e.isPlayer && e.alive); applyDamage(PL.ent, 500, b, 'test', false); applyDamage(PL.ent, 500, b, 'test', false); return { alive: PL.ent.alive, state: efcCall('raid:state').state }; });
 check('(b) player killed', r.alive === false && r.state === 'dead', r);
 let ran = await simRun(page, 15);
 r = await ev(() => ({ alive: PL.ent.alive, state: efcCall('raid:state').state, over: window.__over, bodies: window.__bodies.length, mstate: MATCH.state }));

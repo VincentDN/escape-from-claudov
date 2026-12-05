@@ -75,7 +75,7 @@ function efcRangeShell() {
   const T = EFC_RANGE_TINT, W = EFC_RANGE_W, [z0, z1] = EFC_RANGE_Z, H = 4.6, t = 0.5;
   box('concrete', W, W + t, 0, H, z0 - t, z1 + t, { tint: T.wall, m: 'concrete' });
   box('concrete', -W - t, -W, 0, H, z0 - t, z1 + t, { tint: T.wall, m: 'concrete' });
-  box('concrete', -W, W, 0, H, z0 - t, z0, { tint: T.wall, m: 'concrete' });
+  // the back wall (z0) is built by efcRoomsShell, with the doorways into the combat and movement rooms (66-efc-range-rooms.js)
   box('concrete', -W, W, 0, H, z1, z1 + t, { tint: T.wall, m: 'concrete' });
   box('efcEpoxy', -W, W, 0, 0.02, z0, z1, { tint: T.floor, m: 'concrete' }); // glossy epoxy floor (material below)
   for (const [x0, x1] of [[W - 0.32, W - 0.2], [-W + 0.2, -W + 0.32]]) box('steel', x0, x1, 0.02, 0.024, z0 + 0.2, z1 - 0.2, { tint: T.stripe, collide: false, ao: false });
@@ -147,6 +147,7 @@ function efcRangeLevel() {
   efcRangeBooths();
   efcRangeTargets();
   efcRangePlatform();
+  efcRoomsLevel(); // the combat and movement rooms behind the spawn end (66-efc-range-rooms.js)
   efcRangeGround();
 }
 const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
@@ -159,7 +160,7 @@ const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
 const EFC_RANGE_INSERT = { x: EFC_RANGE_SPAWN.x, z: EFC_RANGE_SPAWN.z, yaw: -Math.PI / 2, line: [-1, 0] }; // facing +x (the engine faces -sin, -cos of the yaw): the table
 MAP_DEFS.range = {
   type: 'mid',
-  bounds: { x0: -8, x1: 8, z0: -5, z1: 48 },
+  bounds: { x0: -16, x1: 16, z0: -24, z1: 48 },
   textures: ['plaster', 'plaster2', 'stone', 'brick', 'cobble', 'pavers', 'asphalt', 'wood', 'concrete', 'rock', 'boards', 'slate', 'crate', 'canvas', 'rust', 'rollshutter', 'steel', 'paintwood', 'timber', 'cardboard'],
   surfaces: PORT_SURFACES,
   kit: () => portKit(),
@@ -168,13 +169,13 @@ MAP_DEFS.range = {
   sound: { pack: 'amb_embruns', bed: 0.15, spots: [] },
   art: { cam: [-4, 1.7, -1], look: [5, 1, 10], fov: 60 },
   landmarks: [],
-  splat: { x0: -40, z0: -20, w: 80, d: 80, ppm: 1 },
+  splat: { x0: -40, z0: -40, w: 80, d: 100, ppm: 1 },
   far: 200,
   build() { efcRangeLevel(); },
   after() { MAPL.root.add(efcRangeWallTexts()); }, // the projected and painted Yantis texts (66-efc-range-script.js)
   unload() { efcRangeGunsClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
   spawns: [[EFC_RANGE_SPAWN.x, EFC_RANGE_SPAWN.z]],
-  poi: [[0, 0, 8, 'M'], [-3, 0, 2, 'L'], [3, 0, 12, 'E'], [0, 0, 16, 'M', 1], [-4, 0.7, 17, 'L', 1]],
+  poi: [[-11, 0, -7, 'L'], [-4, 0, -8, 'M'], [-11, 0, -18, 'L'], [-6, 0, -17, 'M', 1], [-2, 0, -12, 'E'], [-10, 0, -12, 'L', 1]], // the combat room
   dom: [[0, 2], [0, 10], [0, 17]],
   mecha: [],
   lane: (x) => (x < -2 ? 'L' : x > 2 ? 'E' : 'M'),
@@ -186,7 +187,7 @@ MAP_DEFS.range = {
   zones: [['Firing line', -EFC_RANGE_W, EFC_RANGE_W, EFC_RANGE_LINE - 2, EFC_RANGE_LINE + 1], ['Downrange', -EFC_RANGE_W, EFC_RANGE_W, EFC_RANGE_LINE + 1, 47], ['Weapon table', -EFC_RANGE_W, EFC_RANGE_W, -4, EFC_RANGE_LINE - 2]],
   skyPhoto: { key: 'kloofendal_48d', rot: 0.35, gain: 1.4 },
   atmo: EFC_RANGE_ATMO,
-  efc: { inserts: [EFC_RANGE_INSERT], extracts: [], containers: [], guards: [] },
+  efc: { inserts: [EFC_RANGE_INSERT], extracts: [], containers: [], guards: [{ x: -7.5, z: -14, r: 6, n: 4, elite: false }] }, // the combat room's post
 };
 
 /* ---------- Weapons on the table ---------- */
@@ -248,6 +249,12 @@ function efcRangeGunsBuild() {
   for (const s of efcRangeSlots().slots) {
     try { const gun = efcRangeGunPlace(s); gun.kind = 'weapon'; grp.add(gun.obj); gun.hit.userData.gun = gun; EFC_RANGE.guns.push(gun); } catch (e) { console.error('[efc] range: could not lay out', s.wkey, e); }
   }
+  for (const b of EFC_ROOMS.buttons) {
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.3), new THREE.MeshBasicMaterial());
+    hit.position.set(b.x, b.y, b.z); hit.visible = false; grp.add(hit);
+    const it = { kind: 'button', wkey: 'reset', name: 'Reset enemies', pistol: false, obj: hit, hit, meshes: [] };
+    hit.userData.gun = it; EFC_RANGE.guns.push(it);
+  }
   for (const x of efcRangeExtras()) {
     try { const it = efcRangeExtraPlace(x); grp.add(it.obj); it.hit.userData.gun = it; EFC_RANGE.guns.push(it); } catch (e) { console.error('[efc] range: could not lay out', x[1], e); }
   }
@@ -267,7 +274,7 @@ function efcRangeHoverSet(gun) {
   for (const g of [EFC_RANGE.hover, gun]) if (g) for (const m of g.meshes) m.material.emissive?.setRGB(g === gun ? 0.22 : 0, g === gun ? 0.18 : 0, g === gun ? 0.08 : 0);
   EFC_RANGE.hover = gun;
   const p = EFC_RANGE.prompt;
-  if (p) { p.classList.toggle('show', !!gun); if (gun) p.innerHTML = `<b>F</b><span>Take</span> ${esc(gun.name)}${gun.kind === 'nade' ? ' <span>(G throws)</span>' : ''}`; }
+  if (p) { p.classList.toggle('show', !!gun); if (gun) p.innerHTML = `<b>F</b><span>${gun.kind === 'button' ? 'Press' : 'Take'}</span> ${esc(gun.name)}${gun.kind === 'nade' ? ' <span>(G throws)</span>' : ''}`; }
 }
 /* The weapon under the crosshair within reach (2.6 m), every frame */
 function efcRangePick() {
@@ -295,6 +302,7 @@ function efcRangeTake(wkey) {
 /* Takes what lies on the table: a weapon (efcRangeTake), a grenade type (G throws it; three, always refilled) or the combat knife (in hand) */
 function efcRangeTakeItem(it) {
   if (it.kind === 'weapon') return efcRangeTake(it.wkey);
+  if (it.kind === 'button') { efcRoomsReset(); return true; }
   if (it.kind === 'nade') { PL.nadeType = it.wkey; PL.nades = 3; EFC_RANGE.nade = it.wkey; if (typeof updateStreakHud === 'function') updateStreakHud(); }
   else if (it.kind === 'blade') knifeDraw();
   if (typeof sfxUi === 'function') sfxUi('click');
@@ -323,6 +331,7 @@ function efcRangeLoop(now) {
 efcOn('tick', (dt) => {
   if (!EFC_RANGE.active) return;
   efcRangeNoRaidBanner();
+  efcRoomsTick();
   if ((EFC_RANGE.t += dt) >= 0.5) { EFC_RANGE.t = 0; efcRangeAmmo(); }
 });
 /* The start of a raid announces its clock ("Raid, N minutes to get out", 09y-decompte.js); the range is an all-day raid with no
@@ -361,10 +370,11 @@ async function efcRangeStart() {
   await mapEnsure('range');
   window.MATCH_COUNTDOWN = 0;
   EFC.cfg.raidMinutes = 24 * 60; // no raid clock worth the name
+  EFC_RANGE.prev.wardenMin = EFC.cfg.wardenMin; EFC.cfg.wardenMin = 4; // four Wardens in the combat room
   EFC_RANGE.active = true;
   LOCK.fallback = LOCK.fallback || !!window.EFC_TEST;
   startMatch();
-  EFC.cfg.raidMinutes = EFC_RANGE.prev.raidMinutes;
+  EFC.cfg.raidMinutes = EFC_RANGE.prev.raidMinutes; EFC.cfg.wardenMin = EFC_RANGE.prev.wardenMin;
   efcRangeRestore();
   efcRangeGunsBuild();
   efcRangeHud();
@@ -381,11 +391,12 @@ function efcRangeLeave() {
   history.replaceState(null, '', location.pathname + location.search);
   location.reload();
 }
-/* Raid start on the range: every bot leaves play and the free kit is used, so the stored loadout never goes in (as the art lab) */
+/* Raid start on the range: every bot but the combat room's Wardens leaves play and the free kit is used, so the stored loadout never goes in (as the art lab) */
 efcOn('raid:placed', () => {
   if (!EFC_RANGE.active) return;
+  EFC_ROOMS.wardens = efcRoomsWardens(); // the combat room keeps the Wardens of its post (66-efc-range-rooms.js)
   for (const e of entities) {
-    if (e.isPlayer || e.isRemote) continue;
+    if (e.isPlayer || e.isRemote || EFC_ROOMS.wardens.includes(e)) continue;
     e.efcOff = true; e.off = true; e.alive = false; e.respawnT = Infinity; e.target = null;
     if (e.model) { e.model.rag = null; e.model.root.visible = false; }
   }
@@ -399,6 +410,8 @@ efcOn('raid:begin', () => {
   EFC_RANGE.freeKit = null;
 });
 efcOn('match:left', () => { if (EFC_RANGE.active) efcRangeLeave(); });
+/* Nothing hurts the player on the range: the combat room's rounds, their own grenades, a fall */
+efcOn('damage', (dmg, victim) => (EFC_RANGE.active && victim === PL.ent ? 0 : undefined));
 efcOn('raid:over', () => { if (EFC_RANGE.active) setTimeout(efcRangeLeave, 50); });
 
 /* Main menu entry, under Hideout and Settings */

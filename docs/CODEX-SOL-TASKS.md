@@ -1027,7 +1027,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C21-2 | Freesound CC0 tool and six synthetic IRs | done (5 Dec 2026; Freesound runs need the owner's token) |
 | C21-3 | Audit gore and impact banks, Freesound additions | open (needs C21-2 token) |
 | C21-4 | ElevenLabs pilot | done (owner approved 4 Dec 2026) |
-| C21-5 | ElevenLabs batch | partly done (85 takes on beta; retakes need the owner's yes on about 400 credits) |
+| C21-5 | ElevenLabs batch | done (101 takes after the 5 Dec retakes, owner approved) |
 | C21-6 | Packs `realism_fire`, `realism_body`, `realism_space` | done for the ElevenLabs and IR banks; FFSL guns wait for C21-1 |
 | C21-7 | Gunfire distance bands, delay, crack-thump | partly done (delay and crack; new banks wait for C21-1) |
 | C21-8 | Space probe, IR per space | partly done (listener space; source space, slapback, occlusion open) |

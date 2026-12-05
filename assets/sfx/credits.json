@@ -972,7 +972,7 @@
    "auteur": "ElevenLabs for Escape From Claudov",
    "licence": "ElevenLabs generated-output terms",
    "url": "https://elevenlabs.io/app/flows/gOgAtO1tgojA3S1eBzX4",
-   "preuve": "Owner approved the C21-4 pilot on 4 December 2026. Generation IDs and original prompts in docs/audio/c21/manifest.json; batch log in docs/audio/c21/README.md"
+   "preuve": "Owner approved the C21-4 pilot on 4 December 2026 and all C21 audio and retakes on 5 December 2026. Generation IDs and original prompts in docs/audio/c21/manifest.json; batch log in docs/audio/c21/README.md"
   },
   "efc-ir-synth": {
    "nom": "Synthetic impulse responses (C21 spaces)",
@@ -8649,13 +8649,6 @@
    "detail": "1.5 seconds, a single fictional game rifle report in a small concrete room, short dense ringing reflections, slight body-microphone clipping. No music, no voice-over."
   },
   {
-   "id": "c21_a5-1",
-   "pack": "realism_fire",
-   "source": "elevenlabs-c21",
-   "fichier": "5RfvMFpcNtSA20Mu20jo",
-   "detail": "0.6 seconds, single sharp bullet pass-by snap for a video game, isolated from the gun report. No music, no voice-over."
-  },
-  {
    "id": "c21_b1-1",
    "pack": "realism_body",
    "source": "elevenlabs-c21",
@@ -8754,13 +8747,6 @@
    "detail": "2 seconds, character in heavy gear falling on concrete, loose equipment and buckles clattering. No music, no voice-over."
   },
   {
-   "id": "c21_d1-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "MiIQvKhYv4nObpSNGpVc",
-   "detail": "6 seconds, soft gusts buffeting a small body microphone, seamless ambient loop. No music, no voice-over."
-  },
-  {
    "id": "c21_a2-1",
    "pack": "realism_fire",
    "source": "elevenlabs-c21",
@@ -8768,39 +8754,11 @@
    "detail": "1.8 s rifle shot with fast corridor flutter echo. Original video game sound effect, no music, no voice-over."
   },
   {
-   "id": "c21_c2-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "3Mvt3HPVZfrR0bGNmgsX",
-   "detail": "0.5 s cinematic wet crunch, celery and soft fruit prop Foley. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_a3-1",
-   "pack": "realism_fire",
-   "source": "elevenlabs-c21",
-   "fichier": "FLHdnKFvSalLUcQcmPsX",
-   "detail": "4 s distant rifle thud across farmland, long soft treeline echo. Original video game sound effect, no music, no voice-over."
-  },
-  {
    "id": "c21_a6-1",
    "pack": "realism_fire",
    "source": "elevenlabs-c21",
    "fichier": "Uuzvv4nQi934SsiZZCwB",
    "detail": "1.2 s stone chips breaking from a brick wall, debris settling. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_a4-1",
-   "pack": "realism_fire",
-   "source": "elevenlabs-c21",
-   "fichier": "noOWRTMVD7mE3EYJhrIV",
-   "detail": "10 s loop of a distant fictional firefight beyond a village. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_c5-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "64dXFzibWme5uNlruzcv",
-   "detail": "4 s seamless loop of slow liquid drops on floorboards. Original video game sound effect, no music, no voice-over."
   },
   {
    "id": "c21_c4-1",
@@ -8824,46 +8782,11 @@
    "detail": "2 s heavy clothed figure and gear falling on mud and leaves. Original video game sound effect, no music, no voice-over."
   },
   {
-   "id": "c21_d3-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "lShgrpRGjQ6QB2b59qZk",
-   "detail": "5 s gently decaying high ear ringing tone. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_d4-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "FDMRNSTBjlo1qlM8c04t",
-   "detail": "4 s loop of a muffled heartbeat through a chest mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
    "id": "c21_c8-1",
    "pack": "realism_body",
    "source": "elevenlabs-c21",
    "fichier": "cLepnZi2sW1kOcyskJJh",
    "detail": "0.8 s heavy low wet impact on fabric, studio Foley. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_d2-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "jxOq0Tcmo0UfOOHuBolw",
-   "detail": "4 s loop of jacket and belt gear rustling at a run. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b14-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "INMypwjbj5h32W7QVtLn",
-   "detail": "4 s distant panicked shouting through a wall, indistinct words. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b13-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "RZ6xCPnMFiGKwUNmzuPK",
-   "detail": "6 s loop, close shaky breath through clenched teeth. Original video game sound effect, no music, no voice-over."
   },
   {
    "id": "c21_b4-1",
@@ -9020,48 +8943,6 @@
    "detail": "Adult male actor, winded cough and groan, 2 s, close mic. Original video game sound effect, no music, no voice-over."
   },
   {
-   "id": "c21_b5-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "1pJ7JP8A4Ea7o2t7UoZH",
-   "detail": "Adult male actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b5-2",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "Mx3YyHH6PFuG7ROwrGfp",
-   "detail": "Adult male actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b5-3",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "9EAB9XcoGLfwm0PhmrqM",
-   "detail": "Adult male actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b5-4",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "k3vOLS4nN8DPiQp1Fujo",
-   "detail": "Adult male actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b5-5",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "5VqRgrJTtv8GZSRZkVoS",
-   "detail": "Adult male actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b5-6",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "sDWa32DerhL6TYkvOAqJ",
-   "detail": "Adult male actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
    "id": "c21_b7-1",
    "pack": "realism_body",
    "source": "elevenlabs-c21",
@@ -9167,41 +9048,6 @@
    "detail": "Adult female actor, winded cough and groan, 2 s, close mic. Original video game sound effect, no music, no voice-over."
   },
   {
-   "id": "c21_b11-1",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "qvfT7fxP62kCxh1xiydK",
-   "detail": "Adult female actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b11-2",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "yhFQgcJOocg4WxBbKx9u",
-   "detail": "Adult female actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b11-3",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "1T84yn63aLbuwgtR10VS",
-   "detail": "Adult female actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b11-4",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "vHo2OvzcptM3HtcwHWF6",
-   "detail": "Adult female actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
-   "id": "c21_b11-5",
-   "pack": "realism_body",
-   "source": "elevenlabs-c21",
-   "fichier": "QY9VT88IynxU5yWJdxPo",
-   "detail": "Adult female actor, wordless pained moans and hard breathing, 8 s loop, close mic. Original video game sound effect, no music, no voice-over."
-  },
-  {
    "id": "c21_b10-1",
    "pack": "realism_body",
    "source": "elevenlabs-c21",
@@ -9277,6 +9123,272 @@
    "source": "efc-ir-synth",
    "fichier": "tools/sfx/ir_synth.py",
    "detail": "open ground or forest, no walls: rolling thunder, trees soften the highs; RT60 2.5 s mid, 3.2 s long"
+  },
+  {
+   "id": "c21_a3-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-c21",
+   "fichier": "I0yfZG5dpaeiXASefOUD",
+   "detail": "Single rifle shot heard from 400 metres across open farmland, dull distant thud then a long rolling echo off a treeline. Original video game sound effect, no music, no voice-over. (4 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_a3-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-c21",
+   "fichier": "kzDb85Px7sW2sYFyFkyH",
+   "detail": "Single rifle shot heard from 400 metres across open farmland, dull distant thud then a long rolling echo off a treeline. Original video game sound effect, no music, no voice-over. (4 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_a4-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-c21",
+   "fichier": "TUoYT0T6rV4YvX1h31oy",
+   "detail": "Distant sustained firefight beyond a village, muffled automatic bursts and single shots overlapping, seamless loop. Original video game sound effect, no music, no voice-over. (10 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_a4-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-c21",
+   "fichier": "g7bjqGVFN2IQ6Di9DRMW",
+   "detail": "Distant sustained firefight beyond a village, muffled automatic bursts and single shots overlapping, seamless loop. Original video game sound effect, no music, no voice-over. (10 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_a5-1",
+   "pack": "realism_fire",
+   "source": "elevenlabs-c21",
+   "fichier": "ST8IgrEBwSiLmuApTe5M",
+   "detail": "Supersonic bullet cracking past one metre from the ear, single sharp snap, no gunshot. Original video game sound effect, no music, no voice-over. (0.6 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_a5-2",
+   "pack": "realism_fire",
+   "source": "elevenlabs-c21",
+   "fichier": "sOB8yQ46YpYCt9VdXB0e",
+   "detail": "Supersonic bullet cracking past one metre from the ear, single sharp snap, no gunshot. Original video game sound effect, no music, no voice-over. (0.6 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b10-6",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "XTQrt1GW7OYwLYQJzSqk",
+   "detail": "Adult female actor, last weak exhale and a faint rattle, very quiet, close mic. Original video game sound effect, no music. (3 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b10-7",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "iKhzS67WP4gwcN1vK8o1",
+   "detail": "Adult female actor, last weak exhale and a faint rattle, very quiet, close mic. Original video game sound effect, no music. (3 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b11-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "4L3RwYRbDdWz4YNfN2Wc",
+   "detail": "Adult female actor, wounded soldier on the ground, wordless pained moans and hard breathing, seamless loop, close mic. Original video game sound effect, no music. (8 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b11-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "AdnaceYKF0svSfqfXxEq",
+   "detail": "Adult female actor, wounded soldier on the ground, wordless pained moans and hard breathing, seamless loop, close mic. Original video game sound effect, no music. (8 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b12-6",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "8KMtWLjDbNrQnVfyyVN0",
+   "detail": "Adult female actor hit in the stomach, winded cough and groan, doubled over, close mic. Original video game sound effect, no music. (2 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b12-7",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "bV5PpWDMZRHOpe4JDIJb",
+   "detail": "Adult female actor hit in the stomach, winded cough and groan, doubled over, close mic. Original video game sound effect, no music. (2 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b13-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "WSube1s6f9UJD0KEtgmX",
+   "detail": "Fast, shaky, pained breaths through clenched teeth, close body microphone, seamless loop. Original video game sound effect, no music, no voice-over. (6 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b13-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "i1ctUuJVGJdLOGCnH5IA",
+   "detail": "Fast, shaky, pained breaths through clenched teeth, close body microphone, seamless loop. Original video game sound effect, no music, no voice-over. (6 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b14-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "Aimkh59iTKNHt1VdAwv6",
+   "detail": "Muffled panicked shouting heard through a wall, indistinct words, several voices. Original video game sound effect, no music. (4 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b14-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "xCrSE3RTAX6qWq1tjo2v",
+   "detail": "Muffled panicked shouting heard through a wall, indistinct words, several voices. Original video game sound effect, no music. (4 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b5-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "16FpAUWKhensR9yiP7BV",
+   "detail": "Adult male actor, wounded soldier on the ground, wordless pained moans and hard breathing, seamless loop, close mic. Original video game sound effect, no music. (8 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b5-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "bplktKjoJ63v9tLRwN3Z",
+   "detail": "Adult male actor, wounded soldier on the ground, wordless pained moans and hard breathing, seamless loop, close mic. Original video game sound effect, no music. (8 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b6-6",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "9lVvZpbX0L1ynD3wTinn",
+   "detail": "Adult male actor hit in the stomach, winded cough and groan, doubled over, close mic. Original video game sound effect, no music. (2 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b6-7",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "agDsnnAcXdcaWdO020Fx",
+   "detail": "Adult male actor hit in the stomach, winded cough and groan, doubled over, close mic. Original video game sound effect, no music. (2 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b7-6",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "iw6LoXgK3VrYqv6gKqh3",
+   "detail": "Adult female actor, sharp involuntary grunt and gasp of pain, close mic. Original video game sound effect, no music. (1 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b7-7",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "w9MngDAF3qdah0GktYtr",
+   "detail": "Adult female actor, sharp involuntary grunt and gasp of pain, close mic. Original video game sound effect, no music. (1 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b8-6",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "OLSN83dVNAruQzVlvEht",
+   "detail": "Adult female actor, raw scream of pain breaking into ragged breathing, close mic. Original video game sound effect, no music. (3 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b8-7",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "wZIRFSTJiWGOuehP0q2d",
+   "detail": "Adult female actor, raw scream of pain breaking into ragged breathing, close mic. Original video game sound effect, no music. (3 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b9-6",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "84Qo1kANFOboKXOHgJr1",
+   "detail": "Adult female actor, wet laboured breathing and a choking cough, struggling for air, close mic. Original video game sound effect, no music. (4 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_b9-7",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "JCsvHiYSWEk8me0Gbl38",
+   "detail": "Adult female actor, wet laboured breathing and a choking cough, struggling for air, close mic. Original video game sound effect, no music. (4 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_c2-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "1hJnrCUidlR8uoOrEcUK",
+   "detail": "Single sharp wet crack, celery snapped inside soft fruit, prop Foley for a video game hit. No music, no voice-over. (0.5 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_c2-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "ml5CVYocQDLTmXiC4l9M",
+   "detail": "Single sharp wet crack, celery snapped inside soft fruit, prop Foley for a video game hit. No music, no voice-over. (0.5 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_c5-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "F5tAC09sY3xcrihQfFnp",
+   "detail": "Liquid dripping steadily onto wooden floorboards, slow quiet drops, seamless loop. Original video game sound effect, no music, no voice-over. (4 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_c5-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "km1Pp6KEgoKI37JtPIGd",
+   "detail": "Liquid dripping steadily onto wooden floorboards, slow quiet drops, seamless loop. Original video game sound effect, no music, no voice-over. (4 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d1-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "MU5XB04V1c3P0atkelAt",
+   "detail": "Soft wind gusts buffeting a small body-worn microphone outdoors, seamless loop. Original video game sound effect, no music, no voice-over. (6 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d1-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "cWdUcsUayr7sEQjcmJ7k",
+   "detail": "Soft wind gusts buffeting a small body-worn microphone outdoors, seamless loop. Original video game sound effect, no music, no voice-over. (6 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d2-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "R2VMSvr8obA1Q7EK61r5",
+   "detail": "Jacket, webbing and belt gear rustling while running, close body microphone, seamless loop. Original video game sound effect, no music, no voice-over. (4 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d2-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "fDaXQyteXB96AzqlhtLE",
+   "detail": "Jacket, webbing and belt gear rustling while running, close body microphone, seamless loop. Original video game sound effect, no music, no voice-over. (4 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d3-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "3Mlhh9cpUjgIqcTrYxAa",
+   "detail": "High ear ringing tone after a gunshot, thin steady whine that slowly decays to silence. Original video game sound effect, no music, no voice-over. (5 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d3-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "hJpzXCNsZKIypKjblrrN",
+   "detail": "High ear ringing tone after a gunshot, thin steady whine that slowly decays to silence. Original video game sound effect, no music, no voice-over. (5 s, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d4-1",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "Oz6LJKJiutmh6QyoWgPW",
+   "detail": "Fast heartbeat under stress heard from inside the body, muffled low thumps through a chest microphone, seamless loop. Original video game sound effect, no music. (4 s, loop, prompt influence 0.6)"
+  },
+  {
+   "id": "c21_d4-2",
+   "pack": "realism_body",
+   "source": "elevenlabs-c21",
+   "fichier": "Z9ao12uR1sgeHTGBScSr",
+   "detail": "Fast heartbeat under stress heard from inside the body, muffled low thumps through a chest microphone, seamless loop. Original video game sound effect, no music. (4 s, loop, prompt influence 0.6)"
   }
  ]
 }

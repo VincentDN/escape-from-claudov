@@ -4,23 +4,23 @@
 const EFC_C21_CUES = [
   ['Gunfire sweeteners (blended under real recordings, never alone)', [
     ['a1', 'A1 rifle shot in a small concrete room, body-mic clipping'], ['a2', 'A2 rifle shot in a concrete corridor, flutter echo'],
-    ['a3', 'A3 rifle shot from 400 m across farmland (retake: too short)'], ['a4', 'A4 distant firefight loop (retake: 1 s, asked 10 s)'],
-    ['a5', 'A5 bullet crack past the ear (trim: 2 s, asked 0.6 s)'], ['a6', 'A6 bullet into a brick wall, chips and dust']]],
+    ['a3', 'A3 rifle shot from 400 m across farmland (new take 5 Dec)'], ['a4', 'A4 distant firefight loop (new take 5 Dec)'],
+    ['a5', 'A5 bullet crack past the ear (new take 5 Dec)'], ['a6', 'A6 bullet into a brick wall, chips and dust']]],
   ['Wounded and dying, man', [
     ['b1', 'B1 hit: grunt and gasp'], ['b2', 'B2 badly wounded: scream into ragged breathing'], ['b3', 'B3 choking, wet laboured breathing'],
-    ['b4', 'B4 dying: last exhale and rattle'], ['b5', 'B5 downed moaning loop (retake: loops too short)'], ['b6', 'B6 hit in the stomach: cough and groan']]],
+    ['b4', 'B4 dying: last exhale and rattle'], ['b5', 'B5 downed moaning loop (new take 5 Dec)'], ['b6', 'B6 hit in the stomach: cough and groan (two more takes 5 Dec)']]],
   ['Wounded and dying, woman', [
     ['b7', 'B7 hit: grunt and gasp'], ['b8', 'B8 badly wounded: scream into ragged breathing'], ['b9', 'B9 choking, wet laboured breathing'],
-    ['b10', 'B10 dying: last exhale and rattle'], ['b11', 'B11 downed moaning loop (retake: loops too short)'], ['b12', 'B12 hit in the stomach: cough and groan']]],
+    ['b10', 'B10 dying: last exhale and rattle'], ['b11', 'B11 downed moaning loop (new take 5 Dec)'], ['b12', 'B12 hit in the stomach: cough and groan']]],
   ['Player and through walls', [
-    ['b13', 'B13 player breathing after being shot (retake: 1 s, asked a 6 s loop)'], ['b14', 'B14 panicked shouting through a wall (retake: too short)']]],
+    ['b13', 'B13 player breathing after being shot (new take 5 Dec)'], ['b14', 'B14 panicked shouting through a wall (new take 5 Dec)']]],
   ['Gore and body', [
-    ['c1', 'C1 bullet into a body, wet impact, cloth tearing'], ['c2', 'C2 headshot crack (trim: 6 s, asked 0.5 s)'], ['c3', 'C3 bone snapping'],
-    ['c4', 'C4 blood spatter on concrete'], ['c5', 'C5 dripping loop (retake: 1 s, asked 4 s)'], ['c6', 'C6 body in gear collapsing on concrete'],
+    ['c1', 'C1 bullet into a body, wet impact, cloth tearing'], ['c2', 'C2 headshot crack (new take 5 Dec)'], ['c3', 'C3 bone snapping'],
+    ['c4', 'C4 blood spatter on concrete'], ['c5', 'C5 dripping loop (new take 5 Dec)'], ['c6', 'C6 body in gear collapsing on concrete'],
     ['c7', 'C7 body collapsing on mud and leaves'], ['c8', 'C8 shotgun blast into a body']]],
   ['Body-mic and player', [
-    ['d1', 'D1 wind buffet loop (retake: 1 s, asked 6 s)'], ['d2', 'D2 gear rustle loop (retake: 1 s, asked 4 s)'],
-    ['d3', 'D3 ear ringing (retake: 1 s, asked 5 s)'], ['d4', 'D4 heartbeat loop (retake: 2 s, asked 4 s)']]],
+    ['d1', 'D1 wind buffet loop (new take 5 Dec)'], ['d2', 'D2 gear rustle loop (new take 5 Dec)'],
+    ['d3', 'D3 ear ringing (new take 5 Dec)'], ['d4', 'D4 heartbeat loop (new take 5 Dec)']]],
 ];
 const EFC_C21_PACKS = ['realism_fire', 'realism_body'];
 let efcC21Src = null;

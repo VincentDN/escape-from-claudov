@@ -93,7 +93,18 @@ Summary: 11 cues need a retake with the duration set explicitly (A3, A4, B5, B11
 rows need one to three extra takes (B6 to B12), and A5 and C2 need trimming to their asked length. At about 17 credits a
 generation (the C19 rate) that is roughly 25 generations, near 400 credits. Do not generate before the owner agrees.
 
+## Retakes, 5 December 2026
+
+The owner approved all C21 audio and any credits on 5 December 2026. 38 takes were generated in the same flow with the
+length, loop and prompt influence (0.6) set as model parameters this time, two per cue, about 590 credits:
+
+- **Replaced** (first-batch takes removed): A3, A4, A5, C2, B5, B11, B13, B14, C5, D1, D2, D3, D4. Each now has two takes of
+  the asked length (A4 10 s, B5 and B11 8 s, B13 and D1 6 s, C5, D2 and D4 4 s, all generated as seamless loops).
+- **Added**: two more takes each for B6, B7, B8, B9, B10 and B12, so every vocal row now has 6 or 7 takes.
+
+Packed by `tools/sfx/c21_retakes.py` (levelled like the first batch: vocals to -18 LUFS, the rest to a -1.2 dBTP peak, every
+MP3 at or under -1 dBTP). `manifest.json` marks each row with its batch; `durations.csv` lists the 101 takes now shipped.
+
 ## Open for the owner
 
 - Listen to the takes: the built game with the address ending in `#c21` (beta: https://vincentdn.github.io/escape-from-claudov/beta/#c21).
-- Approve the retakes and extra takes above, or accept the takes as they are.

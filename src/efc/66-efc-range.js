@@ -148,6 +148,7 @@ function efcRangeLevel() {
   efcRangeTargets();
   efcRangePlatform();
   efcRoomsLevel(); // the combat and movement rooms behind the spawn end (66-efc-range-rooms.js)
+  efcRadioLevel(); // the crate under the radio (66-efc-range-radio.js)
   efcRangeGround();
 }
 const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
@@ -258,6 +259,7 @@ function efcRangeGunsBuild() {
   for (const x of efcRangeExtras()) {
     try { const it = efcRangeExtraPlace(x); grp.add(it.obj); it.hit.userData.gun = it; EFC_RANGE.guns.push(it); } catch (e) { console.error('[efc] range: could not lay out', x[1], e); }
   }
+  try { const it = efcRadioBuild(); grp.add(it.obj); it.hit.userData.gun = it; EFC_RANGE.guns.push(it); } catch (e) { console.error('[efc] range: no radio', e); } // 66-efc-range-radio.js
   scene.add(grp); EFC_RANGE.group = grp;
 }
 function efcRangeGunsClear() {
@@ -274,7 +276,7 @@ function efcRangeHoverSet(gun) {
   for (const g of [EFC_RANGE.hover, gun]) if (g) for (const m of g.meshes) m.material.emissive?.setRGB(g === gun ? 0.22 : 0, g === gun ? 0.18 : 0, g === gun ? 0.08 : 0);
   EFC_RANGE.hover = gun;
   const p = EFC_RANGE.prompt;
-  if (p) { p.classList.toggle('show', !!gun); if (gun) p.innerHTML = `<b>F</b><span>${gun.kind === 'button' ? 'Press' : 'Take'}</span> ${esc(gun.name)}${gun.kind === 'nade' ? ' <span>(G throws)</span>' : ''}`; }
+  if (p) { p.classList.toggle('show', !!gun); if (gun) p.innerHTML = `<b>F</b><span>${gun.kind === 'button' ? 'Press' : gun.kind === 'radio' ? 'Switch' : 'Take'}</span> ${esc(gun.name)}${gun.kind === 'nade' ? ' <span>(G throws)</span>' : ''}`; }
 }
 /* The weapon under the crosshair within reach (2.6 m), every frame */
 function efcRangePick() {
@@ -303,6 +305,7 @@ function efcRangeTake(wkey) {
 function efcRangeTakeItem(it) {
   if (it.kind === 'weapon') return efcRangeTake(it.wkey);
   if (it.kind === 'button') { efcRoomsReset(); return true; }
+  if (it.kind === 'radio') return efcRadioSwitch();
   if (it.kind === 'nade') { PL.nadeType = it.wkey; PL.nades = 3; EFC_RANGE.nade = it.wkey; if (typeof updateStreakHud === 'function') updateStreakHud(); }
   else if (it.kind === 'blade') knifeDraw();
   if (typeof sfxUi === 'function') sfxUi('click');
@@ -377,6 +380,7 @@ async function efcRangeStart() {
   EFC.cfg.raidMinutes = EFC_RANGE.prev.raidMinutes; EFC.cfg.wardenMin = EFC_RANGE.prev.wardenMin;
   efcRangeRestore();
   efcRangeGunsBuild();
+  efcRadioStart(); // a random take of the Yantis anthem on the radio (66-efc-range-radio.js)
   efcRangeHud();
   requestAnimationFrame(efcRangeLoop);
 }

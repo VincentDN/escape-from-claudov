@@ -71,6 +71,15 @@
    "preuve": "OpenGameArt page, Author: bart, License(s): CC0; notice: \"Not perfect, but they work well enough as background sounds. Credit appreciated. :)\"",
    "attribution": "Chain winch sounds by bart (opengameart.org/content/chain-winch-sounds), CC0",
    "fetched": "2026-11-15"
+  },
+  "efc-yantis-anthem": {
+   "nom": "Yantis Vardo (Yantis anthem)",
+   "auteur": "Escape From Claudov (lyrics ours, music generated with ElevenLabs Music v2.5)",
+   "licence": "our own content",
+   "url": "",
+   "preuve": "Original song made for the project on 5 Dec 2026: our own Yantesian lyrics, generated in the owner's ElevenLabs account (flow POYiuHBAm1reEcHVpBrp). No existing song named or imitated in the prompt.",
+   "attribution": "",
+   "fetched": "2026-12-05"
   }
  },
  "sons": [
@@ -143,6 +152,27 @@
    "source": "bart-chain-winch",
    "fichier": "winch.zip / winch - Marker #9.wav",
    "detail": "Claudov harbour layer, chain against a hull: high-pass 60 Hz, 20 ms fade-in, 0.5 s fade-out, mono, fixed gain to -24 LUFS, Ogg Vorbis q2"
+  },
+  {
+   "id": "radio-yantis-a",
+   "pack": "music",
+   "source": "efc-yantis-anthem",
+   "fichier": "yantis-anthem-yantesian-a.mp3",
+   "detail": "shooting-range radio: take A (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
+  },
+  {
+   "id": "radio-yantis-b",
+   "pack": "music",
+   "source": "efc-yantis-anthem",
+   "fichier": "yantis-anthem-yantesian-b.mp3",
+   "detail": "shooting-range radio: take B (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
+  },
+  {
+   "id": "radio-yantis-c",
+   "pack": "music",
+   "source": "efc-yantis-anthem",
+   "fichier": "yantis-anthem-yantesian-c.mp3",
+   "detail": "shooting-range radio: take C (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
   }
  ]
 }

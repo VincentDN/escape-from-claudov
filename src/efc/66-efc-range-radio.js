@@ -1,0 +1,137 @@
+/* Shooting range radio (owner, 5 December 2026): an old valve radio on a crate in the back corner plays one of the three takes of
+   our own Yantis anthem ("Yantis Must Be Free", ElevenLabs Music, assets/music/radio-yantis-*.ogg), picked at random when the range
+   opens, then another at random when it ends. The sound is spatialised at the set and dressed as old broadcast radio: a narrow
+   300 Hz to 3.4 kHz band, a nasal mid bump, valve saturation, a bed of static with crackles, and now and then the signal drifts and
+   the static swells. F on the set switches it off and on. The raid music beds are kept off on the range so the two never overlap. */
+const EFC_RADIO = {
+  tracks: ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'],
+  crate: { x0: -6.45, x1: -5.75, z0: -2.95, z1: -2.35, h: 0.72 }, // back corner, clear of the combat-room door (x -4.6 to -2.6)
+  size: [0.46, 0.3, 0.2], // the set: width, height, depth
+  gain: 0.9, staticGain: 0.035, ref: 1.6, roll: 1.25, verb: 0.12,
+  drift: [18, 45], // seconds between two signal drifts
+};
+const EFCR = { on: true, track: '', played: [], el: null, nodes: null, blocked: false, next: 0, drift: 0, obj: null, glow: null, gap: 0 };
+
+/* ---------- The set: a walnut case, cloth grille, an amber dial, two knobs, a wire aerial ---------- */
+function efcRadioLevel() {
+  const C = EFC_RADIO.crate;
+  box('crate', C.x0, C.x1, 0, C.h, C.z0, C.z1, { m: 'wood' });
+}
+function efcRadioYaw() { // turned a little towards the spawn so the dial faces the player
+  const C = EFC_RADIO.crate, x = (C.x0 + C.x1) / 2, z = (C.z0 + C.z1) / 2;
+  return Math.atan2(EFC_RANGE_SPAWN.x - x, EFC_RANGE_SPAWN.z - z) * 0.5;
+}
+function efcRadioBuild() {
+  const C = EFC_RADIO.crate, [w, h, d] = EFC_RADIO.size, g = new THREE.Group(), meshes = [];
+  const mat = (c, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6, metalness: 0 }, o || {}));
+  const part = (geo, m, x, y, z, hl) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; g.add(o); if (hl) meshes.push(o); return o; };
+  const wood = mat(0x5a3418, { roughness: 0.45 }), cloth = mat(0x8a7656, { roughness: 0.95 }), brass = mat(0xb08d48, { metalness: 0.8, roughness: 0.35 });
+  part(new THREE.BoxGeometry(w, h, d), wood, 0, h / 2, 0, true);
+  part(new THREE.BoxGeometry(w * 1.02, 0.03, d * 1.04), wood, 0, h + 0.012, 0, true); // the lid lip
+  part(new THREE.BoxGeometry(w * 0.52, h * 0.7, 0.006), cloth, -w * 0.2, h * 0.52, d / 2 + 0.002, true); // speaker cloth
+  for (let i = -2; i <= 2; i++) part(new THREE.BoxGeometry(0.008, h * 0.7, 0.01), wood, -w * 0.2 + i * w * 0.1, h * 0.52, d / 2 + 0.006, true); // grille slats
+  const dialM = mat(0xf0d9a0, { emissive: 0xffa640, emissiveIntensity: 0.9, roughness: 0.3 });
+  part(new THREE.BoxGeometry(w * 0.3, h * 0.24, 0.006), dialM, w * 0.27, h * 0.68, d / 2 + 0.002);
+  part(new THREE.BoxGeometry(0.004, h * 0.2, 0.004), mat(0xb02010), w * 0.25, h * 0.68, d / 2 + 0.007); // the needle
+  for (const x of [w * 0.17, w * 0.37]) { const k = part(new THREE.CylinderGeometry(0.022, 0.025, 0.025, 12), brass, x, h * 0.3, d / 2 + 0.012, true); k.rotation.x = Math.PI / 2; }
+  const aerial = part(new THREE.CylinderGeometry(0.003, 0.003, 0.5, 6), brass, w * 0.38, h + 0.22, -d * 0.3, true); aerial.rotation.z = -0.5;
+  g.rotation.y = efcRadioYaw();
+  g.position.set((C.x0 + C.x1) / 2, C.h + 0.001, (C.z0 + C.z1) / 2);
+  g.name = 'range radio';
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, h + 0.1, d + 0.1), new THREE.MeshBasicMaterial());
+  hit.position.y = h / 2; hit.visible = false; g.add(hit);
+  EFCR.obj = g; EFCR.glow = dialM;
+  return { kind: 'radio', wkey: 'radio', name: 'Radio', pistol: false, obj: g, hit, meshes };
+}
+function efcRadioPos() { const p = new V3(); if (EFCR.obj) EFCR.obj.getWorldPosition(p); p.y += EFC_RADIO.size[1] * 0.5; return p; }
+
+/* ---------- Sound: element -> band -> nasal bump -> valve drive -> + static -> panner at the set ---------- */
+function efcRadioCurve(k) { const n = 1024, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); } return c; }
+function efcRadioStatic(ctx) { // 4 s of hiss with sparse crackles, looped
+  const sr = ctx.sampleRate, b = ctx.createBuffer(1, sr * 4, sr), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.35;
+  for (let k = 0; k < 70; k++) { const at = Math.floor(Math.random() * (d.length - 200)), a = rand(0.6, 1) * (Math.random() < 0.5 ? -1 : 1); for (let j = 0; j < 60; j++) d[at + j] += a * Math.exp(-j / 9); }
+  return b;
+}
+function efcRadioGraph() {
+  if (EFCR.nodes || typeof AU === 'undefined' || !AU.ctx || !AU.bus || !EFCR.el) return EFCR.nodes;
+  const ctx = AU.ctx, N = {};
+  try {
+    N.src = ctx.createMediaElementSource(EFCR.el);
+    N.hp = ctx.createBiquadFilter(); N.hp.type = 'highpass'; N.hp.frequency.value = 300; N.hp.Q.value = 0.8;
+    N.lp = ctx.createBiquadFilter(); N.lp.type = 'lowpass'; N.lp.frequency.value = 3400; N.lp.Q.value = 1.1;
+    N.mid = ctx.createBiquadFilter(); N.mid.type = 'peaking'; N.mid.frequency.value = 1300; N.mid.Q.value = 1.2; N.mid.gain.value = 6;
+    N.drive = ctx.createWaveShaper(); N.drive.curve = efcRadioCurve(2.2); N.drive.oversample = '2x';
+    N.music = ctx.createGain(); N.music.gain.value = 1;
+    N.hiss = ctx.createBufferSource(); N.hiss.buffer = efcRadioStatic(ctx); N.hiss.loop = true;
+    N.hissBp = ctx.createBiquadFilter(); N.hissBp.type = 'bandpass'; N.hissBp.frequency.value = 2400; N.hissBp.Q.value = 0.6;
+    N.hissG = ctx.createGain(); N.hissG.gain.value = EFC_RADIO.staticGain;
+    N.out = ctx.createGain(); N.out.gain.value = EFCR.on ? EFC_RADIO.gain : 0;
+    N.pan = ctx.createPanner(); N.pan.panningModel = 'equalpower'; N.pan.distanceModel = 'inverse'; N.pan.refDistance = EFC_RADIO.ref; N.pan.rolloffFactor = EFC_RADIO.roll; N.pan.maxDistance = 200;
+    const p = efcRadioPos();
+    if (N.pan.positionX) { N.pan.positionX.value = p.x; N.pan.positionY.value = p.y; N.pan.positionZ.value = p.z; } else N.pan.setPosition(p.x, p.y, p.z);
+    N.src.connect(N.hp); N.hp.connect(N.lp); N.lp.connect(N.mid); N.mid.connect(N.drive); N.drive.connect(N.music); N.music.connect(N.out);
+    N.hiss.connect(N.hissBp); N.hissBp.connect(N.hissG); N.hissG.connect(N.out);
+    N.out.connect(N.pan); N.pan.connect(AU.bus);
+    if (AU.verb) { N.verb = ctx.createGain(); N.verb.gain.value = EFC_RADIO.verb; N.pan.connect(N.verb); N.verb.connect(AU.verb); }
+    N.hiss.start();
+  } catch (e) { console.error('[efc] range radio: no audio graph', e); return null; }
+  EFCR.nodes = N; return N;
+}
+
+/* ---------- The playlist: a random take, then a different random take ---------- */
+function efcRadioPick() {
+  const all = EFC_RADIO.tracks.filter((id) => efcMusicUrl(id)), fresh = all.filter((id) => id !== EFCR.track);
+  const pool = fresh.length ? fresh : all;
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : '';
+}
+function efcRadioTune(id) {
+  if (!id) return;
+  EFCR.track = id; EFCR.played.push(id);
+  if (!EFCR.el) {
+    EFCR.el = new Audio(); EFCR.el.preload = 'auto';
+    EFCR.el.addEventListener('ended', () => { EFCR.gap = rand(2, 4); }); // a few seconds of static between two songs
+  }
+  EFCR.el.src = efcMusicUrl(id);
+  efcRadioGraph();
+  efcRadioPlay();
+}
+function efcRadioPlay() {
+  if (!EFCR.el || !EFCR.on) return;
+  let p; try { p = EFCR.el.play(); } catch (e) { p = null; }
+  if (p && p.then) p.then(() => { EFCR.blocked = false; }, (e) => { if (e && e.name === 'NotAllowedError') EFCR.blocked = true; });
+}
+/* The page reloads into the range, so the first play can be refused until the player clicks or presses a key */
+function efcRadioUnblock() { if (EFCR.blocked && EFC_RANGE.active) { efcRadioGraph(); efcRadioPlay(); } }
+addEventListener('pointerdown', efcRadioUnblock, true);
+addEventListener('keydown', efcRadioUnblock, true);
+
+function efcRadioSwitch() {
+  EFCR.on = !EFCR.on;
+  const N = efcRadioGraph();
+  if (N) { const t = AU.ctx.currentTime; N.out.gain.cancelScheduledValues(t); N.out.gain.setValueAtTime(N.out.gain.value, t); N.out.gain.linearRampToValueAtTime(EFCR.on ? EFC_RADIO.gain : 0, t + 0.08); }
+  if (EFCR.on) efcRadioPlay(); else if (EFCR.el) EFCR.el.pause();
+  if (EFCR.glow) EFCR.glow.emissiveIntensity = EFCR.on ? 0.9 : 0;
+  if (typeof sfxUi === 'function') sfxUi('click');
+  return true;
+}
+function efcRadioStart() {
+  EFCR.on = true; EFCR.track = ''; EFCR.played = []; EFCR.drift = rand(EFC_RADIO.drift[0], EFC_RADIO.drift[1]);
+  efcRadioTune(efcRadioPick());
+}
+/* Each logic step on the range: the next song after the gap, the signal drifting now and then */
+function efcRadioTick(dt) {
+  if (!EFC_RANGE.active || !EFCR.track) return;
+  const N = efcRadioGraph();
+  if (EFCR.gap > 0 && (EFCR.gap -= dt) <= 0) efcRadioTune(efcRadioPick());
+  if (!N || !EFCR.on || (EFCR.drift -= dt) > 0) return;
+  EFCR.drift = rand(EFC_RADIO.drift[0], EFC_RADIO.drift[1]);
+  const t = AU.ctx.currentTime, len = rand(1.2, 3), low = rand(0.45, 0.75);
+  N.music.gain.setValueAtTime(1, t); N.music.gain.linearRampToValueAtTime(low, t + len * 0.3); N.music.gain.linearRampToValueAtTime(1, t + len);
+  N.hissG.gain.setValueAtTime(EFC_RADIO.staticGain, t); N.hissG.gain.linearRampToValueAtTime(EFC_RADIO.staticGain * 4, t + len * 0.3); N.hissG.gain.linearRampToValueAtTime(EFC_RADIO.staticGain, t + len);
+  N.lp.frequency.setValueAtTime(3400, t); N.lp.frequency.linearRampToValueAtTime(2300, t + len * 0.3); N.lp.frequency.linearRampToValueAtTime(3400, t + len);
+}
+efcOn('tick', (dt) => efcRadioTick(dt));
+efcOn('raid:begin', () => { if (EFC_RANGE.active) efcMusicEnd(true); }); // after 46-efc-music.js began its beds: none on the range
+efcOn('match:left', () => { if (EFCR.el) EFCR.el.pause(); });
+efcProvide('range:radio', () => ({ on: EFCR.on, track: EFCR.track, played: EFCR.played.slice(), graph: !!EFCR.nodes, blocked: EFCR.blocked }));

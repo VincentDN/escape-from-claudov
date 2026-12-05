@@ -44,7 +44,7 @@ try {
       MATCH.time += 0.011;
       advance();
       if (!acted()) throw new Error(`${kind}: action did not happen after its lead`);
-      results[kind + (speaker === scavenger ? '_scavenger' : '')] = { lead: MATCH.time - bark.at, voice: bark.voice };
+      results[kind + (speaker === scavenger ? '_scavenger' : '')] = { lead: MATCH.time - bark.at, voice: bark.voice, expect: speaker === scavenger ? 's' : speaker.efcElite ? 'x' : 'w' };
     };
 
     const post = efcWardenPost(warden);
@@ -151,7 +151,7 @@ try {
   assert.deepEqual(Object.keys(timing), ['spot', 'search', 'frag', 'flash', 'smoke', 'reload', 'suppress', 'spot_scavenger']);
   for (const [key, value] of Object.entries(timing)) {
     assert.ok(value.lead >= 0.6, key);
-    assert.equal(value.voice, key.endsWith('_scavenger') ? 's' : 'w');
+    assert.equal(value.voice, value.expect); // elite Warden posts speak as specials (C16-7)
   }
   assert.deepEqual(errors, []);
   console.log('Warden and Scavenger action hooks honored bark lead time');

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { openGame } from './harness.mjs';
 
 const shot = process.argv[2];
+const EFC_RADIO_IDS = ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'];
 const { browser, page, errors } = await openGame({ hash: '#range', noMap: true, w: 960, h: 540, settings: { map: 'claudov', mode: 'raid', quality: 'low' } });
 const ok = (name) => console.log('ok   ' + name);
 try {
@@ -18,19 +19,19 @@ try {
       return b.min.y < top - 0.01 || b.min.y > top + 0.05 || b.min.x < C.x0 - 0.15 || b.max.x > C.x1 + 0.15 || b.max.z > C.z0 + C.n * C.len;
     }).map((g) => g.wkey);
     return {
-      map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off)).length,
+      map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off) && !EFC_ROOMS.wardens.includes(e)).length, room: EFC_ROOMS.wardens.filter((e) => e.alive && efcRoomsIn(e)).length,
       banner: document.getElementById('msg').textContent + '|' + document.getElementById('msg').className, guns: EFC_RANGE.guns.filter((g) => g.kind === 'weapon').length, extras: EFC_RANGE.guns.filter((g) => g.kind !== 'weapon').map((g) => g.kind + ':' + g.wkey), weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
       yaw: Math.round((PL.efcRangeYaw = PL.yaw) * 100) / 100, weapon: EFC.inv && EFC.inv.slots.primary && EFC.inv.slots.primary.id, pos: [PL.ent.pos.x, PL.ent.pos.z].map((v) => Math.round(v * 10) / 10),
     };
   });
   console.log(JSON.stringify(boot));
-  assert.equal(boot.map, 'range'); assert.equal(boot.state, 'playing'); assert.equal(boot.hostiles, 0);
+  assert.equal(boot.map, 'range'); assert.equal(boot.state, 'playing'); assert.equal(boot.hostiles, 0); assert.ok(boot.room >= 3, 'Wardens in the combat room: ' + boot.room);
   assert.equal(boot.guns, boot.weapons); assert.ok(boot.guns >= 10);
   assert.deepEqual(boot.off, [], 'every weapon rests on the cabinet top');
   assert.equal(boot.savedMap, 'claudov', 'the saved map is the player\'s own');
   assert.equal(boot.weapon, 'w_sks', 'the free kit');
   assert.ok(!/Raid, \d+ minutes/.test(boot.banner) && !/show/.test(boot.banner), 'no raid clock banner: ' + boot.banner);
-  ok(`#range boots the range: ${boot.guns} weapons on the table, no hostiles, free kit, saved settings untouched`);
+  ok(`#range boots the range: ${boot.guns} weapons on the table, ${boot.room} Wardens in the combat room and no other hostiles, free kit, saved settings untouched`);
 
   // look at each weapon in turn from in front of the table, press F, it is in hand
   const takes = await page.evaluate(async () => {
@@ -65,7 +66,7 @@ try {
   // grenades and knives on the table, the Yantis wall texts
   const extra = await page.evaluate(() => {
     const out = { take: {} };
-    for (const it of EFC_RANGE.guns.filter((g) => g.kind !== 'weapon')) {
+    for (const it of EFC_RANGE.guns.filter((g) => g.kind === 'nade' || g.kind === 'blade')) {
       const c = new THREE.Box3().setFromObject(it.hit, true).getCenter(new THREE.Vector3());
       PL.ent.pos.set(EFC_RANGE.cab.x0 - 0.8, 0, c.z);
       camera.position.set(EFC_RANGE.cab.x0 - 0.8, 1.62, c.z); camera.lookAt(c); camera.updateMatrixWorld();
@@ -83,7 +84,7 @@ try {
       const c = T.mesh.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(T.mesh.getWorldQuaternion(new THREE.Quaternion()));
       camera.position.copy(c).addScaledVector(n, 6); camera.position.y = 1.7; camera.lookAt(c); camera.updateMatrixWorld();
       const p0 = T.p; let mid = '';
-      for (let k = 0; k < 40; k++) { efcWallFrame(1 / 30); if (k === 12) mid = T.sig; }
+      for (let k = 0; k < 40; k++) { efcWallFrame(1 / 30); mid += T.sig + ';'; }
       const decoded = T.sig.split(',').every((x) => x === 'l'), scramble = /x/.test(mid);
       camera.lookAt(c.clone().addScaledVector(n, 10).setY(30)); camera.updateMatrixWorld();
       for (let k = 0; k < 40; k++) efcWallFrame(1 / 30);
@@ -93,9 +94,37 @@ try {
   });
   console.log(JSON.stringify(extra));
   assert.ok(Object.keys(extra.take).length >= 5 && Object.values(extra.take).every((v) => v === true), 'every grenade and knife can be taken');
-  assert.equal(extra.walls.length, 3);
+  assert.ok(extra.walls.length >= 10, 'wall texts: ' + extra.walls.length);
   for (const w of extra.walls) assert.ok(w.p0 === 0 && w.decoded && w.scramble && w.back, 'wall text decodes and re-encodes: ' + JSON.stringify(w));
-  ok('grenades and knives can be taken; the three wall texts read Yantis, decode to English when looked at and go back');
+  ok(`grenades and knives can be taken; the ${extra.walls.length} wall texts read Yantis, decode to English when looked at and go back`);
+
+  // C28-6 combat room: they shoot, nothing hurts, nobody leaves, the button brings them back
+  const combat = await page.evaluate(() => {
+    let hits = 0; efcOn('damage', (d, v) => { if (v === PL.ent) hits++; return undefined; });
+    const W = EFC_ROOMS.wardens, out = { n: W.length };
+    const V = THREE.Vector3; out.doors = [-3.6, 3.6].every((x) => lineClear(new V(x, 1.2, -1), new V(x, 1.2, -5.4))); // both doorways open from the range
+    PL.ent.pos.set(-7, 0, -8); PL.ent.vel.set(0, 0, 0); PL.ent.health = 100;
+    for (let k = 0; k < 30 * 25; k++) { matchTick(1 / 30, false); PL.ent.pos.x = -7; PL.ent.pos.z = -8; }
+    out.hits = hits; out.health = PL.ent.health; out.alive = PL.ent.alive;
+    PL.ent.pos.set(0, 0, 3);
+    for (let k = 0; k < 30 * 20; k++) { matchTick(1 / 30, false); PL.ent.pos.x = 0; PL.ent.pos.z = 3; }
+    out.inside = W.filter((e) => e.alive).every((e) => efcRoomsIn(e, 0.3));
+    for (const e of W) if (e.alive) killEnt(e, PL.ent, PL.ent.weapon, false, new THREE.Vector3(0, 0, -1));
+    for (let k = 0; k < 60; k++) matchTick(1 / 30, false);
+    out.dead = W.filter((e) => e.alive).length;
+    const btn = EFC_RANGE.guns.find((g) => g.kind === 'button');
+    efcRangeTakeItem(btn);
+    for (let k = 0; k < 30; k++) matchTick(1 / 30, false);
+    out.back = W.filter((e) => e.alive && efcRoomsIn(e) && e.health === 100).length;
+    out.buttons = EFC_RANGE.guns.filter((g) => g.kind === 'button').length; out.dbg = W.map((e) => [e.alive, e.efcOff, e.off, +e.pos.x.toFixed(1), +e.pos.z.toFixed(1), e.health]);
+    return out;
+  });
+  console.log(JSON.stringify(combat));
+  assert.ok(combat.hits > 0, 'the Wardens shot at the player');
+  assert.ok(combat.health === 100 && combat.alive, 'their rounds did no harm');
+  assert.ok(combat.inside, 'nobody left the room'); assert.ok(combat.doors, 'both doorways are open from the range');
+  assert.equal(combat.dead, 0); assert.equal(combat.back, combat.n); assert.equal(combat.buttons, 2);
+  ok(`combat room: ${combat.n} Wardens shoot (${combat.hits} hits, no damage), stay in the room, the reset button brings them all back`);
 
   // C28-2 animation debug panel
   const dbg = await page.evaluate(() => {
@@ -140,9 +169,54 @@ try {
   assert.ok(dbg.reset, 'reset puts the game values back and clears the saved edits');
   ok('F12 animation debug panel: previews, live values, saved edits, reset');
 
+  // the radio in the back corner: one of the three anthem takes, F switches it off and on, never a raid bed on the range
+  const radio = await page.evaluate(() => {
+    const it = EFC_RANGE.guns.find((g) => g.kind === 'radio'), st0 = efcCall('range:radio');
+    const p = new THREE.Box3(); for (const m of it.meshes) p.expandByObject(m, true);
+    PL.ent.pos.set(-4.9, 0, -1.4); PL.ent.vel.set(0, 0, 0);
+    const c = p.getCenter(new THREE.Vector3());
+    PL.yaw = Math.atan2(-(c.x - PL.ent.pos.x), -(c.z - PL.ent.pos.z));
+    for (let k = 0; k < 10; k++) matchTick(1 / 30, false);
+    camera.updateMatrixWorld(); PL.pitch = Math.atan2(c.y - camera.position.y, Math.hypot(c.x - camera.position.x, c.z - camera.position.z));
+    for (let k = 0; k < 4; k++) matchTick(1 / 30, false);
+    const hov = efcRangePick(), prompt = EFC_RANGE.prompt.textContent;
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', bubbles: true }));
+    const off = efcCall('range:radio').on;
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', bubbles: true }));
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', bubbles: true }));
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', bubbles: true }));
+    const urls = EFC_RADIO.tracks.map((id) => !!efcMusicUrl(id));
+    return { st0, urls, onTop: p.min.y >= EFC_RADIO.crate.h - 0.01 && p.min.y < EFC_RADIO.crate.h + 0.05, hov: hov === it, prompt, off, on: efcCall('range:radio').on, beds: EFCM.live };
+  });
+  console.log(JSON.stringify(radio));
+  assert.deepEqual(radio.urls, [true, true, true], 'the three anthem takes are in the music table');
+  assert.ok(EFC_RADIO_IDS.includes(radio.st0.track), 'a take is on the radio: ' + radio.st0.track);
+  assert.ok(radio.onTop, 'the radio sits on its crate');
+  assert.ok(radio.hov && /Switch/.test(radio.prompt), 'looking at the radio offers F: ' + radio.prompt);
+  assert.equal(radio.off, false, 'F switches it off'); assert.equal(radio.on, true, 'and on again');
+  assert.equal(radio.beds, false, 'no raid music beds on the range');
+  ok(`radio plays ${radio.st0.track}, F switches it off and on, no raid beds`);
+
+  // the hideout bed replaces the harbour water: no map sound pack, no synthesised wind, the beds load and a radio call plays
+  const hide = await page.evaluate(async () => {
+    const urls = ['amb-room-1', 'voices-1', 'hum-1', 'radio-chatter-1', 'radio-squelch-1'].every((id) => !!efcMusicUrl('range-hideout-' + id));
+    const out = { urls, pack: AMB.pack, wind: CURMAP.def.atmo.wind[1], ctx: !!AU.ctx };
+    if (AU.ctx) {
+      efcHideoutSet(false); efcHideoutSet(true);
+      for (let k = 0; k < 50 && efcCall('range:hideout').beds < 3; k++) await new Promise((r) => setTimeout(r, 200));
+      await efcHideoutCall();
+    }
+    return Object.assign(out, efcCall('range:hideout'));
+  });
+  console.log(JSON.stringify(hide));
+  assert.ok(hide.urls, 'the hideout files are in the music table');
+  assert.equal(hide.pack, null, 'no harbour sound pack on the range'); assert.equal(hide.wind, 0, 'no synthesised wind');
+  if (hide.ctx) { assert.ok(hide.playing && hide.beds === 3, 'the three hideout beds play'); assert.ok(hide.calls >= 1, 'a radio call plays'); }
+  ok(`hideout bed: ${hide.beds} beds, ${hide.calls} radio call(s), no harbour water${hide.ctx ? '' : ' (no audio context in this browser)'}`);
+
   if (shot) {
     // three views: the spawn heading (the table), along the table towards the firing line, and downrange from the line
-    const views = [[2.2, 4.2, null, -0.3], [3.2, 0.5, Math.PI - 0.32, -0.12], [1.2, 18.8, Math.PI, -0.04], [-1.5, 7.5, -Math.PI / 2, 0.22], [2, 30, -Math.PI / 2 - 0.5, 0.12]]; // spawn, table end, behind the line, the projected rules, the right wall
+    const views = [[2.2, 4.2, null, -0.3], [3.2, 0.5, Math.PI - 0.32, -0.12], [1.2, 18.8, Math.PI, -0.04], [-1.5, 7.5, -Math.PI / 2, 0.22], [2, 30, -Math.PI / 2 - 0.5, 0.12], [-1.2, 3.5, 0.3, 0.16], [-1.5, -8, 1.2, 0.02], [3.6, -4.6, 0.75, -0.05], [6, -4.5, -0.3, 0.02]]; // spawn, table end, line, projected rules, right wall, combat door, combat room, movement room x2
     for (const [i, [x, z, yaw, pitch]] of views.entries()) {
       await page.evaluate(([x, z, yaw, pitch]) => {
         PL.ent.pos.set(x, 0, z); PL.ent.vel.set(0, 0, 0);

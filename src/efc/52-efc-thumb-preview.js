@@ -109,3 +109,5 @@ efcOn('thumb:ready', (id, v) => {
 });
 // lists are drawn again after every move: follow the focus to the new row, or hide
 for (const ev of ['inv:changed', 'stash:changed', 'world:changed', 'ui:screen', 'raid:over', 'raid:begin']) efcOn(ev, () => setTimeout(efcPvRefresh, 0));
+// BUG-1205-1: closing a panel with the pointer still over a row sends no mouseout, so hide the card when any panel closes
+efcOn('ui:panel', (open) => { if (!open) efcPvHide(); });

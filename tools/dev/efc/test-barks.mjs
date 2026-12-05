@@ -90,7 +90,7 @@ test('seeded choice and the event payload are deterministic', () => {
   const sample = () => {
     const { bark, events, context, warden, scavenger, catalogue } = fixture();
     const rng = sequence(1);
-    assert.equal(Object.keys(catalogue).length, 15);
+    assert.equal(Object.keys(catalogue).length, 17); // 15 combat cues and the two execution cues (C16-11)
     assert.ok(Object.values(catalogue).every((rule) => rule.lead >= 0.6));
     context.MATCH.time = 2;
     assert.ok(bark(warden, 'spot', { rng }));

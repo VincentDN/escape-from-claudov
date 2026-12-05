@@ -538,6 +538,8 @@ function updateViewmodel(dt, S) {
   // enchaînement et annulation : quand une chorégraphie en remplace une autre (ou s'interrompt), l'écart entre l'ancienne pose
   // et la nouvelle devient l'écart d'un ressort amorti (VM_ANIM.annul) lancé avec une part de la vitesse qu'avait l'arme :
   // elle garde un peu de son élan, puis rejoint sa nouvelle pose, sans saut d'une image à l'autre
+  const efcClose = typeof efcVmReloadClose === 'function' ? efcVmReloadClose(dt, m.kind) : null; // reloads pulled in close (74-efc-reload-close.js)
+  if (efcClose) { x += efcClose[0]; y += efcClose[1]; z += efcClose[2]; rx += efcClose[3]; ry += efcClose[4]; rz += efcClose[5]; }
   const cur = VM.action ? VM.action + ':' + VM.actionDur : '', G0 = VM.lastGo;
   let gNow = null;
   if (VM.action) {

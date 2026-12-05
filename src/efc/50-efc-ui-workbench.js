@@ -142,7 +142,7 @@ function efcBenchOpen(where) {
   finish.replaceChildren(...Object.entries(efcCall('weaponmods:finishOptions')).map(([id, label]) => efcBenchOption(id, label)));
   finish.value = mods.finish;
   const stage = dialog.querySelector('.efc-bench-stage');
-  const useRaidPreview = !EFC_EXT.benchPreview || EFC_EXT_WEAPON_MODELS.has(def.weapon.wkey) || [...available].some(id => ATT[efcUiDef(id).part.key]?.extPart);
+  const useRaidPreview = !EFC_EXT.benchPreview || def.weapon.wkey === 'stg44' || EFC_EXT_WEAPON_MODELS.has(def.weapon.wkey) || [...available].some(id => ATT[efcUiDef(id).part.key]?.extPart);
   if (location.protocol !== 'file:' && !useRaidPreview) {
     const frame = document.createElement('iframe');
     frame.title = def.name + ' workbench preview';

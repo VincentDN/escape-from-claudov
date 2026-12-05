@@ -1,5 +1,5 @@
 /* C22: bodycam lens, in raids only. One full-screen pass appended after the engine's finalPass works on the finished display
-   image: barrel distortion with a fisheye feel, dark soft corners, a little chromatic fringing at the edges and light sensor
+   image: barrel distortion with a fisheye feel, dark soft corners, a little chromatic fringing at the edges and light film
    grain. The barrel pass magnifies the centre by (1 + k), so the world and weapon cameras are zoomed out by the same factor
    (camera.zoom): the centre keeps its scale and stays on the crosshair, only the edges stretch. Aiming down sights eases the
    distortion to 30 % so iron sights read straight. Settings (Video): Bodycam lens on or off, and its strength. Reduced motion:
@@ -10,11 +10,11 @@
 const EFC_LENS = {
   k: 0.16, // barrel strength at full setting (plan: 0.12 to 0.2)
   adsKeep: 0.3, // share of the distortion kept at full aim
-  vigRadius: 0.75, vigSoft: 0.45, vigStrength: 0.55, vigAds: 0.08, // vignette, and how much it tightens at full aim
+  vigRadius: 0.97, vigSoft: 0.22, vigStrength: 0.55, vigAds: 0.05, // vignette (owner 5 Dec: pushed out to the screen edges), and how much it tightens at full aim
   fringePx: 0.6, // chromatic fringing at the corners, in screen pixels
-  grain: 0.035,
+  grain: 0.035, grainPx: 1.7, grainFps: 24, // BUG-1205-2 film grain: amount, clump size in pixels at 1080p, new pattern per film frame
   maskR: 0.94, maskSoft: 0.025, rim: [0.25, 0.5, 1.0], rimA: 0.55, // C22-6 mask radius (corners = 1), edge and blue rim
-  blurK: 0.012, blurMax: 0.025, // C22-6 blur length in screen units per radian per second of turn, and its cap
+  blurK: 0.0012, blurMax: 0.0025, blurMinRate: 4, // C22-6 blur length in screen units per rad/s of turn past blurMinRate, and its cap (owner 5 Dec: 10 %, very fast turns only)
   prev: null, blur: [0, 0],
   pass: null, zoomed: false, last: { k: 0, vig: 0 },
 };
@@ -26,11 +26,16 @@ Settings.efcLensBlur ??= true;
 
 const EFC_LENS_FRAG = `
   uniform sampler2D tDiffuse; uniform vec4 uRS; uniform vec2 uRes;
-  uniform float uK, uVigR, uVigS, uVigA, uFringe, uGrain, uTime, uMask, uMaskR, uMaskS, uRimA; uniform vec3 uRim; uniform vec2 uBlur;
+  uniform float uK, uVigR, uVigS, uVigA, uFringe, uGrain, uGrainPx, uGrainFps, uTime, uMask, uMaskR, uMaskS, uRimA; uniform vec3 uRim; uniform vec2 uBlur;
   varying vec2 vUv;
   ${RS_GLSL}
   vec3 src(vec2 u){ return texture2D(tDiffuse, rsUv(u, uRS)).rgb; }
   float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }
+  // BUG-1205-2 film grain: soft clumps a little over a pixel wide, two sizes, a fresh pattern per film frame (not per display frame)
+  float grain(vec2 px){ float fr = floor(uTime * uGrainFps); vec2 o = vec2(hash(vec2(fr, 1.7)), hash(vec2(fr, 9.1))) * 400.0;
+    vec2 p = (px + o) / (uGrainPx * max(uRes.y / 1080.0, 0.5)); return (vnoise(p) * 0.62 + vnoise(p * 2.07 + 31.0) * 0.38 - 0.5) * 2.6; }
   void main(){
     vec2 asp = vec2(uRes.x / uRes.y, 1.0), d = vUv - 0.5;
     float r2 = dot(d * asp, d * asp) / dot(0.5 * asp, 0.5 * asp); // 0 at the centre, 1 in the corners
@@ -42,7 +47,8 @@ const EFC_LENS_FRAG = `
     }
     float r = sqrt(r2);
     col *= 1.0 - uVigA * smoothstep(uVigR - uVigS, uVigR + uVigS * 0.5, r);
-    col += (hash(gl_FragCoord.xy + uTime * 61.0) - 0.5) * uGrain;
+    float lum = dot(col, vec3(0.299, 0.587, 0.114)); // grain sits in the mid-tones and shadows, fades in highlights, no colour noise
+    col += grain(gl_FragCoord.xy) * uGrain * (0.35 + 2.6 * lum * (1.0 - lum)) * (1.0 - 0.6 * smoothstep(0.7, 1.0, lum));
     if (uMask > 0.5) { // hard circular lens edge: a thin blue rim, then black
       float e = smoothstep(uMaskR - uMaskS, uMaskR, r);
       col = mix(col, uRim * uRimA, e * (1.0 - smoothstep(uMaskR, uMaskR + uMaskS, r)));
@@ -57,7 +63,7 @@ class EFCLensPass extends THREE.Pass {
     this.needsSwap = false; // draws to the screen or the next target itself, like the art lab pass
     const f = (x) => ({ value: x });
     this.mat = new THREE.ShaderMaterial({
-      uniforms: { tDiffuse: f(null), uRS: RS.u, uRes: f(new THREE.Vector2(1, 1)), uK: f(0), uVigR: f(0.75), uVigS: f(0.45), uVigA: f(0), uFringe: f(0), uGrain: f(0), uTime: f(0), uMask: f(0), uMaskR: f(0.94), uMaskS: f(0.025), uRimA: f(0.5), uRim: f(new THREE.Vector3(0.25, 0.5, 1)), uBlur: f(new THREE.Vector2(0, 0)) },
+      uniforms: { tDiffuse: f(null), uRS: RS.u, uRes: f(new THREE.Vector2(1, 1)), uK: f(0), uVigR: f(0.75), uVigS: f(0.45), uVigA: f(0), uFringe: f(0), uGrain: f(0), uGrainPx: f(EFC_LENS.grainPx), uGrainFps: f(EFC_LENS.grainFps), uTime: f(0), uMask: f(0), uMaskR: f(0.94), uMaskS: f(0.025), uRimA: f(0.5), uRim: f(new THREE.Vector3(0.25, 0.5, 1)), uBlur: f(new THREE.Vector2(0, 0)) },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: EFC_LENS_FRAG, depthTest: false, depthWrite: false,
     });
@@ -124,9 +130,10 @@ function efcLensBlurStep() {
 }
 /* Pure: turn rates (rad/s) to a blur vector; yaw left (positive) moves the image right */
 function efcLensBlurVec(wYaw, wPitch) {
-  const K = EFC_LENS.blurK, bx = -wYaw * K, by = wPitch * K, l = Math.hypot(bx, by), m = EFC_LENS.blurMax;
-  const sc = l > m ? m / l : 1, dead = l < 0.002 ? 0 : 1;
-  return [bx * sc * dead || 0, by * sc * dead || 0];
+  const w = Math.hypot(wYaw, wPitch), over = w - EFC_LENS.blurMinRate; // only very rapid turns blur
+  if (over <= 0) return [0, 0];
+  const l = Math.min(EFC_LENS.blurMax, over * EFC_LENS.blurK), sc = l / w;
+  return [-wYaw * sc || 0, wPitch * sc || 0];
 }
 
 efcOn('tick', efcLensSync);

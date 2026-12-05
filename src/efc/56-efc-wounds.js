@@ -34,7 +34,7 @@ efcOn('damage', (dmg, victim, attacker, weapon, head) => {
   if (!efcRaidMode() || !victim || victim.isPlayer || !(dmg > 0) || !victim.pos) return;
   const R = efcWoundPick(dmg, victim.health, head, efcWoundVoice(victim), Math.random);
   const key = victim.name || victim.id, now = MATCH.time;
-  if (R.vocal && !R.fall && now - (EFC_WOUND.last.get(key) || -9) < EFC_WOUND.gap) R.vocal = null;
+  if (R.vocal && !R.fall && now - (EFC_WOUND.last.get(key) ?? -9) < EFC_WOUND.gap) R.vocal = null;
   if (R.vocal) EFC_WOUND.last.set(key, now);
   if (!R.vocal && !R.gore) return;
   const p = victim.pos;
@@ -55,14 +55,26 @@ efcNetOnClient('c21w', (m) => {
   }
 });
 
+/* C16-9 downed: the downed cry (B5 men, B11 women) where the player went down, on every machine */
+efcOn('downed', (e, on) => {
+  if (!on || !e || !e.pos || !AU.ready || !efcWoundReady() || !efcWoundOn()) return;
+  const v = EFC_WOUND_VOICE[efcWoundVoice(e)][4];
+  if (!sfxHas(v)) return;
+  if (e === PL.ent) sfxPlay(v, uiOut(0.55), AU.ctx.currentTime + 0.1, {});
+  else sfxAt(v, new V3(e.pos.x, e.pos.y + 0.4, e.pos.z), 0.9, { delay: 0.1, ref: 5, roll: 1.1, verb: 0.12 });
+});
+
 /* Bodies in gear hitting the ground: the recorded gear fall under the engine's fall (concrete C6, soft ground C7) */
 function efcWoundBodyFall(pos, k) {
   if (!efcRaidMode() || !efcWoundReady() || !CURMAP.def) return;
   const sf = surfaceAt(pos), soft = sf === 'dirt' || sf === 'grass' || sf === 'sand' || sf === 'snow' || sf === 'leaf' || sf === 'ground';
   sfxAt(soft ? 'c21_c7' : 'c21_c6', pos, 0.55 * clamp(k, 0.4, 1.2), { ref: 4, roll: 1.2, verb: 0.08 });
 }
-/* Realism: no hit-marker sound in raids; a hit is heard only through the target (the visual marker stays) */
-function efcHitMarkerSound() { return !efcRaidMode(); }
+/* Raids: the engine's hit marker and sound stay off; 'hit:confirm' gives the hit to the raid marker (75-efc-hitmarker.js, owner ask 5 Dec) */
+function efcHitMarkerSound(head, kill, chain) {
+  if (!efcRaidMode()) return true;
+  efcEmit('hit:confirm', !!head, !!kill, chain || 1); return false;
+}
 
 /* The player's own wound: shaky breaths in front of the mix below 60 health, closer together below 30 */
 efcOn('tick', (dt) => {

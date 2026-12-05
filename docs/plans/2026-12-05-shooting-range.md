@@ -57,6 +57,32 @@ to English letter by letter, with a short scramble, while the player looks strai
 when they look away. Letters are brush strokes traced through the cells of our own EFC OSD and EFC Yantis pixel glyph tables
 (tools/build_osd_fonts.py), so the two scripts share one hand.
 
+## C28-6 Combat room and movement room (owner, 5 Dec 2026; done the same day)
+
+Two rooms of equal size (13.75 x 18 m) behind the range's back wall, entered through doorways beside the weapon table
+(`src/efc/66-efc-range-rooms.js`).
+
+- **Combat room (west).** One Warden post (`efc.guards`, 3 to 4 Wardens) placed in the room; every other bot is switched off on the range.
+  They move, take cover and shoot like in a raid, but the range's damage filter gives 0 for the player, grenades are off, and every tick
+  pushes them back inside the room. They never respawn on their own. Cover: low walls (1.1 m), pillars and walls (2.2 to 3 m), crates, and
+  a baffle inside the door so nothing shoots out onto the range. A red button on each side of the door (look at it, press F) brings every
+  Warden back alive at fixed spots deep in the room.
+- **Movement room (east).** Vault walls 0.5, 0.8, 1.0, 1.2 m; mount blocks 1.0, 1.4, 1.8, 2.2 m; a wall with a window (0.9 to 2.0 m);
+  a 2.4 m platform with a ramp and rail; crates and steel plates to shoot from up high. Height labels are painted on each prop.
+  Nothing moves yet: it is set up for vault and mount tests once those moves come back (C24).
+- **Prompts.** Painted signs over each door, "RED BUTTON: RESET ENEMIES" by the button, and a projected Yantis prompt on each room's side
+  wall that decodes to English when looked at (C28-5).
+- **Test.** `tools/dev/efc/test-range.mjs`: the Wardens shoot the player (hits counted, health stays 100), stay in the room, the reset
+  brings all of them back; the room views are in the screenshots.
+
+## C28-7 Hideout ambience (owner, 5 Dec 2026; done the same day)
+
+The harbour water bed (`amb_embruns`) and the synthesised wind are gone from the range. In their place, the Partisan Project hideout
+bed (`src/efc/66-efc-range-hideout.js`): a large-room tone, distant walla and a lamp hum looped, and a squelch, radio call, squelch every
+7 to 20 s, band-limited and panned across the building. 15 CC0 Freesound recordings from Partisan's warehouse set, converted to
+`assets/music/range-hideout-*.ogg` (2.3 MB) and credited per file in `assets/music/credits.json` and NOTICE.md item 5. Levels sit under
+the anthem radio. The test checks no sound pack, no wind, three beds playing and a radio call.
+
 ## Open
 
 - **C28-4 Steel that answers**: plates ring and swing when hit, a hit marker at the plate.

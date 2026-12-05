@@ -505,7 +505,7 @@ function animSoldier(e, dt) {
   const S = e.model;
   if (e.alive) {
     S.sink = 0; S.rag = null; S.root.visible = true; e.voidDead = false; if (S.gun) S.gun.visible = true; // l'arme quitte le corps à la mort (dropKilledWeapon)
-    poseSoldier(e, dt);
+    efcDownedPrePose(e); poseSoldier(e, dt); efcDownedPose(e, dt); // raid: a downed soldier lies on the ground (src/efc/23a-efc-downed.js)
     layoutSoldier(S, true);
   } else if (e.out || e.respawnT === Infinity || S.cyc === undefined) { // e.out : Escape From Claudov, soldat extrait du raid, aucun corps
     // bot hors jeu (retiré du match à mort : modeRoster ; inactif en ligne : netBotOff, startMatch) : aucun corps. La fin d'une killcam et
@@ -528,6 +528,7 @@ const HB = [{ y: 1.63, r: 0.15, part: 'head' }, { y: 1.34, r: 0.24, part: 'body'
 const HS = []; for (let i = 0; i < 11; i++) HS.push({ c: new V3(), r: 0, part: 'body' });
 function hitSpheres(e) {
   if (!e.model || e.isPlayer) {
+    if (e.efcDowned && e.alive) return efcDownedSpheres(e, HS); // raid: downed, the volumes lie on the ground (src/efc/23a-efc-downed.js)
     const k = 1 - (e.crouchAmt || 0) * 0.33;
     for (let i = 0; i < HB.length; i++) { HS[i].c.set(e.pos.x, e.pos.y + HB[i].y * k, e.pos.z); efcLeanApply(e, HS[i].c, HB[i].y * k); HS[i].r = HB[i].r; HS[i].part = HB[i].part; } // penché : les volumes suivent (42-efc-lean.js)
     return HB.length;
@@ -544,17 +545,19 @@ function hitSpheres(e) {
   return n;
 }
 function entEye(e, out) {
-  if (e.isPlayer) return efcLeanApply(e, out.set(e.pos.x, e.pos.y + PL.eyeH, e.pos.z), PL.eyeH);
+  if (e.isPlayer) return e.efcDowned && e.alive ? efcDownedPoint(e, out, 'eye') : efcLeanApply(e, out.set(e.pos.x, e.pos.y + PL.eyeH, e.pos.z), PL.eyeH);
   if (e.model && e.alive) return out.copy(e.model.J[J_HEAD]).add(_tmpB.set(0, 0.03, 0));
   return out.set(e.pos.x, e.pos.y + lerp(1.62, 1.12, e.crouchAmt || 0), e.pos.z);
 }
 function entChest(e, out) {
   // penché : l'épaule exposée plutôt que le buste resté à couvert (ce que visent et voient les bots, 42-efc-lean.js)
   if (!e.isPlayer && e.model) { const J = e.model.J; out.lerpVectors(J[J_PEL], J[J_CHE], 0.62); return e.leanX ? efcLeanChest(e, out, J[e.leanX > 0 ? J_SHR : J_SHL]) : out; }
+  if (e.efcDowned && e.alive) return efcDownedPoint(e, out, 'chest');
   const k = 1 - (e.crouchAmt || 0) * 0.33; out.set(e.pos.x, e.pos.y + 1.2 * k, e.pos.z); return e.leanX ? efcLeanChest(e, out) : out;
 }
 function entHead(e, out) {
   if (!e.isPlayer && e.model) return out.copy(e.model.J[J_HEAD]);
+  if (e.efcDowned && e.alive) return efcDownedPoint(e, out, 'head');
   const k = 1 - (e.crouchAmt || 0) * 0.33; return efcLeanApply(e, out.set(e.pos.x, e.pos.y + 1.63 * k, e.pos.z), 1.63 * k);
 }
 function rayEntities(o, d, maxT, shooter) {

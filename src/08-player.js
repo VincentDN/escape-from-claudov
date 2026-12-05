@@ -118,6 +118,7 @@ addEventListener('blur', () => { for (const k in KEYS) KEYS[k] = false; PL.held 
 function busy() { return PL.switching > 0 || PL.knifeT > 0 || PL.nadeState || !PL.ent.alive || !!KS.mode || !!PILOT.d || !!MECHA_P.me; }
 function startReload() { efcWeaponCheckCancel(); PL.ent.busy = busy(); ctlStartReload(PL.ent); }
 function switchWeapon(i) {
+  if (efcWeaponCheckLocked()) return; // EFC: the opening weapon check cannot be cancelled (10-efc-weapon-check.js)
   efcWeaponCheckCancel();
   if (PL.knifeT > 0 || PL.nadeState || !PL.ent.alive || KS.mode) return;
   if (PL.knifeOut) { knifeStow(i); return; }
@@ -126,6 +127,7 @@ function switchWeapon(i) {
 /* Changer d'arme (Q, molette, bouton) : l'autre arme, ou, couteau en main, celle qu'on tenait avant */
 function quickSwap() { switchWeapon(PL.knifeOut ? PL.cur : 1 - PL.cur); }
 function knife() {
+  if (efcWeaponCheckLocked()) return; // EFC: the opening weapon check cannot be cancelled (10-efc-weapon-check.js)
   if (PL.knifeT > 0 || PL.nadeState || !PL.ent.alive || KS.mode || playHold()) return;
   kcEvent('knife', { sid: PL.ent.kcI, neu: PL.knifeOut }); // la killcam rejoue le coup
   PL.actT = MATCH.time; // le joueur agit : sa touche a sa croix (hitFeedback), comme une balle
@@ -192,6 +194,7 @@ function inspectWeapon() {
    Un appui bref lance dès la goupille retirée, mèche pleine. Temps en secondes. */
 const NADE_ANIM = { pin: 0.24, pull: 0.42, release: 0.12, raise: 0.19, throw: 0.38 };
 function cookNade() {
+  if (efcWeaponCheckLocked()) return; // EFC: the opening weapon check cannot be cancelled (10-efc-weapon-check.js)
   if (PL.nades <= 0 || PL.nadeState || PL.knifeT > 0 || PL.switching > 0 || !PL.ent.alive || KS.mode || playHold()) return;
   PL.nadeState = 'pull'; PL.nadeT = 0; PL.cookT = 0; PL.nadeQueued = false; PL.nadePin = false; PL.nadeFuse = false; PL.nadeThrown = false;
   if (PL.nadeType === 'knife') { PL.nadeT = NADE_ANIM.pin + 0.01; PL.nadePin = true; } // couteau de lancer : pas de goupille, il est en main tout de suite
@@ -352,6 +355,7 @@ function updatePlayer(dt, now) {
   if (!canShoot) PL.runShot = false;
   I.mz = fw; I.mx = st; I.sprint = run && !lockMove && !(canShoot && (PL.held || PL.runShot)); I.crouch = PL.crouchToggle || !!KEYS.ControlLeft; I.jump = !!KEYS.Space && !lockMove;
   I.ads = PL.adsWant && !hold && !healing; I.fire = (PL.held || PL.runShot) && !hold; I.firePressed = PL.queued && !hold;
+  efcDownedInput(e, I); // raid: downed, crawling, no shot (src/efc/23a-efc-downed.js)
   efcWeaponCheckTick(I, hold);
   efcRaidMagCheckTick(I, hold);
   if (hold) PL.queued = false; // un tir demandé pendant le décompte ne part pas au départ (une gâchette tenue, si)
@@ -474,7 +478,7 @@ function updatePlayer(dt, now) {
   const sm = e.model;
   if (sm) {
     if (sm.gunKey !== d.key) setSoldierGun(sm, d.key);
-    e.recoil = 0; poseSoldier(e, dt); layoutSoldier(sm, true);
+    e.recoil = 0; efcDownedPrePose(e); poseSoldier(e, dt); efcDownedPose(e, dt); layoutSoldier(sm, true);
     efcSelfLegsTick(e);
     sm.root.visible = false; // l'ombre du corps invisible créait une silhouette noire parasite devant le joueur
   }
@@ -541,6 +545,7 @@ function applyCamera(dt, now, scoped) {
   vmCamera.rotation.x = vmCamera.rotation.y = 0; // la tête tournée (Alt) l'écarte, voir efcFreeLookCamera
   efcLeanCam(); // se pencher : l'œil se décale et la vue roule (src/efc/42-efc-lean.js)
   efcFreeLookCamera();
+  efcDownedCam(dt); // raid: downed, the view low to the ground (src/efc/23a-efc-downed.js)
   PL.yawReal = PL.yaw;
   PL.fovK = damp(PL.fovK || 0, 0, 7, dt);
   const fovT = Settings.fov * lerp(1, d.adsFov, smoothstep(0, 1, EFC_FREE_LOOK.active ? 0 : VM.ads)) * (1 + 0.085 * sw + (e.slideAmt || 0) * 0.09) + PL.fovK * lerp(1, 0.35, VM.ads);

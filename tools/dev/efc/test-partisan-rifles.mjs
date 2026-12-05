@@ -24,8 +24,9 @@ try {
         loot: efcWeaponIds(['ar', 'smg', 'sniper']).includes('w_' + id),
         validWeight: efcCall('item:def', 'w_' + id)?.w > 0,
         hipMatchesTemplate: shift.add(gun.efcHip).length() < 0.00001,
-        sightClearance: eye && gun.adsZ - eye.rear >= 0.13 && eye.rear - eye.front >= 0.17 &&
-          gun.sightY === eye.line && gun.sightX === eye.center,
+        // BUG-1205-4: a model with its own optic aims through it (no irons); the others keep a clear iron sight line
+        sightClearance: eye && (eye.own ? gun.sightY === eye.y : gun.adsZ - eye.rear >= 0.13 && eye.rear - eye.front >= 0.17 &&
+          gun.sightY === eye.line && gun.sightX === eye.center),
       };
     });
     const parts = EFC_PARTISAN_ITEM_PARTS.map(([id, item]) => {
@@ -42,16 +43,20 @@ try {
         remote: netWeaponDef({ g: def.key }).key === def.key };
     });
     const stg = buildGunModel('stg44');
-    return { stats, parts, count: Object.keys(EFC_PARTISAN_MODELS).length, stgAligned: !!stg.efcHip && !!stg.efcIron };
+    const alias = ['w_stg44classic', 'w_stg44astraa', 'w_stg44astrab'].map((id) => efcItemNorm({ id, n: 1 })?.id);
+    return { stats, parts, count: Object.keys(EFC_PARTISAN_MODELS).length, stgAligned: !!stg.efcHip && !!stg.efcIron, alias,
+      stgVariants: Object.keys(WEAPONS).filter((k) => k.startsWith('stg44')) };
   });
-  assert.equal(report.stats.length, 14);
-  assert.equal(report.stats.length + 1, report.count);
+  assert.equal(report.stats.length, 11); // owner, 5 Dec 2026: the Partisan StG 44 bodies and variants are gone
+  assert.equal(report.stats.length, report.count);
+  assert.deepEqual(report.stgVariants, ['stg44']);
+  assert.deepEqual(report.alias, ['w_stg44', 'w_stg44', 'w_stg44'], 'old saves keep their StG 44 as ours');
   assert.ok(report.stgAligned);
   for (const checks of report.stats) {
     const { id, ...fields } = checks;
     assert.ok(Object.values(fields).every(Boolean), JSON.stringify({ id, ...fields }));
   }
-  assert.equal(report.parts.length, 41);
+  assert.equal(report.parts.length, 37);
   for (const { id, ...checks } of report.parts) assert.ok(Object.values(checks).every(Boolean), JSON.stringify({ id, ...checks }));
 
   const part = await page.evaluate(() => {

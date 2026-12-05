@@ -71,6 +71,150 @@
    "preuve": "OpenGameArt page, Author: bart, License(s): CC0; notice: \"Not perfect, but they work well enough as background sounds. Credit appreciated. :)\"",
    "attribution": "Chain winch sounds by bart (opengameart.org/content/chain-winch-sounds), CC0",
    "fetched": "2026-11-15"
+  },
+  "efc-yantis-anthem": {
+   "nom": "Yantis Vardo (Yantis anthem)",
+   "auteur": "Escape From Claudov (lyrics ours, music generated with ElevenLabs Music v2.5)",
+   "licence": "our own content",
+   "url": "",
+   "preuve": "Original song made for the project on 5 Dec 2026: our own Yantesian lyrics, generated in the owner's ElevenLabs account (flow POYiuHBAm1reEcHVpBrp). No existing song named or imitated in the prompt.",
+   "attribution": "",
+   "fetched": "2026-12-05"
+  },
+  "fs-278987": {
+   "nom": "Large Warehouse/Factory Ambience.wav (freesound 278987)",
+   "auteur": "fimrod",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/278987/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Large Warehouse/Factory Ambience.wav by fimrod (freesound.org/s/278987), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-427861": {
+   "nom": "Roomtone Warehouse Fans Vents Large (freesound 427861)",
+   "auteur": "leonelmail",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/427861/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Roomtone Warehouse Fans Vents Large by leonelmail (freesound.org/s/427861), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-148357": {
+   "nom": "women_talking_warehouse.wav (freesound 148357)",
+   "auteur": "mannhawks",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/148357/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "women_talking_warehouse.wav by mannhawks (freesound.org/s/148357), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-741282": {
+   "nom": "Crowd walla (french english) INT (freesound 741282)",
+   "auteur": "xkeril",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/741282/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Crowd walla (french english) INT by xkeril (freesound.org/s/741282), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-438413": {
+   "nom": "G29-53-Men - Prison Mess Hall.wav (freesound 438413)",
+   "auteur": "craigsmith",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/438413/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "G29-53-Men - Prison Mess Hall.wav by craigsmith (freesound.org/s/438413), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-343425": {
+   "nom": "Senators/Men Talking.mp3 (freesound 343425)",
+   "auteur": "dominictreis",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/343425/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Senators/Men Talking.mp3 by dominictreis (freesound.org/s/343425), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-638895": {
+   "nom": "Fluorescent lightbulb hum buzz (Extended) (freesound 638895)",
+   "auteur": "Developer_Jake",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/638895/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Fluorescent lightbulb hum buzz (Extended) by Developer_Jake (freesound.org/s/638895), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-100416": {
+   "nom": "radio chatter 01.wav (freesound 100416)",
+   "auteur": "pushkin",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/100416/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "radio chatter 01.wav by pushkin (freesound.org/s/100416), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-435383": {
+   "nom": "Police radio chatter (freesound 435383)",
+   "auteur": "Iam_calderon",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/435383/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Police radio chatter by Iam_calderon (freesound.org/s/435383), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-648463": {
+   "nom": "Police Chatter (freesound 648463)",
+   "auteur": "-Andreas",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/648463/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Police Chatter by -Andreas (freesound.org/s/648463), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-353712": {
+   "nom": "Radio Going in and Out then a Cut at the End (freesound 353712)",
+   "auteur": "DRFX",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/353712/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Radio Going in and Out then a Cut at the End by DRFX (freesound.org/s/353712), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-524205": {
+   "nom": "Radio Sign Off / Squelch (freesound 524205)",
+   "auteur": "JovianSounds",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/524205/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Radio Sign Off / Squelch by JovianSounds (freesound.org/s/524205), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-760245": {
+   "nom": "Walkie-talkie end of transmission (freesound 760245)",
+   "auteur": "LukaCafuka",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/760245/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Walkie-talkie end of transmission by LukaCafuka (freesound.org/s/760245), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-47646": {
+   "nom": "End radio transmission (freesound 47646)",
+   "auteur": "ReadeOnly",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/47646/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "End radio transmission by ReadeOnly (freesound.org/s/47646), CC0",
+   "fetched": "2026-12-05"
+  },
+  "fs-522164": {
+   "nom": "Radio Buzz / Squelch 1 (freesound 522164)",
+   "auteur": "magnuswaker",
+   "licence": "CC0 1.0",
+   "url": "https://freesound.org/s/522164/",
+   "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
+   "attribution": "Radio Buzz / Squelch 1 by magnuswaker (freesound.org/s/522164), CC0",
+   "fetched": "2026-12-05"
   }
  },
  "sons": [
@@ -143,6 +287,132 @@
    "source": "bart-chain-winch",
    "fichier": "winch.zip / winch - Marker #9.wav",
    "detail": "Claudov harbour layer, chain against a hull: high-pass 60 Hz, 20 ms fade-in, 0.5 s fade-out, mono, fixed gain to -24 LUFS, Ogg Vorbis q2"
+  },
+  {
+   "id": "radio-yantis-a",
+   "pack": "music",
+   "source": "efc-yantis-anthem",
+   "fichier": "yantis-anthem-yantesian-a.mp3",
+   "detail": "shooting-range radio: take A (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
+  },
+  {
+   "id": "radio-yantis-b",
+   "pack": "music",
+   "source": "efc-yantis-anthem",
+   "fichier": "yantis-anthem-yantesian-b.mp3",
+   "detail": "shooting-range radio: take B (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
+  },
+  {
+   "id": "radio-yantis-c",
+   "pack": "music",
+   "source": "efc-yantis-anthem",
+   "fichier": "yantis-anthem-yantesian-c.mp3",
+   "detail": "shooting-range radio: take C (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
+  },
+  {
+   "id": "range-hideout-amb-room-1",
+   "pack": "music",
+   "source": "fs-278987",
+   "fichier": "partisan-project assets/audio/warehouse/amb-room/amb-room-1.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-amb-room-2",
+   "pack": "music",
+   "source": "fs-427861",
+   "fichier": "partisan-project assets/audio/warehouse/amb-room/amb-room-2.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-amb-room-3",
+   "pack": "music",
+   "source": "fs-148357",
+   "fichier": "partisan-project assets/audio/warehouse/amb-room/amb-room-3.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-voices-1",
+   "pack": "music",
+   "source": "fs-741282",
+   "fichier": "partisan-project assets/audio/warehouse/voices/voices-1.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-voices-2",
+   "pack": "music",
+   "source": "fs-438413",
+   "fichier": "partisan-project assets/audio/warehouse/voices/voices-2.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-voices-3",
+   "pack": "music",
+   "source": "fs-343425",
+   "fichier": "partisan-project assets/audio/warehouse/voices/voices-3.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-hum-1",
+   "pack": "music",
+   "source": "fs-638895",
+   "fichier": "partisan-project assets/audio/warehouse/hum/hum-1.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): looped bed, Ogg Vorbis q2"
+  },
+  {
+   "id": "range-hideout-radio-chatter-1",
+   "pack": "music",
+   "source": "fs-100416",
+   "fichier": "partisan-project assets/audio/warehouse/radio-chatter/radio-chatter-1.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-chatter-2",
+   "pack": "music",
+   "source": "fs-435383",
+   "fichier": "partisan-project assets/audio/warehouse/radio-chatter/radio-chatter-2.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-chatter-3",
+   "pack": "music",
+   "source": "fs-648463",
+   "fichier": "partisan-project assets/audio/warehouse/radio-chatter/radio-chatter-3.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-chatter-4",
+   "pack": "music",
+   "source": "fs-353712",
+   "fichier": "partisan-project assets/audio/warehouse/radio-chatter/radio-chatter-4.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-squelch-1",
+   "pack": "music",
+   "source": "fs-524205",
+   "fichier": "partisan-project assets/audio/warehouse/radio-squelch/radio-squelch-1.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-squelch-2",
+   "pack": "music",
+   "source": "fs-760245",
+   "fichier": "partisan-project assets/audio/warehouse/radio-squelch/radio-squelch-2.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-squelch-3",
+   "pack": "music",
+   "source": "fs-47646",
+   "fichier": "partisan-project assets/audio/warehouse/radio-squelch/radio-squelch-3.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
+  },
+  {
+   "id": "range-hideout-radio-squelch-4",
+   "pack": "music",
+   "source": "fs-522164",
+   "fichier": "partisan-project assets/audio/warehouse/radio-squelch/radio-squelch-4.mp3",
+   "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
   }
  ]
 }

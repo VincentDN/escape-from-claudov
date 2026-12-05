@@ -210,15 +210,15 @@ before starting).
 | C13-4 | Map the takes and extend the audition page | M | C13-3 | done (recorded banks play in-game and all 76 are available in #sounds) |
 | C13-5 | Verify family coverage, timing and download budget | S | C13-4 | done (102 sound checks, 1,239,068 bytes against 2 MiB budget) |
 | C16-4 | Invented language and the voice script | S | C16-1 | done |
-| C16-5 | Record the lines with ElevenLabs | M | C16-4 | blocked (owner approval of the five sample lines and ElevenLabs connector) |
-| C16-6 | Radio processing and packaging | S | C16-5 | open |
-| C16-7 | Voice playback in the game | S | C16-6, C16-2 | open |
-| C16-8 | Online barks and closing test | S | C16-7, C16-3 | open |
-| C16-9 | Downed state for players in raids | M | C16-8, C9-4 | open (owner: defaults in the card) |
-| C16-10 | Teammate revive online | S | C16-9 | open |
-| C16-11 | Execution: walk up, taunt, draw pistol, last line, finishing shot | M | C16-9 | open |
-| C16-12 | The downed player's view of it | S | C16-11 | open |
-| C16-13 | Execution online and closing test | S | C16-11, C16-10 | open |
+| C16-5 | Record the lines with ElevenLabs | M | C16-4 | done 5 Dec (204 takes, 8,017 credits, owner approved) |
+| C16-6 | Radio processing and packaging | S | C16-5 | done 5 Dec (tools/sfx/c16_barks.py, pack barks, #c21 page) |
+| C16-7 | Voice playback in the game | S | C16-6, C16-2 | done 5 Dec (45d-efc-bark-voice.js; elite Wardens use the specials voice) |
+| C16-8 | Online barks and closing test | S | C16-7, C16-3 | done 5 Dec (test-bark-voice-net.mjs); owner listening pass open |
+| C16-9 | Downed state for players in raids | M | C16-8, C9-4 | done (defaults confirmed by the owner 5 Dec) |
+| C16-10 | Teammate revive online | S | C16-9 | done |
+| C16-11 | Execution: walk up, taunt, draw pistol, last line, finishing shot | M | C16-9 | done |
+| C16-12 | The downed player's view of it | S | C16-11 | done |
+| C16-13 | Execution online and closing test | S | C16-11, C16-10 | done (C16 stays open for the voice, C16-5 to C16-8) |
 | C2-1 | Port Partisan's rail and compatibility rules | M | C16-13 | open |
 | C2-2 | Roster stats table and niche stats for batch 1 | S | C2-1 | open |
 | C2-3 | One parametrised weapon test | S | C2-2 | open |
@@ -859,7 +859,8 @@ tone; the voice is the invented language) and their lines to the C16-4 script.
   that would kill a human player sets `efcDowned = { since, by }` instead, health stays at 1; headshots still kill at once
   (one-shot rule). Downed: prone pose, crawl at a fifth of walk speed, no firing, no inventory; bleed out after
   `EFC.cfg.downedBleed` (30 s) through the normal death path (`efcEmit('died', …)` in `src/09-game.js` line 131). Further
-  damage while downed kills. **Owner** defaults to confirm: 30 s bleed-out, no shooting while downed, solo players go down too.
+  damage while downed kills. **Owner** defaults confirmed by Vincent on 5 Dec 2026 ("1 ok" in the project chat): 30 s bleed-out,
+  no shooting while downed, solo players go down too.
   Test `test-downed.mjs`: lethal body shot downs, headshot kills, bleed-out kills at 30 s, no shots fire while downed.
 - **C16-10. Revive (S).** A squadmate within 1.5 m holds the interact key 5 s to revive (back to 25 health); moving or
   taking damage cancels. Host decides; replicated. Test with `net2.mjs`: the guest revives the host's downed player.
@@ -874,6 +875,11 @@ tone; the voice is the invented language) and their lines to the C16-4 script.
 - **C16-12. The downed player's view (S).** While downed: the camera low, a slow heartbeat and a darkened edge (no flashing;
   reduced motion keeps it static), the bleed-out time as a thin bar, and the executioner's captions shown large so the player
   reads them. One screenshot to `docs/barks/execution.png`.
+  *Built 5 Dec 2026:* `src/efc/23a-efc-downed.js` (state, revive, hit volumes and pose on the ground), `src/efc/45c-efc-execution.js`
+  (executioner, bark relay to guests), `src/efc/50-efc-ui-downed.js` (dark edge, bleed bar, large lines, revive prompt). The victim's
+  machine decides the down and the bleed-out, because the engine applies every hit on a player on that player's machine; the host
+  relays it (`dn`, `dnS`), validates revives (`rv`) and runs every executioner. Bots ignore a downed player as a target (`botSense`);
+  only the executioner comes. Downed players cannot extract. Tests: `test-downed.mjs`, `test-downed-net.mjs`.
 - **C16-13. Online and closing (S).** Host runs the sequence; guests see the walk, the draw and the captions and hear the lines;
   a guest can interrupt it by shooting the executioner or reviving. `net2.mjs` test for both. Close C16 in `ROADMAP.md`.
 
@@ -1034,7 +1040,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C21-9 | Mix, body-mic bus, ear damage, settings | done for the slice (body-mic, ear damage, HDR window, settings); rustle and wind layers open |
 | C21-10 | Wound vocals, gore, body falls, no hit marker | done (downed rows wait for C16-9) |
 | C21-11 | Audition page for bands, spaces, wounds | done (5 Dec 2026, Scenes on `#c21`) |
-| C21-12 | Verify and owner listening | done except the owner's listening session (routing tests, `loudness_check.py`, `CHANGELOG.md`) |
+| C21-12 | Verify and owner listening | done (owner approved all C21 audio, 5 Dec 2026, incl. barks and mag-check foley) |
 | C22-1 to C22-5 | Bodycam lens: pass, barrel distortion, vignette and fringing, aim, settings | done (5 Dec 2026, `62-efc-lens.js`) |
 | C26 (2) and (3) | Bodycam HUD: compass only in raid, status during Check Mag | done (5 Dec 2026, `64-efc-bodycam-hud.js`); C26 (1) art style open |
 | C25-5, C25-4b | V4R muzzle smoke and spark streaks (no new tracers, owner 5 Dec) | done (5 Dec 2026, `67-efc-shot-fx.js`) |
@@ -1051,7 +1057,7 @@ Screenshots stay in the vdn-internal Sheepdog log (`inbound/discord/sheepdog-ima
 
 | Card | Bug | Pointer | Priority |
 | --- | --- | --- | --- |
-| BUG-1205-1 | Opening a crate, hovering over item cards, then closing the inventory leaves the hover cards floating on screen. | Hover card cleanup on panel close (`50-efc-ui-raid.js` `efcUirClose`, container and inventory card tooltips). | low |
-| BUG-1205-2 | The camera noise feels off; replace it with a true film-grain look. | Lens grain in `62-efc-lens.js` (hash noise per pixel); try luminance-weighted, slightly larger, temporally filtered grain. | low |
-| BUG-1205-3 | The Simoun map ("Samsin") should not be foggy; restore its original sunny Riposte setting. | Raid atmosphere for Simoun (`src/02yl-simoun.js` fog values and any EFC raid atmosphere override). | low |
-| BUG-1205-4 | Many imported Partisan weapons show iron sights on top of their optics (awkward aiming) and have off viewmodels; review every non-standard Riposte weapon for viewmodel, animation quality and sight issues. | Partisan weapon imports (sight meshes, `sightY`/`adsZ`, hip offsets); a review pass per weapon, best done in the C28 range. | low |
+| BUG-1205-1 | Opening a crate, hovering over item cards, then closing the inventory leaves the hover cards floating on screen. | Hover card cleanup on panel close (`50-efc-ui-raid.js` `efcUirClose`, container and inventory card tooltips). | low, DONE 5 Dec (`52-efc-thumb-preview.js` hides the card on `ui:panel` close; `test-preview-close.mjs`) |
+| BUG-1205-2 | The camera noise feels off; replace it with a true film-grain look. | Lens grain in `62-efc-lens.js` (hash noise per pixel); try luminance-weighted, slightly larger, temporally filtered grain. | low, DONE 5 Dec (soft two-size value-noise clumps at 1.7 px, new pattern at 24 fps, mono, weighted to mid-tones and shadows; crop `outbound/wip-images/2026-12-05_101042-bug1205-2-film-grain.png`) |
+| BUG-1205-3 | The Simoun map ("Samsin") should not be foggy; restore its original sunny Riposte setting. | Raid atmosphere for Simoun (`src/02yl-simoun.js` fog values and any EFC raid atmosphere override). | low, DONE 5 Dec (`73-efc-simoun-sun.js`: raids pin the engine sandstorm cycle off, the sunny afternoon and its light haze stay; `test-simoun-sun.mjs`) |
+| BUG-1205-4 | Many imported Partisan weapons show iron sights on top of their optics (awkward aiming) and have off viewmodels; review every non-standard Riposte weapon for viewmodel, animation quality and sight issues. | Partisan weapon imports (sight meshes, `sightY`/`adsZ`, hip offsets); a review pass per weapon, best done in the C28 range. | partly done 5 Dec (owner raised it): built-in optics used (AK-74M, SPEAR, MCX), M16A1 carry handle used, irons lowered to the rail on the rest; sheet `outbound/wip-images/2026-12-05_095234-bug1205-4-partisan-sights.png`. Open: the Bren (top magazine and its tall rear sight block the aim view), Tripo StG 44 variants (being retired). The raid `stg44` is now our own in-engine model (`72-efc-stg44-native.js`, 5 Dec); the Tripo GLB is only a developer fallback (`Settings.efcStgTripo`). Owner, 5 Dec: every other StG 44 removed (Tripo GLB and `49-efc-stg44.js`, Partisan classic, Neuro-Bash, Astra A and B bodies and their 4 parts); old saves map to `w_stg44`. |

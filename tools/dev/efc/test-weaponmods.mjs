@@ -32,7 +32,9 @@ try {
   await bench.locator('[data-part-slot=mag]').selectOption('part_stg40');
   await bench.locator('.efc-bench-finish').selectOption('foret');
   assert.match(await bench.locator('.efc-bench-stats').textContent(), /40 rounds/);
-  if (process.env.EFC_TEST_URL?.startsWith('http')) {
+  // owner, 5 Dec 2026: the StG 44 bench shows our own model in the in-game preview; the iframe bench (Tripo rifle) is AK only now
+  assert.equal(await bench.locator('iframe').count(), 0);
+  if (process.env.EFC_TEST_URL?.startsWith('http') && await bench.locator('iframe').count()) {
     const preview = page.frameLocator('.efc-bench iframe');
     const canvas = preview.locator('#stage[data-mods*="reddot"][data-mods*="kurz40"] canvas');
     await canvas.waitFor({ timeout: 120000 });

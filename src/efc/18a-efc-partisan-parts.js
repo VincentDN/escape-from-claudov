@@ -1,11 +1,11 @@
 /* Partisan's mounted models and their authored per-rifle compatibility. */
-const EFC_PARTISAN_SLOT_LABELS = {
+const EFC_PARTISAN_SLOT_LABELS = Object.assign(EFC_EXT_SLOT_LABELS, {
   optic: 'Optic', muzzle: 'Muzzle', under: 'Underbarrel', side: 'Side rail', mag: 'Magazine',
   rail: 'Rail', buis: 'Back-up sight', handguard: 'Handguard', grip: 'Grip', stock: 'Stock',
   trigger: 'Trigger', charging: 'Charging handle', sling: 'Sling',
-};
+});
 const EFC_PARTISAN_SPARE_MESHES = new Map();
-const EFC_PARTISAN_ITEM_PARTS = [];
+const EFC_PARTISAN_ITEM_PARTS = EFC_EXT_ITEM_PARTS;
 function efcPartisanPartSlot(slot) {
   return ({ magazine: 'mag', foregrip: 'under' })[slot] || slot;
 }
@@ -18,7 +18,7 @@ function efcPartisanPartMesh(part) {
     geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(efcPartisanBytes(part.indices)), 1));
     geometry.computeVertexNormals();
     geometry.computeBoundingSphere();
-    geometry.userData.efcPartisanLow = efcPartisanLowGeometry;
+    geometry.userData.efcExtLow = efcPartisanLowGeometry;
     EFC_PARTISAN_SPARE_MESHES.set(part.id, geometry);
   }
   return geometry;
@@ -50,7 +50,7 @@ for (const part of Object.values(EFC_PARTISAN_PARTS)) {
   if (!models.length) continue;
   for (const model of models) if (!WEAPONS[model].slots.includes(slot)) WEAPONS[model].slots.push(slot);
   ATT[id] = { id, slot, name: part.name, lvl: 1, fam: ['rifle', 'smg', 'sniper'], models,
-    partisan: part, mods: efcPartisanEffects(part), rounds: part.rounds };
+    extPart: part, mods: efcPartisanEffects(part), rounds: part.rounds };
   ATT_BUILD[id] = ({ g, info, M }) => {
     const geometry = efcPartisanPartMesh(part), point = info.efcPartisanMount?.[part.slot];
     if (slot === 'mag') {
@@ -79,3 +79,4 @@ for (const part of Object.values(EFC_PARTISAN_PARTS)) {
     part: { key: id, bench: part.option, weapons: models },
   }]);
 }
+EFC_EXT.partMesh = efcPartisanPartMesh;

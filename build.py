@@ -22,25 +22,28 @@ if relay and not re.fullmatch(r"wss?://[^\s\"<>]+",relay):
 if not relay: # PeerJS local : connexions WebRTC entre joueurs (voir src/09c-net.js), empreinte contrôlée par SRI
     tags+='\n<script src="assets/vendor/peerjs-1.5.5.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>'
 # Escape From Claudov: the game code in src/efc/*.js is joined after the engine, just before src/99-start.js (which starts the game)
-# Mod layer (docs/contracts/CONTRACT.md, "Mod layer"): mods/<name>/src/*.js join after src/efc/ and before 99-start.js, so a mod can
-# re-provide a service (last provider wins) without editing a platform file. No mods/ folder: the build is unchanged.
+# Mod layer (docs/contracts/CONTRACT.md, "Mod layer"): mods/<name>/src/*.js join src/efc/*.js, sorted together by file name (a mod's
+# 18-pt-x.js loads where src/efc/18-* would), all before 99-start.js; a mod numbered after the platform re-provides a service (last
+# provider wins) without editing a platform file. No mods/ folder: the build is unchanged.
 _eng=sorted(glob.glob("src/*.js")); _efc=sorted(glob.glob("src/efc/*.js"))
 _mod_names=sorted(os.path.basename(os.path.dirname(os.path.normpath(d))) for d in glob.glob("mods/*/mod.json"))
 _mods=[f for m in _mod_names for f in sorted(glob.glob("mods/"+m+"/src/*.js"))]
 if _mod_names: print("mods :",", ".join(_mod_names),"("+str(len(_mods))+" scripts)")
-_files=[f for f in _eng if not f.endswith("99-start.js")]+_efc+_mods+[f for f in _eng if f.endswith("99-start.js")]
+_files=[f for f in _eng if not f.endswith("99-start.js")]+sorted(_efc+_mods,key=os.path.basename)+[f for f in _eng if f.endswith("99-start.js")]
 js="\n".join(open(f,encoding="utf-8").read() for f in _files)
 # Filtre des mots (noms, discussion) : le même fichier sert au serveur des comptes (module) ; joint au jeu sans ses « export »
 js=re.sub(r"^export ","",open("api/_lib/filtre.js",encoding="utf-8").read(),flags=re.M)+"\n"+js
 def data_uri(path):
     return "data:image/"+("png" if path.endswith(".png") else "webp")+";base64,"+base64.b64encode(open(path,"rb").read()).decode("ascii")
-raid_models = open("assets/raid-models/partisan.json", encoding="utf-8").read().strip()
-raid_parts = open("assets/raid-models/partisan-parts.json", encoding="utf-8").read().strip()
-raid_models_name = "tex/partisan." + hashlib.sha1((raid_models + raid_parts).encode()).hexdigest()[:8] + ".js"
-os.makedirs("dist/tex", exist_ok=True)
-with open("dist/" + raid_models_name, "w", encoding="utf-8") as output:
-    output.write("const EFC_PARTISAN_MODELS = " + raid_models + ";\nconst EFC_PARTISAN_PARTS = " + raid_parts + ";\n")
-tags += '<script src="' + raid_models_name + '"></script>\n'
+raid_models_name = None # Partisan rifle and part geometry (moves to the Partisan layer, docs/plans/2026-12-05-partisan-split.md)
+if os.path.exists("assets/raid-models/partisan.json"):
+    raid_models = open("assets/raid-models/partisan.json", encoding="utf-8").read().strip()
+    raid_parts = open("assets/raid-models/partisan-parts.json", encoding="utf-8").read().strip()
+    raid_models_name = "tex/partisan." + hashlib.sha1((raid_models + raid_parts).encode()).hexdigest()[:8] + ".js"
+    os.makedirs("dist/tex", exist_ok=True)
+    with open("dist/" + raid_models_name, "w", encoding="utf-8") as output:
+        output.write("const EFC_PARTISAN_MODELS = " + raid_models + ";\nconst EFC_PARTISAN_PARTS = " + raid_parts + ";\n")
+    tags += '<script src="' + raid_models_name + '"></script>\n'
 js = "const EFC_BETA_PAGES = " + json.dumps(beta_pages) + ";\n" + js
 if beta_pages:
     # GitHub Pages project sites on the same account share an origin and browser storage.
@@ -264,8 +267,9 @@ for track in ("duce-uniform", "abdulena", "campaign-acoustic-guitars"):
     if os.path.isfile(filename):
         tracks[track] = filename
 html=html.replace("__MENU_MUSIC__",music)
-stg44 = base64.b64encode(open("assets/raid-models/stg44.glb", "rb").read()).decode("ascii")
-html=html.replace('<meta name="menu-music"', '<meta name="efc-stg44" content="'+stg44+'">\n<meta name="menu-music"', 1)
+if os.path.exists("assets/raid-models/stg44.glb"): # Partisan StG 44 mesh (moves to the Partisan layer)
+    stg44 = base64.b64encode(open("assets/raid-models/stg44.glb", "rb").read()).decode("ascii")
+    html=html.replace('<meta name="menu-music"', '<meta name="efc-stg44" content="'+stg44+'">\n<meta name="menu-music"', 1)
 html=html.replace('<meta name="menu-music" content="'+music+'">','<meta name="menu-music" content="'+music+'">\n<meta name="efc-music" content="'+_html.escape(json.dumps(tracks),quote=True)+'">',1)
 print("musique :",music or "aucune pour les menus,",len(tracks),"pistes dans dist/music,",sum(os.path.getsize(("dist/" if n.startswith("music/") else "")+n) for n in tracks.values())//1024,"Ko")
 # Identifiant de version : condensat de la page elle-même (marqueur compris), inscrit dans la page et dans dist/version.json.
@@ -298,16 +302,17 @@ if not relay:
 open("dist/index.html","w",encoding="utf-8").write(html)
 with open("dist/version.json","w",encoding="utf-8") as f: f.write(json.dumps({"build":build_id,"version":log[0]["version"]})+"\n")
 # The Partisan opening scene and StG 44 viewer load as standalone modules on demand.
-shutil.copytree("showcase", "dist/showcase", dirs_exist_ok=True)
+if os.path.isdir("showcase"): shutil.copytree("showcase", "dist/showcase", dirs_exist_ok=True)
 showcase_foley={}
-for path in sorted(glob.glob("assets/sfx/handling/hf_*.mp3")):
+for path in (sorted(glob.glob("assets/sfx/handling/hf_*.mp3")) if os.path.isdir("showcase") else []):
     filename=os.path.basename(path)
     category=filename[3:].rsplit("-",1)[0]
     folder="dist/showcase/assets/audio/foley/"+category
     os.makedirs(folder,exist_ok=True)
     shutil.copyfile(path,folder+"/"+filename)
     showcase_foley.setdefault(category,[]).append(filename)
-with open("dist/showcase/assets/audio/foley/manifest.json","w",encoding="utf-8") as f:
+if showcase_foley:
+  with open("dist/showcase/assets/audio/foley/manifest.json","w",encoding="utf-8") as f:
     json.dump(showcase_foley,f)
 # Mod layer: each mod's assets/ folder is served beside the page as dist/mods/<name>/ (relative URLs, loaded by the mod's own code)
 for m in _mod_names:

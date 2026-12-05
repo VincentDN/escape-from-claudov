@@ -3,7 +3,7 @@
 5 December 2026 · owner: Vincent De Nil. Phase 1 of `docs/plans/2026-11-27-partisan-integration.md`. Vincent said "begin" on 5 Dec.
 Decisions taken on the plan's recommendations and marked **provisional** in Partisan `docs/vincent-todo.md`: PXC-1 all
 Partisan-derived content moves to the fork, PXC-5 solo first, PXC-6 the fork is private. Nothing is deleted from this repo, and no
-repository is created, until Vincent says yes to that step.
+repository is created, until Vincent says yes to that step (5 Dec: he chose "not yet" for the fork, so S5 and S6 wait).
 
 The realism pivot (3 Dec) paused omnimovement, so the old "wait for C9 on main" gate no longer applies. Other threads merge to `beta`
 daily, so platform-side changes stay small and land on `beta` at checkpoints.
@@ -18,9 +18,9 @@ daily, so platform-side changes stay small and land on `beta` at checkpoints.
 
 | Step | What | Where | State |
 | --- | --- | --- | --- |
-| S1 | Mod layer in `build.py` (`mods/<name>/mod.json`, `src/*.js`, `assets/`), `check_decl.py` covers mods, host contract in `CONTRACT.md` | here, `beta` | done 5 Dec: build byte-identical without `mods/` |
-| S2 | Guard the platform's calls into Partisan code (opening scene hooks, `efcPartisanLow`, the Partisan weapon and part tables) so the platform builds and runs when those files are absent | here, `beta` | next |
-| S3 | Generic registries the Partisan layer fills instead of the platform naming it: weapon models (`EFC_MOD_WEAPONS`), attachment parts and slot labels, workbench preview page, thumbnail part mesh, menu music tracks, extra build data (raid models, StG 44 mesh) | here, `beta` | open |
+| S1 | Mod layer in `build.py` (`mods/<name>/mod.json`, `src/*.js` sorted by name with `src/efc/`, `assets/`), `check_decl.py` covers mods, host contract in `CONTRACT.md` | here, `beta` | done 5 Dec: build byte-identical without `mods/` |
+| S2 | Route the platform's calls into Partisan code through `src/efc/17-efc-extensions.js` (`EFC_EXT_WEAPON_MODELS`, `EFC_EXT_ITEM_PARTS`, `EFC_EXT_SLOT_LABELS`, `EFC_EXT.partMesh`, `EFC_EXT.benchPreview`, `EFC_EXT.opening`, a fallback StG 44 mesh); dev menu split out to `56-efc-devmenu.js`; `build.py` skips Partisan data that is absent | here, `beta` | done 5 Dec: with the files, smoke, partisan-rifles, sks and weaponmods pass; in a copy with the Partisan files removed, build, check_decl and smoke pass. Only the workbench iframe part of `test-weaponmods` needs `showcase/` (moves with it) |
+| S3 | Remaining names: menu music tracks (`01-core.js`), a build hook so `mods/partisan/` writes its own raid-model and StG 44 data instead of `build.py`, the hf_ handling and workbench foley, split `test-weaponmods` and `test-sks` (counts Partisan rifles) | here, `beta` | open |
 | S4 | Move the Partisan files into `mods/partisan/` inside this repo (same names first, `pt` prefix later); Claudov still ships them until S6 | here, branch | open |
 | S5 | Create the private repo `VincentDN/partisan-claudov` with this repo's history, plus a weekly sync Action from `main` that fails if a file outside `mods/` and `assets-partisan/` differs | new repo | **needs Vincent's yes** |
 | S6 | Delete `mods/partisan/`, `showcase/` and the other moved files from this repo in one commit; fix `NOTICE.md` | here | **needs Vincent's yes** |

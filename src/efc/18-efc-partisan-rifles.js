@@ -15,7 +15,7 @@ const EFC_PARTISAN_PROFILES = [
   ['stg44astraa', 'stg44-astra-a', 'stg44', 25, 520, 1],
   ['stg44astrab', 'stg44-astra-b', 'stg44', 25, 520, 1],
 ];
-const EFC_PARTISAN_WEAPON_MODELS = new Map();
+const EFC_PARTISAN_WEAPON_MODELS = EFC_EXT_WEAPON_MODELS;
 const EFC_PARTISAN_NEURO = 'stg44-neuro-bash';
 const EFC_PARTISAN_GEOMETRY = new Map();
 const EFC_PARTISAN_MATERIALS = new Map();
@@ -73,7 +73,7 @@ function efcPartisanGeometry(model) {
     if (slot === 'magazine') geometry.translate(...magAt.map(n => -n));
     geometry.computeVertexNormals();
     geometry.computeBoundingSphere();
-    geometry.userData.efcPartisanLow = efcPartisanLowGeometry;
+    geometry.userData.efcExtLow = efcPartisanLowGeometry;
     return { slot, geometry, material: efcPartisanMaterial(color) };
   });
   const set = { meshes, magAt, min, max };
@@ -89,7 +89,7 @@ function efcPartisanBuild(model, context, template = 'stg44') {
   const hand = mount.foregrip || [0, max[1] * 0.16, min[2] + length * 0.3];
   const side = mount.side || [min[0], sight[1] * 0.75, hand[2]];
   info.efcPartisanMount = mount;
-  const replaced = new Set(Object.values(A).map(key => ATT[key]?.partisan?.slot));
+  const replaced = new Set(Object.values(A).map(key => ATT[key]?.extPart?.slot));
   for (const part of meshes) if (part.slot !== 'magazine' && !replaced.has(part.slot)) {
     g.add(new THREE.Mesh(part.geometry, spec.camo ? M.metal : part.material));
   }

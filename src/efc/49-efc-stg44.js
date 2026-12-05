@@ -41,7 +41,7 @@ function efcStgLoad() {
 defineGun('stg44', 'rifle', context => {
   const { g, M, info, A } = context;
   // Use the source body for swaps that need its original mesh groups and sockets.
-  if (Object.values(A).some(key => ATT[key]?.partisan)) {
+  if (Object.values(A).some(key => ATT[key]?.extPart)) {
     efcPartisanBuild(EFC_PARTISAN_MODELS[EFC_PARTISAN_NEURO], context);
     return;
   }
@@ -72,3 +72,4 @@ defineGun('stg44', 'rifle', context => {
   };
   info.trigDef = { at: [0.004, 0.015, -0.002], xTip: -0.005, guard: [] };
 });
+EFC_EXT.benchPreview = 'showcase/workbench/stg44/raid-preview.html'; // the StG 44 workbench page shows any model in the raid preview

@@ -294,10 +294,11 @@ function playerShotFx(d, ads, f, muzzle, kv, kh, hitAny) {
   PL.shake = Math.max(PL.shake, F.shake); PL.fovK = (PL.fovK || 0) + F.fov;
   if (F.shake > 0.3) { FinalShader.uniforms.uFlash.value = Math.max(FinalShader.uniforms.uFlash.value, 0.05 * F.shake); PL.aberr = 2.2 * F.shake; }
   const mw = camera.position.clone().addScaledVector(f, 0.9);
-  for (let i = 0; i < Math.ceil(F.smoke * 5); i++) FX.smoke.spawn(mw.x, mw.y - 0.05, mw.z, f.x * rand(0.5, 2) + rand(-0.3, 0.3), rand(0.1, 0.5), f.z * rand(0.5, 2) + rand(-0.3, 0.3), rand(0.6, 1.4), 0.12, rand(0.5, 1.1) * (0.5 + F.smoke), 0.62, 0.6, 0.57, 0.14 * F.smoke + 0.05, 0, 0, 1.4, rand(-1, 1));
+  const efcFx = typeof efcShotFx === 'function' && efcShotFx(d, f, muzzle, ads); // C25: dense smoke and spark streaks in raids (67-efc-shot-fx.js)
+  if (!efcFx) for (let i = 0; i < Math.ceil(F.smoke * 5); i++) FX.smoke.spawn(mw.x, mw.y - 0.05, mw.z, f.x * rand(0.5, 2) + rand(-0.3, 0.3), rand(0.1, 0.5), f.z * rand(0.5, 2) + rand(-0.3, 0.3), rand(0.6, 1.4), 0.12, rand(0.5, 1.1) * (0.5 + F.smoke), 0.62, 0.6, 0.57, 0.14 * F.smoke + 0.05, 0, 0, 1.4, rand(-1, 1));
   if (d.bolt) { for (let s2 = 2; s2 < 90; s2 += 1.6) { const p = camera.position.clone().addScaledVector(f, s2); FX.smoke.spawn(p.x, p.y, p.z, rand(-0.05, 0.05), rand(0, 0.06), rand(-0.05, 0.05), rand(1.2, 2.2), 0.08, 0.35, 0.75, 0.74, 0.72, 0.1, 0, 0, 0.3); } }
   // gerbe d'étincelles à la bouche et sursaut du réticule : le tir se voit avant de s'entendre
-  for (let i = 0; i < F.spark; i++) FX.add.spawn(mw.x, mw.y - 0.06, mw.z, f.x * rand(3, 11) + rand(-2.5, 2.5), f.y * rand(3, 11) + rand(-1.5, 3), f.z * rand(3, 11) + rand(-2.5, 2.5), rand(0.06, 0.16), 0.007, 0.002, 4, 2.4, 1.0, 1, 0, 2, 2);
+  if (!efcFx) for (let i = 0; i < F.spark; i++) FX.add.spawn(mw.x, mw.y - 0.06, mw.z, f.x * rand(3, 11) + rand(-2.5, 2.5), f.y * rand(3, 11) + rand(-1.5, 3), f.z * rand(3, 11) + rand(-2.5, 2.5), rand(0.06, 0.16), 0.007, 0.002, 4, 2.4, 1.0, 1, 0, 2, 2);
   HUD.kick = Math.min(16, HUD.kick + 2 + d.recoil.kick * 80);
   vmKick(d, ads > 0.5);
   padRumble(0.18 + d.recoil.kick * 40, 0.5, 45);

@@ -29,10 +29,21 @@ geometry, text, materials and HUD are our own.
 - Test: `tools/dev/efc/test-range.mjs` (boots the route, checks every weapon rests on the top, takes every weapon with F, ammo, saved
   settings untouched, three screenshots).
 
+## C28-2 Animation debug panel (done, 5 Dec 2026)
+
+`src/efc/66-efc-range-debug.js`. F12 (or the chip at the top right) opens it and frees the mouse; the previews keep running while
+the panel is open. Our own version of the V4R range's debug menu:
+
+- Previews: Start / Stop movement loop (2.4 s forward, 2.4 s back; sprint goes forward and runs back), Walk (half stick), Run, Sprint,
+  Aim (held), Recoil (the viewmodel kick only at the weapon's rate of fire: no shot, flash or sound), Recoil with effects (real shots,
+  magazine kept full).
+- Live values of the held weapon: recoil (v, h, kick, rot, adsTime, adsFov) and feel (kick, rot, roll, shake, punch, fov, flash,
+  smoke, spark); the hip pose of its family; the V4R sprint and low-ready poses and their timings; the engine sprint pose; the V4R
+  recoil springs. Edits apply at once, are saved in localStorage (`efc_range_tune_v1`, weapon values per weapon id) and come back
+  each time the range opens. Copy JSON copies every value; Reset puts the game's values back. The saved edits only apply on the range.
+- Test: the panel part of `tools/dev/efc/test-range.mjs`.
+
 ## Open
 
-- **C28-2 Animation debug panel (F12).** The reference's best idea for an animation test level: buttons that loop walk, run, sprint,
-  aim and recoil (with and without effects) on the held weapon, and the procedural pose and recoil values of the held weapon as live
-  fields. Ours: a panel in the style of the art lab, values from `06ab-anim.js` and the weapon's `recoil`, copy and paste as JSON.
 - **C28-3 Grenades and the knife on the table**, at the spawn end, as in the reference (they are not items today).
 - **C28-4 Steel that answers**: plates ring and swing when hit, a hit marker at the plate.

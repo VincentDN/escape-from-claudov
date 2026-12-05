@@ -11908,63 +11908,63 @@
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "hit tick: bright click with a short metal ping"
+   "detail": "hit: snap, short dense crunch, body thump and a low tail (v2, 5 Dec)"
   },
   {
    "id": "c21_h1-2",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "hit tick: bright click with a short metal ping"
+   "detail": "hit: snap, short dense crunch, body thump and a low tail (v2, 5 Dec)"
   },
   {
    "id": "c21_h1-3",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "hit tick: bright click with a short metal ping"
+   "detail": "hit: snap, short dense crunch, body thump and a low tail (v2, 5 Dec)"
   },
   {
    "id": "c21_h2-1",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "headshot tick: the click with a higher ringing ping"
+   "detail": "headshot: the hit with a ringing armour tink and a second snap (v2, 5 Dec)"
   },
   {
    "id": "c21_h2-2",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "headshot tick: the click with a higher ringing ping"
+   "detail": "headshot: the hit with a ringing armour tink and a second snap (v2, 5 Dec)"
   },
   {
    "id": "c21_h2-3",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "headshot tick: the click with a higher ringing ping"
+   "detail": "headshot: the hit with a ringing armour tink and a second snap (v2, 5 Dec)"
   },
   {
    "id": "c21_h3-1",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "kill confirm: heavy low thock with a falling sub punch under the click"
+   "detail": "kill: heavy held crunch over a sub, low rumble tail and a second knock (v2, 5 Dec)"
   },
   {
    "id": "c21_h3-2",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "kill confirm: heavy low thock with a falling sub punch under the click"
+   "detail": "kill: heavy held crunch over a sub, low rumble tail and a second knock (v2, 5 Dec)"
   },
   {
    "id": "c21_h3-3",
    "pack": "realism_body",
    "source": "efc-synth-hitmarker",
    "fichier": "tools/sfx/c21_hitmarker.py",
-   "detail": "kill confirm: heavy low thock with a falling sub punch under the click"
+   "detail": "kill: heavy held crunch over a sub, low rumble tail and a second knock (v2, 5 Dec)"
   }
  ]
 }

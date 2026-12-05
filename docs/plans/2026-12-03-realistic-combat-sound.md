@@ -78,7 +78,7 @@ listener: occlusion low-pass ─ distance air absorption ─ panner ─ HDR mix 
 | Far | 200 to 600 m | `g_far_<family>`, landscape echo | highs gone above 3 kHz |
 | Very far | 600 m + | very-far rumble bank (new), long echo | used for ambient battle beyond the map |
 
-Crossfades are equal power over the last 20 % of each band. Report delay: `d / 343` s, capped at 1.8 s. The crack layer
+Crossfades are equal power over the last 20 % of each band. Report delay: `d / 343` s, capped at 1.8 s (2.7 s since C21-1 added the very-far band). The crack layer
 plays when the bullet's closest approach to the listener is under 8 m and its speed is supersonic (rifles, DMRs, snipers,
 not most pistols or SMGs, nor subsonic suppressed rounds), timed at that closest approach.
 
@@ -238,13 +238,13 @@ any other: at 150 m you may not hear that you hit someone.
 
 | Card | Work | Size | Depends on |
 | --- | --- | --- | --- |
-| C21-1 | FFSL inventory: list every track, map each to profile and band, write `docs/audio/ffsl-map.md` | S | none |
+| C21-1 | FFSL inventory: list every track, map each to profile and band, write `docs/audio/ffsl-map.md`. **Done 5 Dec 2026:** [map](../audio/ffsl-map.md); mid, far and very-far takes for all 17 banks in `realism_fire` (`tools/sfx/c21_bands.py`) | S | none |
 | C21-2 | Sourcing tools: `tools/sfx/freesound_cc0.py` (search, licence check from the API, download, ledger stub), `tools/sfx/ir_synth.py` (six IRs). **Done 5 Dec 2026:** both tools written, six IRs in `realism_space`; Freesound runs wait for the token | M | owner's Freesound token |
-| C21-3 | Audit existing gore and impact banks; Freesound CC0 additions; reject list | S | C21-2 |
+| C21-3 | Audit existing gore and impact banks; Freesound CC0 additions; reject list. **Freesound part done 5 Dec 2026:** searches run by `.github/workflows/freesound-fetch.yml` (key in the Actions secret `FREESOUND_API_KEY`); 2 distant shots, 2 wet impacts and 3 bone breaks packed (`tools/sfx/c21_freesound.py`, [list](../audio/c21/freesound.csv)); synthetic or effected shots, firework, burst and clap takes rejected; `blood drip` and `body fall gear` found no CC0 match | S | C21-2 |
 | C21-4 | ElevenLabs pilot: A1, A5, B1, B3, C1, C6, D1; owner listens and signs off (owner approved 4 Dec 2026) | S | none |
 | C21-5 | ElevenLabs batch (sections 4.3 A to D), edit, level (-1 dBTP peaks, vocals -18 LUFS short-term), credit. **Done 5 Dec 2026:** 101 takes after the approved retakes, see [batch log](../audio/c21/README.md) | M | C21-4 sign-off, credits |
 | C21-6 | Packs: `realism_fire` (bands, cracks), `realism_body` (vocals, gore), `realism_space` (IRs) via `tools/build_sfx.py` | M | C21-1, 3, 5 |
-| C21-7 | `src/efc/52-efc-gunfire-bands.js`: distance bands, speed-of-sound delay, crack-thump; one hook in the engine shot function. **Partly done 5 Dec 2026** as `58-efc-gunfire-bands.js` (52 was taken): delay to 1.8 s and the crack; mid and very-far banks wait for C21-1; the engine still drops shots past each gun's `maxD` (240 m for rifles) | M | C21-6, C20 |
+| C21-7 | `src/efc/52-efc-gunfire-bands.js`: distance bands, speed-of-sound delay, crack-thump; one hook in the engine shot function. **Partly done 5 Dec 2026** as `58-efc-gunfire-bands.js` (52 was taken): delay (now to 2.7 s) and the crack; recorded mid, far and very-far bands added with C21-1 (`efcGunBank`), rifles carry to 700 m, sniper rifles 900 m, shotguns 450 m | M | C21-6, C20 |
 | C21-8 | `src/efc/53-efc-spaces.js`: space probe, IR per space, slapback, indoor/outdoor leak, occlusion. **Partly done 5 Dec 2026** as `57-efc-spaces.js`: listener space and IR per space, occlusion through walls (section 3.3); measured slapback done 5 Dec as `66-efc-slapback.js`; source space open | L | C21-6 |
 | C21-9 | `src/efc/54-efc-mix.js`: HDR window, body-mic bus, master limiter, ear damage, Audio settings toggles. **Partly done 5 Dec 2026** as `59-efc-mix.js`: body-mic band-pass, exposure meter with muffling and ringing, four Audio settings (Wounded cries, Room acoustics, Body-mic colour, Ear ringing); the engine's master limiter kept; HDR window done 5 Dec as `65-efc-hdr.js` (setting Loud shots mask quiet sounds); rustle and wind layers open | M | C21-7 |
 | C21-10 | `src/efc/55-efc-wounds.js`: section 5 table; raid realism removes the hit-marker ping; host replicates hit severity (existing hit events). **Done 5 Dec 2026** as `56-efc-wounds.js` (55 was taken); downed rows wait | M | C21-6; downed rows after C16-9 |

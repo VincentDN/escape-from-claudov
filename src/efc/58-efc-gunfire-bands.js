@@ -1,10 +1,35 @@
-/* C21-7: gunfire over distance, in raids. Two things the engine shot sound (sfxGun, src/05-audio.js) asks this file for:
-   the report delay, which follows the speed of sound up to 1.8 s (the engine caps it at 0.5 s), so a shot from 400 m lands
+/* C21-7: gunfire over distance, in raids. Three things the engine shot sound (sfxGun, src/05-audio.js) asks this file for:
+   the recorded band (C21-1, efcGunBank below), the report delay, which follows the speed of sound up to 2.7 s (the engine caps it at
+   0.5 s), so a shot from 400 m lands
    more than a second after its flash; and the supersonic crack. A rifle or sniper bullet whose line passes within 8 m of the
    listener snaps past (c21_a5, from realism_fire) at the moment of closest approach, which for a far shooter is well before
    the report: crack first, thump later. Pistols, SMGs and suppressed (subsonic) rounds never crack. Outside raids the engine
-   behaves as before. The far band's dull top end and the new mid and very-far banks wait for the FFSL guns (C21-1). */
-const EFC_GUNFIRE = { cap: 1.8, crackR: 8, speed: { rifle: 800, sniper: 900 }, log: [] };
+   behaves as before. */
+const EFC_GUNFIRE = { cap: 2.7, crackR: 8, speed: { rifle: 800, sniper: 900 }, log: [] };
+
+/* C21-1 bands: real recordings of the same gun at each distance (FFSL Master Tracks, docs/audio/ffsl-map.md), pack realism_fire.
+   Under 40 m the engine's near take plays; 40 to 120 m g_<bank>_mid (the FFSL "mid distance" microphone); 120 m to the gun's old
+   cut-off (maxD) g_<bank>_far; past it, rifles, sniper rifles and shotguns carry on to their reach as g_vfar_<class> (far takes
+   through more air, and real distant shots from Freesound). air scales the engine's air absorption, since these takes were already
+   recorded at a distance; gain continues the inverse fall-off past the panner's 400 m limit. */
+const EFC_GUN_BANDS = { mid: 40, far: 120, reach: { rifle: 700, sniper: 900, shotgun: 450 }, air: { mid: 0.5, far: 0.35, vfar: 0.2 } };
+
+/* Pure: the band for a shot of class cls at d metres, the gun's cut-off at maxD; null past its reach */
+function efcGunBandOf(cls, maxD, d) {
+  const B = EFC_GUN_BANDS;
+  if (d < B.mid) return 'near';
+  if (d <= maxD) return d < B.far ? 'mid' : 'far';
+  return d <= (B.reach[cls] || 0) ? 'vfar' : null;
+}
+
+function efcGunBank(S, d) {
+  if (!efcRaidMode() || S.sup) return null;
+  const band = efcGunBandOf(S.cls, S.maxD, d);
+  if (!band || band === 'near') return null;
+  const id = band === 'vfar' ? 'g_vfar_' + S.cls : 'g_' + S.bank + '_' + band;
+  if (!sfxHas(id)) return null;
+  return { id, band, air: EFC_GUN_BANDS.air[band], gain: d > 400 ? 400 / d : 1 };
+}
 
 function efcGunDelay(d) {
   return Math.min(d / 343, efcRaidMode() ? EFC_GUNFIRE.cap : 0.5);

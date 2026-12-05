@@ -25,7 +25,8 @@ Owner: Vincent De Nil. The plan, work packages and ownership rules are in [docs/
   `dist/` is build output and is not committed. Test game logic with `tools/dev/efc/harness.mjs` (no rendering); real frames are very slow here.
 - **Desktop only.** Phones and touch are out of scope for the slice.
 - **Host authority.** Loot, containers, extraction and bot state are decided by the host and replicated. Never add client-local loot.
-- **Not ours to ship** (see `NOTICE.md`): the Riposte name and logo, the Suno music, the Mixamo-baked soldier animations, the flashkit
+- **Not ours to ship** (see `NOTICE.md`): the Riposte name and logo, the Suno music, the Mixamo-baked soldier animations in plain form (they ship
+  only as `assets/anim-sealed.enc`, see NOTICE.md item 4), the flashkit
   hit sample. Do not reintroduce a removed file. Keep `assets/sfx/credits.json` and `assets/tex/credits.json` intact.
 - **Original content only.** Our own setting, map, factions, items and names. Do not copy maps, traders, item names, art or audio from
   any existing extraction shooter.

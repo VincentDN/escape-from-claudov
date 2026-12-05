@@ -1,11 +1,14 @@
 /* C21-11: the "Scenes" part of the #c21 listening page (46-efc-c21-audition.js). Each button stages one raid moment through the
-   game's own sound code, so what plays is what a raid plays: a rifle shot at 5, 50, 150 and 230 m (speed-of-sound delay and
+   game's own sound code, so what plays is what a raid plays: a rifle shot at 5 to 650 m, each band a real recording of the gun at
+   that distance (C21-1), with the speed-of-sound delay and
    the supersonic crack when aimed at you), the same shot in each of the six spaces with our impulse responses, a shot behind
    no, one and two walls, and the wound reactions. The page is a menu, so each scene briefly sets the match mode to raid while
    it calls the sound functions, then puts it back. */
 const EFC_C21_SCENES = [
   ['Distance (rifle, open ground; aimed at you unless noted)', [
-    ['d5', '5 m'], ['d50', '50 m'], ['d150', '150 m: crack, then the report'], ['d230', '230 m: crack, then the report 0.7 s later'], ['d230a', '230 m, aimed away: no crack']]],
+    ['d5', '5 m (near take)'], ['d80', '80 m (mid band)'], ['d150', '150 m (far band): crack, then the report'],
+    ['d230', '230 m: crack, then the report 0.7 s later'], ['d230a', '230 m, aimed away: no crack'],
+    ['d400', '400 m (very far): the report 1.2 s late'], ['d650', '650 m (very far), aimed away: 1.9 s late']]],
   ['Spaces (rifle at 15 m, the listener in each space)', [
     ['s_room_s', 'Small room'], ['s_corridor', 'Corridor: flutter'], ['s_hall', 'Hall or warehouse'], ['s_concrete', 'Basement or bunker'],
     ['s_urban', 'Street: façade slaps'], ['s_open', 'Open ground: rolling tail']]],
@@ -72,7 +75,7 @@ function efcC21Scene(id) {
     efcC21Start(); return efcC21Status('still loading: press again when every pack is ready');
   }
   EFC_OCCL.cache = new WeakMap();
-  const S = { d5: [5], d50: [50], d150: [150], d230: [230], d230a: [230, 'open', { away: true }] };
+  const S = { d5: [5], d80: [80], d150: [150], d230: [230], d230a: [230, 'open', { away: true }], d400: [400], d650: [650, 'open', { away: true }] };
   if (S[id]) efcC21Shot(S[id][0], S[id][1] || 'open', S[id][2]);
   else if (id.startsWith('s_')) efcC21Shot(15, id.slice(2));
   else if (id[0] === 'w') efcC21Shot(30, 'urban', { walls: +id[1] });

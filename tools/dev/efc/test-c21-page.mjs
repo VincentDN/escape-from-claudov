@@ -1,4 +1,4 @@
-// C21-11 listening page (#c21): every take button, and every scene button plays through the game's sound code without errors.
+// C21-11 listening page (#c21): every take button (C21 takes and C21-1 guns by distance), and every scene button plays through the game's sound code without errors.
 import assert from 'node:assert/strict';
 import { openGame } from './harness.mjs';
 
@@ -17,11 +17,12 @@ try {
     out[a] = await page.evaluate((n) => ({ cracks: EFC_GUNFIRE.log.length - n, st: document.getElementById('efcC21St').textContent,
       out: EFC_SPACE.slots && EFC_SPACE.slots.out.id, in: EFC_SPACE.slots && EFC_SPACE.slots.in && EFC_SPACE.slots.in.id, mode: MATCH.mode }), before);
   }
-  assert.equal(takes, 101, 'every C21 take has a button');
-  assert.equal(scenes.length, 20);
+  assert.equal(takes, 101 + 5 + 17 * 8 + 10, 'every C21 take (ElevenLabs and Freesound), and near, mid, far and very-far gun takes, has a button');
+  assert.equal(scenes.length, 22);
   for (const [a, r] of Object.entries(out)) assert.ok(!/still loading/.test(r.st), a + ' ' + JSON.stringify(r));
   assert.equal(out['sc:d230'].cracks, 1, 'aimed at you from 230 m: one crack');
   assert.equal(out['sc:d230a'].cracks, 0, 'aimed away: no crack');
+  assert.equal(out['sc:d650'].cracks, 0, 'very far and aimed away: no crack');
   assert.equal(out['sc:s_corridor'].in, 'corridor'); assert.equal(out['sc:s_open'].out, 'open');
   assert.deepEqual(errors, []);
   console.log('c21 page ok', takes, 'takes,', scenes.length, 'scenes');

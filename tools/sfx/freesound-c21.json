@@ -1,0 +1,18 @@
+{
+ "_note": "C21-3 Freesound CC0 searches (plan section 4.1 and 4.2). Run by .github/workflows/freesound-fetch.yml.",
+ "searches": [
+  {"cue": "vfar_gunshot", "query": "gunshot distant", "n": 14, "min": 0.8, "max": 8},
+  {"cue": "vfar_gunshot", "query": "gunfire far", "n": 12, "min": 0.8, "max": 10},
+  {"cue": "vfar_gunshot", "query": "rifle shot field recording", "n": 12, "min": 0.8, "max": 8},
+  {"cue": "vfar_gunshot", "query": "distant gunshots echo", "n": 10, "min": 0.8, "max": 10},
+  {"cue": "vfar_gunshot", "query": "artillery distant", "n": 8, "min": 1, "max": 12},
+  {"cue": "indoor_gunshot", "query": "gunshot reverb indoor", "n": 12, "min": 0.5, "max": 6},
+  {"cue": "indoor_gunshot", "query": "gunshot room", "n": 10, "min": 0.5, "max": 6},
+  {"cue": "gore_meat", "query": "meat impact", "n": 12, "min": 0.1, "max": 3},
+  {"cue": "gore_bone", "query": "bone break celery", "n": 12, "min": 0.1, "max": 3},
+  {"cue": "gore_drip", "query": "blood drip", "n": 10, "min": 0.2, "max": 6},
+  {"cue": "gore_splat", "query": "liquid splatter", "n": 10, "min": 0.1, "max": 3},
+  {"cue": "body_fall", "query": "body fall gear", "n": 12, "min": 0.3, "max": 4}
+ ],
+ "ids": []
+}

@@ -39,6 +39,7 @@ function curW() { return armsW(PL.ent); }
 
 /* ---------- Entrées ---------- */
 function onKey(e, down) {
+  if (efcFreeLookKey(e, down)) return; // Alt free-look (src/efc/71-efc-free-look.js)
   if (efcMedKey(e, down)) return;
   if (!down && efcRaidMode() && keyCanon(e.code) === 'KeyR') {
     KEYS.KeyR = false;
@@ -283,7 +284,7 @@ function dropCookedNade() {
   spawnNade(e, p, v, fuse, PL.nadeType);
   if (MATCH.online) netEvent({ k: 'nade', px: +p.x.toFixed(2), py: +p.y.toFixed(2), pz: +p.z.toFixed(2), vx: +v.x.toFixed(2), vy: +v.y.toFixed(2), vz: +v.z.toFixed(2), fu: +fuse.toFixed(2), ty: PL.nadeType });
 }
-function camFwd(out) { return camera.getWorldDirection(out); }
+function camFwd(out) { return efcActionForward(out); } // la direction de l'arme, même tête tournée (Alt)
 
 /* ---------- Tir ---------- */
 function playerShotFx(d, ads, f, muzzle, kv, kh, hitAny) {
@@ -310,7 +311,7 @@ function playerShotFx(d, ads, f, muzzle, kv, kh, hitAny) {
 /* ---------- Mise à jour ---------- */
 function updatePlayer(dt, now) {
   const e = PL.ent;
-  if (!e.alive) { if (e.leanX) efcLeanReset(); updateDeadPlayer(dt); return; }
+  if (!e.alive) { efcFreeLookReset(); if (e.leanX) efcLeanReset(); updateDeadPlayer(dt); return; }
   const w = curW(), d = w.def;
   // regard
   if (KS.map.open) { ksMapMouse(mouseDX, mouseDY); mouseDX = 0; mouseDY = 0; }
@@ -318,10 +319,13 @@ function updatePlayer(dt, now) {
   const s = 0.0021 * (trackpadOn() ? Settings.tpSens : Settings.sens) * (0.35 + 0.65 * zoom) * adsLookMul(Settings.adsMul); // au pavé tactile, sa propre sensibilité (09qe-pavetactile.js)
   const ak = PILOT.d ? 1 : aimAssist(dt); // (à bord du mecha aussi : au doigt, son tir automatique tient la détente, mechaPilot) // assistance à la visée au doigt et à la manette : ralentissement, accroche, suivi, tir automatique (09qd-visee.js)
   const pitch0 = PL.pitch;
-  PL.yaw -= mouseDX * s * ak; PL.pitch -= mouseDY * s * ak * (Settings.invertY ? -1 : 1);
-  VM.swayTX += mouseDX * 0.0006; VM.swayTY += mouseDY * 0.0006;
+  const freeLook = efcFreeLookTick(-mouseDX * s, -mouseDY * s * (Settings.invertY ? -1 : 1)); // Alt : la tête tourne, pas l'arme
+  if (!freeLook) {
+    PL.yaw -= mouseDX * s * ak; PL.pitch -= mouseDY * s * ak * (Settings.invertY ? -1 : 1);
+    VM.swayTX += mouseDX * 0.0006; VM.swayTY += mouseDY * 0.0006;
+  }
   mouseDX = 0; mouseDY = 0;
-  if (PAD.drive) padLook(dt); // manette (09qc-manette.js)
+  if (!freeLook && PAD.drive) padLook(dt); // manette (09qc-manette.js)
   recoilTick(dt, now, PL.pitch - pitch0); // retour de la visée après un tir ; ce que le joueur vient de reprendre à la main compte (07ca-recul.js)
   PL.pitch = clamp(PL.pitch, -1.5, 1.5);
   if ((MECHA_P.me || PILOT.d) && e.leanX) efcLeanReset();
@@ -440,7 +444,7 @@ function updatePlayer(dt, now) {
   if (e.arms.shots !== shotsBefore) PL.runShot = false;
   PL.yaw = e.yaw; PL.pitch = e.pitch;
   // souffle retenu en lunette
-  const scoped = d.scope && VM.ads > 0.9;
+  const scoped = !EFC_FREE_LOOK.active && d.scope && VM.ads > 0.9;
   PL.holding = scoped && (KEYS.ShiftLeft || PAD.l3) && PL.breath > 0;
   PL.breath = clamp(PL.breath + (PL.holding ? -dt / 4 : dt / 5), 0, 1);
   // régénération
@@ -534,10 +538,12 @@ function applyCamera(dt, now, scoped) {
   camera.position.x += Math.cos(PL.yaw) * Math.cos(PL.bobT) * 0.007 * bob; camera.position.z -= Math.sin(PL.yaw) * Math.cos(PL.bobT) * 0.007 * bob;
   camera.position.x -= Math.sin(PL.yaw) * PL.lunge; camera.position.z -= Math.cos(PL.yaw) * PL.lunge;
   camera.rotation.set(PL.pitch + PL.punchP + sy + (Math.random() - 0.5) * sh + Math.sin(PL.bobT * 2) * 0.004 * sw * bob, PL.yaw + PL.punchY + sx + (Math.random() - 0.5) * sh, Math.cos(PL.bobT) * (0.003 + 0.005 * sw) * bob + VM.swayX * -0.02 + PL.rollP + (e.slideAmt || 0) * 0.045);
+  vmCamera.rotation.x = vmCamera.rotation.y = 0; // la tête tournée (Alt) l'écarte, voir efcFreeLookCamera
   efcLeanCam(); // se pencher : l'œil se décale et la vue roule (src/efc/42-efc-lean.js)
+  efcFreeLookCamera();
   PL.yawReal = PL.yaw;
   PL.fovK = damp(PL.fovK || 0, 0, 7, dt);
-  const fovT = Settings.fov * lerp(1, d.adsFov, smoothstep(0, 1, VM.ads)) * (1 + 0.085 * sw + (e.slideAmt || 0) * 0.09) + PL.fovK * lerp(1, 0.35, VM.ads);
+  const fovT = Settings.fov * lerp(1, d.adsFov, smoothstep(0, 1, EFC_FREE_LOOK.active ? 0 : VM.ads)) * (1 + 0.085 * sw + (e.slideAmt || 0) * 0.09) + PL.fovK * lerp(1, 0.35, VM.ads);
   if (Math.abs(camera.fov - fovT) > 0.01) { camera.fov = damp(camera.fov, fovT, 26, dt); camera.updateProjectionMatrix(); onResizeFx(); }
   const vf = vmFovAt(VM.fovHip, VM.ads);
   if (Math.abs(vmCamera.fov - vf) > 0.01) { vmCamera.fov = vf; vmCamera.updateProjectionMatrix(); }

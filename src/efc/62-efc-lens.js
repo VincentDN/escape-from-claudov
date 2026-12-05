@@ -114,7 +114,7 @@ function efcLensSync() {
 
 /* Blur vector (screen units) from the camera's turn rate since the last sync; zero with reduced motion or the setting off */
 function efcLensBlurStep() {
-  const now = performance.now() / 1000, yaw = PL.yaw, pitch = PL.pitch, p = EFC_LENS.prev;
+  const now = performance.now() / 1000, yaw = typeof efcFreeLookYaw === 'function' ? efcFreeLookYaw() : PL.yaw, pitch = PL.pitch + (typeof EFC_FREE_LOOK !== 'undefined' && EFC_FREE_LOOK.active ? EFC_FREE_LOOK.pitch : 0), p = EFC_LENS.prev;
   EFC_LENS.prev = { now, yaw, pitch };
   if (!p || Settings.efcLensBlur === false || efcLensMotionReduced()) return (EFC_LENS.blur = [0, 0]);
   const dt = Math.max(now - p.now, 1 / 240);

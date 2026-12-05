@@ -102,7 +102,7 @@ function efcBhudLine(label, value, extra = '') { return `<div><span class="y">${
 
 efcOn('tick', () => {
   if (!EFC_BHUD.strip || Settings.efcHudBodycam === false) return;
-  const deg = Math.round(efcBhudHeading(PL.yaw) * 2) / 2;
+  const deg = Math.round(efcBhudHeading(typeof efcFreeLookYaw === 'function' ? efcFreeLookYaw() : PL.yaw) * 2) / 2;
   if (deg === EFC_BHUD.deg) return;
   EFC_BHUD.deg = deg;
   const half = EFC_BHUD.el.clientWidth / 2;

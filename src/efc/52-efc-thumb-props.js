@@ -259,9 +259,9 @@ function efcTpLoot(g, id) {
 }
 
 function efcTpAttachment(g, def) {
-  const partisan = ATT[def.part.key]?.partisan;
-  if (partisan) {
-    g.add(new THREE.Mesh(efcPartisanPartMesh(partisan).clone(), efcTpMat(0x383c37, 0.52)));
+  const art = ATT[def.part.key]?.extPart;
+  if (art && EFC_EXT.partMesh) {
+    g.add(new THREE.Mesh(EFC_EXT.partMesh(art).clone(), efcTpMat(0x383c37, 0.52)));
     return;
   }
   const iron = efcTpMat(0x383c37, 0.52), rubber = efcTpMat(0x171b16, 0.85), glass = efcTpMat(0x628b80, 0.22);

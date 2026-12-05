@@ -4,6 +4,7 @@ User-visible changes on `beta`, newest first.
 
 ## 5 December 2026 (beta)
 
+- **Bolder shots.** Spark streaks are thicker and brighter, each shot leaves a short white-hot trail, guns are louder in raids (your own about 4 dB, others about 3 dB), and the muzzle smoke is 60 % fainter.
 - **Range steel answers (C28-4).** The steel plates on the shooting range swing back when hit and rock back into place, ring (lower for the big plates), and flash a white hit marker where the round landed.
 - **Old gore sounds audited (C21-3).** In raids, the player being shot, the player dying and knife hits no longer use the old game-library punch and slice layers; they play the C21 recorded body impacts and body falls. Audit: docs/audio/c21/gore-audit.md.
 - **Gentler bodycam lens.** The motion blur on turns is a tenth as strong and only appears on very fast turns; the vignette only darkens the very edges of the screen.

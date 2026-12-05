@@ -69,3 +69,8 @@ efcOn('raid:begin', () => {
   EFC_GUNFIRE.log.length = 0;
   if (typeof sfxLoad === 'function') sfxLoad('realism_fire');
 });
+
+/* Owner, 5 Dec 2026: louder bangs. In raids the player's own shots play 4.4 dB up and other guns 2.9 dB up (the HDR window and the
+   bus limiter keep the peaks in check) */
+const EFC_GUN_LOUD = { own: 1.65, world: 1.4 };
+function efcGunLoud(pos) { return typeof efcRaidLive === 'function' && efcRaidLive() ? (pos ? EFC_GUN_LOUD.world : EFC_GUN_LOUD.own) : 1; }

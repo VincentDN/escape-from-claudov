@@ -345,7 +345,7 @@ function sfxGun(kind, pos, who) {
   // à l'intérieur (peu de ciel au-dessus du joueur) : la queue extérieure enregistrée s'éteint plus tôt et la salle prend le relais
   const inside = 1 - clamp(VM.sky === undefined ? 1 : VM.sky, 0, 1);
   const H = (!pos || d < GUN_NEAR) && !S.sup ? S.heavy : null; // poids des armes lourdes (GUN_HEAVY)
-  const g0 = ctx.createGain(); g0.gain.value = (pos ? S.world * (d < GUN_NEAR ? GUN_SMP.near : GUN_SMP.far) : S.fp * GUN_SMP.pov) * (S.smp || 1) * (GUN_CLS_GAIN[S.cls] || 1) * (H ? H.drive : 1) * (B ? B.gain : 1) * rand(0.93, 1.0);
+  const g0 = ctx.createGain(); g0.gain.value = (pos ? S.world * (d < GUN_NEAR ? GUN_SMP.near : GUN_SMP.far) : S.fp * GUN_SMP.pov) * (S.smp || 1) * (GUN_CLS_GAIN[S.cls] || 1) * (H ? H.drive : 1) * (B ? B.gain : 1) * (typeof efcGunLoud === 'function' ? efcGunLoud(pos) : 1) * rand(0.93, 1.0);
   const sampleGain = alt ? S.pov2Gain : 1;
   const v = sfxPlay(platform || alt || id, g0, t, { rate: rand(0.97, 1.03) * (S.rate || 1), gain: sampleGain }); if (!v) return;
   let out = g0;

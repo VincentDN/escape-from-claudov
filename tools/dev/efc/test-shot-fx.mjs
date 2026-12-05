@@ -14,7 +14,7 @@ try {
     const w = armsW(PL.ent); w.mag = 30; PL.ent.arms.fireCd = 0;
     const s0 = FX.smoke.n, a0 = FX.add.n;
     ctlShoot(PL.ent, MATCH.time);
-    const on = { smoke: FX.smoke.n - s0, sparks: FX.add.n - a0, streaks: EFC_SHOTFX.n };
+    const on = { smoke: FX.smoke.n - s0, sparks: FX.add.n - a0, streaks: EFC_SHOTFX.n, tracers: EFC_SHOTFX.log.tracers };
     efcImpactStreaks(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 1, 0), 'metal', false);
     const impact = EFC_SHOTFX.n - on.streaks;
     for (let i = 0; i < 20; i++) efcEmit('tick', 0.05);
@@ -25,7 +25,7 @@ try {
     Settings.efcShotFx = true; Settings.efcFlashV4R = true;
     return { on, impact, gone, off };
   });
-  assert.ok(run.on.smoke >= 5 && run.on.streaks >= 20, JSON.stringify(run.on));
+  assert.ok(run.on.smoke >= 5 && run.on.streaks >= 20 && run.on.tracers >= 1, JSON.stringify(run.on));
   assert.ok(run.impact >= 11, 'metal impact throws streaks');
   assert.equal(run.gone, 0, 'streaks die within a second');
   assert.equal(run.off.streaks, 0); assert.ok(run.off.sparks > 0, 'setting off: the engine sparks are back');

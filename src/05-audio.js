@@ -675,7 +675,7 @@ function hitSample(o, t, rate, gain) {
    grave et très lente, qui l'allongent et l'épaississent), un choc grave dessous et un creusement plus long des tirs. Chaque élimination enchaînée en moins
    de 4 s (jusqu'à trois) ajoute une frappe de l'échantillon, une marche plus haut à chaque fois. */
 function sfxHit(head, kill, chain = 1) {
-  if (!AU.ready) return; const t = AU.ctx.currentTime, o = uiOut(kill ? 1.3 : 1.1);
+  if (!AU.ready || (typeof efcHitMarkerSound === 'function' && !efcHitMarkerSound())) return; // C21-10: no hit-marker sound in raids (src/efc/56-efc-wounds.js) const t = AU.ctx.currentTime, o = uiOut(kill ? 1.3 : 1.1);
   const fp = AU.fpBus.gain; fp.cancelScheduledValues(t); fp.setValueAtTime(fp.value, t); fp.linearRampToValueAtTime(kill ? 0.3 : 0.5, t + 0.003); fp.linearRampToValueAtTime(1, t + (kill ? 0.25 : 0.1));
   // tête : tintement de casque enregistré par-dessus ; élimination : « thunk » grave enregistré (sinon un coup de sinus)
   if (head && sfxHas('h_head')) sfxPlay('h_head', o, t, { gain: kill ? 0.45 : 0.55, rate: rand(0.97, 1.03) });
@@ -755,6 +755,7 @@ function sfxFlesh(pos, head, mine) {
 function sfxBodyFall(pos, k = 1) {
   if (!AU.ready) return; const d = pos.distanceTo(camera.position); if (d > 40) return;
   const t = AU.ctx.currentTime + Math.min(d / 343, 0.12), o = auOut(pos, 0.1, 1, 1.1, 5);
+  if (typeof efcWoundBodyFall === 'function') efcWoundBodyFall(pos, k); // C21-10: recorded gear fall under it (src/efc/56-efc-wounds.js)
   if (sfxPlay('b_fall', o, t, { gain: 0.8 * clamp(k, 0.4, 1.2), rate: rand(0.94, 1.06) })) return;
   tn(o, t, 0.18, 88, 36, 'sine', 0.95 * k, 0.001); nz(o, t, 0.1, 'lowpass', 520, 130, 1, 0.8 * k);
   nz(o, t + 0.012, 0.08, 'bandpass', 700, 360, 0.9, 0.3 * k);

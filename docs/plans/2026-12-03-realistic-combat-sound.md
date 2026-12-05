@@ -239,15 +239,15 @@ any other: at 150 m you may not hear that you hit someone.
 | Card | Work | Size | Depends on |
 | --- | --- | --- | --- |
 | C21-1 | FFSL inventory: list every track, map each to profile and band, write `docs/audio/ffsl-map.md` | S | none |
-| C21-2 | Sourcing tools: `tools/sfx/freesound_cc0.py` (search, licence check from the API, download, ledger stub), `tools/sfx/ir_synth.py` (six IRs) | M | owner's Freesound token |
+| C21-2 | Sourcing tools: `tools/sfx/freesound_cc0.py` (search, licence check from the API, download, ledger stub), `tools/sfx/ir_synth.py` (six IRs). **Done 5 Dec 2026:** both tools written, six IRs in `realism_space`; Freesound runs wait for the token | M | owner's Freesound token |
 | C21-3 | Audit existing gore and impact banks; Freesound CC0 additions; reject list | S | C21-2 |
 | C21-4 | ElevenLabs pilot: A1, A5, B1, B3, C1, C6, D1; owner listens and signs off (owner approved 4 Dec 2026) | S | none |
 | C21-5 | ElevenLabs batch (sections 4.3 A to D), edit, level (-1 dBTP peaks, vocals -18 LUFS short-term), credit. **Partly done 5 Dec 2026:** 85 takes in, retakes open, see [batch log](../audio/c21/README.md) | M | C21-4 sign-off, credits |
 | C21-6 | Packs: `realism_fire` (bands, cracks), `realism_body` (vocals, gore), `realism_space` (IRs) via `tools/build_sfx.py` | M | C21-1, 3, 5 |
 | C21-7 | `src/efc/52-efc-gunfire-bands.js`: distance bands, speed-of-sound delay, crack-thump; one hook in the engine shot function | M | C21-6, C20 |
-| C21-8 | `src/efc/53-efc-spaces.js`: space probe, IR per space, slapback, indoor/outdoor leak, occlusion | L | C21-6 |
+| C21-8 | `src/efc/53-efc-spaces.js`: space probe, IR per space, slapback, indoor/outdoor leak, occlusion. **Partly done 5 Dec 2026** as `57-efc-spaces.js`: listener space and IR per space; source space, slapback and occlusion open | L | C21-6 |
 | C21-9 | `src/efc/54-efc-mix.js`: HDR window, body-mic bus, master limiter, ear damage, Audio settings toggles | M | C21-7 |
-| C21-10 | `src/efc/55-efc-wounds.js`: section 5 table; raid realism removes the hit-marker ping; host replicates hit severity (existing hit events) | M | C21-6; downed rows after C16-9 |
+| C21-10 | `src/efc/55-efc-wounds.js`: section 5 table; raid realism removes the hit-marker ping; host replicates hit severity (existing hit events). **Done 5 Dec 2026** as `56-efc-wounds.js` (55 was taken); downed rows wait | M | C21-6; downed rows after C16-9 |
 | C21-11 | Audition page: extend `45-efc-sounds-audition.js` with bands, spaces and wounds; a test map corridor (shooter at 5, 50, 150, 400 m, inside and outside) | S | C21-7 to 10 |
 | C21-12 | Verify: harness routing tests (event to bank, band selection, delay values), loudness check (`ffmpeg ebur128` on renders), owner listening session, `CHANGELOG` | S | all |
 

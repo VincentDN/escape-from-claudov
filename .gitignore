@@ -36,3 +36,6 @@ audio-out/
 # intro flag texture (tools/dev/efc/brand-kotwica.mjs)
 !showcase/intro/*.png
 !outbound/**/*.png
+
+# C21-2: raw downloads from tools/sfx/freesound_cc0.py, packed into assets/sfx/ only after review
+assets-incoming/

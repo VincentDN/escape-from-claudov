@@ -1023,3 +1023,15 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C20-4 | Switch multiplayer to protocol 17 | done |
 | C20-5 | Retire assets, editor and controls | done |
 | C20-6 | Verify and capture restored movement | done |
+| C21-1 | FFSL inventory and map (`docs/audio/ffsl-map.md`) | open |
+| C21-2 | Freesound CC0 tool and six synthetic IRs | done (5 Dec 2026; Freesound runs need the owner's token) |
+| C21-3 | Audit gore and impact banks, Freesound additions | open (needs C21-2 token) |
+| C21-4 | ElevenLabs pilot | done (owner approved 4 Dec 2026) |
+| C21-5 | ElevenLabs batch | partly done (85 takes on beta; retakes need the owner's yes on about 400 credits) |
+| C21-6 | Packs `realism_fire`, `realism_body`, `realism_space` | done for the ElevenLabs and IR banks; FFSL guns wait for C21-1 |
+| C21-7 | Gunfire distance bands, delay, crack-thump | open |
+| C21-8 | Space probe, IR per space | partly done (listener space; source space, slapback, occlusion open) |
+| C21-9 | Mix, body-mic bus, ear damage, settings | open |
+| C21-10 | Wound vocals, gore, body falls, no hit marker | done (downed rows wait for C16-9) |
+| C21-11 | Audition page for bands, spaces, wounds | open |
+| C21-12 | Verify and owner listening | open |

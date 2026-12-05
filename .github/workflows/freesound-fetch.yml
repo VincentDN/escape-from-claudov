@@ -1,9 +1,10 @@
 name: Freesound CC0 fetch
 # C21-3: runs the Freesound searches in tools/sfx/freesound-c21.json with the owner's key (secret FREESOUND_API_KEY) and
 # uploads the CC0 previews and their licence proof as the artifact 'freesound-c21'. The key is only passed as an environment
-# variable and sent in an HTTP header by tools/sfx/freesound_batch.py. On a claude/** branch push the job also commits the
-# previews to inbound/freesound-c21/ on that same branch (agent containers cannot download Actions artifacts); the agent
-# removes that folder before the branch is squash-merged, so the previews never reach beta.
+# variable and sent in an HTTP header by tools/sfx/freesound_batch.py. On a push to the ONE branch named in the job's 'if'
+# below, the job also commits the previews to inbound/freesound-c21/ on that branch (agent containers cannot download Actions
+# artifacts); the agent removes that folder before the branch is squash-merged, so the previews never reach beta. Other
+# branches never run it, even when merging beta brings these files in: to fetch from your own branch, change that name first.
 on:
   workflow_dispatch:
   push:
@@ -13,6 +14,7 @@ permissions:
   contents: write
 jobs:
   fetch:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == 'claude/project-thread-mqyuhp'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,7 +32,7 @@ jobs:
           path: ${{ runner.temp }}/freesound-c21
           retention-days: 14
       - name: Commit the previews to this branch
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref_name == 'claude/project-thread-mqyuhp'
         run: |
           rm -rf inbound/freesound-c21 && mkdir -p inbound && cp -r "$RUNNER_TEMP/freesound-c21" inbound/freesound-c21
           git config user.name 'github-actions[bot]'

@@ -9,6 +9,7 @@ const W = 640, H = 360;
 const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' } });
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  assert.equal(await page.evaluate(() => Settings.efcLensMask), true, 'mask on by default');
   const pure = await page.evaluate(() => ({ still: efcLensBlurVec(0, 0), slow: efcLensBlurVec(0.1, 0), fast: efcLensBlurVec(10, 0).map((v) => +v.toFixed(4)) }));
   assert.deepEqual(pure.still, [0, 0]); assert.deepEqual(pure.slow, [0, 0]); assert.deepEqual(pure.fast, [-0.025, 0]);
   await startSolo(page);
@@ -29,7 +30,7 @@ try {
   assert.ok(mask.corner < 8 && plain.corner > 20, `mask blackens the corners (${plain.corner.toFixed(1)} -> ${mask.corner.toFixed(1)})`);
   assert.deepEqual(plain.blur, [0, 0]); assert.ok(Math.abs(turn.blur[0]) > 0.02, 'turning blurs: ' + turn.blur);
   assert.deepEqual(turnOff.blur, [0, 0], 'blur setting off');
-  await page.evaluate(() => { Settings.efcLensMask = false; Settings.efcLensBlur = true; });
+  await page.evaluate(() => { Settings.efcLensMask = true; Settings.efcLensBlur = true; });
   if (process.env.LENS_SHEET) {
     const png = await page.evaluate(async ([tiles, W, H]) => {
       const L = 26, cv = document.createElement('canvas'); cv.width = W * 2; cv.height = (H + L) * 2;

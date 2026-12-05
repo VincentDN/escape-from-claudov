@@ -1041,7 +1041,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C25-3a | V4R recoil springs: soft push back, ringing twist, burst roll | done (5 Dec 2026, `68-efc-recoil-v4r.js`) |
 | C25-3b | V4R run (low ready) and sprint (port arms) poses | done (5 Dec 2026, `69-efc-vm-poses.js`) |
 | C25-4 | V4R muzzle flash: small, two frames, light-led, side jets | done (5 Dec 2026, `70-efc-flash.js`) |
-| C22-6 | Lens mask (optional) and camera-turn motion blur | done (5 Dec 2026, in `62-efc-lens.js`) |
+| C22-6 | Lens mask and camera-turn motion blur (both on by default, owner 5 Dec) | done (5 Dec 2026, in `62-efc-lens.js`) |
 | C24-free-look | Alt free-look back (owner 5 Dec, decision D4 for free-look; slow prone and mantle still open) | done (5 Dec 2026, `71-efc-free-look.js`, ported from C9-8 without omni parts) |
 
 ## Low-priority bug reports (owner, 5 Dec 2026, Sheepdog log "CLAUDOV bug reports 05-12-2026" and "weapon sights and grips")

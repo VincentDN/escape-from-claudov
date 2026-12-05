@@ -4,8 +4,8 @@
    (camera.zoom): the centre keeps its scale and stays on the crosshair, only the edges stretch. Aiming down sights eases the
    distortion to 30 % so iron sights read straight. Settings (Video): Bodycam lens on or off, and its strength. Reduced motion:
    the grain stops moving. Menus, the killcam and every other mode never see the pass. All values live in EFC_LENS.
-   C22-6 (after the V4R drill): an optional hard circular mask with black corners and a thin blue rim (Video setting Bodycam
-   lens mask, off by default), and a camera-turn motion blur along the screen direction of the turn (Bodycam motion blur, on
+   C22-6 (after the V4R drill): an hard circular mask with black corners and a thin blue rim (Video setting Bodycam
+   lens mask, on by default since the owner's ask of 5 Dec), and a camera-turn motion blur along the screen direction of the turn (Bodycam motion blur, on
    by default, always off with reduced motion). */
 const EFC_LENS = {
   k: 0.16, // barrel strength at full setting (plan: 0.12 to 0.2)
@@ -20,7 +20,8 @@ const EFC_LENS = {
 };
 Settings.efcLens ??= true;
 Settings.efcLensK ??= 1;
-Settings.efcLensMask ??= false;
+// owner, 5 Dec 2026: the round mask is on by default; a setting saved as off before that is turned on once
+if (!Settings.efcLensMaskDefault2) { Settings.efcLensMask = true; Settings.efcLensMaskDefault2 = true; }
 Settings.efcLensBlur ??= true;
 
 const EFC_LENS_FRAG = `

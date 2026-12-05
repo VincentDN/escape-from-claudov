@@ -4,6 +4,7 @@ User-visible changes on `beta`, newest first.
 
 ## 5 December 2026 (beta)
 
+- **Old gore sounds audited (C21-3).** In raids, the player being shot, the player dying and knife hits no longer use the old game-library punch and slice layers; they play the C21 recorded body impacts and body falls. Audit: docs/audio/c21/gore-audit.md.
 - **Gentler bodycam lens.** The motion blur on turns is a tenth as strong and only appears on very fast turns; the vignette only darkens the very edges of the screen.
 - **Radio on the shooting range.** An old valve radio on a crate in the back corner, by the combat-room door, plays our own Yantis anthem, *Yantis Vardo*, sung in Yantesian. It picks one of three takes at random, then another, with static between songs. It sounds like an old broadcast set: a narrow band, valve grit, hiss and crackle, and now and then the signal drifts. Look at it and press F to switch it off or on. No raid music beds on the range.
 - **One StG 44.** Our own in-engine StG 44 is now the only one: the Tripo-generated model and the Partisan StG 44 variants (classic, Astra A and B) are gone. An old save that holds one of them gets our StG 44 instead. The StG 44 takes the engine attachments (red dot, 40-round magazine and the rest) on its own mounts.

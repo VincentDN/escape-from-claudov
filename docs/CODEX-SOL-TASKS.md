@@ -1031,7 +1031,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C20-6 | Verify and capture restored movement | done |
 | C21-1 | FFSL inventory and map (`docs/audio/ffsl-map.md`) | open |
 | C21-2 | Freesound CC0 tool and six synthetic IRs | done (5 Dec 2026; Freesound runs need the owner's token) |
-| C21-3 | Audit gore and impact banks, Freesound additions | open (needs C21-2 token) |
+| C21-3 | Audit gore and impact banks, Freesound additions | done 5 Dec (docs/audio/c21/gore-audit.md; owner listening pass open) |
 | C21-4 | ElevenLabs pilot | done (owner approved 4 Dec 2026) |
 | C21-5 | ElevenLabs batch | done (101 takes after the 5 Dec retakes, owner approved) |
 | C21-6 | Packs `realism_fire`, `realism_body`, `realism_space` | done for the ElevenLabs and IR banks; FFSL guns wait for C21-1 |

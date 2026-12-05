@@ -1,0 +1,1634 @@
+[
+ {
+  "cue": "bark_s_all_clear_1",
+  "id": "wRpOPh3KnIVT3ZyJ5eWS",
+  "session": "O7UDDyL5aUfj6GgUMxS5",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] LOren... ka.",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_all_clear_2",
+  "id": "SKb1ojPSQGw1pQuqBewM",
+  "session": "UadOGVvdMZXW0J4nHpBY",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] LOrek... lek.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_all_clear_3",
+  "id": "UZtMaNeeVFUc2xS8EQve",
+  "session": "SYpijh5pZCBBhQLOWb2q",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] LOren... lek.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_all_clear_4",
+  "id": "bkn1YnIDJ3Dy0EXQJzES",
+  "session": "bRCGmbpr0tYeSmp2hA2R",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] LOrek... ka.",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_execute_final_1",
+  "id": "4YRoETPnI25reuyB6yzq",
+  "session": "2nMuIqq1m8WwJcYnm6Gt",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[quiet, cold, unhurried] ULvesh mor... ka.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_s_execute_final_2",
+  "id": "hSRBzHkOb7rhh2vUAJ0s",
+  "session": "wJpxlbmgbYdZK0cduolf",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[quiet, cold, unhurried] ULvesh mori... lek.",
+  "credits": 44
+ },
+ {
+  "cue": "bark_s_execute_final_3",
+  "id": "PCn56keQCIuQ8athmOQb",
+  "session": "U97TQDk8VyZWphehfKA9",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[quiet, cold, unhurried] ULvesh mor... lek.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_s_execute_final_4",
+  "id": "fr2DaoYsSzmlituD4vu9",
+  "session": "tabldITnlwyovU3FpwWq",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[quiet, cold, unhurried] ULvesh mori... ka.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_s_execute_taunt_1",
+  "id": "xiKrTeV5YCqHhRXqCpp7",
+  "session": "DVcQlBL4WynshZvuqc20",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[slow, cold, mocking] GHOrun... ka.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_execute_taunt_2",
+  "id": "FSxze8OPWJ5mf3XyWfmg",
+  "session": "16CO4h8B7WrUoNJQR5YD",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[slow, cold, mocking] GHOruk... lek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_execute_taunt_3",
+  "id": "4zfpwYwJRNDsPLnHqBrM",
+  "session": "6NwqJycCBWew7MUzJtJS",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[slow, cold, mocking] GHOrun... lek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_execute_taunt_4",
+  "id": "lt4KjXtXDELUIslgCc4Q",
+  "session": "feojy63lnfZ7wGvKHtEu",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[slow, cold, mocking] GHOruk... ka.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_fall_back_1",
+  "id": "Vy7ziDz9RwKegBxK8pYV",
+  "session": "J5eNVHeHYls4r4uTZWdB",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] DArosh... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_fall_back_2",
+  "id": "VLZ2SbIyALH4VIwOWJrA",
+  "session": "mfNB5F18nf2vjtsLis7T",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] DArok... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_fall_back_3",
+  "id": "SIfihHFwXHfIB3de0Vxj",
+  "session": "RymALxLiYz3Z1AYQyAEz",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] DArosh... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_fall_back_4",
+  "id": "ZEViW4QYAMpcDMqNDRGd",
+  "session": "hRPKxwdIIBuvjRfTz6bC",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] DArok... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_flank_left_1",
+  "id": "C4vjo4Tmghsm8XMhM6Ao",
+  "session": "6sK3eTQ6rX3Taxs70K1J",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvor sen... ka!",
+  "credits": 38
+ },
+ {
+  "cue": "bark_s_flank_left_2",
+  "id": "bjVuPcJKO5Na1r8PtkVt",
+  "session": "EU64c0RHG8vGzxVcgyJt",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvri sen... lek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_s_flank_left_3",
+  "id": "bvsxx131bNGDK6EPxOp3",
+  "session": "UE9p6lyvjsXYRVXXiDZX",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvor sen... lek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_s_flank_left_4",
+  "id": "8tOTMXIAGyRMDFTNE3IP",
+  "session": "WvYiVMc1mEYs1Zr7TzWw",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvri sen... ka!",
+  "credits": 38
+ },
+ {
+  "cue": "bark_s_flank_right_1",
+  "id": "AwqgAqXcuWTk0WYIyeRP",
+  "session": "Yg9l4RGzTHCNluOESxGr",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvor dor... ka!",
+  "credits": 38
+ },
+ {
+  "cue": "bark_s_flank_right_2",
+  "id": "d07hM9gmXZCJl3XpVJoI",
+  "session": "l6COZUYzjt9jgQWw2fPx",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvri dor... lek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_s_flank_right_3",
+  "id": "LQBy2iIhRnIlHuBPM8Ml",
+  "session": "ihPmcIWbiRJR7bvLWU7z",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvor dor... lek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_s_flank_right_4",
+  "id": "L8uOxOrq3QudB18dsXJR",
+  "session": "YcR2jKNqVxt7fng1ZYNH",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] TAvri dor... ka!",
+  "credits": 38
+ },
+ {
+  "cue": "bark_s_flash_1",
+  "id": "o8Glo5WsqvurxW4zw51i",
+  "session": "v6qGnf2pCtw5BX2bctah",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik shen... ka!",
+  "credits": 48
+ },
+ {
+  "cue": "bark_s_flash_2",
+  "id": "n9QdU1AjeLQAKrV3kHZL",
+  "session": "TPJmBpkBFN0u6oeKuQXs",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik shek... lek!",
+  "credits": 49
+ },
+ {
+  "cue": "bark_s_flash_3",
+  "id": "zUFX2D6MnJTQZYsbmrcU",
+  "session": "wuTQP1NQyyZnjWmHS7Kq",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik shen... lek!",
+  "credits": 49
+ },
+ {
+  "cue": "bark_s_flash_4",
+  "id": "2z1EIZIjfCxBquRmqNRJ",
+  "session": "GvcBQgJJhJYJ4gZgUIqJ",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik shek... ka!",
+  "credits": 48
+ },
+ {
+  "cue": "bark_s_frag_1",
+  "id": "m0x1qbOvCuxXPaIGW7R5",
+  "session": "9kFqpCaQ3M1K4eZTIaJ9",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik karo... ka!",
+  "credits": 48
+ },
+ {
+  "cue": "bark_s_frag_2",
+  "id": "syDUjrPPnzEhBqUZXAuQ",
+  "session": "BOOUD2rYXk4TXlJUDYPb",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik kari... lek!",
+  "credits": 49
+ },
+ {
+  "cue": "bark_s_frag_3",
+  "id": "LcKUTf5o6g9hm8vxqqCn",
+  "session": "wosHQjHblpWANjwX4y9c",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik karo... lek!",
+  "credits": 49
+ },
+ {
+  "cue": "bark_s_frag_4",
+  "id": "Ba5xp3MSk0y4R8n8L0A2",
+  "session": "KILJTlO4zFj40S1Spgti",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik kari... ka!",
+  "credits": 48
+ },
+ {
+  "cue": "bark_s_help_1",
+  "id": "mZIvXZcxfaXsTTIt8rgu",
+  "session": "qz6RZgD1cUE18aYyfP0B",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] RAkum... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_help_2",
+  "id": "Dcyrrs1Q5q844ZfnAewY",
+  "session": "hHd7xxe5zADDz42opSe4",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] RAkri... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_help_3",
+  "id": "Xl9Qq3azuoOCMasZirzC",
+  "session": "GVi94fCC0SzHEMYOF3ep",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] RAkum... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_help_4",
+  "id": "aXa8qGD37HL0Ep9mI78o",
+  "session": "czgBKWr3TWQgfis993Uw",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] RAkri... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_lost_1",
+  "id": "jIYJPm3A1BjPqkBHSE49",
+  "session": "bqieH28Ssi9l67YGOzrd",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[annoyed, muttering] NEshu... ka.",
+  "credits": 33
+ },
+ {
+  "cue": "bark_s_lost_2",
+  "id": "xrSGBFDKVXj8sZ2PWGLG",
+  "session": "RR2HDHBDof8j7jf4E8wv",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[annoyed, muttering] NElak... lek.",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_lost_3",
+  "id": "dUIxsM9g5bjEO4NNq1rl",
+  "session": "GVWTsly1h8Xop3jBvbsY",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[annoyed, muttering] NEshu... lek.",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_lost_4",
+  "id": "4hnWk41GySZU2QGXpeto",
+  "session": "cJ1ve8RDYb8uRO0zuy7a",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[annoyed, muttering] NElak... ka.",
+  "credits": 33
+ },
+ {
+  "cue": "bark_s_man_down_1",
+  "id": "2O7rr4PMlxfPi5Yj9JvF",
+  "session": "Z9UlE5qNOebuakDp9H4d",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] MAvren... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_man_down_2",
+  "id": "FvF8vbtoA8EwnMZBZnyA",
+  "session": "uk7vmCX39dvbjdWr2pa9",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] MAvrek... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_man_down_3",
+  "id": "vwmV95Jdjgvz9OLzRJXb",
+  "session": "8j6TlK9E9iAGBHqOLPxh",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] MAvren... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_man_down_4",
+  "id": "ugNLQkDBgOfU3vJlqdl4",
+  "session": "BU2x74B19ymFNnWgMzNh",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] MAvrek... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_move_up_1",
+  "id": "OS7ng3OWXj0MAA5yOc9m",
+  "session": "FW5FoJg0oeUnxhv1zbeP",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SOvek... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_move_up_2",
+  "id": "gg2EXqhmdc3sUN7RykPn",
+  "session": "UNHdPGZ5kU1oSyYNMOvr",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SOvri... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_move_up_3",
+  "id": "4zGnHLKp9llEupA5x9dl",
+  "session": "BT0NDL3woa3iGDpl9v9T",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SOvek... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_move_up_4",
+  "id": "5hKUoYCLQlj9IxL4QoYp",
+  "session": "6M79XhzqKa1MI9gPHH7H",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SOvri... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_reload_1",
+  "id": "ucsMENhmuDD4jKCqfbMv",
+  "session": "9B5ws77AYxdU0nPvjWv3",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] NEraku... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_reload_2",
+  "id": "qKgYuIVrmMcjgKOH8uxs",
+  "session": "mMVPZnGfEmg4O39ssQiN",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] NEraki... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_reload_3",
+  "id": "P2kHfQaVxdtz3CaT43WS",
+  "session": "TR7btFNMk2MSNybtN8Oz",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] NEraku... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_reload_4",
+  "id": "w9tRs7JkHgTU6wSbCCGg",
+  "session": "QoYEOeAudADsYG6fjeDu",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] NEraki... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_search_1",
+  "id": "IcQULEQlc0vQXECrIcB5",
+  "session": "vL1Cnb1be0juzhemkocl",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SHAvor... ka.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_search_2",
+  "id": "usSEIpV9Y4kMdOkHQUb6",
+  "session": "9jxWeZhnOmtB34ZPF2yw",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SHAvri... lek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_search_3",
+  "id": "pXKAOnQ9ibbqmZ0koAYl",
+  "session": "IGiqdULYnfQiNqldrM9p",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SHAvor... lek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_search_4",
+  "id": "k7krka19j7q2qWxVF9xJ",
+  "session": "rEPEBGwBExkfXt4en0Du",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] SHAvri... ka.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_smoke_1",
+  "id": "V483vIgt1bn2vS2zjy7l",
+  "session": "HOkK0NEZ11PcVTRSMDSL",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik moru... ka!",
+  "credits": 48
+ },
+ {
+  "cue": "bark_s_smoke_2",
+  "id": "jWlvExaL79rdqXIiGF3v",
+  "session": "HeiYm1dvccYpm1n7tIvs",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik mora... lek!",
+  "credits": 49
+ },
+ {
+  "cue": "bark_s_smoke_3",
+  "id": "T7jCuNRmh1JOZ0cnlLkQ",
+  "session": "ICnJ8POfVHUyJQzpWnYF",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik moru... lek!",
+  "credits": 49
+ },
+ {
+  "cue": "bark_s_smoke_4",
+  "id": "zA6rj07BcIFEQtTvEgt5",
+  "session": "AWwSldvQ7Tlt2BWaptun",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[shouting a warning, hurried] ZHEvik mora... ka!",
+  "credits": 48
+ },
+ {
+  "cue": "bark_s_spot_1",
+  "id": "d69qMua7Tg6c7oa7ozy0",
+  "session": "OZJNIRYTJeVV3mPp3Wfm",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] VEkar... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_spot_2",
+  "id": "PcJHR2JXyjPYWLh2UMxY",
+  "session": "JtzGWjHJI0114B9jISqo",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] VEkri... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_spot_3",
+  "id": "yFTPPENcZXVgQIvQgf0I",
+  "session": "AHUR3iyvYlKgmtQGEeKR",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] VEkar... lek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_spot_4",
+  "id": "grkBesQV5u9bI8U1NPuy",
+  "session": "IOvQeNuOFZde9g5XKFbO",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] VEkri... ka!",
+  "credits": 34
+ },
+ {
+  "cue": "bark_s_suppress_1",
+  "id": "D7sSt5r1FxQKVrZbEPWx",
+  "session": "UC2ezfx9PyOBZ5DJShQY",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] KRAvel... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_s_suppress_2",
+  "id": "9djYzLhnvFlx9sgyLboH",
+  "session": "vCfhJMXyHbLWcTwkTx97",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] KRAvri... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_suppress_3",
+  "id": "zGaFDhCqWyjs7Tz5scuS",
+  "session": "OuHEclHvw4zu2kud1sY8",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] KRAvel... lek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_s_suppress_4",
+  "id": "wkqDfdScbVkBp4kKk8hI",
+  "session": "VprxexlMMrucLKLcqwdn",
+  "voice": "7oES1ORyeFJLVrsZXtP7",
+  "prompt": "[hurried, breathless] KRAvri... ka!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_w_all_clear_1",
+  "id": "l5gXRQSZ5SYZTkexZJkQ",
+  "session": "AWohTTFsrSgjxRN4Pyb6",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] LOren... ta.",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_all_clear_2",
+  "id": "zxEP3NIh0wDBN0vC1TCp",
+  "session": "atc41zjvbs8ztnCrVAlg",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] LOrek... ren.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_all_clear_3",
+  "id": "hysqHF6ZEEKqVHjVfqvd",
+  "session": "3GZjfh3fVEp0ayyVK0BB",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] LOren... ren.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_all_clear_4",
+  "id": "J1X9H7JL4lUWl2zYDKgT",
+  "session": "CD4dIV4DwOaQtAy0fz3j",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] LOrek... ta.",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_execute_final_1",
+  "id": "aC9S2tV5moR05cXaEgQe",
+  "session": "9bk8spfF5cxqD4BYbcB4",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[quiet, cold, unhurried] ULvesh mor... ta.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_execute_final_2",
+  "id": "Dn7F3YYnzlkjF8fYUU2S",
+  "session": "PARRluHx6pOy0Sp2pddr",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[quiet, cold, unhurried] ULvesh mori... ren.",
+  "credits": 44
+ },
+ {
+  "cue": "bark_w_execute_final_3",
+  "id": "EkOXvOGZCWeXQWLVnOtC",
+  "session": "kguYlffyJtGW6idsP9bW",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[quiet, cold, unhurried] ULvesh mor... ren.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_execute_final_4",
+  "id": "6IrMECYxZc2LhJqMDaSg",
+  "session": "CgqTave6HokgxdQ9ppVa",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[quiet, cold, unhurried] ULvesh mori... ta.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_execute_taunt_1",
+  "id": "kmAug5kyhK4EJT2vsVTX",
+  "session": "F3E2TDaq4iXNjuOWAurf",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[slow, cold, mocking] GHOrun... ta.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_w_execute_taunt_2",
+  "id": "mFra4vub8oytlMiG7Nk0",
+  "session": "fSCdhZHXvQNt71dAnKnI",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[slow, cold, mocking] GHOruk... ren.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_w_execute_taunt_3",
+  "id": "3s8ZqnUMcDCpU6bFWVYx",
+  "session": "ThlOdQpyQ2KJuzGXnsQW",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[slow, cold, mocking] GHOrun... ren.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_w_execute_taunt_4",
+  "id": "1aw8yzMLGQWqBrBNSgTO",
+  "session": "pFkbXNz5aFlO82k2hiA1",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[slow, cold, mocking] GHOruk... ta.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_w_fall_back_1",
+  "id": "EBXgHt0ltWHyFEX7xNuu",
+  "session": "MgWEfv05tntCyYA8dIvD",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] DArosh... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_fall_back_2",
+  "id": "DefK1pHJnyc4Zdfoh5Qc",
+  "session": "rl21rE0WI4sQp5j92dSa",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] DArok... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_fall_back_3",
+  "id": "7wz2bvRiCPjQ4y7VNw0N",
+  "session": "1igo94uTQ1F2bDmgUQVN",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] DArosh... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_fall_back_4",
+  "id": "kQyAUrWSA0M6J2NOs4R3",
+  "session": "xVbUDqjpLRWcTzPVrGmO",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] DArok... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_flank_left_1",
+  "id": "r8i5HRY9JQTgNwnpgbZl",
+  "session": "eNxiTqasNKjRD7g79jEv",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvor sen... ta!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_w_flank_left_2",
+  "id": "2r1n13AQyga8BSFAKvvN",
+  "session": "pAy6tBSJZ0ydrPaDT8ir",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvri sen... ren!",
+  "credits": 46
+ },
+ {
+  "cue": "bark_w_flank_left_3",
+  "id": "N26oMr2luT2wcTEPHtef",
+  "session": "eprc7DHVfqqKFGxXWJXJ",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvor sen... ren!",
+  "credits": 46
+ },
+ {
+  "cue": "bark_w_flank_left_4",
+  "id": "28JxFpQNPDbERBcHBqPx",
+  "session": "Vgc5hL7yT5pYQE62C44V",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvri sen... ta!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_w_flank_right_1",
+  "id": "rdLGeUJxmyDMHQ7v0SZB",
+  "session": "larGSiZiujfdSbBEQMv1",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvor dor... ta!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_w_flank_right_2",
+  "id": "3IpyGOeoT128lcp7Fjje",
+  "session": "Iae57VdVT1YwJdaoyAw7",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvri dor... ren!",
+  "credits": 46
+ },
+ {
+  "cue": "bark_w_flank_right_3",
+  "id": "nj5FxDTDpX3v3m9GEqxL",
+  "session": "PIAtmOeQj3z1Ro2I9AX9",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvor dor... ren!",
+  "credits": 46
+ },
+ {
+  "cue": "bark_w_flank_right_4",
+  "id": "N4U6j7QdLIhSuxAmw74U",
+  "session": "jS6lHxIXHYB83nwdQ0WP",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] TAvri dor... ta!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_w_flash_1",
+  "id": "RL5RJM0EAOntk9ue17wz",
+  "session": "4oMDhfJpRTfrQLWRVOeq",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik shen... ta!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_w_flash_2",
+  "id": "WKrXUhiToffhId7LsGAr",
+  "session": "RUBlvQB6vWahBWpvv3dH",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik shek... ren!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_flash_3",
+  "id": "71RPNtTVdSKh1Jpg7Jul",
+  "session": "Nz7tZo2WAGEcA6uODCa9",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik shen... ren!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_flash_4",
+  "id": "Ec6Lhn4LM7WoLEKLyONC",
+  "session": "RJRfuZZYAVHJ21NiHJ31",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik shek... ta!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_w_frag_1",
+  "id": "f3L2FhBlPgSbNAFHhctJ",
+  "session": "hnRkdcVk0kDsQ1GX8yjd",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik karo... ta!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_frag_2",
+  "id": "sdbq7swnvj6Tm2PgBZqn",
+  "session": "YMTsYagqb6R6De7kf8Ty",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik kari... ren!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_frag_3",
+  "id": "vWotFGB8nUsIDnGn0ib1",
+  "session": "t5kmyKfTlbuAgPYyDl7q",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik karo... ren!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_frag_4",
+  "id": "0mg06ANR4XuFyo40XkYS",
+  "session": "EgXwvXQtFiXaYzx8HtyO",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik kari... ta!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_w_help_1",
+  "id": "mxCEf54ojfCo6LzMbb8w",
+  "session": "UeYpUebGEBcFg6U5YNf0",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] RAkum... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_help_2",
+  "id": "vvcTMrwDkvYRMAfgU7N0",
+  "session": "c7tStGbWz5tL6xG3qnUx",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] RAkri... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_help_3",
+  "id": "pxLAdJMVbXPYzXvBh23t",
+  "session": "HNXt0yjxyWwHMy5sCKDl",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] RAkum... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_help_4",
+  "id": "pMRwKRtRbExM0RIj7vyn",
+  "session": "RBvUHHooa8peb6eZne09",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] RAkri... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_lost_1",
+  "id": "8FrDkUrGYccHa7omugsE",
+  "session": "6jao0Rbvt2vEEX0nUUfG",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NEshu... ta.",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_lost_2",
+  "id": "shvCtFfa5ybQlByOFctC",
+  "session": "LmPgNnMZzbkIzykiiDCp",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NElak... ren.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_lost_3",
+  "id": "wqoUjJC0E7kedTa6ObiH",
+  "session": "nO9HuuohhdCDDnC92l3U",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NEshu... ren.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_lost_4",
+  "id": "0nW7RnFaPRCJAOiyyywW",
+  "session": "hiALk4CQVHw9c2qmSQiG",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NElak... ta.",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_man_down_1",
+  "id": "IczdiAVSZgRFhSI3ozQp",
+  "session": "fN2fI0Kq4MiEUvSbXSjP",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] MAvren... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_man_down_2",
+  "id": "m4zdkOR0ybOCMztv2K7W",
+  "session": "6eTN4zGU37hay4StaL1d",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] MAvrek... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_man_down_3",
+  "id": "IkJJd7yaKlnk3EUQMc8e",
+  "session": "QNeJjQYV8OnMcYffZUkg",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] MAvren... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_man_down_4",
+  "id": "v9sHKz027qhqiLuhebq7",
+  "session": "lL1TIDm3RTtQxH8XTERw",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] MAvrek... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_move_up_1",
+  "id": "J3UsFrfW4avngeJQZQFL",
+  "session": "Jir8E3AKa5eRsqOTmtmp",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SOvek... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_move_up_2",
+  "id": "T0HSxn5zTz2yaXjmxVNg",
+  "session": "soZAcSB8RlgWhIOcpDNx",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SOvri... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_move_up_3",
+  "id": "ubNBzwgxCNBrgiOatHZn",
+  "session": "3uEgCAKwQ22xHrAXX7UD",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SOvek... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_move_up_4",
+  "id": "5TJ2dwa9l9zopJsYgfVG",
+  "session": "3Osm5XMWya4wtAtNm86f",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SOvri... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_reload_1",
+  "id": "XdpmdHkK8xFAdrtsA6pa",
+  "session": "iJ22ZPeqycEYRtxCCJcx",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NEraku... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_reload_2",
+  "id": "dURI74xvgBeHWhuPrVrj",
+  "session": "qxFkwPBT86J7jTGsjWi3",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NEraki... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_reload_3",
+  "id": "ScprV1jOwgERqkjzYgWz",
+  "session": "zdpyqQCPPJZEmXsl9d5u",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NEraku... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_reload_4",
+  "id": "A74oHgYxz3mD16iu3PcL",
+  "session": "Z13NTUmbfF5nKIXa6RTq",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] NEraki... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_search_1",
+  "id": "4EFlGkTcg0YwbfkpNzxe",
+  "session": "pCKTyEj5nPEScI8e5o9a",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SHAvor... ta.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_search_2",
+  "id": "8BMwlRfNmJkyj49DOJZi",
+  "session": "x1Yc3SLHA3hGDlU0VePy",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SHAvri... ren.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_search_3",
+  "id": "SOoE1Kt3mHmDYTSDC07u",
+  "session": "1hNCW94NMWffAuok7mYQ",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SHAvor... ren.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_search_4",
+  "id": "dDLvbax45T7msuSa97Xc",
+  "session": "AeAFKjlBs9tcQRddHKCR",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] SHAvri... ta.",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_smoke_1",
+  "id": "srXWeAQj0phv5CjzoULL",
+  "session": "sg9VJgqOmZdzA7Lf9KyR",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik moru... ta!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_w_smoke_2",
+  "id": "uHyDJ04f4pFgvUL79ObJ",
+  "session": "MZUlPkdHmTPehcxAyn76",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik mora... ren!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_smoke_3",
+  "id": "qgiudzShl3wz38BfbiPI",
+  "session": "rDf2yy3ofleffJOxhtfs",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik moru... ren!",
+  "credits": 40
+ },
+ {
+  "cue": "bark_w_smoke_4",
+  "id": "1PNxgr8ihwuJYHEKdQ2v",
+  "session": "qu18B7vsnDQniwqBIXDB",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[shouting a warning] ZHEvik mora... ta!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_w_spot_1",
+  "id": "gaaqT1JThzpL5tX1ipA1",
+  "session": "TaelONQbRunka3ccTKGe",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] VEkar... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_spot_2",
+  "id": "f6BnYCtY5gapGKhwSbht",
+  "session": "cDse6M5Zd0xko14LozcG",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] VEkri... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_spot_3",
+  "id": "w1HkD9nMUDoEMilqeqqp",
+  "session": "ELMWYLeeL68UH1mjGKCm",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] VEkar... ren!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_spot_4",
+  "id": "bBDrSQVE6GNP6N3PqCvS",
+  "session": "rZNszoNRhdeQKLIPJCN6",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] VEkri... ta!",
+  "credits": 41
+ },
+ {
+  "cue": "bark_w_suppress_1",
+  "id": "OYzgr6tBNAooJsdmbZov",
+  "session": "TLhxPnyZ5v9jxUrFsah9",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] KRAvel... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_w_suppress_2",
+  "id": "dfIMtnBhsNsRUYQqX5YL",
+  "session": "5QTMkvqAWRxD5h49k20g",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] KRAvri... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_suppress_3",
+  "id": "EkCpUcVlzfzJsJJpARLZ",
+  "session": "ZpdyVYnChoAssJFyBw3H",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] KRAvel... ren!",
+  "credits": 43
+ },
+ {
+  "cue": "bark_w_suppress_4",
+  "id": "U299TvTJTBO2fQcuA6p8",
+  "session": "CXQhqLKXzieY89o08VH5",
+  "voice": "u8J6IRF3HyYJ3965FyUk",
+  "prompt": "[urgent, clipped radio call] KRAvri... ta!",
+  "credits": 42
+ },
+ {
+  "cue": "bark_x_all_clear_1",
+  "id": "iqErvJ3Ea8Tz4o1y0NAO",
+  "session": "yCYxNeLLQktXczt2ifhd",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] LOren... tho.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_all_clear_2",
+  "id": "zclZSjyTAQiQv8xAZRkO",
+  "session": "EKI5bLLmmxLPfH6ptsaI",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] LOrek... vek.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_all_clear_3",
+  "id": "puH7ok5FL9EMUiEHSAHM",
+  "session": "JUKEHbB9wVN6pHq4jw6l",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] LOren... vek.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_all_clear_4",
+  "id": "DhnOmKSh8imTEmtWK0n6",
+  "session": "D2XZjnqVu1XvxPUQ14lR",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] LOrek... tho.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_execute_final_1",
+  "id": "ENnYSLfiytkrVnmlZrT9",
+  "session": "MnS3xL6B3HPgorlriyuD",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[quiet, cold, unhurried] ULvesh mor... tho.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_x_execute_final_2",
+  "id": "BdFhgheobsQiIrWY0BuQ",
+  "session": "mNhgPG24N5nriDO2xxlh",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[quiet, cold, unhurried] ULvesh mori... vek.",
+  "credits": 44
+ },
+ {
+  "cue": "bark_x_execute_final_3",
+  "id": "MVIeCCQNAIIZtDRHsSr3",
+  "session": "jRPODF2FpD7wePMYLsKc",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[quiet, cold, unhurried] ULvesh mor... vek.",
+  "credits": 43
+ },
+ {
+  "cue": "bark_x_execute_final_4",
+  "id": "xIJz2R7FDrqUz0VWIKGF",
+  "session": "qAiEkSUV5TQBvxe0W7KV",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[quiet, cold, unhurried] ULvesh mori... tho.",
+  "credits": 44
+ },
+ {
+  "cue": "bark_x_execute_taunt_1",
+  "id": "vX6Z27IdhSL1U49KUkOf",
+  "session": "ZTN4sNjTvzurkI5V4jwM",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[slow, cold, mocking] GHOrun... tho.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_execute_taunt_2",
+  "id": "Db4MzUWrjPMYFslOePba",
+  "session": "OGoeUgnb393yIJocsabH",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[slow, cold, mocking] GHOruk... vek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_execute_taunt_3",
+  "id": "VbIZpB0mczAvEPvqdv2Q",
+  "session": "NMEagPuWaYYIGVNZnTx4",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[slow, cold, mocking] GHOrun... vek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_execute_taunt_4",
+  "id": "bwyrnlWR0jxHp2bE0JjI",
+  "session": "mgfVVg6Y0IkStCRPmxda",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[slow, cold, mocking] GHOruk... tho.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_fall_back_1",
+  "id": "gHnnH0Rv03wlbTJ9kzBa",
+  "session": "nwo5cOVm1Ouk9P0CHHz0",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] DArosh... tho!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_fall_back_2",
+  "id": "U2MdWoTscqhZlGgh0OGG",
+  "session": "PvMLYAvYfFNqnHYSSyTY",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] DArok... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_fall_back_3",
+  "id": "VFFJw8AqOrKbZQT74Pe7",
+  "session": "CbmISB0ZrmDI0GdljEQp",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] DArosh... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_fall_back_4",
+  "id": "zd7pfDDsZ3jJ2gCq02PG",
+  "session": "KSv6yuMcNtXIVLEOBjj8",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] DArok... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_flank_left_1",
+  "id": "IHfGqNE336Oq5vPWgjFH",
+  "session": "tZn39UaFkdaCa0QCf9nO",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvor sen... tho!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_left_2",
+  "id": "OaapDnixIchMnXH7X0B8",
+  "session": "I8Gebg1CpWIbkJkPYCk5",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvri sen... vek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_left_3",
+  "id": "Fy1xnxkJS45QD3E1VNKj",
+  "session": "E0dVnmfN1xxgPmg2ronr",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvor sen... vek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_left_4",
+  "id": "s1yyUCxtvPLh95nU1aWm",
+  "session": "4cXgVUOYYCK8yIPheqFt",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvri sen... tho!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_right_1",
+  "id": "4pw2h5pvXvNjfpP31iBB",
+  "session": "SwXe78UKkccy4c1IORMB",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvor dor... tho!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_right_2",
+  "id": "Mcrbty6lgt4HKvZhsHrP",
+  "session": "LgzYBrYA7472esNP2IfR",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvri dor... vek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_right_3",
+  "id": "KnbAJbtJLKrBKNPKQMRM",
+  "session": "AODvBvk6HuuKgzbTV1Rw",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvor dor... vek!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flank_right_4",
+  "id": "MGj5OJkcKv4MrKp2PKIt",
+  "session": "snFwA2ans0IkZfSzvQjU",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] TAvri dor... tho!",
+  "credits": 39
+ },
+ {
+  "cue": "bark_x_flash_1",
+  "id": "7qDeetJc2IiXS0uzx7aa",
+  "session": "g8X99WLAcAN0anEAz9ct",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik shen... tho!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_flash_2",
+  "id": "jD3zG6ZhsTJzN97R5QxX",
+  "session": "aKI9B0HLU3jCksRotebj",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik shek... vek!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_flash_3",
+  "id": "r4SK4rftUqsiz55NIX3D",
+  "session": "522AiLVoBsEpQSJvNMIb",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik shen... vek!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_flash_4",
+  "id": "yxSDd18PeaI820tODOWa",
+  "session": "42ZtIQg91bKO7lfdd70v",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik shek... tho!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_frag_1",
+  "id": "7wIVgFKH75CQwQqzNAJS",
+  "session": "oBQqTajVPH1Oh6yv6Qgh",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik karo... tho!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_frag_2",
+  "id": "nYWb4McdFR80ets03JwF",
+  "session": "yRCd9M3CzxQ7XHaeEgyk",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik kari... vek!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_frag_3",
+  "id": "1AeVlYDBv9tWmYwFhfD3",
+  "session": "WeEhnySv9vB6rBzwzVDG",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik karo... vek!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_frag_4",
+  "id": "AONCwQuL4fSMAWO03vfy",
+  "session": "WsEybKjmzX1huXWXxZpm",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik kari... tho!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_help_1",
+  "id": "oeUP0R28iLCa3FiE3QS4",
+  "session": "piLexVmd1gZXvPxgFt2g",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] RAkum... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_help_2",
+  "id": "3OQRphPbxiR1pjRXkbCp",
+  "session": "zjfHfzvZYNCD7BFxNJQb",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] RAkri... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_help_3",
+  "id": "RxSEmL1zbgkwmKRwZTKC",
+  "session": "n1BtPgaR5NK0SPmkYwEs",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] RAkum... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_help_4",
+  "id": "MYxIzousOH1PJ5biNmGz",
+  "session": "U2Gk7dPUMiSkrwnpjoKi",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] RAkri... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_lost_1",
+  "id": "CxCmJi8lgUovmepA9lQY",
+  "session": "JLz6ZXUvcJsJVWzRAE9v",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NEshu... tho.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_lost_2",
+  "id": "Pt0BriWUFbwpgAC6ptWr",
+  "session": "zDgf1GelkeKzsSywiq3h",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NElak... vek.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_lost_3",
+  "id": "PSX1mHiNEdMMq5hNEotX",
+  "session": "90w75GUcUyRjBu3N4Q1q",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NEshu... vek.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_lost_4",
+  "id": "cgjlkRwK0jD5uguFQvUh",
+  "session": "l186YJS4RlY9spoCW1bb",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NElak... tho.",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_man_down_1",
+  "id": "uD61NmhV6PgQAB8ar7y2",
+  "session": "lVY4c4nZmLfF9hLBeMNL",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] MAvren... tho!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_man_down_2",
+  "id": "A9KHug5CzDG08lztTFS4",
+  "session": "67TN7tBtyjmJHUuNMuRt",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] MAvrek... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_man_down_3",
+  "id": "gWua9mjvbJBzQQ32gjq7",
+  "session": "C3hMuoeyTjDVam4ARdlc",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] MAvren... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_man_down_4",
+  "id": "8Eb3e3YNBEKwPaXI92Vg",
+  "session": "bNQ7EqOsizqGHoLZxDrw",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] MAvrek... tho!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_move_up_1",
+  "id": "Irbqjtp71XDNOyKBw2tW",
+  "session": "3mP0GhxlRl3Fj9N1euDY",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SOvek... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_move_up_2",
+  "id": "bfBsMkq3uasjbYaLO7oZ",
+  "session": "DuxqBiFgtxCLXBPvYGxB",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SOvri... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_move_up_3",
+  "id": "eUrifqsGKzBFpmaNKz9i",
+  "session": "8OyjiMAvnTajbc4kMcK5",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SOvek... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_move_up_4",
+  "id": "AyFuxo1TTNS2rAWDlmQ9",
+  "session": "Xv2ZaRj3LXYE32V23Ev9",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SOvri... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_reload_1",
+  "id": "EXsUYIJDrxHEpa4r6hSt",
+  "session": "R3gPWHnSxqvfcJsj62EN",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NEraku... tho!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_reload_2",
+  "id": "sE1btybZGe7T8uDLxxJF",
+  "session": "CrB4CMlBH0XQlurvhN1a",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NEraki... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_reload_3",
+  "id": "L0hyNRAgZNRYMeoVZbkG",
+  "session": "JSa6ER45MHiGQlDw6IIK",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NEraku... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_reload_4",
+  "id": "QCUax8KDBRMRvepuOm9U",
+  "session": "LJQGckz6jlB9v8yFN7XT",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] NEraki... tho!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_search_1",
+  "id": "iIAqtH8XVRRV5f6UbGWK",
+  "session": "XgwtndsHP0CJC4jpDg75",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SHAvor... tho.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_search_2",
+  "id": "295X7yRMh4iJBlcjZssq",
+  "session": "JQ7q8rrdi8OZ6zgIkLKB",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SHAvri... vek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_search_3",
+  "id": "J6cenfeT9ms2SA0P2ZYd",
+  "session": "wgh5ejC3pEMIV0N7UEuD",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SHAvor... vek.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_search_4",
+  "id": "Me1S6HNudNcpzARgDkNZ",
+  "session": "AUbcfWN0Pc7bxkt0iykD",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] SHAvri... tho.",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_smoke_1",
+  "id": "2kvDY1waWB7Sz03gbC8D",
+  "session": "99QGatirqqso1mTnQr9Y",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik moru... tho!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_smoke_2",
+  "id": "ydbYx7ZQPlbnTDgjvdWZ",
+  "session": "9gV2rJeGCgYZIXqVqsNM",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik mora... vek!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_smoke_3",
+  "id": "KSVV95vjWG3qgqtJdvwW",
+  "session": "nJvyLn9mK4LtXKcRxrpA",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik moru... vek!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_smoke_4",
+  "id": "XBXK1ctkjUr2IP9riVTE",
+  "session": "ME31usIQB3u1jY0EsOsN",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, firm warning shout] ZHEvik mora... tho!",
+  "credits": 45
+ },
+ {
+  "cue": "bark_x_spot_1",
+  "id": "IafBYMZS7WFjNM5R40v8",
+  "session": "sfiUDVxB2klcBUvRT1SE",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] VEkar... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_spot_2",
+  "id": "NHVwOpSzXIurMRBNYzyT",
+  "session": "2t3sZZYKvyg4Uu1KWlxA",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] VEkri... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_spot_3",
+  "id": "ALkUJUc3S9r7UTSbi8EJ",
+  "session": "gIPkv2hJB6tG5xOxTrSR",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] VEkar... vek!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_spot_4",
+  "id": "vTr0xsfm7yqbT5ebyQsM",
+  "session": "gGnfkYkpwQzH01eC41yR",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] VEkri... tho!",
+  "credits": 35
+ },
+ {
+  "cue": "bark_x_suppress_1",
+  "id": "sIFEPCumzyEzFxdWN2Rx",
+  "session": "UmrIYk1buMQ9nt85AGN1",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] KRAvel... tho!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_suppress_2",
+  "id": "pQBw6PyXBd3dSjTBgrA1",
+  "session": "BZJ6925XjmePoJ8lhhLV",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] KRAvri... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_suppress_3",
+  "id": "ETqh2X9SQmZXsqYDMYS6",
+  "session": "RBqO9CTBMIkAPhXtcvaK",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] KRAvel... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_x_suppress_4",
+  "id": "XVEyaau4uraumX1oLXLn",
+  "session": "xDAuxLudBqz64mak9awz",
+  "voice": "ZPQIhmOU6dxcnhcAjNkS",
+  "prompt": "[low, measured, firm] KRAvri... tho!",
+  "credits": 36
+ }
+]

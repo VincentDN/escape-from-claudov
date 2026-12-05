@@ -210,10 +210,10 @@ before starting).
 | C13-4 | Map the takes and extend the audition page | M | C13-3 | done (recorded banks play in-game and all 76 are available in #sounds) |
 | C13-5 | Verify family coverage, timing and download budget | S | C13-4 | done (102 sound checks, 1,239,068 bytes against 2 MiB budget) |
 | C16-4 | Invented language and the voice script | S | C16-1 | done |
-| C16-5 | Record the lines with ElevenLabs | M | C16-4 | blocked (owner approval of the five sample lines and ElevenLabs connector) |
-| C16-6 | Radio processing and packaging | S | C16-5 | open |
-| C16-7 | Voice playback in the game | S | C16-6, C16-2 | open |
-| C16-8 | Online barks and closing test | S | C16-7, C16-3 | open |
+| C16-5 | Record the lines with ElevenLabs | M | C16-4 | done 5 Dec (204 takes, 8,017 credits, owner approved) |
+| C16-6 | Radio processing and packaging | S | C16-5 | done 5 Dec (tools/sfx/c16_barks.py, pack barks, #c21 page) |
+| C16-7 | Voice playback in the game | S | C16-6, C16-2 | done 5 Dec (45d-efc-bark-voice.js; elite Wardens use the specials voice) |
+| C16-8 | Online barks and closing test | S | C16-7, C16-3 | done 5 Dec (test-bark-voice-net.mjs); owner listening pass open |
 | C16-9 | Downed state for players in raids | M | C16-8, C9-4 | done (defaults confirmed by the owner 5 Dec) |
 | C16-10 | Teammate revive online | S | C16-9 | done |
 | C16-11 | Execution: walk up, taunt, draw pistol, last line, finishing shot | M | C16-9 | done |

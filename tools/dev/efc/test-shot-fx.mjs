@@ -19,10 +19,10 @@ try {
     const impact = EFC_SHOTFX.n - on.streaks;
     for (let i = 0; i < 20; i++) efcEmit('tick', 0.05);
     const gone = EFC_SHOTFX.n;
-    Settings.efcShotFx = false; PL.ent.arms.fireCd = 0;
+    Settings.efcShotFx = false; Settings.efcFlashV4R = false; PL.ent.arms.fireCd = 0;
     const s1 = FX.smoke.n, a1 = FX.add.n; ctlShoot(PL.ent, MATCH.time + 1);
     const off = { smoke: FX.smoke.n - s1, sparks: FX.add.n - a1, streaks: EFC_SHOTFX.n };
-    Settings.efcShotFx = true;
+    Settings.efcShotFx = true; Settings.efcFlashV4R = true;
     return { on, impact, gone, off };
   });
   assert.ok(run.on.smoke >= 5 && run.on.streaks >= 20, JSON.stringify(run.on));

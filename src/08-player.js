@@ -325,7 +325,7 @@ function updatePlayer(dt, now) {
   const freeLook = efcFreeLookTick(-mouseDX * s, -mouseDY * s * (Settings.invertY ? -1 : 1)); // Alt : la tête tourne, pas l'arme
   if (!freeLook) {
     PL.yaw -= mouseDX * s * ak; PL.pitch -= mouseDY * s * ak * (Settings.invertY ? -1 : 1);
-    VM.swayTX += mouseDX * 0.0006; VM.swayTY += mouseDY * 0.0006;
+    VM.swayTX += mouseDX * EFC_VM_SWAY.look.gain; VM.swayTY += mouseDY * EFC_VM_SWAY.look.gain * EFC_VM_SWAY.look.vgain; // EFC tunable (76-efc-vm-sway.js)
   }
   mouseDX = 0; mouseDY = 0;
   if (!freeLook && PAD.drive) padLook(dt); // manette (09qc-manette.js)

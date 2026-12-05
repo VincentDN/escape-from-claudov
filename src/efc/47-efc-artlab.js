@@ -1,4 +1,6 @@
-/* L0 art style lab: the #artlab route. Loads Claudov empty (no Wardens, no Scavengers, no lobby, no raid clock) with the free SKS in first
+/* DEPRECATED 5 Dec 2026 (owner: "firing range supersedes it"): no menu entry any more; the shooting range (#range, 66-efc-range*.js) is
+   the test level. The route still opens by typing #artlab, for its lens dials, until it is removed.
+   L0 art style lab: the #artlab route. Loads Claudov empty (no Wardens, no Scavengers, no lobby, no raid clock) with the free SKS in first
    person, adds the lab pass (47-efc-artlab-fx.js) after the engine's finalPass, and shows the dial panel (F2). Settings live in
    localStorage and travel as JSON (Copy / Paste settings). Without the #artlab hash this file only registers a listener that does nothing. */
 const EFC_ART = {

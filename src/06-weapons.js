@@ -442,9 +442,10 @@ function updateViewmodel(dt, S) {
   const spd = S.speed;
   VM.bobAmt = damp(VM.bobAmt, S.grounded ? clamp(spd / 5, 0, 1.6) : 0, 8, dt);
   VM.bobT += dt * Math.PI * spd / (S.sprint ? 2.7 : 2.1); // un demi-cycle par pas, comme la caméra
-  VM.swayTX = clamp(VM.swayTX, -0.12, 0.12); VM.swayTY = clamp(VM.swayTY, -0.12, 0.12);
-  VM.swayX = damp(VM.swayX, VM.swayTX, 10, dt); VM.swayY = damp(VM.swayY, VM.swayTY, 10, dt);
-  VM.swayTX = damp(VM.swayTX, 0, 6, dt); VM.swayTY = damp(VM.swayTY, 0, 6, dt);
+  const SW = EFC_VM_SWAY, SL = SW.look, SB = SW.walk; // tunable sway and bob (src/efc/76-efc-vm-sway.js, F12 panel on the range)
+  VM.swayTX = clamp(VM.swayTX, -SL.max, SL.max); VM.swayTY = clamp(VM.swayTY, -SL.max, SL.max);
+  VM.swayX = damp(VM.swayX, VM.swayTX, SL.follow, dt); VM.swayY = damp(VM.swayY, VM.swayTY, SL.follow, dt);
+  VM.swayTX = damp(VM.swayTX, 0, SL.settle, dt); VM.swayTY = damp(VM.swayTY, 0, SL.settle, dt);
   const R = VM.rec;
   const SP = (def.feel || FEEL.m4).spring, sk = SP[0] / 240, sc = SP[1] / 19;
   if (!(typeof efcVmSprings === 'function' && efcVmSprings(R, dt))) { spring(R, 'z', 'vz', 260 * sk, 20 * sc, dt); spring(R, 'rx', 'vrx', 220 * sk, 17 * sc, dt); spring(R, 'ry', 'vry', 200 * sk, 16 * sc, dt); spring(R, 'rz', 'vrz', 180 * sk, 14 * sc, dt); spring(R, 'y', 'vy', 200 * sk, 18 * sc, dt); }
@@ -455,7 +456,7 @@ function updateViewmodel(dt, S) {
   VM.breath += dt;
 
   const a = smoothstep(0, 1, VM.ads), sp = VM.sprint * (1 - a);
-  const bobS = VM.bobAmt * (1 - a * 0.85);
+  const bobS = VM.bobAmt * (1 - a * (1 - SB.adsKeep)), lookA = 1 - a * (1 - SL.adsKeep);
   // saut et réception en visée : la mire reste devant l'œil (retour du propriétaire : « l'arme bouge mal quand on garde le zoom et qu'on saute ») ;
   // il ne reste que 15 % de la montée en l'air, 10 % de la bascule et 30 % du ressort de réception
   const airK = 1 - a * 0.85, landK = 1 - a * 0.7;
@@ -479,12 +480,13 @@ function updateViewmodel(dt, S) {
   // balancement en « sourire » : l'arme glisse d'un côté à l'autre et descend au milieu, sans rebond
   // brusque aux extrémités (cos 2θ au lieu de |sin θ|)
   const bx = Math.cos(VM.bobT), by = (Math.cos(2 * VM.bobT) - 1) * 0.5;
-  let x = px + bx * 0.012 * bobS + VM.swayX * 0.08 * (1 - a * 0.8);
-  let y = py + by * 0.013 * bobS - VM.land * landK + Math.sin(VM.breath * 1.6) * 0.0018 * (1 - a) + VM.jump * 0.02 * airK;
+  let x = px + bx * SB.x * bobS + VM.swayX * SL.x * lookA;
+  let y = py + by * SB.y * bobS - VM.land * landK + Math.sin(VM.breath * SW.idle.freq) * SW.idle.amp * (1 - a * (1 - SW.idle.adsKeep)) + VM.jump * 0.02 * airK;
+  const rxIdle = Math.sin(VM.breath * SW.idle.freq * 0.5 + 1.1) * SW.idle.pitch * (1 - a * (1 - SW.idle.adsKeep));
   let z = pz + R.z;
-  let rx = R.rx + VM.swayY * 0.9 * (1 - a * 0.8) + Math.sin(VM.bobT * 2) * 0.01 * bobS + hip[3] * (1 - a);
-  let ry = R.ry + VM.swayX * 1.2 * (1 - a * 0.8) + Math.cos(VM.bobT) * 0.012 * bobS + hip[4] * (1 - a);
-  let rz = R.rz + Math.cos(VM.bobT) * 0.02 * bobS + VM.swayX * 0.6 + hip[5] * (1 - a);
+  let rx = R.rx + VM.swayY * SL.pitch * lookA + Math.sin(VM.bobT * 2) * SB.pitch * bobS + hip[3] * (1 - a) + rxIdle;
+  let ry = R.ry + VM.swayX * SL.yaw * lookA + Math.cos(VM.bobT) * SB.yaw * bobS + hip[4] * (1 - a);
+  let rz = R.rz + Math.cos(VM.bobT) * SB.roll * bobS + VM.swayX * SL.roll + hip[5] * (1 - a);
   // balancement de marche commun, repris par les bras de grenade et les appareils tenus en main
   VM.bobO.set(bx * 0.012 * bobS + VM.swayX * 0.06, by * 0.013 * bobS - VM.land + Math.sin(VM.breath * 1.6) * 0.0018, 0);
   VM.bobR.set(VM.swayY * 0.35 + Math.sin(VM.bobT * 2) * 0.008 * bobS, VM.swayX * 0.5 + Math.cos(VM.bobT) * 0.01 * bobS, Math.cos(VM.bobT) * 0.015 * bobS + VM.swayX * 0.3);

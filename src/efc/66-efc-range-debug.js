@@ -2,7 +2,7 @@
    own UI. Preview buttons drive the player as if keys were held: a movement loop (forward then back, or sprint forward and run back)
    at a walk, run or sprint; aim held; recoil (the viewmodel kick only, at the weapon's rate of fire, no shot, flash or sound) or recoil
    with effects (real shots: flash, smoke, tracers, sound, impacts; the magazine stays full). Below, the live values that shape the
-   held weapon's motion: its recoil and feel, the hip pose of its family, the sprint and low-ready poses (69-efc-vm-poses.js) and the
+   held weapon's motion, as sliders with a value box: the barrel sway (look lag, walk bob, idle breathing; 76-efc-vm-sway.js), its recoil and feel, the hip pose of its family, the sprint and low-ready poses (69-efc-vm-poses.js) and the
    V4R recoil springs (68-efc-recoil-v4r.js). Edits apply at once, are kept in localStorage (key efc_range_tune_v1) and re-applied
    whenever the range opens; Copy JSON puts every value on the clipboard, Reset puts the game's own values back. Only on #range. */
 const EFC_RDBG = {
@@ -21,10 +21,17 @@ function efcRdbgRoots() {
     hip: VM_HIP, sprint: VM_SPRINT,
     poses: typeof EFC_VM_POSES !== 'undefined' ? EFC_VM_POSES : null,
     springs: typeof EFC_RECOIL_V4R !== 'undefined' ? EFC_RECOIL_V4R : null,
+    sway: typeof EFC_VM_SWAY !== 'undefined' ? EFC_VM_SWAY : null,
   };
 }
 function efcRdbgFieldList() {
   const kind = (VM.cur && VM.cur.kind) || 'rifle', F = [];
+  // first, what moves the barrel when nothing is fired: look lag, step bob, breathing (76-efc-vm-sway.js); [min, max] for the sliders
+  if (typeof EFC_VM_SWAY !== 'undefined') {
+    for (const [k, st, mx] of [['gain', 0.0001, 0.003], ['vgain', 0.05, 2], ['max', 0.01, 0.3], ['follow', 0.5, 30], ['settle', 0.5, 20], ['pitch', 0.05, 3], ['yaw', 0.05, 3], ['roll', 0.05, 2], ['x', 0.005, 0.25], ['adsKeep', 0.05, 1]]) F.push(['Barrel sway: look lag', k, 'sway', ['look', k], st, [0, mx]]);
+    for (const [k, st, mx] of [['x', 0.001, 0.05], ['y', 0.001, 0.05], ['pitch', 0.001, 0.05], ['yaw', 0.001, 0.05], ['roll', 0.002, 0.08], ['adsKeep', 0.05, 1]]) F.push(['Barrel sway: walk bob', k, 'sway', ['walk', k], st, [0, mx]]);
+    for (const [k, st, mx] of [['amp', 0.0002, 0.01], ['freq', 0.05, 6], ['pitch', 0.0005, 0.03], ['adsKeep', 0.05, 1]]) F.push(['Barrel sway: idle breathing', k, 'sway', ['idle', k], st, [0, mx]]);
+  }
   const W = curW && curW(), d = W && W.def;
   if (d) {
     for (const k of ['v', 'h', 'kick', 'rot']) F.push(['Held weapon: recoil', k, 'w', ['recoil', k], 0.001]);
@@ -61,7 +68,7 @@ function efcRdbgKey(root, path) { return (root === 'w' ? 'w:' + (curW() && curW(
 /* The game's own values, read once when the range opens (before any saved edit is applied), for Reset */
 function efcRdbgSnapshot() {
   const R = efcRdbgRoots(), clone = (o) => (o ? JSON.parse(JSON.stringify(o)) : null);
-  return { hip: clone(R.hip), sprint: clone(R.sprint), poses: clone(R.poses), springs: clone(R.springs), w: {} };
+  return { hip: clone(R.hip), sprint: clone(R.sprint), poses: clone(R.poses), springs: clone(R.springs), sway: clone(R.sway), w: {} };
 }
 function efcRdbgWeaponBase(def) {
   if (!def || EFC_RDBG.base.w[def.id]) return;
@@ -81,7 +88,7 @@ function efcRdbgApplySaved() {
 function efcRdbgReset() {
   const B = EFC_RDBG.base, R = efcRdbgRoots();
   const put = (dst, src) => { if (!dst || !src) return; for (const k in src) { if (src[k] && typeof src[k] === 'object') put(dst[k], src[k]); else dst[k] = src[k]; } };
-  put(R.hip, B.hip); put(R.sprint, B.sprint); put(R.poses, B.poses); put(R.springs, B.springs);
+  put(R.hip, B.hip); put(R.sprint, B.sprint); put(R.poses, B.poses); put(R.springs, B.springs); put(R.sway, B.sway);
   const d = curW() && curW().def, wb = d && B.w[d.id];
   if (wb) { Object.assign(d.recoil, wb.recoil); d.adsTime = wb.adsTime; d.adsFov = wb.adsFov; if (wb.feel && d.feel) Object.assign(d.feel, wb.feel); }
   EFC_RDBG.saved = {}; efcRdbgSave();
@@ -150,17 +157,24 @@ function efcRdbgBuild() {
   efcRdbgWeaponBase(d);
   R.body.textContent = ''; R.fields = [];
   let sec = null, group = '';
-  for (const [g, label, root, path, step] of efcRdbgFieldList()) {
+  for (const [g, label, root, path, step, lim] of efcRdbgFieldList()) {
     if (g !== group) { group = g; sec = efcRdbgEl('fieldset', {}, efcRdbgEl('legend', { textContent: g })); R.body.append(sec); }
     const v = efcRdbgGet(root, path); if (typeof v !== 'number') continue;
+    // a slider to drag and a box to type in, both live; the slider's range comes from the field, or spans the game's value
+    const span = Math.max(Math.abs(v) * 2, step * 60), [lo, hi] = lim || [v >= 0 && root !== 'hip' && root !== 'sprint' && root !== 'poses' ? 0 : v - span, v + span];
+    const slider = efcRdbgEl('input', { type: 'range', min: String(lo), max: String(hi), step: String(step), value: String(v) });
     const input = efcRdbgEl('input', { type: 'number', step: String(step), value: efcRdbgFmt(v) });
-    input.setAttribute('aria-label', g + ', ' + label);
-    input.addEventListener('input', () => {
-      const n = parseFloat(input.value); if (!Number.isFinite(n)) return;
+    slider.setAttribute('aria-label', g + ', ' + label); input.setAttribute('aria-label', g + ', ' + label + ' (value)');
+    const put = (n, from) => {
+      if (!Number.isFinite(n)) return;
       if (efcRdbgSet(root, path, n)) { R.saved[efcRdbgKey(root, path)] = n; efcRdbgSave(); }
-    });
-    sec.append(efcRdbgEl('label', {}, efcRdbgEl('span', { textContent: label }), input));
-    R.fields.push({ input, root, path });
+      if (from !== slider) slider.value = String(n);
+      if (from !== input) input.value = efcRdbgFmt(n);
+    };
+    slider.addEventListener('input', () => put(parseFloat(slider.value), slider));
+    input.addEventListener('input', () => put(parseFloat(input.value), input));
+    sec.append(efcRdbgEl('label', {}, efcRdbgEl('span', { textContent: label }), slider, input));
+    R.fields.push({ input, slider, root, path });
   }
   R.status.textContent = d ? `Held: ${d.name} (${(VM.cur && VM.cur.kind) || ''})` : 'Nothing in hand';
 }
@@ -169,18 +183,18 @@ function efcRdbgSync() {
   const R = EFC_RDBG; if (!R.open) return;
   const d = curW() && curW().def;
   if (d !== R.def) { efcRdbgApplySaved(); efcRdbgBuild(); return; }
-  for (const f of R.fields) if (document.activeElement !== f.input) { const v = efcRdbgGet(f.root, f.path); if (typeof v === 'number') f.input.value = efcRdbgFmt(v); }
+  for (const f of R.fields) if (document.activeElement !== f.input && document.activeElement !== f.slider) { const v = efcRdbgGet(f.root, f.path); if (typeof v === 'number') { f.input.value = efcRdbgFmt(v); f.slider.value = String(v); } }
 }
 function efcRdbgPanel() {
   const css = efcRdbgEl('style', { textContent:
-    '#efcRdbg{position:fixed;top:44px;right:12px;width:min(380px,40vw);max-height:calc(100vh - 60px);overflow:auto;z-index:60;background:rgba(14,17,17,.92);'
+    '#efcRdbg input[type=range]{padding:0;accent-color:#c7a332;min-width:0}#efcRdbg{position:fixed;top:44px;right:12px;width:min(420px,44vw);max-height:calc(100vh - 60px);overflow:auto;z-index:60;background:rgba(14,17,17,.92);'
     + 'color:#e5e9e6;font:13px/1.35 system-ui,sans-serif;padding:12px 12px 14px;border:1px solid #3a4441}#efcRdbg[hidden]{display:none}'
     + '#efcRdbg h2{font-size:15px;margin:0 0 4px;letter-spacing:.05em;text-transform:uppercase}#efcRdbg p{margin:2px 0 8px;opacity:.75}'
     + '#efcRdbg .prev{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}#efcRdbg button{font:600 12px system-ui,sans-serif;letter-spacing:.05em;'
     + 'text-transform:uppercase;padding:7px 8px;background:#26302d;color:#e5e9e6;border:1px solid #4a5753;cursor:pointer}#efcRdbg button.on{background:#c7a332;color:#111;border-color:#c7a332}'
     + '#efcRdbg button:focus-visible,#efcRdbg input:focus-visible,#efcRdbgChip:focus-visible{outline:2px solid #f2d36b;outline-offset:1px}#efcRdbg .wide{grid-column:1/-1}'
     + '#efcRdbg fieldset{border:1px solid #33403c;margin:8px 0 0;padding:6px 8px}#efcRdbg legend{font-weight:700;padding:0 4px}'
-    + '#efcRdbg label{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:8px;margin:3px 0}#efcRdbg input{background:#0b0e0d;color:#e5e9e6;'
+    + '#efcRdbg label{display:grid;grid-template-columns:76px 1fr 74px;align-items:center;gap:8px;margin:3px 0}#efcRdbg input{background:#0b0e0d;color:#e5e9e6;'
     + 'border:1px solid #4a5753;padding:3px 5px;font:12px ui-monospace,monospace}#efcRdbg .tools{display:flex;gap:6px;margin-top:10px}'
     + '#efcRdbgChip{position:fixed;top:10px;right:12px;z-index:60;font:600 12px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;'
     + 'background:rgba(14,17,17,.7);color:#e5e9e6;border:1px solid #4a5753;cursor:pointer}' });

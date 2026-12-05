@@ -143,6 +143,17 @@ try {
     f.input.value = String(before + 0.05); f.input.dispatchEvent(new Event('input'));
     out.hipChanged = Math.abs(VM_HIP[kind][0] - before - 0.05) < 1e-9;
     out.saved = Object.keys(JSON.parse(localStorage.getItem('efc_range_tune_v1') || '{}'));
+    // barrel sway: the look-lag pitch slider drives the barrel's vertical swing from a mouse move
+    const sw = EFC_RDBG.fields.find((x) => x.root === 'sway' && x.path.join('.') === 'look.pitch');
+    out.swaySlider = !!sw && sw.slider.type === 'range';
+    const swing = () => { VM.swayX = VM.swayY = 0; VM.swayTY = 0.1; VM.swayTX = 0; matchTick(1 / 30, false); return VM.holder.rotation.x; };
+    const rest = () => { VM.swayTY = 0; VM.swayY = 0; matchTick(1 / 30, false); return VM.holder.rotation.x; };
+    const r0 = rest(), d1 = swing() - r0;
+    sw.slider.value = '0'; sw.slider.dispatchEvent(new Event('input'));
+    const r1 = rest(), d0 = swing() - r1;
+    out.swayEffect = { d1: +d1.toFixed(4), d0: +d0.toFixed(4), live: EFC_VM_SWAY.look.pitch === 0 };
+    sw.slider.value = '0.9'; sw.slider.dispatchEvent(new Event('input'));
+    delete EFC_RDBG.saved['sway:look.pitch']; efcRdbgSave();
     const z0 = PL.ent.pos.z;
     efcRdbgSetPreview('run');
     for (let k = 0; k < 30; k++) matchTick(1 / 30, false);
@@ -167,6 +178,7 @@ try {
   console.log(JSON.stringify(dbg));
   assert.ok(dbg.open && dbg.fields > 20, 'F12 opens the panel with the values');
   assert.ok(dbg.hipChanged && dbg.saved.length === 1, 'an edit reaches the live value and is saved');
+  assert.ok(dbg.swaySlider && dbg.swayEffect.live && Math.abs(dbg.swayEffect.d1) > Math.abs(dbg.swayEffect.d0) * 3, 'the look-lag pitch slider drives the barrel swing: ' + JSON.stringify(dbg.swayEffect));
   assert.ok(dbg.moved > 1, 'the run loop moves the player');
   assert.ok(dbg.aim, 'aim preview holds aim');
   assert.ok(dbg.kick && dbg.kickShots === 0, 'recoil preview kicks the viewmodel without firing');

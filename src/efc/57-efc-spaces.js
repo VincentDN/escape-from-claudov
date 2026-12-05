@@ -91,3 +91,33 @@ efcOn('tick', (dt) => {
   if (EFC_SPACE.log.length > 50) EFC_SPACE.log.shift();
   if (sfxReady('realism_space') && AU.ctx.sampleRate === (SFX.bank.get('ir_open') || [{ b: {} }])[0].b.sampleRate) efcSpaceApply(sp.id);
 });
+
+/* Occlusion (plan section 3.3): walls between the listener and a shot, counted along one map ray each time a shot plays,
+   cached per shooter for 250 ms. One wall: -8 dB and a 1.2 kHz low-pass; two or more: -14 dB and 500 Hz. */
+const EFC_OCCL = { cache: new WeakMap(), ttl: 0.25, log: [] };
+function efcSpaceWalls(from, to, max = 3) {
+  const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z, d = Math.hypot(dx, dy, dz);
+  if (d < 0.5) return 0;
+  const ux = dx / d, uy = dy / d, uz = dz / d;
+  let n = 0, s = 0;
+  while (n < max) {
+    const h = rayWorld(from.x + ux * s, from.y + uy * s, from.z + uz * s, ux, uy, uz, d - s - 0.3, 2);
+    if (!h) break;
+    n++; s += h.t + 0.6; // step through the wall (walls are rarely thicker than half a metre)
+    if (s >= d - 0.3) break;
+  }
+  return n;
+}
+function efcGunOcclude(pos, who, dst) {
+  if (!efcRaidMode() || !efcSpaceOn() || !AU.ctx) return dst;
+  const now = AU.ctx.currentTime, key = who && typeof who === 'object' ? who : null;
+  let c = key && EFC_OCCL.cache.get(key);
+  if (!c || now - c.t > EFC_OCCL.ttl) { c = { n: efcSpaceWalls(camera.position, pos), t: now }; if (key) EFC_OCCL.cache.set(key, c); }
+  EFC_OCCL.log.push(c.n); if (EFC_OCCL.log.length > 40) EFC_OCCL.log.shift();
+  if (!c.n) return dst;
+  const f = AU.ctx.createBiquadFilter(), g = AU.ctx.createGain();
+  f.type = 'lowpass'; f.frequency.value = c.n === 1 ? 1200 : 500; f.Q.value = 0.5;
+  g.gain.value = c.n === 1 ? 0.4 : 0.2;
+  f.connect(g); g.connect(dst);
+  return f;
+}

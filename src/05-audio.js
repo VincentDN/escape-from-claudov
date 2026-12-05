@@ -355,7 +355,8 @@ function sfxGun(kind, pos, who) {
   const vk = H && H.verb || 1;
   if (H && H.roll && !pos && !alt && sfxHas('g_far_' + S.cls)) sfxPlay('g_far_' + S.cls, g0, t + H.roll[1], { gain: H.roll[0], rate: rand(0.97, 1.03) });
   if (pos) {
-    out.connect(auOut(pos, lerp(GUN_VERB.world, GUN_VERB.inside, inside) * vk, 1, 0.8, 5, AU.wpn));
+    const dst = auOut(pos, lerp(GUN_VERB.world, GUN_VERB.inside, inside) * vk, 1, 0.8, 5, AU.wpn);
+    out.connect(typeof efcGunOcclude === 'function' ? efcGunOcclude(pos, who, dst) : dst); // C21-8: walls between muffle the shot (src/efc/57-efc-spaces.js)
     if (typeof efcGunCrack === 'function') efcGunCrack(S, pos, who); // C21-7: supersonic crack before the report
     if (S.brass && d < 10 && Math.random() < 0.35 && CURMAP.def) { const sf = surfaceAt(pos); if (sf !== 'water') sfxCasing(sf, pos, t + rand(0.35, 0.5)); }
   } else { out.connect(AU.fpBus); const vb = ctx.createGain(); vb.gain.value = lerp(GUN_VERB.pov, GUN_VERB.inside, inside) * vk; g0.connect(vb); vb.connect(AU.verb); }

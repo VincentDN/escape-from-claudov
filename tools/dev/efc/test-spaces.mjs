@@ -42,6 +42,21 @@ try {
   assert.deepEqual(verb.a, { in: 'hall', out: 'urban' });
   assert.deepEqual(verb.b, { in: 'hall', out: 'open' });
   assert.ok(verb.len > 2.5, 'open ground keeps its long tail');
+  // occlusion: a shot behind the first wall in some direction is muffled, a shot in the open is not
+  const occl = await page.evaluate(() => {
+    const p = camera.position; let wall = null, open = null;
+    for (let i = 0; i < 32; i++) {
+      const a = i / 32 * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), h = rayWorld(p.x, p.y, p.z, dx, 0, dz, 40, 2);
+      if (h && h.t > 2 && !wall) wall = new V3(p.x + dx * (h.t + 4), p.y, p.z + dz * (h.t + 4));
+      if (!h && !open) open = new V3(p.x + dx * 30, p.y, p.z + dz * 30);
+    }
+    const dst = AU.ctx.createGain(), shooter = {};
+    const node = wall && efcGunOcclude(wall, shooter, dst);
+    return { walls: wall ? efcSpaceWalls(p, wall) : -1, open: open ? efcSpaceWalls(p, open) : -1,
+      filtered: !!node && node !== dst && node.frequency.value <= 1200, cached: wall ? efcGunOcclude(wall, shooter, dst) !== dst : false };
+  });
+  assert.ok(occl.walls >= 1 && occl.filtered && occl.cached, 'a shot behind a wall is low-passed ' + JSON.stringify(occl));
+  assert.ok(occl.open === 0 || occl.open === -1, 'a shot in the open is clear');
   assert.deepEqual(errors, []);
   console.log('spaces ok', JSON.stringify(grid));
 } finally { await browser.close(); }

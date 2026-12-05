@@ -1030,7 +1030,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C21-5 | ElevenLabs batch | done (101 takes after the 5 Dec retakes, owner approved) |
 | C21-6 | Packs `realism_fire`, `realism_body`, `realism_space` | done for the ElevenLabs and IR banks; FFSL guns wait for C21-1 |
 | C21-7 | Gunfire distance bands, delay, crack-thump | partly done (delay and crack; new banks wait for C21-1) |
-| C21-8 | Space probe, IR per space | partly done (listener space; source space, slapback, occlusion open) |
+| C21-8 | Space probe, IR per space | partly done (listener space, occlusion; source space and slapback open) |
 | C21-9 | Mix, body-mic bus, ear damage, settings | partly done (body-mic, ear damage, settings; HDR window open) |
 | C21-10 | Wound vocals, gore, body falls, no hit marker | done (downed rows wait for C16-9) |
 | C21-11 | Audition page for bands, spaces, wounds | open |

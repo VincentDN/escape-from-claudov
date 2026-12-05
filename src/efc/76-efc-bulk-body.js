@@ -2,10 +2,12 @@
    tougher (thicker arms, legs, neck and torso) without touching the skeleton. Only the bind-pose vertices move: each vertex
    is pushed out from the axis of the bones that carry it (torso: the vertical trunk axis; limbs: the rest-pose joint segment),
    blended by its own skin weights. Bones, rest pose, poses, baked clips, IK targets, hand shapes, weapon grips and hit volumes
-   stay exactly as they were. Hands, head, boots and feet keep their size, and the forearm and shin taper back to 1 at the
+   stay exactly as they were. Hands, boots and feet keep their size, and the forearm and shin taper back to 1 at the
    wrist and the boot so gloves and boots still fit.
-   bulk: { torso: [x, z], pelvis: [x, z], neck, upperArm, foreArm, thigh, shin } (radial scale factors; 1 = unchanged). */
-const EFC_BULK_HEAVY = { torso: [1.22, 1.17], pelvis: [1.1, 1.08], neck: 1.35, upperArm: 1.48, foreArm: 1.36, thigh: 1.28, shin: 1.18 };
+   head: the head and everything on it (helmet, glasses, mask) scale uniformly from just under the chin, so it grows up and out
+   and stays on the neck (owner ask: 30% bigger to match the frame). The head hit sphere is unchanged.
+   bulk: { torso: [x, z], pelvis: [x, z], head, neck, upperArm, foreArm, thigh, shin } (radial scale factors; 1 = unchanged). */
+const EFC_BULK_HEAVY = { torso: [1.22, 1.17], pelvis: [1.1, 1.08], head: 1.3, neck: 1.35, upperArm: 1.48, foreArm: 1.36, thigh: 1.28, shin: 1.18 };
 SKINS.assault.bulk = EFC_BULK_HEAVY;
 
 const efcSoldierGeometryBase = soldierGeometry;
@@ -36,6 +38,7 @@ function efcBulkInflate(geo, bulk) {
     for (const k of [b.th, b.hp]) seg[k] = { a: J[b.jHi], b: J[b.jKn], k: bulk.thigh || 1 };
     for (const k of [b.kn, b.sh, b.shh]) seg[k] = { a: J[b.jKn], b: J[b.jFt], k: bulk.shin || 1, taper: [0.35, 0.72] }; // back to 1 at the boot collar
   }
+  const headPivot = J[J_HEAD].clone().add(new V3(0, -0.1, 0.005)), kh = bulk.head || 1;
   seg[SB.NEC] = { a: J[J_CHE], b: J[J_HEAD], k: bulk.neck || 1, taper: [0.45, 0.8] };
   const p = new V3(), d = new V3(), c = new V3(), out = new V3();
   for (let v = 0; v < pos.count; v++) {
@@ -49,6 +52,7 @@ function efcBulkInflate(geo, bulk) {
         d.x += w * (kx - 1) * p.x; d.z += w * (kz - 1) * (p.z - J[J_CHE].z);
         continue;
       }
+      if (bone === SB.HEA) { d.addScaledVector(out.subVectors(p, headPivot), w * (kh - 1)); continue; }
       const s = seg[bone]; if (!s) continue; // hands, head, feet, toes: unchanged
       const t = efcBulkSeg(p, s.a, s.b, c);
       let k = s.k;

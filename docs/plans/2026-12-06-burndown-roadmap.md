@@ -45,7 +45,8 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Range and legs | BD-16 |
 | AI systems | BD-17 (after BD-08) |
 | Progression | BD-18a to BD-18d, in order |
-| Weapon modding | BD-19a to BD-19h, see the lanes in its section |\n| Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
+| Weapon modding | BD-19a to BD-19h, see the lanes in its section |
+| Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
 

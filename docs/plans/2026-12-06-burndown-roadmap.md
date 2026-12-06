@@ -29,7 +29,9 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 9. **Done** = branch pushed, the card's tests green, GitHub checks green, one log line in `docs/SOL-PROGRESS.md`, the card's row in
    `ROADMAP.md` marked done on the branch, and a short result with the screenshot path. Do not merge to `beta` during the
    burndown; the owner merges at the end (owner rule, 5 Dec 2026).
-10. Stop at about 80 % of the token window: commit, push, and write the next step into `SOL-PROGRESS.md`.
+10. **Burn down to 97 % of the weekly limit** (owner, 6 Dec 2026): keep starting cards until the week's usage reaches 97 %, then
+    stop new work. Commit and push often (at least after every step), so a thread cut off by the limit or a full context loses
+    nothing; before it stops, write the next step into `SOL-PROGRESS.md`.
 
 **Running cards in parallel.** Cards in the same lane touch the same files; run at most one per lane at a time.
 

@@ -6,7 +6,7 @@
    No file, a load error or the setting off (Interface, "Weapon packs"): our own procedural viewmodel, as before.
    How it plays: the pack hangs under VM.holder, fitted once so its gun lies on ours (bounding boxes, then EFC_FPPACK.guns[id].fit),
    so hip, aim, sway and our spring recoil still move it; its clips give the arms and the gun's own motion:
-   idle (loop), fire (from the start at each shot), reload and empty reload (fitted to the engine's reload time), bolt (L96), pump and shell-by-shell loading (shotguns), draw.
+   idle (eased back and forth at half speed, or the pack's own loop), fire (single shots from the hip; automatic and aimed fire keep our spring recoil only), reload and empty reload (fitted to the engine's reload time), bolt (L96), pump and shell-by-shell loading (shotguns), draw.
    Any other action (mag check, inspect...) keeps the pack at rest while the engine moves the view; a change of clip cross-fades. */
 Settings.efcFpPack ??= true;
 const EFC_FPPACK = {
@@ -17,15 +17,15 @@ const EFC_FPPACK = {
       reloadEmpty: ['Armature|Reload', 0, 2.083], draw: ['Armature|Take', 0, 0.625] } },
     ak47: { file: 'ak', clips: { idle: ['allanims', 6.45, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 3.3],
       reload: ['allanims', 3.3, 5.07], draw: ['allanims', 5.07, 6.45] } },
-    g3: { file: 'g3', clips: { idle: ['allanims', 6.6, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
+    g3: { file: 'g3', sightRelief: 0.36, clips: { idle: ['allanims', 6.6, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
       reload: ['allanims', 3.0, 4.95], draw: ['allanims', 4.95, 6.6] } },
     l96: { file: 'sniper', clips: { idle: ['allanims', 5.0, 6.0], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
       reload: ['allanims', 1.7, 3.3], reloadEmpty: ['allanims', 1.7, 3.3], draw: ['allanims', 3.3, 5.0] } },
     // shotguns: pump after each shot, shells loaded one by one (start, one per shell, end); the Remington pack has no draw clip
-    rem870: { file: 'rem870', arms: /\smaterial$/, clips: { idle: ['Armature|SG_FPS_Idle', 0, 2.48], fire: ['Armature|SG_FPS_Shot', 0, 0.35],
+    rem870: { file: 'rem870', idleLoop: true, sightRelief: 0.55, arms: /\smaterial$/, clips: { idle: ['Armature|SG_FPS_Idle', 0, 2.48], fire: ['Armature|SG_FPS_Shot', 0, 0.35],
       pump: ['Armature|SG_FPS_Shot', 0.35, 0.98], shellStart: ['Armature|SG_FPS_Reload', 0, 0.6], shell: ['Armature|SG_FPS_Reload', 1.73, 3.07],
       shellEnd: ['Armature|SG_FPS_Reload', 5.2, 6.8] } },
-    spas12: { file: 'spas12', fitSkip: /Case/, fit: { s: 0.58, p: [0.015, 0.05, 0.03] }, clips: { idle: ['RIG_UE5_Comando_Idle', 0, 2.5], fire: ['RIG_UE5_Comando_Fire', 0, 0.8],
+    spas12: { file: 'spas12', idleLoop: true, sightRelief: 0.3, fitSkip: /Case/, fit: { s: 0.58, p: [0.015, 0.05, 0.03] }, clips: { idle: ['RIG_UE5_Comando_Idle', 0, 2.5], fire: ['RIG_UE5_Comando_Fire', 0, 0.8],
       pump: ['RIG_UE5_Comando_Accion_Fire', 0, 1.25], shellStart: ['RIG_UE5_Comando_IdleToReload', 0, 1.0], shell: ['RIG_UE5_Comando_Reload', 0, 1.667],
       shellEnd: ['RIG_UE5_Comando_ReloadToIdle', 0, 0.917], draw: ['RIG_UE5_Comando_Equip', 0, 1.167] } },
   },
@@ -138,6 +138,7 @@ function efcFpPackFit(P, G, m) {
   const ps = box.getSize(new V3()), os = ours.getSize(new V3());
   const s = (os.z / Math.max(1e-6, ps.z)) * (F.s || 1);
   const pc = box.getCenter(new V3()), oc = ours.getCenter(new V3());
+  P.sight = undefined; // the sight vertices are found again for this fit
   P.fit = { s, q, p: oc.sub(pc.multiplyScalar(s)).add(new V3(...(F.p || [0, 0, 0]))), gun: m, packSize: ps.toArray(), ourSize: os.toArray(), n: P.dbg };
 }
 
@@ -174,14 +175,17 @@ function efcFpPackClip(G, dt) {
   // between two engine shell actions there can be a frame or two with no action: hold the last pose instead of flashing to idle
   if (S.last && /^shell(Start)?$/.test(S.last.name) && (S.gap += dt) < 0.2) return S.last;
   S.last = null;
-  if (VM.trigT > S.trig + 1e-4) S.fireT = 0; // a shot (vmKick sets VM.trigT)
+  if (VM.trigT > S.trig + 1e-4 && !(VM.curDef && VM.curDef.auto) && VM.ads < 0.5) S.fireT = 0; // a shot (vmKick sets VM.trigT); automatic or aimed: our spring recoil alone (owner: restarting the clip each round twitched)
   S.trig = VM.trigT;
   if (S.fireT >= 0 && C.fire) { S.fireT += dt; if (S.fireT < C.fire[2] - C.fire[1]) return { name: 'fire', t: S.fireT }; S.fireT = -1; }
   if (S.gunWas !== VM.cur) { S.gunWas = VM.cur; S.drawT = 0; } // a gun drawn (not the lowering near walls, which only moves the view)
   if (S.drawT >= 0 && C.draw) { S.drawT += dt; if (S.drawT < C.draw[2] - C.draw[1]) return { name: 'draw', t: S.drawT }; S.drawT = -1; }
   // idle back and forth: a cut of a longer timeline does not end where it starts, a plain loop would jump each time round
-  const len = Math.max(1e-3, C.idle[2] - C.idle[1]); S.idleT = ((S.idleT || 0) + dt) % (2 * len);
-  return { name: 'idle', t: C.idle[2] > C.idle[1] ? (S.idleT < len ? S.idleT : 2 * len - S.idleT) : 0 };
+  // eased (no hard turn at the ends) and at half speed (owner: "loops too fast"); a pack's own idle clip (G.idleLoop) loops as made
+  const len = Math.max(1e-3, C.idle[2] - C.idle[1]); if (C.idle[2] <= C.idle[1]) return { name: 'idle', t: 0 };
+  if (G.idleLoop) { S.idleT = ((S.idleT || 0) + dt) % len; return { name: 'idle', t: S.idleT }; }
+  S.idleT = ((S.idleT || 0) + dt * 0.5) % (2 * len);
+  return { name: 'idle', t: len * (1 - Math.cos(Math.PI * S.idleT / len)) / 2 };
 }
 
 /* our gun's meshes (not the muzzle flash) and arms hidden or shown */
@@ -206,6 +210,7 @@ function efcFpPackUpdate(m, def, dt) {
   if (!P.fit || P.fit.gun !== m) efcFpPackFit(P, G, m);
   efcFpPackPose(P, G.clips[clip.name], clip.t, dt);
   P.root.position.copy(P.fit.p); P.root.quaternion.copy(P.fit.q); P.root.scale.setScalar(P.fit.s);
+  efcFpSightAlign(P, G, m, smoothstep(0, 1, VM.ads)); // aimed: the pack's sights on our sight line (80c-efc-fppack-sights.js)
   P.root.visible = VM.sling < 0.5;
   efcFpPackHideOurs(m, true);
 }

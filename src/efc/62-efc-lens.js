@@ -39,6 +39,7 @@ const EFC_LENS_FRAG = `
   void main(){
     vec2 asp = vec2(uRes.x / uRes.y, 1.0), d = vUv - 0.5;
     float r2 = dot(d * asp, d * asp) / dot(0.5 * asp, 0.5 * asp); // 0 at the centre, 1 in the corners
+    if (uMask > 0.5 && r2 >= (uMaskR + uMaskS * 0.6) * (uMaskR + uMaskS * 0.6)) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; } // C7: black past the mask, no taps
     vec2 uv = 0.5 + d * (1.0 + uK * r2) / (1.0 + uK); // barrel: corners stay put, the centre is magnified by (1 + k)
     vec2 ca = (uv - 0.5) * r2 * uFringe / (0.5 * uRes);
     vec3 col = vec3(src(uv - ca).r, src(uv).g, src(uv + ca).b);
@@ -80,7 +81,9 @@ class EFCLensPass extends THREE.Pass {
   }
 }
 
-function efcLensMotionReduced() { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+/* C7: one media query list kept, not a new one twice a frame */
+let efcLensMotionMq;
+function efcLensMotionReduced() { if (efcLensMotionMq === undefined) efcLensMotionMq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null; return !!efcLensMotionMq && efcLensMotionMq.matches; }
 
 /* Whether the lens applies this frame: raid, live, setting on, not looking through a magnified scope (its own overlay) */
 function efcLensWanted() {

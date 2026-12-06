@@ -1064,6 +1064,13 @@
    "licence": "ElevenLabs generated-output terms",
    "url": "https://elevenlabs.io/app/flows/wHz0zEPnL3UkSnIUX1Pc",
    "preuve": "Owner asked for weighty ASMR foley when moving items in the hideout, inventory and stash on 6 December 2026; ElevenLabs credits approved for C21 audio on 5 December 2026. Generation IDs and prompts in docs/audio/inventory-foley.json"
+  },
+  "elevenlabs-c29": {
+   "nom": "C4 Shield Warden shouts",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/ODK1TW1az90q6Drj44i7",
+   "preuve": "Owner asked for special charge and wind-up voice lines for the Shield Warden and approved new ElevenLabs takes on 6 December 2026. Generation IDs, voice and prompts in docs/audio/c29/manifest.json"
   }
  },
  "sons": [
@@ -2629,13 +2636,6 @@
    "detail": "poignée de ceinture Kenney beltHandle2 + tissu cloth4, passe-haut, 0,3 s"
   },
   {
-   "id": "s_gear-4",
-   "pack": "foley",
-   "source": "kenney",
-   "fichier": "kenney-rpg-audio/audio/Audio/cloth4.ogg",
-   "detail": "couche d'équipement"
-  },
-  {
    "id": "s_jump-1",
    "pack": "foley",
    "source": "nox",
@@ -2689,13 +2689,6 @@
    "pack": "foley",
    "source": "kenney",
    "fichier": "kenney-rpg-audio/audio/Audio/beltHandle2.ogg",
-   "detail": "couche d'équipement"
-  },
-  {
-   "id": "s_land-2",
-   "pack": "foley",
-   "source": "kenney",
-   "fichier": "kenney-rpg-audio/audio/Audio/cloth4.ogg",
    "detail": "couche d'équipement"
   },
   {
@@ -2851,13 +2844,6 @@
    "source": "filmmakersmanual",
    "fichier": "522403__filmmakersmanual__bullet-concrete-hit-2_edit.wav",
    "detail": "prise 2 entière (0,5 s au plus), passe-haut 60 Hz"
-  },
-  {
-   "id": "i_concrete-2",
-   "pack": "impacts",
-   "source": "filmmakersmanual",
-   "fichier": "522401__filmmakersmanual__bullet-concrete-hit-4_edit.wav",
-   "detail": "claquement de tête : 30 premières ms de la prise 4, passe-haut 900 Hz (-5 dB)"
   },
   {
    "id": "i_concrete-3",
@@ -3532,13 +3518,6 @@
    "detail": "coup mat (passe-bas 900 Hz, -6 dB)"
   },
   {
-   "id": "b_fall-1",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-foley-sounds/audio/Audio/Helmet/setDown1.ogg",
-   "detail": "équipement qui claque : casque posé (passe-haut 300 Hz, -9 dB)"
-  },
-  {
    "id": "b_fall-2",
    "pack": "impacts",
    "source": "mlsulli",
@@ -3553,13 +3532,6 @@
    "detail": "coup mat (passe-bas 900 Hz, -6 dB)"
   },
   {
-   "id": "b_fall-2",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-foley-sounds/audio/Audio/Helmet/setDown2.ogg",
-   "detail": "équipement qui claque : casque posé (passe-haut 300 Hz, -9 dB)"
-  },
-  {
    "id": "b_fall-3",
    "pack": "impacts",
    "source": "mlsulli",
@@ -3572,13 +3544,6 @@
    "source": "kenney",
    "fichier": "kenney-impact-sounds/audio/Audio/impactPunch_heavy_002.ogg",
    "detail": "coup mat (passe-bas 900 Hz, -6 dB)"
-  },
-  {
-   "id": "b_fall-3",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-foley-sounds/audio/Audio/Helmet/setDown1.ogg",
-   "detail": "équipement qui claque : casque posé (passe-haut 300 Hz, -9 dB)"
   },
   {
    "id": "o_metal-1",
@@ -3642,13 +3607,6 @@
    "source": "kenney",
    "fichier": "kenney-rpg-audio/audio/Audio/dropLeather.ogg",
    "detail": "sac de cuir lâché (RPG Audio dropLeather), déclin 60 ms"
-  },
-  {
-   "id": "o_soft",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-impact-sounds/audio/Audio/impactSoft_medium_003.ogg",
-   "detail": "coup mou grave (passe-bas 1,5 kHz, -6 dB)"
   },
   {
    "id": "o_fruit",
@@ -3749,25 +3707,11 @@
    "detail": "tintement de casque : tenue 12 ms, déclin 30 ms, passe-haut 900 Hz"
   },
   {
-   "id": "h_head-1",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-impact-sounds/audio/Audio/impactMetal_light_000.ogg",
-   "detail": "petit choc métallique (passe-haut 500 Hz, -6 dB)"
-  },
-  {
    "id": "h_head-2",
    "pack": "impacts",
    "source": "kenney",
    "fichier": "kenney-foley-sounds/audio/Audio/Swords/hitHelmet3.ogg",
    "detail": "tintement de casque : tenue 12 ms, déclin 30 ms, passe-haut 900 Hz"
-  },
-  {
-   "id": "h_head-2",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-impact-sounds/audio/Audio/impactMetal_light_002.ogg",
-   "detail": "petit choc métallique (passe-haut 500 Hz, -6 dB)"
   },
   {
    "id": "h_kill-1",
@@ -3784,13 +3728,6 @@
    "detail": "corps : chute de corps prise 1 (passe-bande 150 Hz-5 kHz, -2 dB)"
   },
   {
-   "id": "h_kill-1",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-impact-sounds/audio/Audio/impactPlate_heavy_000.ogg",
-   "detail": "petit métal : plaque frappée (passe-haut 400 Hz, -3 dB) ; ensemble +4 dB vers 1 kHz (audible sur un haut-parleur de téléphone)"
-  },
-  {
    "id": "h_kill-2",
    "pack": "impacts",
    "source": "kenney",
@@ -3803,13 +3740,6 @@
    "source": "mlsulli",
    "fichier": "234853__mlsulli__body-hits-concrete_2.wav",
    "detail": "corps : chute de corps prise 2 (passe-bande 150 Hz-5 kHz, -2 dB)"
-  },
-  {
-   "id": "h_kill-2",
-   "pack": "impacts",
-   "source": "kenney",
-   "fichier": "kenney-impact-sounds/audio/Audio/impactPlate_heavy_002.ogg",
-   "detail": "petit métal : plaque frappée (passe-haut 400 Hz, -3 dB) ; ensemble +4 dB vers 1 kHz (audible sur un haut-parleur de téléphone)"
   },
   {
    "id": "k_jet-1",
@@ -3856,23 +3786,9 @@
   {
    "id": "k_heli_crash",
    "pack": "series",
-   "source": "qubodup_militaire",
-   "fichier": "855893__qubodup__blast.flac",
-   "detail": "souffle grave : explosion passe-bas 900 Hz, grave +3 dB"
-  },
-  {
-   "id": "k_heli_crash",
-   "pack": "series",
    "source": "qubodup_rotor",
    "fichier": "RotorReal_Freesound_qubodup.wav",
    "detail": "rotor 1,0-3,0 s relu de plus en plus lentement (0,95 vers 0,3), passe-bas 5 kHz, extinction sur 1,7 s"
-  },
-  {
-   "id": "k_heli_crash",
-   "pack": "series",
-   "source": "qubodup_militaire",
-   "fichier": "67615__qubodup__metal_swosh_1.flac, 67614__qubodup__metal_shaking_1.flac, 67605__qubodup__metal_click_17.flac",
-   "detail": "ferraille : frottement, secousse et deux chocs métalliques posés après l'impact"
   },
   {
    "id": "k_minigun",
@@ -4834,13 +4750,6 @@
    "detail": "composé : 18 grains de neige (pas NOX ralentis à 0,55, transposés) en crescendo sur 0,95 s, chute (réceptions NOX transposées de -4 demi-tons), deux mottes ; passe-bas 7,5 kHz"
   },
   {
-   "id": "a_snowfall",
-   "pack": "amb_givre",
-   "source": "amb-nox",
-   "fichier": "nox/Footsteps_Snow/Footsteps_Snow_Jump/Footsteps_Snow_Jump_Land_01.wav",
-   "detail": "composé : 18 grains de neige (pas NOX ralentis à 0,55, transposés) en crescendo sur 0,95 s, chute (réceptions NOX transposées de -4 demi-tons), deux mottes ; passe-bas 7,5 kHz"
-  },
-  {
    "id": "a_bed",
    "pack": "amb_embruns",
    "source": "amb-bsb",
@@ -4852,13 +4761,6 @@
    "pack": "amb_embruns",
    "source": "amb-richardemoore",
    "fichier": "tidewater/pier_lap.ogg",
-   "detail": "pontons s1444 2-32 s (gauche) et quai 6-36 s (droite), passe-bas 7,5 kHz, claquements compressés ; mer s2565 61-91 s, passe-bas 900 Hz, -5 dB ; vent 2-32 s, passe-bas 1,4 kHz, -11 dB ; crêtes limitées (3 dB) ; boucle à fondu de 3 s"
-  },
-  {
-   "id": "a_bed",
-   "pack": "amb_embruns",
-   "source": "amb-bsb",
-   "fichier": "quiet-page/ocean.ogg",
    "detail": "pontons s1444 2-32 s (gauche) et quai 6-36 s (droite), passe-bas 7,5 kHz, claquements compressés ; mer s2565 61-91 s, passe-bas 900 Hz, -5 dB ; vent 2-32 s, passe-bas 1,4 kHz, -11 dB ; crêtes limitées (3 dB) ; boucle à fondu de 3 s"
   },
   {
@@ -5478,25 +5380,11 @@
    "detail": "AR-15 : clac de crosse repliée (D_18, 3,48 s) + glissement de crosse (D_17, 11,605-11,745 s, passe-bande 500 Hz-8 kHz, -11 dB, à 40 ms)"
   },
   {
-   "id": "ui_unequip",
-   "pack": "ui",
-   "source": "ffsl",
-   "fichier": "AR-15/D_17.wav",
-   "detail": "couche de glissement"
-  },
-  {
    "id": "ui_camo",
    "pack": "ui",
    "source": "owlishmedia",
    "fichier": "Nasal_Spray.wav",
    "detail": "pulvérisateur Nasal_Spray (pression et relâche), passe-haut 400 Hz + froissement Cloth_04 (passe-haut 150 Hz, -9 dB), passe-bas 13 kHz sur l'ensemble"
-  },
-  {
-   "id": "ui_camo",
-   "pack": "ui",
-   "source": "owlishmedia",
-   "fichier": "Cloth_04.wav",
-   "detail": "couche de froissement"
   },
   {
    "id": "ui_locked",
@@ -5560,13 +5448,6 @@
    "source": "ffsl",
    "fichier": "AR-15/D_13.wav",
    "detail": "couche métallique"
-  },
-  {
-   "id": "ui_go",
-   "pack": "ui",
-   "source": "vsco2",
-   "fichier": "Percussion/BrakeDrum1_Hammer_v3_Sum.wav",
-   "detail": "queue métallique"
   },
   {
    "id": "m_step-1",
@@ -5867,13 +5748,6 @@
    "pack": "mecha",
    "source": "mwsfx",
    "fichier": "ss14/fence_rattle2.ogg",
-   "detail": "superposés"
-  },
-  {
-   "id": "m_land",
-   "pack": "mecha",
-   "source": "mwsfx",
-   "fichier": "ss14/fence_rattle3.ogg",
    "detail": "superposés"
   },
   {
@@ -12819,6 +12693,146 @@
    "source": "elevenlabs-inventory",
    "fichier": "uYaV24i2UlHvFXym5L0R",
    "detail": "Extreme close-mic ASMR Foley: gloved hands turning an object over inside an open canvas backpack, short thick fabric rustle and shuffle, dry, no reverb"
+  },
+  {
+   "id": "bark_h_shield_charge-1",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "YNqKGozvTr95TuSAlB6T",
+   "detail": "[furious battle roar, charging forward] KHAAR... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_charge-2",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "bXWJVR5qfXF4zuDSmBQJ",
+   "detail": "[furious battle roar, charging forward] KHAAR... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_charge-3",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "jQ7dIMvdQJUNN6va6OxP",
+   "detail": "[bellowing as he charges, out of breath] DUrak! DUrak... vek!"
+  },
+  {
+   "id": "bark_h_shield_charge-4",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "P0mSd3loscN2ddOJA1yL",
+   "detail": "[bellowing as he charges, out of breath] DUrak! DUrak... vek!"
+  },
+  {
+   "id": "bark_h_shield_charge-5",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "ED9nKcxMD6eufAkeGdri",
+   "detail": "[savage war cry, running] GRAAAH... KHAR DUrak tho!"
+  },
+  {
+   "id": "bark_h_shield_charge-6",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "AVv271MhPh63I2EVEsIk",
+   "detail": "[savage war cry, running] GRAAAH... KHAR DUrak tho!"
+  },
+  {
+   "id": "bark_h_shield_charge-7",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "ULccpEKl1LWrD4eoafHh",
+   "detail": "[roaring a challenge, charging] KHAAR VOdek... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_charge-8",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "j3LpXGlliIWH5oGoUKDU",
+   "detail": "[roaring a challenge, charging] KHAAR VOdek... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_break-1",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "RjzWteyBAxhCIe4y8pbH",
+   "detail": "[shocked and furious, his shield shattered] SKAren... DRUsh!"
+  },
+  {
+   "id": "bark_h_shield_break-2",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "Sj3ORPpN7mIwYyDOfMhZ",
+   "detail": "[shocked and furious, his shield shattered] SKAren... DRUsh!"
+  },
+  {
+   "id": "bark_h_shield_break-3",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "kp72vCfKpVmXLVGiC3VV",
+   "detail": "[enraged snarl] SKAren DRUsh... vek!"
+  },
+  {
+   "id": "bark_h_shield_break-4",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "9XUEckAtxcPb0rgS5N4i",
+   "detail": "[enraged snarl] SKAren DRUsh... vek!"
+  },
+  {
+   "id": "bark_h_shield_windup-1",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "goJSuyNM49Z9KzgnZo0l",
+   "detail": "[guttural effort, heaving a heavy shield back to strike] HUUP... BRAkka!"
+  },
+  {
+   "id": "bark_h_shield_windup-2",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "te0HAYvebeJBCC4sNEe9",
+   "detail": "[guttural effort, heaving a heavy shield back to strike] HUUP... BRAkka!"
+  },
+  {
+   "id": "bark_h_shield_windup-3",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "00g6bEYJluW7zvxxN89x",
+   "detail": "[through clenched teeth, winding up a blow] NNNGH... BRAkka tho!"
+  },
+  {
+   "id": "bark_h_shield_windup-4",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "iHRZ1rFnjOM9zZnZsOsq",
+   "detail": "[through clenched teeth, winding up a blow] NNNGH... BRAkka tho!"
+  },
+  {
+   "id": "bark_h_shield_windup-5",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "qEaS6G8FnZ1FK4mXfEfD",
+   "detail": "[low growl rising into a shout] GRRR... BRAKK!"
+  },
+  {
+   "id": "bark_h_shield_windup-6",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "74n7kt38JvrBpEvPfHlj",
+   "detail": "[low growl rising into a shout] GRRR... BRAKK!"
+  },
+  {
+   "id": "bark_h_shield_windup-7",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "gaDEfSHFemUu3i519IlG",
+   "detail": "[sharp intake of breath, then a savage grunt] HAAH... BRAkka vek!"
+  },
+  {
+   "id": "bark_h_shield_windup-8",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "KUUeVbCOxH5MmsjFRkfd",
+   "detail": "[sharp intake of breath, then a savage grunt] HAAH... BRAkka vek!"
   },
   {
    "id": "bark_s_all_clear-5",

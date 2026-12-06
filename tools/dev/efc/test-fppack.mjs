@@ -13,8 +13,8 @@ const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.
 await new Promise((r) => setTimeout(r, 800));
 process.env.EFC_TEST_URL = `http://127.0.0.1:${PORT}/index.html`;
 const { openGame, startSolo } = await import('./harness.mjs');
-const W = 640, H = 360, GUNS = (process.env.FPPACK_GUNS || 'm4,ak47,g3,l96,rem870,spas12').split(',');
-const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' }, init: process.env.FPPACK_DEBUG ? 'window.FPPACK_DEBUG = 1' : undefined });
+const W = 960, H = 540, GUNS = (process.env.FPPACK_GUNS || 'm4,ak47,g3,l96,rem870,spas12').split(',');
+const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' }, keepCsp: true, init: process.env.FPPACK_DEBUG ? 'window.FPPACK_DEBUG = 1' : undefined });
 const shots = [], results = {}, WEAPONS_PUMP = new Set(['rem870', 'spas12']);
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
@@ -45,6 +45,7 @@ try {
     if (r.dbg) console.log(JSON.stringify(r.dbg));
     shots.push(...r.frames, r.ads); results[id] = { ...r, frames: r.frames.length };
     assert.equal(r.state, 'ready', id + ' pack loaded');
+    assert.ok(r.fit && r.fit.n > 0 && r.fit.s > 0, id + ' pack fitted onto our gun (' + JSON.stringify(r.fit && [r.fit.n, r.fit.s]) + ')');
     assert.deepEqual(r.clips.slice(0, 2), ['idle', 'fire'], id + ' idle then fire');
     assert.ok(/^(reload|shell)/.test(r.clips[2]) && /^(reloadEmpty|shell)/.test(r.clips[3]), id + ' reloads from the pack: ' + r.clips + ' actions ' + r.acts);
     assert.equal(r.nan, false); if (WEAPONS_PUMP.has(id)) assert.equal(r.pump, 'pump', id + ' pump from the pack'); assert.ok(r.magT > 1 && r.magE > 0, id + ' reload refills ' + JSON.stringify([r.magT, r.magE, r.acts, r.clips]));

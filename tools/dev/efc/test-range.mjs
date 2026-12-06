@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { openGame } from './harness.mjs';
 
 const shot = process.argv[2];
-const EFC_RADIO_IDS = ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'];
+const EFC_RADIO_IDS = ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c', 'radio-lailo-a', 'radio-lailo-b'];
 const { browser, page, errors } = await openGame({ hash: '#range', noMap: true, w: 960, h: 540, settings: { map: 'claudov', mode: 'raid', quality: 'low' } });
 const ok = (name) => console.log('ok   ' + name);
 try {
@@ -186,7 +186,7 @@ try {
   assert.ok(dbg.reset, 'reset puts the game values back and clears the saved edits');
   ok('F12 animation debug panel: previews, live values, saved edits, reset');
 
-  // the radio on the shooting platform by the firing line: one of the three anthem takes, F switches it off and on, never a raid bed on the range
+  // the radio on the shooting platform by the firing line: anthem and lament takes in turn, F switches it off and on, never a raid bed on the range
   const radio = await page.evaluate(() => {
     const it = EFC_RANGE.guns.find((g) => g.kind === 'radio'), st0 = efcCall('range:radio');
     const p = new THREE.Box3(); for (const m of it.meshes) p.expandByObject(m, true);
@@ -203,16 +203,20 @@ try {
     window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyF', bubbles: true }));
     window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyF', bubbles: true }));
     const urls = EFC_RADIO.tracks.map((id) => !!efcMusicUrl(id));
-    return { st0, urls, onTop: p.min.y >= EFC_RADIO.crate.h - 0.01 && p.min.y < EFC_RADIO.crate.h + 0.05, hov: hov === it, prompt, off, on: efcCall('range:radio').on, beds: EFCM.live };
+    const song = (id) => EFC_RADIO.songs.findIndex((t) => t.includes(id)), saved = EFCR.track, turns = [];
+    for (let k = 0; k < 6; k++) { const prev = EFCR.track; EFCR.track = efcRadioPick(); turns.push(song(EFCR.track) !== song(prev)); }
+    EFCR.track = saved;
+    return { st0, urls, alternates: turns.every(Boolean), onTop: p.min.y >= EFC_RADIO.crate.h - 0.01 && p.min.y < EFC_RADIO.crate.h + 0.05, hov: hov === it, prompt, off, on: efcCall('range:radio').on, beds: EFCM.live };
   });
   console.log(JSON.stringify(radio));
-  assert.deepEqual(radio.urls, [true, true, true], 'the three anthem takes are in the music table');
+  assert.deepEqual(radio.urls, [true, true, true, true, true], 'the three anthem and two lament takes are in the music table');
+  assert.ok(radio.alternates, 'the radio shifts between the anthem and the lament');
   assert.ok(EFC_RADIO_IDS.includes(radio.st0.track), 'a take is on the radio: ' + radio.st0.track);
   assert.ok(radio.onTop, 'the radio sits on its crate');
   assert.ok(radio.hov && /Switch/.test(radio.prompt), 'looking at the radio offers F: ' + radio.prompt);
   assert.equal(radio.off, false, 'F switches it off'); assert.equal(radio.on, true, 'and on again');
   assert.equal(radio.beds, false, 'no raid music beds on the range');
-  ok(`radio plays ${radio.st0.track}, F switches it off and on, no raid beds`);
+  ok(`radio plays ${radio.st0.track}, alternates anthem and lament, F switches it off and on, no raid beds`);
 
   // the hideout bed replaces the harbour water: no map sound pack, no synthesised wind, the beds load and a radio call plays
   const hide = await page.evaluate(async () => {

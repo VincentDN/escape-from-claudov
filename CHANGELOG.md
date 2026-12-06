@@ -4,6 +4,7 @@ User-visible changes on `beta`, newest first.
 
 ## 6 December 2026 (beta)
 
+- **A second song on the range radio.** The radio on the shooting range now takes turns: an anthem take, then a take of "Lai-lo Yantis", a soft Yantesian lament sung by a woman over acoustic guitar, then the anthem again. F on the set still switches it off.
 - **Execution is a horror moment.** When a Warden comes to execute you while you are downed, your view turns to him on its own and follows him as he walks up. A low drone, thin dissonant tones and a racing heartbeat build while the world goes dull; his last line adds a rising hiss. The shot is a white flash over the whole screen and a very loud bang, then ears ringing as you go down (the one exception to "only explosions ring the ears"; Audio, Ear ringing turns it off), and the line "OPFOR got you... better luck next time, human". The raid summary waits for it.
 - **Lost contact.** When a whole Warden post is killed and no Warden is still in a fight, the Warden radio says so: a squelch, a command voice and an answer in their own language, and a radio-green tooltip, "We lost contact with squad Echo! Investigate." A few seconds later one or two Wardens from the nearest post walk over to look.
 - **Wardens fight from cover.** In raids, Wardens no longer strafe left and right when you shoot at them. Hit or under fire they take cover; behind a wall they edge out half a step and lean out to shoot; after a few peeks, or when hit while leaning out, they move to another cover for a new angle. Each move is called out first.

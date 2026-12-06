@@ -280,6 +280,7 @@ function botHurt(b, attacker, dmg, dir, now) {
   if (efcDevIgnorePlayer(attacker)) return;
   const D = botDiff(b);
   b.lastHitT = now; b.fear = Math.min(2, b.fear + dmg / 70);
+  if (efcRaidMode()) efcStaggerHit(b, dmg, dir); // raid: a non-fatal hit staggers (src/efc/79-efc-stagger.js)
   let late = 0;
   if (!b.visible && attacker && !allied(attacker, b)) {
     if (now - b.startleAt > 2) { b.startleAt = now; b.startleT = now + rand(D.startle[0], D.startle[1]); }
@@ -368,8 +369,9 @@ function fireRay(shooter, origin, dir, def, muzzle, tracer, dmgMul = 1) {
     if (Math.random() < 0.3 || shooter.isPlayer) sfxImpact(end, wm);
   }
   suppressAlongRay(shooter, origin, dir, endT, eh ? eh.ent : null);
-  // balles qui frôlent le joueur
-  if (!shooter.isPlayer && PL.ent.alive && !allied(shooter, PL.ent) && (!eh || eh.ent !== PL.ent)) {
+  // balles qui frôlent le joueur (raid : repères de balle frôlante, src/efc/80-efc-near-miss.js)
+  if (efcRaidMode()) efcNearMiss(shooter, origin, dir, endT, eh ? eh.ent : null);
+  else if (!shooter.isPlayer && PL.ent.alive && !allied(shooter, PL.ent) && (!eh || eh.ent !== PL.ent)) {
     const ph = entHead(PL.ent, _v3);
     const t = clamp((ph.x - origin.x) * dir.x + (ph.y - origin.y) * dir.y + (ph.z - origin.z) * dir.z, 0, endT);
     const cp = origin.clone().addScaledVector(dir, t);

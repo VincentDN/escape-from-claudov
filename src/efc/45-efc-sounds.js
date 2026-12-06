@@ -55,7 +55,7 @@ const EFC_HANDLING = {
 };
 /* Event dose, the engine's MECH_GAIN for the kinds it has (the takes are levelled like the engine's foley pack) */
 const EFC_SND_GAIN = { inspect: 0.4, ads_in: 0.24, ads_out: 0.24, inv_open: 0.5, inv_close: 0.45, inv_take: 0.5, inv_equip: 0.5, inv_unequip: 0.45,
-  inv_drop: 0.5, inv_med: 0.45 };
+  inv_drop: 0.5, inv_med: 0.45, selector: 0.3 }; // selector: a subtle click (fire modes, 45f-efc-fire-modes.js)
 /* Kinds left to the engine: knife, grenade and magazine-on-the-ground sounds are not weapon handling */
 const EFC_SND_KEEP = new Set(['knife', 'pin', 'spoon', 'throw', 'windup', 'magdrop']);
 
@@ -125,16 +125,18 @@ function efcHandlingPlay(kind, delay, pos, fam) {
   return true;
 }
 /* Inventory and looting sound (respects the effects volume and mute: it goes through the game's mix like every effect) */
-function efcInvSound(key, rate = 1, fam = null) {
+function efcInvSound(key, rate = 1, fam = null, item = null) {
   if (!EFC_SND.on || typeof AU === 'undefined' || !AU.ready) return false;
-  const bank = fam && efcWeaponFoleyBank(efcWeaponFoleyCue(key), fam);
-  if (!bank && !efcHandlingReady(key)) return false;
+  const invf = typeof efcInvFoleyBank === 'function' ? efcInvFoleyBank(key, item) : null; // weighty recorded kit (81-efc-inv-foley.js)
+  const bank = !invf && fam && efcWeaponFoleyBank(efcWeaponFoleyCue(key), fam);
+  if (!invf && !bank && !efcHandlingReady(key)) return false;
   const t = AU.ctx.currentTime;
   if (t - (EFC_SND.last[key] || -1) < 0.05) return false; // 'take all' and quick clicks
   // one gap shared by every inventory cue, so a fast drag never stacks pick, rotate and place; a refusal is always heard
   if (key !== 'inv_refuse' && t - EFC_SND.invLast < 0.07) return false;
   EFC_SND.last[key] = t; EFC_SND.invLast = t;
   const out = MATCH.state === 'menu' ? uiOut() : auOut(null, 0.02, 1);
+  if (invf) return efcInvFoleyPlay(invf, key, item, out, t);
   efcHandlingLayers(key, out, t, { rate, bank });
   return true;
 }
@@ -144,7 +146,7 @@ efcOn('ui:inventory-gesture', (kind, item) => {
     refuse: 'inv_refuse', split: 'inv_split', equip: 'inv_equip', mount: 'inv_mount', unmount: 'inv_unmount' }[kind];
   if (key) {
     const weapon = def?.weapon && WEAPONS[def.weapon.wkey];
-    efcInvSound(key, efcSndWeightRate(def ? def.w * (item.n || 1) : 1), weapon?.fam);
+    efcInvSound(key, efcSndWeightRate(def ? def.w * (item.n || 1) : 1), weapon?.fam, item);
   }
 });
 
@@ -196,10 +198,11 @@ function efcSndInvDiff(a, b) {
 }
 efcOn('inv:changed', () => {
   const s = efcSndInvSnap(EFC.inv), k = efcSndInvDiff(EFC_SND.prevInv, s);
+  const moved = k && typeof efcInvFoleyMoved === 'function' ? efcInvFoleyMoved(EFC_SND.prevInv, s) : null;
   EFC_SND.prevInv = s;
-  if (k) efcInvSound(k);
+  if (k) efcInvSound(k, 1, null, moved);
 });
-efcOn('loot:give', () => { efcInvSound('inv_take'); });
+efcOn('loot:give', (item) => { efcInvSound('inv_take', 1, null, item); });
 efcOn('raid:begin', () => { EFC_SND.prevInv = efcSndInvSnap(EFC.inv); EFC_SND.busy = false; });
 /* Panel open and close: the UI's 'ui:panel'(open, kind, containerId) event when it emits one, else its busy state polled each step */
 efcOn('ui:panel', (open, kind) => {

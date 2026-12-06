@@ -19,6 +19,7 @@ Partisan is parked; the focus is the core shooter and combat feel, with V4R as t
 | 6 | C27 hit reactions: cards, then stagger first. **Add near-miss indicators** when a player is nearly hit. | Owner, 6 Dec 2026. **C27-1 stagger and C27-N near-miss done** (6 Dec, [plan](plans/2026-12-06-hit-reactions.md)); next C27-2 to C27-4 (balance arms, spasm, tip-over ragdoll). |
 | 7 | C7 performance pass on the 5 Dec screen effects (lens, shot FX, flash, HDR, spaces). Part 1 done 6 Dec: effects CPU 10.5 ms to 0.02 ms a frame (bodycam compass layout), see `docs/perf.md`. | Part 2 needs a `#bench` run on the target laptop (lens grain, title grade). |
 | 8 | C4 Marksman Warden. **High, static positions on several maps** (rooftops and other high points); a **very clear scope glint** and telegraphing (bark) before he starts shooting; he **moves only across rooftops**; when killed he **falls down** from his position. | Owner, 6 Dec 2026. |
+| 8b | C4 **Shield Warden** (new enemy type). A frontal ballistic shield: you have to **flank him** to shoot him, or deal **serious damage to break the shield**. His AI **charges** you; if he connects in melee he **bashes, knocks you back and dazes you**. Strongly telegraphed: **special voice lines for the charge and for the wind-up** before the bash (new bark cues, own voice like the elite Wardens). Shoots a **revolver** one-handed from behind the shield. | Owner, 6 Dec 2026. Needs new bark takes (ElevenLabs) and a revolver model built in-engine. Host authority for shield health, charge and daze. |
 
 Open owner decisions: buy the Infima pack; confirm "stay on three.js" (blocks the r147 to r187 spike only); slow prone and
 mantle (D2, D3); K8 stash names; C12 reference image.
@@ -57,7 +58,7 @@ mergeable branch.
 | 5 | C11 | `M` opens a full-screen map with extracts and points of interest; green smoke flares over open extracts | medium |
 | 6 | C12 | Dirty lens, lens flare and bloom when looking at light sources | medium |
 | 8 | C3 | Remaining modern weapons (MK14, SPEAR) and every remaining attachment through the same Partisan modding system | large |
-| 9 | C4 | Marksman, Breacher and Heavy enemy types | medium to large |
+| 9 | C4 | Marksman, Breacher, Heavy and Shield enemy types (Shield Warden added by the owner, 6 Dec 2026; see Next steps 8b) | medium to large |
 | 10 | C5 | AI behaviour upgrade for every hostile | large |
 | 11 | C6 | Rival raider squads | large |
 | 12 | C7 | Optimisation, part 1 (what can be measured without a GPU) | medium |

@@ -5,7 +5,7 @@ balaclava, bandana or shemagh. Add a simple cosmetic system feature alongside th
 roadmap to `beta` so the cards are ready for the weekly burndown.
 
 Status: **PLANNED, not started.** Nothing in `src/` changes until the owner says go. Package id **C31** (given by the roadmap
-thread: C28 is the shooting range, C29 the Shield shouts, C30 operator progression, whose plan file still says C28).
+thread: C28 is the shooting range, C29 the Shield shouts, C30 operator progression, renamed from C28).
 
 ## Reading of the ask (owner to confirm)
 

@@ -51,11 +51,11 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 | 17 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
 | 18 | **C30 operator progression**: XP from raids, levels, a perk board; slow-mo becomes the Time Dilation perk (20 % at rank 1, deeper with upgrades). | [Plan](plans/2026-12-06-operator-progression.md), C30-1 to C30-8, about 4 sessions. Owner questions in the plan. |
 | 19 | **Weapon modding W1 to W12**: every raid gun takes parts, parts drop as loot (gunsmith toolboxes), Partisan-style 3D bench as our own code, optics that aim true, field mods. | [Plan](plans/2026-12-06-weapon-modding.md), about 8 to 10 sessions. Owner decisions M1 to M6. Replaces the platform part of C2 and C3. |
-| 20 | **Militia player models and cosmetics.** | Plan in progress (6 Dec). |
+| 20 | **C31 militia player looks and cosmetics**: players as militia (no helmet or chest rig; balaclava, bandana or shemagh), Wardens stay army; a simple free cosmetic screen in the hideout, purely visual. | [Plan](plans/2026-12-06-militia-looks.md), C31-0 to C31-10, about 5 to 6 sessions. C31-0 look-dev sheet is a gate for the owner. Owner questions in the plan. |
 
 **Burndown:** every row above is a ready-to-run card in
 [`plans/2026-12-06-burndown-roadmap.md`](plans/2026-12-06-burndown-roadmap.md) (BD-01 to BD-20, with lanes, waves and the
-one-line prompt). Rows 18 and 19 can run in parallel with the combat rows; the waves mix them.
+one-line prompt). Rows 18 to 20 can run in parallel with the combat rows; the waves mix them.
 
 **Parked with Partisan** (do not start): C2, C3 and C14 Partisan and Second World War weapons, and the Partisan split from
 step S3 on ([plan](plans/2026-12-05-partisan-split.md)). **Paused** since the realism pivot: C9 and C18 omnimovement.

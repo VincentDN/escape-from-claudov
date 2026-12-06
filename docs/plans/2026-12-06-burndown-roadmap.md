@@ -45,7 +45,7 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Range and legs | BD-16 |
 | AI systems | BD-17 (after BD-08) |
 | Progression | BD-18a to BD-18d, in order |
-| Weapon modding | BD-19a to BD-19h, see the lanes in its section |
+| Weapon modding | BD-19a to BD-19h, see the lanes in its section |\n| Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
 
@@ -205,7 +205,7 @@ all), then `tools/dev/efc/balance.mjs` running N raids and `docs/balance.md`. Ra
 
 ## 2. New feature tracks from 6 December
 
-Two plans written on 6 Dec 2026 (plan only, owner: "ready to start when we enter burndown"). Their cards keep their own IDs
+Three plans written on 6 Dec 2026 (plan only, owner: "ready to start when we enter burndown"). Their cards keep their own IDs
 and detail; the BD cards below say which ones to take per thread. Section 0 rules apply, except that each plan's own card
 rules win where they are stricter. Build with each plan's recommended answers while the owner's questions stay open, and keep
 every number in one tunable table.
@@ -247,16 +247,28 @@ timed field mods. It replaces the platform part of C2 and C3. Owner decisions M1
 Lanes: 19a to 19c and 19g touch the stash and weapon-mod files (`19-efc-weaponmods.js`, `21`, `22`, `25`); run one at a time.
 19d and 19e touch the workbench UI (`50-efc-ui-workbench.js`) and can run beside them.
 
-### BD-20 Militia player models and cosmetics
+### BD-20 Militia player looks and cosmetics (C31) · about 5 to 6 sessions
 
-Plan being written on 6 Dec; its cards join here when it lands on `beta`.
+Plan: [`2026-12-06-militia-looks.md`](2026-12-06-militia-looks.md) (cards C31-0 to C31-10). Players become Yantesian militia:
+no helmet, no chest rig, belt kit and shoulder bag, balaclava, bandana or shemagh; Wardens keep the army outfits. A simple
+cosmetic system: a few slots picked in one hideout screen with a live preview, all free, purely visual. Own save key
+`efc_look_v1`. Owner questions 1 to 7 are in the plan.
+
+| Thread | Cards | Notes |
+| --- | --- | --- |
+| BD-20a | C31-0 look-dev sheet | **Gate:** three mock-up turnarounds for the owner. No `src/` work. Nothing below starts until the owner says yes or paints over. |
+| BD-20b | C31-1 rigless militia base, C31-2 face covers | Outfit lane. |
+| BD-20c | C31-3 clothes, C31-4 fabric and shemagh textures, colourways | Outfit lane. After 20b. |
+| BD-20d | C31-5 catalogue and outfit entries, C31-6 look store | Outfit lane. After 20c. |
+| BD-20e | C31-7 appearance screen, C31-8 first person | C31-8 is in the viewmodel lane: not with BD-01, BD-03, BD-05, BD-19f. C31-7 adds its hideout button next to C30's. |
+| BD-20f | C31-9 online check, C31-10 ship | Two-client test: run alone. |
 
 ## 3. Suggested burndown order
 
-Wave 1 (five threads): BD-01, BD-02, BD-06, BD-18a, BD-19a.
+Wave 1 (five threads, plus the BD-20a sheet): BD-01, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-17. BD-12 and BD-13 only when the owner has done their part.
+Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-17. BD-12 and BD-13 only when the owner has done their part.
 
 ## 4. Not in the burndown
 

@@ -122,13 +122,14 @@ so the ITEMS package needs no change and a new item gets a sensible look without
 ### Transmog slots
 
 - One transmog slot per gear slot: **Armour look**, **Pack look** (and **Headgear look** once that slot exists). Each is either
-  **As equipped** (default) or a chosen visual of the **same class** that the operator has unlocked.
-- A visual is unlocked for transmog the first time the operator equips an item that shows it (kept in the save's `seen` list), plus
-  the level unlocks above if the owner wants some rigs as rewards later.
-- **Transmog changes the look, never the presence.** With armour equipped, some armour visual always shows (a tier 3 carrier can look
-  like a soft vest, but not like bare clothes); with no armour equipped, nothing shows whatever the transmog says. This keeps a
-  player's silhouette honest in co-op and PvP. One switch, `EFC.cfg.transmogHide` (default `false`), allows "Hidden" if the owner
-  wants it later.
+  **As equipped** (default), **Hidden** (owner, 6 Dec evening: transmog may hide equipped gear), or a chosen visual of the
+  **same class** that the operator has unlocked.
+- A visual is unlocked for transmog the first time the operator **loots** an item that shows it (owner, 6 Dec evening): the item
+  enters the raid inventory or a body or container take lands it in the operator's kit. Kept in the save's `seen` list. When C31
+  ships, gear already in the stash or kit counts as looted, so existing saves do not start empty.
+- **Hidden is allowed** (owner decision): with armour equipped and its look set to Hidden, the model shows the bare militia clothes; the
+  armour still protects as usual. With no armour equipped, nothing shows whatever the transmog says (transmog never adds gear that is
+  not there). One switch, `EFC.cfg.transmogHide` (default `true`), turns Hidden off if PvP ever needs honest silhouettes.
 - Cosmetic slots (face, headwear, eyes, top, trousers, footwear, gloves, colours) are never touched by gear. A future helmet would hide
   only the headwear piece, and the Appearance screen says so.
 
@@ -170,7 +171,8 @@ so the ITEMS package needs no change and a new item gets a sensible look without
   { v: 1, looks: { default: Look }, tm: { default: { armor: 'auto', pack: 'auto' } }, seen: { default: { armor: [], pack: [] } },
     last: Look|null }
   ```
-  `tm` holds the transmog choices (`auto` = as equipped, or a gear visual id), `seen` the gear visuals unlocked for transmog.
+  `tm` holds the transmog choices (`auto` = as equipped, `hidden`, or a gear visual id), `seen` the gear visuals unlocked for
+  transmog (first looted).
 - `looks` is keyed by **operator id**, ready for the roster (MEMORY to-do 3, 4 operators recommended). Until a roster exists the key is
   `default`. When the roster lands, the roster package provides `profile:operator` (current operator id); this package asks it with
   `efcCall` and falls back to `default`, so no migration is needed.
@@ -196,7 +198,7 @@ so the ITEMS package needs no change and a new item gets a sensible look without
 | `look:set` | `(partial Look) -> Look` | Merges, sanitises (illegal pairs fixed, locked pieces refused), saves, mirrors, emits `look:changed` |
 | `look:random` | `() -> Look` | A plausible random look (one colourway, legal pairs); does not save |
 | `look:skin` | `(Look, gear?) -> string` | The outfit id; gear defaults to the equipped gear after transmog |
-| `look:transmog` | `(slot, visualId or 'auto') -> boolean` | Refuses a visual not in `seen` or of another class |
+| `look:transmog` | `(slot, visualId, 'auto' or 'hidden') -> boolean` | Refuses a visual not in `seen` or of another class |
 | `look:gearVisual` | `(item or null) -> string` | The gear visual for an item (table above), `none` for null |
 | `look:parse` | `(string) -> Look or null` | Strict |
 | `look:catalogue` | `() -> { slot: [{ id, name, lvl? }] }` | For the screen |
@@ -309,11 +311,13 @@ Files owned by C31: `src/efc/84-efc-militia-parts.js`, `84b-efc-militia-looks.js
 
 ### C31-12 Transmog slots
 - Size: medium, about 250 lines.
-- Store: `tm` and `seen`, service `look:transmog`, `seen` updated on equip. Appearance screen: an "Armour look" and a "Pack look" row
-  below the cosmetic rows, showing "As equipped" or a seen visual, with the note "Shows only while armour is equipped". Preview shows the
+- Store: `tm` and `seen`, service `look:transmog`, `seen` updated when gear is looted (on `inv:changed`, any armour or pack item in
+  `inv:all`, plus a one-off scan of the stash at first load). Appearance screen: an "Armour look" and a "Pack look" row
+  below the cosmetic rows, showing "As equipped", "Hidden" or a seen visual, with the note "Shows only while armour is equipped". Preview shows the
   equipped gear with transmog, and a "Gear on / off" toggle to judge the clothes alone.
 - Accept: `test-looks.mjs` adds: a visual not in `seen` refused, a visual of another class refused, no armour equipped means no armour
-  visual whatever `tm` says, `transmogHide` false refuses "Hidden". `test-appearance.mjs` adds the two rows by keyboard.
+  visual whatever `tm` says, Hidden on equipped armour gives the bare id segment `none` while protection is unchanged, looting (not
+  equipping) adds to `seen`, `transmogHide` false refuses Hidden. `test-appearance.mjs` adds the two rows by keyboard.
 
 ### C31-10 Ship
 - Size: small.
@@ -350,9 +354,10 @@ Estimated size: about 2,100 to 2,500 new lines, most of it in the piece and gear
 | 6 | Weapon-pack sleeves | Moot: weapon packs deprecated, native viewmodel only |
 | 7 | Scavengers | **Keep the poncho** |
 
-Still open (provisional answer in bold, built unless the owner says otherwise):
-- May transmog **hide** equipped armour? **No** (`EFC.cfg.transmogHide = false`), so a player's silhouette never lies about armour.
-- Are some rig looks level rewards too, or only unlocked by equipping the item once? **Equipping once.**
+| 8 | May transmog hide equipped armour? | **Yes** (Hidden option; `EFC.cfg.transmogHide` defaults to `true`) |
+| 9 | When does a rig look unlock for transmog? | **When the item is first looted** (not first equipped) |
+
+Nothing is open.
 
 ## Coordination
 

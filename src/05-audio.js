@@ -25,7 +25,7 @@ function initAudio() {
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 2.5; comp.knee.value = 6; comp.attack.value = 0.003; comp.release.value = 0.2;
   AU.master = ctx.createGain(); AU.master.gain.value = Settings.volume;
   const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -1.5; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.12;
-  AU.master.connect(comp); comp.connect(lim); lim.connect(ctx.destination);
+  AU.master.connect(comp); comp.connect(lim); lim.connect(ctx.destination); AU.lim = lim; // AU.lim : ralenti du menu développeur (src/efc/78-efc-slowmo.js)
   // armes (tirs, explosions) : hors du compresseur du mix et du filtre qui assourdit le monde (tir du joueur, coup reçu, acouphène). Leurs crêtes arrivaient
   // 10 dB au-dessus du plafond : rattrapées par le limiteur (relâchement 120 ms), elles y perdaient le corps du son (retour du propriétaire : « sous-mixé,
   // étouffé »). Un écrêtage doux (tanh, poussé trois fois) arrondit la crête sans creuser ce qui suit : au banc, +5,5 à +6,5 dB de niveau efficace pour les

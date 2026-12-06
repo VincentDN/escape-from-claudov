@@ -507,6 +507,7 @@ function animSoldier(e, dt) {
   if (e.alive) {
     S.sink = 0; S.rag = null; S.root.visible = true; e.voidDead = false; if (S.gun) S.gun.visible = true; // l'arme quitte le corps à la mort (dropKilledWeapon)
     efcDownedPrePose(e); poseSoldier(e, dt); efcDownedPose(e, dt); // raid: a downed soldier lies on the ground (src/efc/23a-efc-downed.js)
+    efcHitReactPost(e, dt); // raid: balance arm, spasm, tip-over (src/efc/79-efc-stagger.js)
     layoutSoldier(S, true);
   } else if (e.out || e.respawnT === Infinity || S.cyc === undefined) { // e.out : Escape From Claudov, soldat extrait du raid, aucun corps
     // bot hors jeu (retiré du match à mort : modeRoster ; inactif en ligne : netBotOff, startMatch) : aucun corps. La fin d'une killcam et

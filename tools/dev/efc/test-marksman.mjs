@@ -33,7 +33,7 @@ try {
   assert.equal(setup.count, 1, 'one Marksman on Claudov');
   assert.equal(setup.budget, setup.expected, 'he comes out of the Warden number');
   assert.equal(setup.skin, 'tempest'); assert.equal(setup.weapon, 'l96');
-  assert.ok(setup.roofH >= 2.8, 'starts on a roof ' + setup.roofH);
+  assert.ok(setup.roofH >= 3.5, 'starts on a roof ' + setup.roofH);
   assert.ok(!setup.inPost, 'not a post member');
   assert.ok(setup.spot, 'found a spot in his view');
 
@@ -70,7 +70,7 @@ try {
   for (let k = 0; k < 15 && await page.evaluate(() => entities.find((e) => e.efcMarksman).efcMk.state === 'move'); k++) await simRun(page, 1, 'PL.ent.health = 100;'); // shot at his next perch
   const death = await page.evaluate(() => {
     const m = entities.find((e) => e.efcMarksman), dir = new V3().subVectors(m.pos, PL.ent.pos).setY(0).normalize();
-    window.mkRoof = m.pos.y;
+    window.mkRoof = m.pos.y; window.mkAt = { pos: m.pos.toArray(), state: m.efcMk.state, perch: m.efcMk.perch && [m.efcMk.perch.x, m.efcMk.perch.z], edge: efcMkEdge(m) && efcMkEdge(m).d };
     applyDamage(m, 500, PL.ent, 'test', false, dir);
     return { alive: m.alive };
   });
@@ -78,7 +78,7 @@ try {
   await simRun(page, 6, `const m = entities.find((e) => e.efcMarksman); if (m.model.rag) mkTrack.low = Math.min(mkTrack.low ?? 99, ...m.model.rag.p.slice(0, 15).map((q) => q.y));`);
   const after = await page.evaluate(() => {
     const m = entities.find((e) => e.efcMarksman), R = m.model.rag;
-    return { radial: !!(m.lastForce && m.lastForce.radial), low: mkTrack.low, roof: mkRoof, ground: gy0(m.pos.x, m.pos.z), alive: m.alive };
+    return { radial: !!(m.lastForce && m.lastForce.radial), low: mkTrack.low, roof: mkRoof, at: mkAt, ground: gy0(m.pos.x, m.pos.z), alive: m.alive };
   });
   assert.ok(after.radial, 'outward fall push');
   assert.ok(after.low < after.roof - 2, 'the body falls off the roof ' + JSON.stringify(after));
@@ -96,7 +96,7 @@ try {
   try {
     await startSolo(page);
     const r = await page.evaluate(() => { const m = entities.find((e) => e.efcMarksman && !e.off); return m ? { h: m.pos.y - gy0(m.pos.x, m.pos.z), skin: m.skin } : null; });
-    assert.ok(r && r.h >= 2.8 && r.skin === 'tempest', 'Marksman on a Khamsin roof ' + JSON.stringify(r));
+    assert.ok(r && r.h >= 3.5 && r.skin === 'tempest', 'Marksman on a Khamsin roof ' + JSON.stringify(r));
     assert.deepEqual(errors, []);
     console.log('Marksman on Khamsin passed', r);
   } finally { await browser.close(); }

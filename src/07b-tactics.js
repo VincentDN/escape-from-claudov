@@ -576,6 +576,7 @@ function updateBot(b, dt, now) {
   if (ll > 1e-3) { lx = (lx / ll) * amt * Math.min(1, ll); lz = (lz / ll) * amt * Math.min(1, ll); } else { lx = 0; lz = 0; }
   I.mx = lx; I.mz = lz;
   efcStaggerDrive(b, I, now); // raid: stumble steps and no shot while a hit Warden gets its balance back (src/efc/79-efc-stagger.js)
+  efcShieldDrive(b, I, dt, now); // raid: a Shield Warden walks behind his shield, charges and bashes (src/efc/83-efc-shield-warden.js)
   const px0 = b.pos.x, pz0 = b.pos.z;
   const mv = ctlMove(b, dt);
   botBump(b, dt, px0, pz0, now);

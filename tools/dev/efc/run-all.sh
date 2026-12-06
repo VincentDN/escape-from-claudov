@@ -62,6 +62,7 @@ run node tools/dev/efc/test-bench.mjs
 run node tools/dev/efc/test-artlab.mjs
 run node tools/dev/efc/test-sks.mjs
 run node tools/dev/efc/test-warden-pace.mjs
+run node tools/dev/efc/test-warden-outfits.mjs
 run node tools/dev/efc/test-lean.mjs
 run node tools/dev/efc/test-music.mjs
 run node tools/dev/efc/test-map.mjs
@@ -82,6 +83,8 @@ run node tools/dev/efc/test-bench-route.mjs
 run env MAP=sable node tools/dev/efc/test-e2e.mjs
 run env MAP=claudov node tools/dev/efc/test-e2e.mjs
 run node tools/dev/efc/test-hit-react.mjs
+run node tools/dev/efc/test-shield-warden.mjs
+run node tools/dev/efc/test-shield-warden-net.mjs
 run node tools/dev/efc/test-net.mjs
 run node tools/dev/efc/test-e2e-net.mjs
 run node tools/dev/efc/test-weapon-check-net.mjs

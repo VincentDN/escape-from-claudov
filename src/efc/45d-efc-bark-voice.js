@@ -6,8 +6,12 @@
    Settings.efcBarkVoice === false mutes the voices (captions remain). With no pack built, nothing plays and nothing fails. */
 const EFC_BARKV = { busy: new Map(), log: null };
 
-function efcBarkVoiceGroup(voice) { return voice === 's' ? 's' : voice === 'x' ? 'x' : 'w'; }
-function efcBarkVoiceBank(bark) { return `bark_${efcBarkVoiceGroup(bark.voice)}_${bark.kind}`; }
+function efcBarkVoiceGroup(voice) { return voice === 's' ? 's' : voice === 'x' ? 'x' : voice === 'h' ? 'h' : 'w'; }
+/* Group h (Shield Warden, pack barks_shield) has only its own cues; for the rest it speaks as the specials (x) */
+function efcBarkVoiceBank(bark) {
+  const g = efcBarkVoiceGroup(bark.voice), own = `bark_${g}_${bark.kind}`;
+  return g === 'h' && !(typeof sfxHas === 'function' && sfxHas(own)) ? `bark_x_${bark.kind}` : own;
+}
 /* Same take on every machine: a small hash of the speaker and the bark time */
 function efcBarkVoiceTake(bark, n) {
   const s = `${bark.id}|${Math.round((bark.at || 0) * 100)}|${bark.kind}`; let h = 17;
@@ -40,4 +44,5 @@ efcOn('bark', (bark) => {
 efcOn('raid:begin', () => {
   EFC_BARKV.busy.clear();
   if (typeof AU !== 'undefined' && AU.ctx && SFX_PACKS.barks) sfxLoad('barks');
+  if (typeof AU !== 'undefined' && AU.ctx && SFX_PACKS.barks_shield) sfxLoad('barks_shield'); // Shield Warden shouts (83-efc-shield-warden.js)
 });

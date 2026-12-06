@@ -61,14 +61,19 @@ efcOn('raid:over', efcMkGlintClear);
 efcOn('match:left', efcMkGlintClear);
 
 /* ---------- He falls off his roof: an outward push on the ragdoll (host, solo and guests alike) ---------- */
-/* The nearest roof edge: the direction (of 16) in which the ground first drops 2 m below him, and how far it is (null: none within 9 m) */
+/* The nearest open roof edge: the direction (of 16) in which the ground first drops 2 m below him with nothing in the way, and how far it
+   is (null: none within 9 m) */
 function efcMkEdge(e) {
   let best = null;
   for (let k = 0; k < 16; k++) {
     const a = (k / 16) * TAU, dx = Math.sin(a), dz = Math.cos(a);
     for (let d = 0.5; d <= 9 && (!best || d < best.d); d += 0.5) {
       const x = e.pos.x + dx * d, z = e.pos.z + dz * d;
-      if (groundHeight(x, z, e.pos.y + 0.6, 0.3) < e.pos.y - 2) { best = { dir: new V3(dx, 0, dz), d }; break; }
+      if (groundHeight(x, z, e.pos.y + 0.6, 0.3) < e.pos.y - 2) {
+        const q = d + 0.4, y = e.pos.y, clear = (h) => lineClear(new V3(e.pos.x, y + h, e.pos.z), new V3(e.pos.x + dx * q, y + h, e.pos.z + dz * q));
+        if (clear(0.45) && clear(0.95)) best = { dir: new V3(dx, 0, dz), d }; // nothing (railing, parapet) holds the body back
+        break;
+      }
     }
   }
   return best;

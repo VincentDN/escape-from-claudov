@@ -5,7 +5,7 @@
    away from the map edge; perches are their edge nodes with the widest view of the ground. Seams: spawnEntity (07-bots.js) -> 'mk:spawn',
    updateBot (07b-tactics.js) -> 'mk:update' (and no respawn), executioner choice (45c) skips him. He comes out of the Warden number. */
 EFC.cfg.mkMinWardens = 3;   // raids with fewer Wardens get no Marksman (Khamsin fields 3)
-EFC.cfg.mkRoofH = 2.8;      // m above the terrain for a nav node to count as roof
+EFC.cfg.mkRoofH = 3.5;      // m above the terrain for a nav node to count as roof (the 3 m crane platform and its railing stay out)
 EFC.cfg.mkRange = 120;      // m he engages at
 EFC.cfg.mkFov = 1.25;       // rad, half-angle of his field of view around where he looks
 EFC.cfg.mkAim = 1.4;        // s of glint before his first shot of an engagement (never less than the bark lead)
@@ -63,7 +63,7 @@ function efcMkRoofs() {
         if (d < 20 || d > C.mkRange || (dx * ox + dz * oz) / d < 0.2) continue;
         if (lineClear(eye, g)) view++;
       }
-      if (view >= 4) roof.perches.push({ n: e.n, x, y, z, yaw: Math.atan2(-ox, -oz), view });
+      if (view >= 4 && efcMkDropClear(x, y, z, ox, oz)) roof.perches.push({ n: e.n, x, y, z, yaw: Math.atan2(-ox, -oz), view });
     }
     roof.perches.sort((a, b) => b.view - a.view);
     roof.perches = roof.perches.filter((p, k, all) => all.slice(0, k).every((q) => Math.hypot(q.x - p.x, q.z - p.z) >= 5)).slice(0, 4);
@@ -72,6 +72,18 @@ function efcMkRoofs() {
   }
   EFC_MK.map = MAPL.id;
   return (EFC_MK.roofs = roofs.filter((r) => r.perches.length));
+}
+/* A perch must let his body go over: the ground drops 2 m within 3 m outward, with nothing (railing, high parapet) in the way at knee
+   and hip height */
+function efcMkDropClear(x, y, z, ox, oz) {
+  for (let d = 0.5; d <= 3; d += 0.25) {
+    const px = x + ox * d, pz = z + oz * d;
+    if (groundHeight(px, pz, y + 0.6, 0.3) < y - 2) {
+      const q = d + 0.4;
+      return lineClear(new V3(x, y + 0.45, z), new V3(x + ox * q, y + 0.45, z + oz * q)) && lineClear(new V3(x, y + 0.95, z), new V3(x + ox * q, y + 0.95, z + oz * q));
+    }
+  }
+  return false;
 }
 /* Path over the roof only (breadth-first on the roof's own nodes): [V3...] or null */
 function efcMkRoofPath(roof, from, to) {

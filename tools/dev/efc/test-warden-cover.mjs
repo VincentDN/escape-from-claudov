@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { openGame, startSolo, simRun } from './harness.mjs';
 
-const { browser, page, errors } = await openGame({ w: 480, h: 270 });
+const { browser, page, errors } = await openGame({ w: 480, h: 270, init: 'window.EFC_SIMOUN_DERIVED = true;' }); // the engine's Simoun layout, spawn by the convoy's cover (82-efc-simoun-raid.js)
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; Settings.mode = 'raid'; });
   await startSolo(page);

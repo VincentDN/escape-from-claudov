@@ -108,7 +108,7 @@ const SPAWNS = [[], []];
 function spawnEntity(e) {
   e.spawnAt = MATCH.time;
   // Escape From Claudov: in a raid a Warden appears at its guard post, facing out (src/efc/40-efc-wardens.js)
-  const wsp = !e.isPlayer && !e.isRemote && efcRaidMode() ? (efcCall('scav:spawn', e) || efcWardenSpawn(e)) : null;
+  const wsp = !e.isPlayer && !e.isRemote && efcRaidMode() ? (efcCall('scav:spawn', e) || efcCall('mk:spawn', e) || efcWardenSpawn(e)) : null;
   e.pos.copy(wsp || chooseSpawn(e)); e.vel.set(0, 0, 0); e.vy = 0; spawnNote(e);
   e.yaw = wsp ? spawnFace(e.pos, wsp.yaw) : spawnYaw(e, e.pos); e.pitch = 0; e.protT = modeDef().prot;
   e.alive = true; e.health = 100; e.streak = 0; e.comboN = 0; e.crouch = false; e.crouchAmt = 0; e.slideT = 0; e.slideCd = 0; e.slideBuf = 0; e.slideAmt = 0; e.dmgBy.clear(); e.voidDead = false;

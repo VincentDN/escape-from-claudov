@@ -2,27 +2,59 @@
 
 Development paused 3 December 2026 for omnimovement. See the [archived build](https://github.com/VincentDN/escape-from-claudov/blob/omnimovement-development-paused/PAUSED-OMNIMOVEMENT.md) and [realism pivot](plans/2026-12-03-realism-pivot.md).
 
-Single status page for the whole project. Updated 6 December 2026 (next steps only; the tables below date from 28 November). The linked handoffs record what is done, what is assigned, and what needs the owner.
+Single status page for the whole project. Updated 6 December 2026, evening (next steps re-ranked; the older tables below date from 28 November). The linked handoffs record what is done, what is assigned, and what needs the owner.
 
-## Next steps (assessed 6 December 2026, owner notes added the same day)
+## Next steps (re-ranked 6 December 2026, evening)
 
 Partisan is parked; the focus is the core shooter and combat feel, with V4R as the reference.
 
-| Order | What | Owner notes and needs |
-| --- | --- | --- |
-| done | **Maps: keep three.** Only Claudov, Khamsin and Simoun are offered; the other seven are flagged `dep` in `src/02-map.js` (code kept, `?cartesRetirees=1` reopens them). Simoun is raidable since 6 Dec 2026 with hand-made raid data (`src/efc/82-efc-simoun-raid.js`: five hidden inserts in tin shacks, four Warden posts, three extracts, 33 loot spots, pisé cover; checked by `tools/dev/efc/test-simoun-raid.mjs`), so the raid picker offers all three. | Owner, 6 Dec 2026. |
-| 1 | Green the full test suite (`run-all.sh` over http). Known failures: `test-ui` credits list, `test-music` (e). | Run alone (CPU load breaks net tests). |
-| 2 | C25-3c support hand stays on the handguard. | Before 3 and 4 (same viewmodel files). |
-| 3 | Pilot the Infima Tactical FPS Animation Pack, Assault Rifle ([research](research/fps-anim-packs/infima-tactical-ar.md)), baked offline (Route B). | Owner buys it on Fab (about EUR 67). |
-| 4 | C25-3 turns and stops: weapon inertia and stop overshoot from the V4R numbers. | After 2 and 3. |
-| done | Lament takes on the range radio (0aa1123, 6 Dec 2026). | |
-| 6 | C27 hit reactions: cards, then stagger first. **Add near-miss indicators** when a player is nearly hit. | Owner, 6 Dec 2026. **C27-1 stagger and C27-N near-miss done** (6 Dec, [plan](plans/2026-12-06-hit-reactions.md)); C27-2 balance arm, C27-3 spasm and C27-4 tip-over done the same day; open C27-5 player stagger, C27-6 tuning. |
-| 7 | C7 performance pass on the 5 Dec screen effects (lens, shot FX, flash, HDR, spaces). Part 1 done 6 Dec: effects CPU 10.5 ms to 0.02 ms a frame (bodycam compass layout), see `docs/perf.md`. | Part 2 needs a `#bench` run on the target laptop (lens grain, title grade). |
-| 8 | C4 Marksman Warden. **High, static positions on several maps** (rooftops and other high points); a **very clear scope glint** and telegraphing (bark) before he starts shooting; he **moves only across rooftops**; when killed he **falls down** from his position. | Owner, 6 Dec 2026. **On `beta`** (6 Dec): `src/efc/82-efc-marksman.js` (host brain, perches from the nav grid of any map, one per raid out of the Warden number), `82b-efc-marksman-glint.js` (glint, roof fall, `p.mks` for guests), test `tools/dev/efc/test-marksman.mjs`, shot `tools/dev/efc/marksman-shot.mjs`. Simoun gets one too (perches derived, no hand-made data). Tempest storm-cloak outfit, L96. Range combat room: `efcCall('mk:make', bot)`. |
-| 8b | C4 **Shield Warden** (new enemy type). A frontal ballistic shield: you have to **flank him** to shoot him, or deal **serious damage to break the shield**. His AI **charges** you; if he connects in melee he **bashes, knocks you back and dazes you**. Strongly telegraphed: **special voice lines for the charge and for the wind-up** before the bash (new bark cues, own voice like the elite Wardens). Shoots a **revolver** one-handed from behind the shield. | Owner, 6 Dec 2026. **Built 6 Dec 2026 (on beta)**: src/efc/83-efc-shield-warden.js (AI, shield health, host authority, net 'shw'/'shh'/'shb'), 83b-efc-shield-model.js (shield and revolver models, player shove and daze); tests test-shield-warden.mjs and test-shield-warden-net.mjs. Shouts: pack barks_shield (tools/sfx/c29_shield_barks.py, docs/audio/c29). |
+**Engine: we stay on three.js** (owner, 6 Dec 2026). The engine-choice question is closed; no move to Godot, Unity or
+Unreal. Reopen only if a real-GPU `#bench` misses 60 fps after C7 and a renderer upgrade, the art target turns photoreal,
+or public PvP with anti-cheat or consoles become goals. This also unblocks the r147 to r187 upgrade spike (step 15).
 
-Open owner decisions: buy the Infima pack; confirm "stay on three.js" (blocks the r147 to r187 spike only); slow prone and
-mantle (D2, D3); K8 stash names; C12 reference image.
+### Done and on `beta` on 6 December 2026
+
+| What | Where |
+| --- | --- |
+| **Maps trimmed to three:** Claudov, Khamsin and Simoun; the other seven flagged `dep` (code kept, `?cartesRetirees=1`). **Simoun raidable** with hand-made raid data. | `src/02-map.js`, `src/efc/82-efc-simoun-raid.js`, `test-simoun-raid.mjs` |
+| **Full test suite green**: 11 failures from deliberate changes fixed, `checks.yml` now runs on every beta push, K9 closed. | `docs/bugs-2026-12.md` |
+| **C27 hit reactions**: Warden stagger (C27-1), balance arm, spasm and tip-over as a powered partial ragdoll (C27-2 to C27-4), **near-miss cues** (whiz and a CRT edge hint; no ringing from gunfire). | [plan](plans/2026-12-06-hit-reactions.md) |
+| **C4 Marksman Warden**: rooftop perches on any map, big scope glint, bark lead, roof-only dashes, falls when killed. | `82-efc-marksman.js`, `82b-efc-marksman-glint.js`, `test-marksman.mjs` |
+| **C4 Shield Warden**: frontal shield to flank or break, charge, bash with knockback and daze, one-handed revolver, own shouts, Riot outfit. | `83-efc-shield-warden.js`, `83b`, `83c`, `test-shield-warden*.mjs` |
+| **Fire selector**: real modes per gun, FAMAS three-round burst, B or pad D-pad right. | dbf7a9d |
+| **Inventory foley**: weighty close-mic sounds by item class and weight, hideout, stash and raid. | 24d55ad |
+| **Barks times four** (16 takes per bank) and a distant, garbled lost-contact radio. | 50d8d6c |
+| **C7 performance, part 1**: screen effects CPU from 10.5 ms to 0.02 ms a frame. | `docs/perf.md` |
+| **Weapon packs** (M4, AK-47, G3, L96, Remington 870, new SPAS-12): pack arms and guns, iron sights, twitch fixed, hand-tuned hip and aimed placement per gun. | `80-efc-fppack*.js` |
+| Owner polish: execution horror, lost-contact radio call, Wardens fight from cover, long and short rifle slots, anthem and lament on the radios, title screen with camp walla, Sentry and Harbour Guard outfits. | `SOL-PROGRESS.md` (6 Dec) |
+
+### Ranked open work
+
+| Order | What | Notes and needs |
+| --- | --- | --- |
+| 1 | **Finish the weapon packs**: the Remington's cut left sleeve shows when aimed; the M4's left hand and arm sprawl. | Tune loop in `tools/dev/efc/fppack-ads.mjs`. |
+| 2 | **Flaky two-player Shield Warden test** (`test-shield-warden-net.mjs`), plus the older failures in `check_i18n`, `test-warden-pace` and `test-warden-outfits`. | Keep the suite green; never loosen a check to pass. |
+| 3 | **C25-3c support hand** stays on the handguard through aim, recoil, sprint and reload. | Before 4 and 5 (same viewmodel files). |
+| 4 | **Bren rear-sight leaf**: fold or hide the tall leaf while aiming so the sight line is clear. | Part of an unnamed body mesh. |
+| 5 | **C25-3 turn and stop inertia**: weapon over-rotation on turns and overshoot on stops, from the V4R numbers. | Tunable in the F12 range panel. |
+| 6 | **C4 Breacher Warden**: shotgun, pushes rooms, flashbang or grenade bark first. | Telegraph rule: bark 0.6 s before acting. |
+| 7 | **C4 Heavy Warden**: slow, armoured, LMG suppression with a suppress bark. | Uses the heavy outfit build. |
+| 8 | **C5 AI upgrade** for every hostile: flank, fall back, grenades, all telegraphed. | Cards first, then C5-1. Builds on the 6 Dec cover AI. |
+| 9 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
+| 10 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
+| 11 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
+| 12 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
+| 13 | **Infima Assault Rifle animation pack pilot**, baked offline (Route B). | **Waits on the owner buying it on Fab** (about EUR 67). |
+| 14 | **C21 sound leftovers**: C21-1 FFSL gun map, C21-8 source-side space, C21-9 gear rustle and wind. | |
+| 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
+| 16 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
+| 17 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
+
+**Parked with Partisan** (do not start): C2, C3 and C14 Partisan and Second World War weapons, and the Partisan split from
+step S3 on ([plan](plans/2026-12-05-partisan-split.md)). **Paused** since the realism pivot: C9 and C18 omnimovement.
+
+**Waiting on the owner:** buy the Infima pack; `#bench` on the laptop; slow prone and mantle (D2, D3, C24); K8 stash names
+(one line or two); C12 dirty-lens reference image; look feedback on the Shield Warden; a listening pass on the barks.
 
 ## Done and merged on `main`
 
@@ -58,10 +90,10 @@ mergeable branch.
 | 5 | C11 | `M` opens a full-screen map with extracts and points of interest; green smoke flares over open extracts | medium |
 | 6 | C12 | Dirty lens, lens flare and bloom when looking at light sources | medium |
 | 8 | C3 | Remaining modern weapons (MK14, SPEAR) and every remaining attachment through the same Partisan modding system | large |
-| 9 | C4 | Marksman, Breacher, Heavy and Shield enemy types (Shield Warden added by the owner, 6 Dec 2026; see Next steps 8b) | medium to large |
+| 9 | C4 | Marksman and Shield done on beta (6 Dec 2026); Breacher and Heavy open (Next steps 6 and 7) | medium to large |
 | 10 | C5 | AI behaviour upgrade for every hostile | large |
 | 11 | C6 | Rival raider squads | large |
-| 12 | C7 | Optimisation, part 1 (what can be measured without a GPU) | medium |
+| 12 | C7 | Optimisation: part 1 done 6 Dec 2026 (screen effects); part 2 waits on `#bench` | medium |
 | 13 | C8 | Raid balance from scripted raids | medium |
 | 14 | C14 | Second World War weapons: PPSh-41, Bren, Chauchat (in, but after the modern ones) | large |
 | done | C10 | Clean, modern menu fonts instead of the stencil face | small |

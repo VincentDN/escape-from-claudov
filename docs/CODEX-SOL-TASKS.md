@@ -226,10 +226,10 @@ before starting).
 | C11-1 to C11-3 | Full-screen map and extraction flares | M total | C15-4 | open |
 | C12 | Dirty lens | M | C11-3 | blocked (reference image missing, see findings) |
 | C3-1 to C3-7 | Remaining modern weapons and parts (section 7) | M total each | C13-5 | open |
-| C4-1 to C4-8 | Marksman, Breacher, Heavy (section 7) | S to M | C3-7 | open |
+| C4-1 to C4-8 | Marksman, Breacher, Heavy (section 7) | S to M | C3-7 | Marksman and Shield Warden done 6 Dec 2026 (beta); Breacher and Heavy open, ranked in ROADMAP Next steps |
 | C5-1 to C5-8 | AI behaviour upgrade (section 7) | S to M | C4-8 | open |
 | C6-1 to C6-6 | Rival raider squads (section 7) | S to M | C5-8 | open |
-| C7-1 to C7-7 | Optimisation, part 1 (section 7) | XS to M | C6-6 | open |
+| C7-1 to C7-7 | Optimisation, part 1 (section 7) | XS to M | C6-6 | screen effects part 1 done 6 Dec 2026 (`docs/perf.md`); part 2 waits on the owner's `#bench` |
 | C8-1 to C8-6 | Raid balance (section 7) | XS to M | C7-7 | open |
 | C14-1 to C14-5 | Second World War weapons (section 7) | S to M | C8-6, C9-4 | open |
 | C17-1 | First-person lower-body mesh (cards in `docs/plans/2026-11-27-omnimovement-2.md`) | M | C15-4 | done |

@@ -23,7 +23,7 @@ try {
       postTop: post ? post.max.y : null, sightY: fp.sightY, postX: post ? (post.max.x + post.min.x) / 2 : null, arms: A.slots[0].def.id + ' ' + A.slots[0].mag + '/' + A.slots[0].reserve,
       inBots: BOT_WEAPONS.includes('sks'), item: efcCall('item:def', 'w_sks') };
   });
-  check('twenty engine weapons and 11 Partisan (StG 44 variants removed 5 Dec)', r.n === 20 && r.partisan === 11, { n: r.n, partisan: r.partisan });
+  check('21 engine weapons (SPAS-12 added 6 Dec) and 11 Partisan (StG 44 variants removed 5 Dec)', r.n === 21 && r.partisan === 11, { n: r.n, partisan: r.partisan });
   check('SKS: semi-automatic, 10 rounds, tube reload, rifle family, no attachments, AK shot profile', !r.d.auto && r.d.mag === 10 && r.d.tube && r.d.fam === 'rifle' && r.d.slots.length === 0 && r.d.sound === 'ak', r.d);
   check('damage a little under the AK', r.ak > 0 && r.ak <= 8, r.ak);
   check('first-person model builds', r.fpMesh > 30 && r.fam === 'rifle' && r.tubeFed && r.grips, { mesh: r.fpMesh, fam: r.fam });

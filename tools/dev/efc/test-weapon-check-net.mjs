@@ -18,19 +18,32 @@ try {
   assert.equal(await sawCheck(), false, 'no opening check before the player walks');
   const walk = (down) => host.evaluate((down) => document.activeElement.dispatchEvent(
     new KeyboardEvent(down ? 'keydown' : 'keyup', { code: 'KeyW', bubbles: true })), down);
+  // owner, 6 Dec 2026: no opening check at raid start, even after walking; holding R starts the check, and aiming cancels it
   await walk(true);
   await stepBoth(pages, 3.6, 'PL.ent.health = 100;');
+  await walk(false);
   await settle(200);
   await stepBoth(pages, 0.2, 'PL.ent.health = 100;');
-  assert.equal(await host.evaluate(() => VM.action === 'raidCheck'), true, 'the opening check starts after about 3 s of walking');
+  assert.equal(await host.evaluate(() => VM.action === 'raidCheck'), false, 'no opening check after walking');
+  const reload = (down) => host.evaluate((down) => document.activeElement.dispatchEvent(
+    new KeyboardEvent(down ? 'keydown' : 'keyup', { code: 'KeyR', bubbles: true })), down);
+  await reload(true);
+  await stepBoth(pages, 1.2, 'PL.ent.health = 100;');
+  await settle(200);
+  await stepBoth(pages, 0.2, 'PL.ent.health = 100;');
+  assert.equal(await host.evaluate(() => VM.action === 'raidCheck'), true, 'holding R starts the check');
   assert.equal(await sawCheck(), true, 'the guest sees it');
   await host.evaluate(() => { PL.adsWant = true; });
   await stepBoth(pages, 0.2);
   await settle(200);
+  await stepBoth(pages, 0.4);
+  assert.equal(await host.evaluate(() => VM.action === 'raidCheck'), false, 'aiming cancels it');
+  await reload(false);
+  await host.evaluate(() => { PL.adsWant = false; });
+  await stepBoth(pages, 1.5);
+  await settle(200);
   await stepBoth(pages, 0.2);
-  assert.equal(await host.evaluate(() => VM.action === 'raidCheck' && !PL.ent.adsActive), true, 'aiming does not cancel it');
-  assert.equal(await sawCheck(), true);
-  await walk(false);
+  assert.equal(await sawCheck(), false, 'the guest sees it end');
   assert.deepEqual(rig.errors, []);
-  console.log('The opening check starts after walking, the guest sees it, and aiming does not cancel it');
+  console.log('No opening check; the hold-R check reaches the guest and aiming cancels it');
 } finally { await rig.close(); }

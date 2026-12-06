@@ -15,7 +15,7 @@ function efcExecGuarded(v) {
   return entities.some((e) => e !== v && efcExecStanding(e) && e.pos.distanceToSquared(v.pos) <= r * r);
 }
 function efcExecEligibleBot(b) {
-  return !!b && b.alive && !b.off && !b.out && !b.isRemote && !efcIsHuman(b) && !b.inMecha && !b.efcExec;
+  return !!b && b.alive && !b.off && !b.out && !b.isRemote && !efcIsHuman(b) && !b.inMecha && !b.efcExec && !b.efcMarksman; // the rooftop Marksman never comes down (82-efc-marksman.js)
 }
 function efcExecSees(b, v) {
   const d = b.pos.distanceTo(v.pos);

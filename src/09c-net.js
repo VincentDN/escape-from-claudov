@@ -946,7 +946,7 @@ function netApply(id, P) {
   e.kills = P.k | 0; e.deaths = P.d | 0; e.assists = P.a | 0; e.score = P.sc | 0;
   if (P.dr) fpvNet(e, P.dr);
   if (P.mk) mechaNet(e, P.mk);
-  efcWardenNet(e, P.wp); // raid: a Warden's posture (41-efc-warden-pose.js)
+  efcWardenNet(e, P.wp); efcMkNet(e, P.mks); // raid: a Warden's posture (41-efc-warden-pose.js)
   if (alive && !e.alive) {
     if (e.pred && MATCH.time - e.predT < NET_PRED_HOLD) { /* mort prédite pas encore confirmée : cet état est parti avant la touche */ }
     else if (e.pred && efcNetMayRevive(e)) { e.pred = false; e.alive = true; e.model.rag = null; e.lastForce = null; e.model.root.visible = true; netSentDrop(e); } // la victime a survécu : elle se relève
@@ -1211,6 +1211,7 @@ function netPresence(e, now) {
   if (!me) {
     p.b = 1;
     if (e.squad === 's') p.scav = 1;
+    { const mks = efcMkPub(e); if (mks) p.mks = mks; } // raid: the rooftop Marksman and his glint (src/efc/82b-efc-marksman-glint.js)
     if (efcNetIsRaid() && !e.alive && Number.isFinite(e.respawnT)) p.wr = r(e.respawnT, 1);
   }
   else { // accusé (netPredHealth, netTradeOpen) : dernier événement appliqué de chaque expéditeur des 3 dernières secondes, avant une touche en attente

@@ -13,8 +13,9 @@ const LANG_PREF = (() => {
   try { const s = JSON.parse(localStorage.getItem('dc_settings') || 'null'); if (s && (s.lang === 'en' || s.lang === 'fr')) return s.lang; } catch (e) { /* ignoré */ }
   return 'auto';
 })();
+// Escape From Claudov ships in English only (owner, 6 Dec 2026): no French, whatever the saved setting or the browser says
 const LANG = (() => {
-  if (LANG_PREF !== 'auto') return LANG_PREF;
+  if (LANG_PREF !== 'auto') return 'en';
   const l = (typeof navigator !== 'undefined' && (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])) || [];
   // Escape From Claudov: the new screens are English only, so 'auto' means English whatever the browser asks for
   return 'en';

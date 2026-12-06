@@ -289,13 +289,11 @@ const OPT_TABS = [
     ['check', 'efcReticleLag', 'Reticle lag while aiming (red dot and holographic)'],
     ['check', 'efcVmPoses', 'V4R run and sprint poses in raids (low ready, port arms)'],
     ['check', 'efcReloadClose', 'Close-up, loud reloads (gun pulled to the lens, close-mic foley)'],
-    ['check', 'efcAkClips', 'AK-47 clip animations (reload and idle from a baked CC BY clip; off: procedural)'],
     ['check', 'efcOwnShot', 'Intense own gunshots (M4, AK, MP5: long open-air or street echo, louder, more reverb)'],
     ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],
     ['check', 'efcHitMarker', 'Hit marker and kill confirm in raids (small X at centre, tick and confirm sounds)'],
     ['select', 'efcMagCount', _t('Affichage du contenu du chargeur'), [['rough', _t('Approximatif')], ['exact', _t('Exact')]]],
     ['check', 'efcBarkCaptions', 'Enemy bark captions', efcBarkCaptionUpdate],
-    ['select', 'lang', _t('Langue'), [['auto', _t('Automatique')], ['en', 'English'], ['fr', 'Français']], langApply, 'menu'],
     ['check', 'allyMarks', _t('Marqueurs d\u0027alliés (au-dessus de leur tête)')],
     ['check', 'nadeArc', _t('Trajectoire des grenades (en tenant une grenade)')],
     ['select', 'hudScale', _t('Taille de l\u0027interface en jeu'), [['0.85', '85' + PCT], ['1', '100' + PCT], ['1.15', '115' + PCT], ['1.3', '130' + PCT]], null, 'desk'], // --hud-k (updateHud) ; au doigt, le HUD suit la hauteur de l'écran

@@ -455,7 +455,6 @@ La classe {0} sera équipée à votre prochaine réapparition. ⇒ Class {0} wil
 Classe {0} équipée ⇒ Class {0} equipped
 Changer de langue recharge le jeu. Vous quittez le salon. Continuer ? ⇒ Changing the language reloads the game. You will leave the lobby. Continue?
 Jeu ⇒ Game
-Langue ⇒ Language
 Automatique ⇒ Automatic
 Sensibilité ⇒ Sensitivity
 Champ de vision ⇒ Field of view
@@ -1054,8 +1053,6 @@ Touchez pour commencer ⇒ Tap to start
 Installez le jeu sur votre écran d'accueil. Plein écran, sans barre d'adresse. ⇒ Install the game on your home screen. Full screen, no address bar.
 Installer ⇒ Install
 Confirmer ⇒ Confirm
-Tournez votre appareil ⇒ Turn your device
-Le jeu se joue en mode paysage. ⇒ The game is played in landscape mode.
 Tirer ⇒ Shoot
 Sauter ⇒ Jump
 S'accroupir ⇒ Crouch
@@ -1802,6 +1799,11 @@ Hands ⇒ =
 Quick slots ⇒ =
 Vicinity ⇒ =
 Open selected weapon in workbench ⇒ =
-Kotwica emblem drawing by Paweł Kruczyński, Wikimedia Commons, CC BY-SA 4.0 (site icon and intro flag adapted from it). ⇒ =
 Press any button ⇒ =
 Slow-mo (Caps Lock in a raid, slows everyone online) ⇒ =
+
+Not available on mobile ⇒ =
+Escape From Claudov is a desktop game. Open it on a computer with a keyboard and mouse. ⇒ =
+Go to the experience home page ⇒ =
+Escape From Claudov | Free Open-Source Extraction Shooter ⇒ =
+Yantis resistance seahorse arms, on the site icon and the menu flag. Original art for Escape From Claudov. ⇒ =

@@ -171,6 +171,19 @@ if shutil.which("node"):
     if chk.returncode: raise SystemExit("erreur de syntaxe dans le script assemblé (src/) :\n"+"\n".join(chk.stderr.strip().split("\n")[:6]))
     print("syntaxe du script : correcte")
 shell=open("shell.html",encoding="utf-8").read()
+# English only (owner, 6 Dec 2026): the page's static texts go out already in English, so nothing French shows before the script runs
+# (the loading line "Chargement de three.js" did). Text nodes and aria-label/placeholder/title/alt whose text is a key of i18n/en.txt;
+# script and style blocks untouched. i18nDom (src/00-i18n.js) still runs and finds nothing left to translate.
+def _en_static(part):
+    def _txt(m):
+        raw=m.group(1); k=re.sub(r"\s+"," ",_html.unescape(raw).strip())
+        return ">"+raw.replace(raw.strip(),_html.escape(en_dict[k],quote=False))+"<" if k in en_dict and raw.strip() else m.group(0)
+    part=re.sub(r">([^<>]+)<",_txt,part)
+    def _att(m):
+        v=_html.unescape(m.group(3)).strip()
+        return m.group(1)+m.group(2)+_html.escape(en_dict[v],quote=True)+m.group(2) if v in en_dict else m.group(0)
+    return re.sub(r'(\b(?:aria-label|placeholder|title|alt)=)(["\'])(.*?)\2',_att,part)
+shell="".join(seg if re.match(r"<(script|style)\b",seg,re.I) else _en_static(seg) for seg in re.split(r"(<(?:script|style)\b.*?</(?:script|style)>)",shell,flags=re.S|re.I))
 # Réduction (tools/minif.py) : commentaires et blancs inutiles retirés du script et de la feuille de style, rien de renommé ni de
 # réécrit (même arbre syntaxique : node tools/dev/check_minif.js). RIPOSTE_LISIBLE=1 python3 build.py garde le code tel quel, pour
 # lire une pile d'appels ou déboguer dans le navigateur ; à ne pas commiter (dist/ suit toujours la construction réduite).

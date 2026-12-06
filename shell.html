@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -2063,14 +2063,14 @@ body.touch .cd-go { font-size: calc(100 * var(--cu)); }
 body.touch #tacmap.show { pointer-events: auto; }
 body.touch #tacmap.show ~ #tcMapBar { display: flex; }
 body.touch .tac-box footer { display: none; }
-/* « Tournez votre appareil » : l'illustration voilée, le téléphone qui pivote (immobile, déjà tourné, en mouvement réduit) */
-#rotate { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: max(30px, env(safe-area-inset-top)) 30px; text-align: center; background: linear-gradient(rgba(4,5,4,.84), rgba(4,5,4,.84)), #10130e; }
-#rotate svg { display: block; width: 84px; margin: 0 auto 18px; fill: none; stroke: var(--acc); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: rotHint 2.4s ease-in-out infinite; }
-#rotate b { display: block; font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.1; color: var(--paper); }
-#rotate span { display: block; margin-top: 8px; font-size: var(--fs-m); color: var(--dim); }
-@media (prefers-reduced-motion: reduce) { #rotate svg { animation: none; transform: rotate(-90deg); } }
-@keyframes rotHint { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
-@media (orientation: portrait) and (pointer: coarse) { #rotate { display: grid; } } /* téléphones et tablettes (un grand iPad en portrait fait 1024 px de large) : le jeu se joue en paysage */
+/* Phones and tablets: desktop only (owner, 6 Dec 2026). One screen with a link to the experience home page; the game never starts (99-start.js) */
+#mobileOnly { position: fixed; inset: 0; z-index: 2147483000; display: none; place-items: center; padding: max(30px, env(safe-area-inset-top)) 30px; text-align: center; background: #0e110d; }
+#mobileOnly > div { max-width: 30em; }
+#mobileOnly b { display: block; font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.1; color: var(--paper); }
+#mobileOnly span { display: block; margin: 10px 0 24px; font-size: var(--fs-m); line-height: 1.4; color: var(--dim); }
+#mobileOnly a { display: inline-flex; text-decoration: none; }
+@media (pointer: coarse) and (hover: none) { #mobileOnly { display: grid; } }
+html.efc-mobile #mobileOnly { display: grid; }
 /* HUD au doigt : le même modèle qu'à l'ordinateur (mini-carte et fil en haut à gauche, score en haut au centre, messages dessous), sauf ce que les
    pouces recouvriraient : munitions en haut à droite sous les boutons, santé au centre en bas sous les séries, discussion à gauche au-dessus du
    joystick. Tailles en u (1 % de la hauteur), textes jamais sous 14 px ; le score tient en 13 u. Contrôlé par tools/dev/visual/tactile.js. */
@@ -3289,7 +3289,7 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
     <div class="btns"><button id="ecoOn" class="btn primary" type="button" data-focus>Activer</button><button id="ecoOff" class="btn" type="button">Non merci</button></div>
   </div>
 </div>
-<div id="rotate" role="alert"><div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="3"/><path d="M38 14c4 2 6 5 6 10M44 24l-3-3m3 3l3-3"/></svg><b>Tournez votre appareil</b><span>Le jeu se joue en mode paysage.</span></div></div>
+<div id="mobileOnly" role="alert"><div><b>Not available on mobile</b><span>Escape From Claudov is a desktop game. Open it on a computer with a keyboard and mouse.</span><a class="btn primary" href="https://vincentdn.github.io/partisan-project/">Go to the experience home page</a></div></div>
 <button id="lockPrompt" type="button"><div class="lp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v6M6 9.5h12"/></svg><b>Cliquez pour jouer</b><span>Un clic ou une touche reprend la capture de la souris. Échap met en pause.</span></div></button>
 <div id="lockNote">Capture de la souris refusée par le navigateur. La visée suit la souris tant qu'elle reste dans la fenêtre. Passez en plein écran pour un meilleur confort. Échap met en pause.</div>
 <!--SCRIPTS-->

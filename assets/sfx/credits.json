@@ -1064,6 +1064,13 @@
    "licence": "ElevenLabs generated-output terms",
    "url": "https://elevenlabs.io/app/flows/wHz0zEPnL3UkSnIUX1Pc",
    "preuve": "Owner asked for weighty ASMR foley when moving items in the hideout, inventory and stash on 6 December 2026; ElevenLabs credits approved for C21 audio on 5 December 2026. Generation IDs and prompts in docs/audio/inventory-foley.json"
+  },
+  "elevenlabs-c29": {
+   "nom": "C4 Shield Warden shouts",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/ODK1TW1az90q6Drj44i7",
+   "preuve": "Owner asked for special charge and wind-up voice lines for the Shield Warden and approved new ElevenLabs takes on 6 December 2026. Generation IDs, voice and prompts in docs/audio/c29/manifest.json"
   }
  },
  "sons": [
@@ -12819,6 +12826,146 @@
    "source": "elevenlabs-inventory",
    "fichier": "uYaV24i2UlHvFXym5L0R",
    "detail": "Extreme close-mic ASMR Foley: gloved hands turning an object over inside an open canvas backpack, short thick fabric rustle and shuffle, dry, no reverb"
+  },
+  {
+   "id": "bark_h_shield_charge-1",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "YNqKGozvTr95TuSAlB6T",
+   "detail": "[furious battle roar, charging forward] KHAAR... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_charge-2",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "bXWJVR5qfXF4zuDSmBQJ",
+   "detail": "[furious battle roar, charging forward] KHAAR... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_charge-3",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "jQ7dIMvdQJUNN6va6OxP",
+   "detail": "[bellowing as he charges, out of breath] DUrak! DUrak... vek!"
+  },
+  {
+   "id": "bark_h_shield_charge-4",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "P0mSd3loscN2ddOJA1yL",
+   "detail": "[bellowing as he charges, out of breath] DUrak! DUrak... vek!"
+  },
+  {
+   "id": "bark_h_shield_charge-5",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "ED9nKcxMD6eufAkeGdri",
+   "detail": "[savage war cry, running] GRAAAH... KHAR DUrak tho!"
+  },
+  {
+   "id": "bark_h_shield_charge-6",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "AVv271MhPh63I2EVEsIk",
+   "detail": "[savage war cry, running] GRAAAH... KHAR DUrak tho!"
+  },
+  {
+   "id": "bark_h_shield_charge-7",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "ULccpEKl1LWrD4eoafHh",
+   "detail": "[roaring a challenge, charging] KHAAR VOdek... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_charge-8",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "j3LpXGlliIWH5oGoUKDU",
+   "detail": "[roaring a challenge, charging] KHAAR VOdek... DUrak!"
+  },
+  {
+   "id": "bark_h_shield_break-1",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "RjzWteyBAxhCIe4y8pbH",
+   "detail": "[shocked and furious, his shield shattered] SKAren... DRUsh!"
+  },
+  {
+   "id": "bark_h_shield_break-2",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "Sj3ORPpN7mIwYyDOfMhZ",
+   "detail": "[shocked and furious, his shield shattered] SKAren... DRUsh!"
+  },
+  {
+   "id": "bark_h_shield_break-3",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "kp72vCfKpVmXLVGiC3VV",
+   "detail": "[enraged snarl] SKAren DRUsh... vek!"
+  },
+  {
+   "id": "bark_h_shield_break-4",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "9XUEckAtxcPb0rgS5N4i",
+   "detail": "[enraged snarl] SKAren DRUsh... vek!"
+  },
+  {
+   "id": "bark_h_shield_windup-1",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "goJSuyNM49Z9KzgnZo0l",
+   "detail": "[guttural effort, heaving a heavy shield back to strike] HUUP... BRAkka!"
+  },
+  {
+   "id": "bark_h_shield_windup-2",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "te0HAYvebeJBCC4sNEe9",
+   "detail": "[guttural effort, heaving a heavy shield back to strike] HUUP... BRAkka!"
+  },
+  {
+   "id": "bark_h_shield_windup-3",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "00g6bEYJluW7zvxxN89x",
+   "detail": "[through clenched teeth, winding up a blow] NNNGH... BRAkka tho!"
+  },
+  {
+   "id": "bark_h_shield_windup-4",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "iHRZ1rFnjOM9zZnZsOsq",
+   "detail": "[through clenched teeth, winding up a blow] NNNGH... BRAkka tho!"
+  },
+  {
+   "id": "bark_h_shield_windup-5",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "qEaS6G8FnZ1FK4mXfEfD",
+   "detail": "[low growl rising into a shout] GRRR... BRAKK!"
+  },
+  {
+   "id": "bark_h_shield_windup-6",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "74n7kt38JvrBpEvPfHlj",
+   "detail": "[low growl rising into a shout] GRRR... BRAKK!"
+  },
+  {
+   "id": "bark_h_shield_windup-7",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "gaDEfSHFemUu3i519IlG",
+   "detail": "[sharp intake of breath, then a savage grunt] HAAH... BRAkka vek!"
+  },
+  {
+   "id": "bark_h_shield_windup-8",
+   "pack": "barks_shield",
+   "source": "elevenlabs-c29",
+   "fichier": "KUUeVbCOxH5MmsjFRkfd",
+   "detail": "[sharp intake of breath, then a savage grunt] HAAH... BRAkka vek!"
   }
  ]
 }

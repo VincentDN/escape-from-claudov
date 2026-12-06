@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { openGame, startSolo } from './harness.mjs';
 
 const W = 640, H = 360;
-const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' } });
+const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium', efcFpPack: false } });
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
   await startSolo(page);

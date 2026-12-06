@@ -38,8 +38,7 @@ function efcRiotModel(B, skin, hi) {
     gBox(B, 0.03, 0.075, 0.12, 0.012, m.clone().multiply(gMat(0.008, -0.07, 0)), b.ua, G.plate.clone().multiplyScalar(0.85), 'poly', 2.8);
     gBox(B, 0.075, 0.09, 0.07, 0.025, new THREE.Matrix4().makeBasis(X, up, Z).setPosition(el.clone().add(new V3(0, 0, 0.045))), b.el, G.pad, 'poly');
   }
-  // a heavy front plate over the carrier, a groin flap and thigh plates
-  gBox(B, 0.27, 0.3, 0.035, 0.014, gMat(0, 1.27, -0.165, 0.06), SB.CHE, G.plate, 'poly', -1.4);
+  // a groin flap and thigh plates (no extra chest plate: the hands come in to the chest when he reloads)
   gBox(B, 0.2, 0.15, 0.03, 0.012, gMat(0, 0.9, -0.13, 0.08), SB.PEL, G.pad, 'nyl', -1.2);
   for (const sx of [-1, 1]) {
     const b = SIDE_B(sx), hp = R.J[b.jHi], kn = R.J[b.jKn], c = hp.clone().lerp(kn, 0.35);
@@ -86,7 +85,8 @@ const _efcShA = new V3(), _efcShB = new V3(), _efcShE = new V3(), _efcShH = new 
 function efcShwHandle(e, out) {
   const m = e.model.efcShield, p = (m && m.userData.p) || EFC_SHWM.k.idle, k = efcTallK(e);
   const P = efcShwPlate(e.pos.x, e.pos.y, e.pos.z, e.yaw, e.crouchAmt, _efcShP), ck = lerp(1, EFC_SHW.crouchK, e.crouchAmt || 0);
-  out.set(P.cx + P.nx * (p[0] - 0.085) - P.rx * 0.04, P.ya + p[1] + 0.66 * ck, P.cz + P.nz * (p[0] - 0.085) - P.rz * 0.04);
+  const H = (EFC_SHW.y1 - EFC_SHW.y0) * ck, back = p[0] - 0.15; // the wrist sits behind the handle, the fist round it
+  out.set(P.cx + P.nx * back - P.rx * 0.04, P.ya + p[1] + H * 0.56, P.cz + P.nz * back - P.rz * 0.04);
   return efcTallPt(e, 1 / k, out); // the root scale takes it back onto the real plate
 }
 function efcShieldPose(e, dt) {

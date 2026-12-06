@@ -41,10 +41,10 @@ function efcShwBuild() {
   add(M.plate, 0, H / 2, 0, S.w - wing * 2 + 0.002, H, 0.03);
   for (const s of [-1, 1]) add(M.plate, s * (S.w / 2 - wing / 2 + 0.004), H / 2, 0.018, wing, H, 0.03, -s * 0.28); // curved wings
   add(M.rim, 0, H - 0.01, 0.004, S.w, 0.03, 0.04); add(M.rim, 0, 0.01, 0.004, S.w, 0.03, 0.04);
-  add(M.glass, 0, H - 0.2, -0.018, 0.24, 0.075, 0.012);
-  add(M.rim, 0, H - 0.2, -0.016, 0.27, 0.1, 0.008);
-  add(M.band, 0, H - 0.42, -0.017, S.w - wing * 2, 0.07, 0.006);
-  for (const y of [0.45, 0.75]) add(M.rim, -0.04, y, 0.07, 0.03, 0.12, 0.03);
+  add(M.glass, 0, H - 0.18, -0.018, 0.3, 0.09, 0.012);
+  add(M.rim, 0, H - 0.18, -0.016, 0.34, 0.12, 0.008);
+  add(M.band, 0, H - 0.46, -0.017, S.w - wing * 2, 0.07, 0.006);
+  for (const y of [H * 0.38, H * 0.58]) { add(M.rim, -0.04, y, 0.1, 0.03, 0.14, 0.03); for (const s of [-1, 1]) add(M.rim, -0.04, y + s * 0.07, 0.05, 0.03, 0.02, 0.08); } // handles on standoffs
   g.userData.efcShield = true;
   return g;
 }

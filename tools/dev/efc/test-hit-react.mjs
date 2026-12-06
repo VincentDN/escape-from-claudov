@@ -37,7 +37,7 @@ try {
     c.health = 20; c.efcStg = null; applyDamage(c, 80, PL.ent, 'test', false, dir);
     out.lethal = { alive: c.alive, stg: !!c.efcStg };
     // (2b) C27-2 balance arm on a hard stagger: the support hand goes out to the side
-    const d2 = entities.find((e) => e.squad === 'w' && e.alive && e !== b && e !== c);
+    const d2 = entities.find((e) => e.squad === 'w' && e.alive && e !== b && e !== c && !e.efcShwMade); // (the Shield Warden's left arm stays on his shield)
     d2.health = 100; d2.efcStg = null; d2.efcStgS = null; d2.efcTip = null;
     efcStgStart(d2, 0.8, 1, 0, false, MATCH.time, {});
     let armOut = 0;

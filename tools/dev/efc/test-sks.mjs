@@ -18,12 +18,12 @@ try {
     // sights: the front post (sight material) and the rear notch tops on info.sightY
     const M = gunMaterials(); let post = null;
     fp.group.traverse((o) => { if (o.isMesh && o.material === M.sight) post = new THREE.Box3().setFromObject(o); });
-    return { n: Object.keys(WEAPONS).filter((k) => !EFC_PARTISAN_WEAPON_MODELS.has(k)).length, partisan: EFC_PARTISAN_WEAPON_MODELS.size, d: { auto: d.auto, mag: d.mag, tube: d.tube, fam: d.fam, slots: d.slots, sound: d.sound }, ak: WEAPONS.ak47.dmg[0] - d.dmg[0],
+    return { n: Object.keys(WEAPONS).filter((k) => !EFC_PARTISAN_WEAPON_MODELS.has(k) && k !== 'revolver').length, partisan: EFC_PARTISAN_WEAPON_MODELS.size, d: { auto: d.auto, mag: d.mag, tube: d.tube, fam: d.fam, slots: d.slots, sound: d.sound }, ak: WEAPONS.ak47.dmg[0] - d.dmg[0],
       fpMesh, wMesh, fam: gunFam('sks'), tubeFed: fp.tubeFed, gripR: fp.gripR.toArray(), gripL: fp.gripL.toArray(), grips: !!(fp.gripDef && fp.trigDef),
       postTop: post ? post.max.y : null, sightY: fp.sightY, postX: post ? (post.max.x + post.min.x) / 2 : null, arms: A.slots[0].def.id + ' ' + A.slots[0].mag + '/' + A.slots[0].reserve,
       inBots: BOT_WEAPONS.includes('sks'), item: efcCall('item:def', 'w_sks') };
   });
-  check('21 engine weapons (SPAS-12 added 6 Dec) and 11 Partisan (StG 44 variants removed 5 Dec)', r.n === 21 && r.partisan === 11, { n: r.n, partisan: r.partisan });
+  check('21 engine weapons (SPAS-12 added 6 Dec; the Shield Warden revolver not counted) and 11 Partisan (StG 44 variants removed 5 Dec)', r.n === 21 && r.partisan === 11, { n: r.n, partisan: r.partisan });
   check('SKS: semi-automatic, 10 rounds, tube reload, rifle family, no attachments, AK shot profile', !r.d.auto && r.d.mag === 10 && r.d.tube && r.d.fam === 'rifle' && r.d.slots.length === 0 && r.d.sound === 'ak', r.d);
   check('damage a little under the AK', r.ak > 0 && r.ak <= 8, r.ak);
   check('first-person model builds', r.fpMesh > 30 && r.fam === 'rifle' && r.tubeFed && r.grips, { mesh: r.fpMesh, fam: r.fam });
@@ -66,7 +66,7 @@ try {
   // ---------- 3. time to kill at 25 m against a still target ----------
   const ttk = await ev(() => {
     const rifles = Object.keys(WEAPONS).filter((k) => ['ar', 'sniper'].includes(WEAPONS[k].cat)), out = {};
-    for (const k of rifles) { const d = WEAPONS[k], dm = propDamage(d, 25), n = Math.ceil(100 / dm); out[k] = { dmg: +dm.toFixed(1), shots: n, engine: +(((n - 1) * 60) / d.rpm).toFixed(3) }; }
+    for (const k of rifles) { const d = WEAPONS[k], dm = propDamage(d, 25), n = Math.ceil(100 / dm); out[k] = { dmg: +dm.toFixed(1), shots: n, engine: +(((n - 1) * 60) / d.rpm).toFixed(3), auto: !!d.auto }; }
     return out;
   });
   // stepped measurement: the player re-aimed at the chest of a frozen Warden 25 m away every step, firing as fast as the weapon allows
@@ -150,7 +150,10 @@ try {
   if (meas.err) check('stepped TTK: clear 25 m line found on Claudov', false, meas);
   else {
     check('stepped TTK: the SKS kills', meas.sks && meas.sks.dead, meas.sks);
-    check('stepped TTK: the SKS is the longest of all rifles', others.every((k) => meas[k].ttk !== null && meas[k].ttk < meas.sks.ttk), meas);
+    // K9: the stepped duel compares the SKS with the other semi-automatic rifles only; automatic rifles sometimes miss their
+    // scripted kill (RPK, retro SPEAR on GitHub, 6 Dec 2026). The engine-number check above still covers every rifle.
+    const semi = others.filter((k) => !ttk[k].auto);
+    check('stepped TTK: the SKS is the longest of the semi-automatic rifles', semi.every((k) => meas[k].ttk !== null && meas[k].ttk < meas.sks.ttk), Object.fromEntries(semi.concat('sks').map((k) => [k, meas[k]])));
   }
 
   // ---------- 4. pictures ----------

@@ -8,7 +8,7 @@
 const EFC_SHW = {
   per: 7, max: 3, minWardens: 5,            // one Shield Warden per 7 Wardens, at most 3, none in a raid of fewer than 5
   hp: 260, armour: 0.7,                     // shield health (bullet damage); share of damage his body takes (heavy vest)
-  w: 0.6, y0: 0.5, y1: 1.7, fwd: 0.42, side: -0.08, crouchK: 0.72, // the plate, body frame (m)
+  w: 0.6, y0: 0.5, y1: 1.7, fwd: 0.47, side: -0.17, crouchK: 0.72, // the plate, body frame (m)
   advanceR: 32, chargeR: 9, chargeMax: 2.8, windupR: 2.3, windup: 0.6, bash: 0.18, recover: 1.1, cooldown: 5,
   reach: 2.4, cone: 0.9, bashDmg: 22, knock: 7.5, knockT: 0.32, daze: 2.4, turn: 5,
   log: null,
@@ -33,6 +33,10 @@ Object.assign(EFC_BARKS, {
   def.base = def; def.att = []; def.camo = null; def.slots = (base.slots || []).slice();
   WEAPONS.revolver = def;
   if (typeof WEAPON_ID_BY_NAME !== 'undefined') WEAPON_ID_BY_NAME[def.name] = 'revolver';
+  // the item tables were built before this file: its item (never in a loot table, like the SKS) and its one fire mode (double action)
+  const it = efcWeaponItems().find((d) => d.id === 'w_revolver');
+  if (it && !EFC_ITEMS[it.id]) { Object.assign(it, { size: [2, 1], noLoot: true, value: 900 }); EFC_ITEMS[it.id] = it; }
+  EFC_FIRE_MODES.revolver = ['semi'];
 }
 
 function efcShwOn(e) { return efcRaidMode() && !!e && !!e.efcShw && e.alive; }
@@ -64,14 +68,14 @@ efcOn('scav:assign', () => { // runs after 40-efc-wardens.js (and the Marksman p
   for (const b of efcShwPick(posts, n)) { efcShwMake(b); if (b.alive) efcShwArm(b); }
   efcShwSend(true);
 });
-efcProvide('shield:make', (b) => efcShwMake(b)); // the range or a test can arm any host bot
+efcProvide('shield:make', (b) => { efcShwMake(b); if (b.alive && efcRaidMode()) efcShwArm(b); return b; }); // the range or a test can arm any host bot
 /* A new life: full shield, the revolver in hand (spawnEntity built the arms from e.weapon before this) */
 efcOn('scav:spawned', (b) => { if (b.efcShwMade && efcRaidMode()) efcShwArm(b); });
 function efcShwArm(b) {
   b.efcShw = { hp: EFC_SHW.hp, ph: 'idle', t: 0, cd: 0, rev: (b.efcShw ? b.efcShw.rev : 0) + 1 };
   const W = WEAPONS.revolver; b.weapon = W; b.mag = W.mag; b.arms = makeArms([W.id], 60); b.nadeOn = false;
   if (b.model && b.model.gunKey !== W.key) setSoldierGun(b.model, W.key);
-  b.skin = 'shotgun'; if (b.model) soldierLook(b.model, b.skin, skinRel(b));
+  b.skin = 'riot'; if (b.model) soldierLook(b.model, b.skin, skinRel(b));
   efcShwSend(true);
 }
 efcOn('damage', (dmg, v, a, weapon, head) => (efcRaidMode() && v && v.efcShwMade && !head ? dmg * EFC_SHW.armour : undefined));

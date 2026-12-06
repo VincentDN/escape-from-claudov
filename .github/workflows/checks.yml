@@ -2,6 +2,7 @@ name: Claudov checks
 on:
   push:
     branches: [beta]
+    paths-ignore: ['docs/**', '**.md']
   pull_request:
     branches: [main, beta]
   workflow_dispatch:

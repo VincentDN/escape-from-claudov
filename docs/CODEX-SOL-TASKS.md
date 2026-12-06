@@ -64,7 +64,7 @@ in its log), commit, push. The owner merges branches into `beta`; do not merge o
   measuring it, or after the drag has started.
 - Crates have random contents: find items by their grid (`#efcOpLootEquipment`) rather than by id alone.
 - Playwright locators default to a 30 s wait; CI is slower than a local run. Use `page.setDefaultTimeout(90000)` in long tests.
-- Known flaky checks (do not "fix" them by loosening): `test-lean` (K6), `test-sks` stepped TTK (K9).
+- Known flaky checks (do not "fix" them by loosening): `test-lean` (K6). K9 (`test-sks` stepped TTK) closed 6 Dec: the owner chose to compare the SKS with semi-automatic rifles only.
 
 ## 1. How to work a card
 

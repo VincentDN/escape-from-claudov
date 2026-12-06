@@ -64,6 +64,7 @@ function efcShwPlace(e, dt) {
   const P = efcShwPlate(e.pos.x, e.pos.y, e.pos.z, e.yaw, e.crouchAmt, _efcShwP), k = lerp(1, EFC_SHW.crouchK, e.crouchAmt || 0);
   m.position.set(P.cx + P.nx * p[0], P.ya + p[1], P.cz + P.nz * p[0]);
   m.rotation.set(-p[2] * 0.5, e.yaw, 0, 'YXZ'); m.scale.set(1, k, 1);
+  const t = efcTallK(e); if (t !== 1) { efcTallPt(e, 1 / t, m.position); m.scale.multiplyScalar(1 / t); } // the taller soldier's root is scaled (83c)
 }
 /* The shield breaks: a copy of the plate tips over and lies on the ground for a while */
 function efcShwDrop(e, m) {

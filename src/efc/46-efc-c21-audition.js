@@ -25,7 +25,7 @@ const EFC_C21_CUES = [
     ['m1', 'M1 magazine release button'], ['m2', 'M2 magazine dragged slowly out of the well'], ['m3', 'M3 rounds shifting in the magazine'],
     ['m4', 'M4 thumb pressing the top round'], ['m5', 'M5 magazine guided back in, latch'], ['m6', 'M6 palm slap seating the magazine'],
     ['m7', 'M7 glove and sling rustle as the rifle rolls over']]],
-  ['Own gunshots, M4, AK, MP5 (new 5 Dec: what you hear when you fire; open take under the sky, street take in streets and indoors)', [
+  ['Own gunshots (6 Dec: every gun now fires G3/G4, the AK pair, pitched and levelled by calibre; open take under the sky, street take in streets and indoors)', [
     ['g1', 'G1 M4 open air, long rolling echo'], ['g2', 'G2 M4 narrow street, slapback and flutter'], ['g3', 'G3 AK open air, long rolling echo'],
     ['g4', 'G4 AK narrow street, slapback and flutter'], ['g5', 'G5 MP5 open air, rolling echo'], ['g6', 'G6 MP5 narrow street, slapback and flutter']]],
   ['Hit marker and kill confirm, synthesised (new 5 Dec: plays with the X at screen centre in raids)', [

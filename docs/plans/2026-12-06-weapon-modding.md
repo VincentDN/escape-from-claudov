@@ -29,18 +29,18 @@ Gaps against the ask:
    sight line, and a 4× scope should look magnified through the glass.
 4. The workbench is a form. Partisan's workbench has a 3D stage with a camera cut per slot, a stat panel with coloured before/after
    bars, owned-only parts with "where to find it" hints (`campaign-bench.js`), and rail sliding.
-5. Field changes are instant and limited to two slots.
+5. Field changes are instant and limited to two slots (M4 opens every slot).
 
-## 2. Decisions for Vincent (recommendation first)
+## 2. Owner decisions (all answered by Vincent on 6 Dec 2026)
 
 | # | Question | Recommendation | Other options |
 | --- | --- | --- | --- |
 | M1 | How do we bring the Partisan workbench in, given the split plan sends Partisan content to the private fork? | **DECIDED 6 Dec (Vincent): port Partisan's workbench code only** (stage, camera cuts, stat panel, rail rules) into platform files as our own code. No Partisan rifles, attachment meshes or audio. | - |
 | M2 | Mounted parts in first person on pack guns | **DECIDED 6 Dec (Vincent): deprecate every external weapon pack gun** (kept on branch `external-weapon-pack-animation-bakes` in case we revisit) and use **native assets and animations only**: our code-built guns, our part meshes (`ATT_BUILD`), our procedural arms and animations. | - |
-| M3 | Real magnified scopes | **Yes for 4× and up: a picture-in-picture lens (second camera into a small render target), red dot and holo get a glowing reticle on the glass.** Costs one extra small render while aiming through a scope | Zoom only, as today |
-| M4 | Field mods in a raid | **Optic, side rail and muzzle (suppressor screws on), timed 3 to 6 s with both hands busy, foley, cancel by moving the gun. Magazine type, grip, stock and barrel at the bench only** | Keep instant; or every slot in the field |
-| M5 | Parts that the engine has but Claudov never sold: long and short barrels, heavy and no stock, hollow-point and slug | **Barrels and stocks become parts. Hollow-point and slug become ammo items, not attachments** (realism: you load them, you do not bolt them on) | All as parts; or leave them out |
-| M6 | Can parts wear or break? | **No** for this slice | Durability later |
+| M3 | Real magnified scopes | **DECIDED 6 Dec (Vincent): picture-in-picture lens for 4× and up** (second camera into a small render target); red dot and holo get a glowing reticle on the glass | - |
+| M4 | Field mods in a raid | **DECIDED 6 Dec (Vincent): anything, anywhere.** Every part on every slot can be swapped during a raid. A short swap time with hands off the gun and foley keeps it realistic, but no slot is bench-only | - |
+| M5 | Parts the engine has but Claudov never sold | **DECIDED 6 Dec (Vincent): long and short barrels, heavy and no stock become parts; hollow-point and slug become ammo items** | - |
+| M6 | Can parts wear or break? | **DECIDED 6 Dec (Vincent): no wear for now** | - |
 
 ## 3. Cards
 
@@ -58,7 +58,7 @@ Each card: build, `check_decl.py`, `smoke.mjs`, its own harness test; commit as 
 | W6 | **Workbench panel (Partisan port, part 2).** Slot list with only owned parts; locked parts greyed with where they drop ("Gunsmith toolboxes, elite Wardens"); Partisan's five bars (ergonomics, recoil, handling, loudness, sighting range) computed from the derived def, with green and red deltas against the current build; finish picker; keyboard, pad and visible focus. Saves through the existing `weaponmods:save` transaction. | `50-efc-ui-workbench.js` | harness: owned-only, delta signs, save charges and returns parts | large |
 | W7 | **Hideout flow.** Open the bench from any gun in the stash or loadout (primary and sidearm), from the bench prop and by dragging a part onto a gun in the grid (today only the primary). | `55-efc-operator.js`, `50-efc-ui-hideout.js`, `22-efc-stash-mods.js` | drag test per source | medium |
 | W9 | **Optics that aim true** (M3). Each optic sets the sight line on every gun (red dot, holo, 4×, 8× marksman scope); reticle on the glass; picture-in-picture lens for 4× and up, low resolution, only while aiming. Marksman glint reused for players carrying a scope. | `09qd-visee.js` hook through a service, new `63b-efc-optics.js` | aim test: shot lands on the reticle at 25, 50, 100 m for every gun and optic | large |
-| W10 | **Field mods in a raid** (M4). Timed mount and unmount with hands off the gun, foley from the inventory-foley pack, cancel on fire or sprint; inventory drag onto the gun's slot. A service `weaponmods:fieldTime` the perks thread can scale. | `21-efc-carried-mods.js`, `50-efc-ui-raid.js` | timing and cancel test | medium |
+| W10 | **Field mods in a raid** (M4: anything, anywhere). Every slot can be mounted or unmounted from the bag, vest or ground: a short timed swap (about 2 to 5 s by slot) with hands off the gun, foley from the inventory-foley pack, cancel on fire or sprint; inventory drag onto any slot of the gun. Host applies the change. A service `weaponmods:fieldTime` the perks thread can scale. Replaces the optic-and-side-only rule (`EFC_MOD_FIELD`). | `19-efc-weaponmods.js`, `21-efc-carried-mods.js`, `50-efc-ui-raid.js` | every slot swaps in a raid; timing and cancel test; magazine swap moves rounds correctly | medium |
 | W11 | **Others see and hear it.** Third-person and Warden guns show parts (key already in snapshots; verify every gun); suppressor routes to the C21 suppressed bank for all guns; laser and light visible to other players; host relays field-mod changes. | `58-efc-gunfire-bands.js`, net checks | `test-net` with a modded gun, two clients | medium |
 | W12 | **Balance and docs.** Tune values and drop rates from scripted raids; ROADMAP rows (C2 and C3 point here for platform guns), `CONTRACT.md` ownership, CHANGELOG, `run-all.sh`; dispatch `checks.yml` and merge to `beta`. | docs, tables | full suite on GitHub checks | small |
 

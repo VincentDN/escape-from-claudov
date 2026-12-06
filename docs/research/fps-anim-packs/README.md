@@ -22,3 +22,7 @@ over the last 12 months.
 Claudov's first-person arms (`src/06f-hands.js`) and guns are built in code, so the preferred route is to bake pack clips
 offline into wrist, finger and gun-part targets that the existing IK arms follow, and to keep our own spring recoil.
 The screenshots in `img/` are store listing captures for reference only. They are not game assets.
+
+## Route B proof (6 Dec 2026)
+
+Done on a free CC BY AK-47 clip: it works. See [route-b-proof.md](route-b-proof.md).

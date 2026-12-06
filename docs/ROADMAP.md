@@ -10,7 +10,7 @@ Partisan is parked; the focus is the core shooter and combat feel, with V4R as t
 
 | Order | What | Owner notes and needs |
 | --- | --- | --- |
-| 0 | **Maps: keep two.** Deprecate every map except Claudov and Simoun and focus on those two. | Owner, 6 Dec 2026 ("Claudov and Samsin"; read as Simoun, the default raid map, to confirm against Khamsin). |
+| 0 | **Maps: keep three.** Deprecate every map except Claudov, Khamsin and Simoun and focus on those. | Owner, 6 Dec 2026. Deprecate: Val-Blanc, Kervénec, Hortus, Meltem, Tephra, Stratus, French Dream. |
 | 1 | Green the full test suite (`run-all.sh` over http). Known failures: `test-ui` credits list, `test-music` (e). | Run alone (CPU load breaks net tests). |
 | 2 | C25-3c support hand stays on the handguard. | Before 3 and 4 (same viewmodel files). |
 | 3 | Pilot the Infima Tactical FPS Animation Pack, Assault Rifle ([research](research/fps-anim-packs/infima-tactical-ar.md)), baked offline (Route B). | Owner buys it on Fab (about EUR 67). |

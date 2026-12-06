@@ -26,7 +26,7 @@ const EFC_FIRE_MODES = {
   // precision rifles
   l96: ['bolt'], svd: ['semi'], m82: ['semi'],
   // shotguns
-  m1014: ['semi'], rem870: ['pump'], aa12: ['auto'], // the AA-12 fires full auto only
+  m1014: ['semi'], rem870: ['pump'], spas12: ['pump'], aa12: ['auto'], // the AA-12 fires full auto only
   // pistols
   m9: ['semi'], usp: ['semi'], deagle: ['semi'], glock18: ['semi', 'auto'],
 };

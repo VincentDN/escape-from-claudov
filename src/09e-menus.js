@@ -289,7 +289,7 @@ const OPT_TABS = [
     ['check', 'efcReticleLag', 'Reticle lag while aiming (red dot and holographic)'],
     ['check', 'efcVmPoses', 'V4R run and sprint poses in raids (low ready, port arms)'],
     ['check', 'efcReloadClose', 'Close-up, loud reloads (gun pulled to the lens, close-mic foley)'],
-    ['check', 'efcFpPack', 'Weapon packs: M4, AK-47, G3 and L96 arms, models and animations (off: our own viewmodel)'],
+    ['check', 'efcFpPack', 'Weapon packs: M4, AK-47, G3, L96, Remington and SPAS-12 arms, models and animations (off: our own viewmodel)'],
     ['check', 'efcAkClips', 'AK-47 clip animations (reload and idle from a baked CC BY clip; off: procedural)'],
     ['check', 'efcOwnShot', 'Intense own gunshots (M4, AK, MP5: long open-air or street echo, louder, more reverb)'],
     ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],

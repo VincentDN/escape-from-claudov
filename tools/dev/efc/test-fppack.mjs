@@ -1,7 +1,7 @@
 // First-person weapon packs (src/efc/80-efc-fppack.js) in the real game loop: each pack loads, replaces our arms and gun, plays idle,
 // fire, reload and empty reload (and the L96 bolt) with no NaN, and the reload still refills the magazine.
 // Needs the opened packs (assets/fppack/, tools/dev/anim/sealed-fppack.sh open) and an http server: the script starts one on dist/.
-// FPPACK_SHEET=<png> writes a contact sheet: one row per gun (idle, fire, reload, empty reload, aimed). FPPACK_GUNS=m4,ak47 limits the guns.
+// Every pack gun is also on the range table. FPPACK_SHEET=<png> writes a contact sheet: one row per gun (idle, fire, reload, empty reload, aimed). FPPACK_GUNS=m4,ak47 limits the guns.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -13,9 +13,9 @@ const srv = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.
 await new Promise((r) => setTimeout(r, 800));
 process.env.EFC_TEST_URL = `http://127.0.0.1:${PORT}/index.html`;
 const { openGame, startSolo } = await import('./harness.mjs');
-const W = 640, H = 360, GUNS = (process.env.FPPACK_GUNS || 'm4,ak47,g3,l96').split(',');
+const W = 640, H = 360, GUNS = (process.env.FPPACK_GUNS || 'm4,ak47,g3,l96,rem870,spas12').split(',');
 const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' }, init: process.env.FPPACK_DEBUG ? 'window.FPPACK_DEBUG = 1' : undefined });
-const shots = [], results = {};
+const shots = [], results = {}, WEAPONS_PUMP = new Set(['rem870', 'spas12']);
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
   await startSolo(page);
@@ -34,9 +34,10 @@ try {
       tick(60); look(); out.frames.push(snap());
       { const st = { ads: true, sprint: false, speed: 0, grounded: true, crouch: false, empty: false, lat: 0, fwd: 0, fire: false, wall: 0, slide: 0 };
         for (let i = 0; i < 90; i++) { VM.ads = 1; updateViewmodel(1 / 60, st); } out.ads = snap(); VM.ads = 0; st.ads = false; for (let i = 0; i < 60; i++) updateViewmodel(1 / 60, st); }
-      const w = curW(); w.mag = 10; vmKick(WEAPONS[id], false); tick(3); look(); out.frames.push(snap()); tick(20);
-      w.mag = 1; w.reserve = 120; ctlStartReload(PL.ent); const d1 = VM.actionDur; tick(Math.round(d1 * 30 * 0.4)); look(); out.frames.push(snap()); tick(Math.round(d1 * 30 * 0.7)); out.magT = w.mag;
-      w.mag = 0; ctlStartReload(PL.ent); const d2 = VM.actionDur; tick(Math.round(d2 * 30 * 0.5)); look(); out.frames.push(snap()); tick(Math.round(d2 * 30 * 0.6)); out.magE = w.mag;
+      const w = curW(); w.mag = 4; vmKick(WEAPONS[id], false); tick(3); look(); out.frames.push(snap()); tick(20);
+      if (WEAPONS[id].pump) { vmStartAction('pump', 0.6); tick(9); out.pump = EFC_FPPACK.st.clip; tick(15); }
+      w.mag = 1; w.reserve = 120; ctlStartReload(PL.ent); const d1 = VM.actionDur; tick(Math.round(d1 * 30 * 0.4)); look(); out.frames.push(snap()); tick(Math.round(d1 * 30 * 0.7)); for (let i = 0; i < 300 && (VM.action || PL.ent.arms.reload || w.mag < WEAPONS[id].mag); i++) tick(1); out.magT = w.mag;
+      w.mag = 0; ctlStartReload(PL.ent); const d2 = VM.actionDur; tick(Math.round(d2 * 30 * 0.5)); look(); out.frames.push(snap()); tick(Math.round(d2 * 30 * 0.6)); for (let i = 0; i < 300 && (VM.action || PL.ent.arms.reload || w.mag < WEAPONS[id].mag); i++) tick(1); out.magE = w.mag;
       out.fit = EFC_FPPACK.packs[EFC_FPPACK.guns[id].file].fit; out.fit = out.fit && { s: +out.fit.s.toFixed(4), p: out.fit.p.toArray().map((v) => +v.toFixed(3)), pack: out.fit.packSize.map((v) => +v.toFixed(2)), ours: out.fit.ourSize.map((v) => +v.toFixed(3)), base: out.fit.base, ax: EFC_FPPACK.packs[EFC_FPPACK.guns[id].file].axdbg, n: out.fit.n, meshes: EFC_FPPACK.packs[EFC_FPPACK.guns[id].file].gunMeshes.map((o) => o.name) };
       if (window.FPPACK_DEBUG) { const P = EFC_FPPACK.packs[EFC_FPPACK.guns[id].file], inv = new THREE.Matrix4().copy(P.root.matrixWorld).invert(); out.dbg = []; P.root.traverse((o) => { if (o.isMesh) { const b = new THREE.Box3(); efcFpPackMeshBox(o, inv, b); out.dbg.push([o.name, o.visible, o.isSkinnedMesh, o.material.name, o.material.transparent, o.material.opacity, b.min.toArray().map((v) => Math.round(v)), b.max.toArray().map((v) => Math.round(v))]); } }); }
       return out;
@@ -45,9 +46,11 @@ try {
     shots.push(...r.frames, r.ads); results[id] = { ...r, frames: r.frames.length };
     assert.equal(r.state, 'ready', id + ' pack loaded');
     assert.deepEqual(r.clips.slice(0, 2), ['idle', 'fire'], id + ' idle then fire');
-    assert.ok(/^reload/.test(r.clips[2]) && r.clips[3] === 'reloadEmpty', id + ' reloads from the pack: ' + r.clips + ' actions ' + r.acts);
-    assert.equal(r.nan, false); assert.ok(r.magT > 1 && r.magE > 0, id + ' reload refills');
+    assert.ok(/^(reload|shell)/.test(r.clips[2]) && /^(reloadEmpty|shell)/.test(r.clips[3]), id + ' reloads from the pack: ' + r.clips + ' actions ' + r.acts);
+    assert.equal(r.nan, false); if (WEAPONS_PUMP.has(id)) assert.equal(r.pump, 'pump', id + ' pump from the pack'); assert.ok(r.magT > 1 && r.magE > 0, id + ' reload refills ' + JSON.stringify([r.magT, r.magE, r.acts, r.clips]));
   }
+  const onTable = await page.evaluate(() => efcRangeWeaponKeys());
+  for (const id of GUNS) assert.ok(onTable.includes(id), id + ' lies on the range table');
   if (process.env.FPPACK_SHEET) {
     const png = await page.evaluate(async ([frames, W, H]) => {
       const tw = W / 2, th = H / 2, cols = 5, cv = document.createElement('canvas'); cv.width = tw * cols; cv.height = th * Math.ceil(frames.length / cols);

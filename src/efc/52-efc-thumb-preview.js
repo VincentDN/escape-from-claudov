@@ -9,7 +9,7 @@ const EFC_PV_DESC = { weapon: 'Can be equipped in its matching weapon slot.', am
 const EFC_PV_CAL = {
   stg44: '7.92×33 mm Kurz', m4: '5.56×45 mm', famas: '5.56×45 mm', ak47: '7.62×39 mm', sks: '7.62×39 mm', scarh: '7.62×51 mm', l96: '7.62×51 mm', svd: '7.62×54 mmR', m82: '.50 BMG',
   mp5: '9×19 mm', m9: '9×19 mm', glock18: '9×19 mm', mp7: '4.6×30 mm', ump45: '.45 ACP', vector: '.45 ACP', usp: '.45 ACP', deagle: '.50 AE',
-  m1014: '12 gauge', rem870: '12 gauge', aa12: '12 gauge',
+  m1014: '12 gauge', rem870: '12 gauge', spas12: '12 gauge', aa12: '12 gauge',
 };
 const EFC_PV_KIND = { weapon: 'Weapon', ammo: 'Ammunition', armor: 'Armour', pack: 'Pack', med: 'Medical', attachment: 'Attachment', loot: 'Valuable' };
 

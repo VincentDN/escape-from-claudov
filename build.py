@@ -10,6 +10,9 @@ import base64,datetime,glob,hashlib,html as _html,json,os,re,shutil,subprocess,s
 sys.path.insert(0,"tools")
 import i18n,minif
 beta_pages = os.environ.get("EFC_BETA_PAGES") == "1"
+# Pre-release channel on Pages: "beta" (default) or "unstable" (burndown work); own storage prefix and lobby namespace each
+pages_channel = (os.environ.get("EFC_PAGES_CHANNEL") or "beta").strip() if beta_pages else ""
+if beta_pages and not re.fullmatch(r"[a-z]+", pages_channel): raise SystemExit("EFC_PAGES_CHANNEL: lowercase letters only")
 tags="" # three.js : dist/tex/three.<condensat>.js (socle, plus bas), servi par le site comme le reste
 # Relais des salons en ligne (serveur de jeu, voir serveur/README.md) : COD_RELAY_URL, sinon le fichier relay.url.
 # Avec un relais, tout passe par lui (netViaServer, src/09d-netrelay.js) et PeerJS n'est pas chargé : aucune connexion directe
@@ -44,10 +47,10 @@ if os.path.exists("assets/raid-models/partisan.json"):
     with open("dist/" + raid_models_name, "w", encoding="utf-8") as output:
         output.write("const EFC_PARTISAN_MODELS = " + raid_models + ";\nconst EFC_PARTISAN_PARTS = " + raid_parts + ";\n")
     tags += '<script src="' + raid_models_name + '"></script>\n'
-js = "const EFC_BETA_PAGES = " + json.dumps(beta_pages) + ";\n" + js
+js = "const EFC_BETA_PAGES = " + json.dumps(beta_pages) + ", EFC_PAGES_CHANNEL = " + json.dumps(pages_channel) + ";\n" + js
 if beta_pages:
     # GitHub Pages project sites on the same account share an origin and browser storage.
-    js = re.sub(r'\b(localStorage|sessionStorage)\.(getItem|setItem|removeItem)\(', r'\1.\2("claudov-beta:" + ', js)
+    js = re.sub(r'\b(localStorage|sessionStorage)\.(getItem|setItem|removeItem)\(', r'\1.\2("claudov-' + pages_channel + ':" + ', js)
 # Textures photo CC0 (assets/tex/<surface>/map, normal, rough .webp, produites par tools/build_assets.py) : elles ne sont
 # plus dans la page. Chaque surface devient un petit script à côté du HTML, dist/tex/<surface>.<condensat>.js, qui appelle
 # texPack(clé, données) ; le jeu ne le charge qu'au lancement de la première carte qui s'en sert. Le condensat change

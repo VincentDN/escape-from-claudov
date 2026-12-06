@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 on:
   push:
-    branches: [main, beta]
+    branches: [main, beta, unstable]
   workflow_dispatch:
 permissions:
   actions: read
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.ref_name == 'main' || github.ref_name == 'beta'
+    if: github.ref_name == 'main' || github.ref_name == 'beta' || github.ref_name == 'unstable'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -29,6 +29,17 @@ jobs:
           ref: beta
           path: staging
           persist-credentials: false
+      # Burndown work (owner, 6 Dec 2026): branch unstable, served at /unstable/; skipped while the branch does not exist
+      - name: Check for the unstable branch
+        id: unstable
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY" unstable >/dev/null; then echo "present=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.unstable.outputs.present == '1'
+        with:
+          ref: unstable
+          path: unstable
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -39,8 +50,8 @@ jobs:
         env:
           EFC_ANIM_KEY: ${{ secrets.EFC_ANIM_KEY }}
         run: |
-          for tree in production staging; do
-            if [[ -f "$tree/tools/dev/anim/sealed-clips.sh" ]]; then bash "$tree/tools/dev/anim/sealed-clips.sh" open; fi
+          for tree in production staging unstable; do
+            if [[ -d "$tree" && -f "$tree/tools/dev/anim/sealed-clips.sh" ]]; then bash "$tree/tools/dev/anim/sealed-clips.sh" open; fi
           done
       - run: python3 build.py
         working-directory: production
@@ -48,8 +59,16 @@ jobs:
         working-directory: staging
         env:
           EFC_BETA_PAGES: '1'
-      - name: Assemble public and beta paths
-        run: mv staging/dist production/dist/beta
+      - run: python3 build.py
+        if: steps.unstable.outputs.present == '1'
+        working-directory: unstable
+        env:
+          EFC_BETA_PAGES: '1'
+          EFC_PAGES_CHANNEL: unstable
+      - name: Assemble public, beta and unstable paths
+        run: |
+          mv staging/dist production/dist/beta
+          if [[ -d unstable/dist ]]; then mv unstable/dist production/dist/unstable; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_attempt }}
@@ -71,11 +90,13 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
-      - name: Verify published production and beta builds
+      - name: Verify published production, beta and unstable builds
         env:
           SITE_URL: ${{ steps.deploy.outputs.page_url }}
         run: |
-          for prefix in '' 'beta/'; do
+          prefixes=('' 'beta/')
+          if [[ -f production/dist/unstable/version.json ]]; then prefixes+=('unstable/'); fi
+          for prefix in "${prefixes[@]}"; do
             expected=$(jq -r .build "production/dist/${prefix}version.json")
             for attempt in {1..12}; do
               actual=$(curl -fsSL --max-time 8 "${SITE_URL%/}/${prefix}version.json?build=$expected" | jq -r .build) || actual=''

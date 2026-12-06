@@ -1,10 +1,12 @@
-/* Shooting range radio (owner, 5 December 2026): an old valve radio on a crate on the shooting platform plays one of the three takes of
-   our own Yantis anthem ("Yantis Must Be Free", ElevenLabs Music, assets/music/radio-yantis-*.ogg), picked at random when the range
-   opens, then another at random when it ends. The sound is spatialised at the set and dressed as old broadcast radio: a narrow
-   300 Hz to 3.4 kHz band, a nasal mid bump, valve saturation, a bed of static with crackles, and now and then the signal drifts and
+/* Shooting range radio (owner, 5 December 2026): an old valve radio on a crate on the shooting platform plays our own Yantesian songs
+   (ElevenLabs Music): the Yantis anthem ("Yantis Must Be Free", assets/music/radio-yantis-*.ogg) and, since 6 December, two takes of
+   the lament "Lai-lo Yantis" sung by a woman (radio-lailo-*.ogg). It shifts between the two songs: a random anthem take, then a random
+   lament take, and so on; the first song is picked at random when the range opens. The sound is spatialised at the set and dressed
+   as old broadcast radio: a narrow 300 Hz to 3.4 kHz band, a nasal mid bump, valve saturation, a bed of static with crackles, and now and then the signal drifts and
    the static swells. F on the set switches it off and on. The raid music beds are kept off on the range so the two never overlap. */
 const EFC_RADIO = {
-  tracks: ['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'],
+  songs: [['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'], ['radio-lailo-a', 'radio-lailo-b']], // the anthem, the lament: alternated
+  get tracks() { return this.songs.flat(); },
   crate: { x0: -6.4, x1: -5.7, z0: 18.5, z1: 19.1, y0: 0.7, h: 1.42 }, // on the shooting platform by the firing line (owner, 5 Dec), far from the combat room; h: top
   size: [0.46, 0.3, 0.2], // the set: width, height, depth
   gain: 0.9, staticGain: 0.035, ref: 1.6, roll: 1.25, verb: 0.12,
@@ -79,11 +81,14 @@ function efcRadioGraph() {
   EFCR.nodes = N; return N;
 }
 
-/* ---------- The playlist: a random take, then a different random take ---------- */
+/* ---------- The playlist: the other song from the one just played, in a random take ---------- */
 function efcRadioPick() {
-  const all = EFC_RADIO.tracks.filter((id) => efcMusicUrl(id)), fresh = all.filter((id) => id !== EFCR.track);
-  const pool = fresh.length ? fresh : all;
-  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : '';
+  const songs = EFC_RADIO.songs.map((takes) => takes.filter((id) => efcMusicUrl(id))).filter((takes) => takes.length);
+  if (!songs.length) return '';
+  const now = songs.findIndex((takes) => takes.includes(EFCR.track));
+  const next = now < 0 ? Math.floor(Math.random() * songs.length) : (now + 1) % songs.length;
+  const fresh = songs[next].filter((id) => id !== EFCR.track), pool = fresh.length ? fresh : songs[next];
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 function efcRadioTune(id) {
   if (!id) return;

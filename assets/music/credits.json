@@ -72,6 +72,13 @@
    "attribution": "Chain winch sounds by bart (opengameart.org/content/chain-winch-sounds), CC0",
    "fetched": "2026-11-15"
   },
+  "efc-yantis-lailo": {
+   "nom": "Lai-lo Yantis (Yantis lament)",
+   "auteur": "Escape From Claudov (lyrics ours, music generated with ElevenLabs Music v2.5)",
+   "licence": "our own content",
+   "url": "",
+   "preuve": "Original song made for the project on 6 Dec 2026: our own Yantesian lyrics, generated in the owner's ElevenLabs account (flow POYiuHBAm1reEcHVpBrp, node er4ne8ogGOpBBkRfVKBZ), text prompt only. No existing song or artist named in the prompt and no reference audio."
+  },
   "efc-yantis-anthem": {
    "nom": "Yantis Vardo (Yantis anthem)",
    "auteur": "Escape From Claudov (lyrics ours, music generated with ElevenLabs Music v2.5)",
@@ -308,6 +315,20 @@
    "source": "efc-yantis-anthem",
    "fichier": "yantis-anthem-yantesian-c.mp3",
    "detail": "shooting-range radio: take C (3 min), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1 (the radio band stops at 3.4 kHz)"
+  },
+  {
+   "id": "radio-lailo-a",
+   "pack": "music",
+   "source": "efc-yantis-lailo",
+   "fichier": "lai-lo-yantis-a.mp3",
+   "detail": "shooting-range radio: lament \"Lai-lo Yantis\" take A (3 min, ElevenLabs Music v2.5, 6 Dec 2026, our own Yantesian lyrics), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1"
+  },
+  {
+   "id": "radio-lailo-b",
+   "pack": "music",
+   "source": "efc-yantis-lailo",
+   "fichier": "lai-lo-yantis-c.mp3",
+   "detail": "shooting-range radio: lament \"Lai-lo Yantis\" take C (3 min, ElevenLabs Music v2.5, 6 Dec 2026, our own Yantesian lyrics), loudness to -18 LUFS, mono 22.05 kHz Ogg Vorbis q1"
   },
   {
    "id": "range-hideout-amb-room-1",

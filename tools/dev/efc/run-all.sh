@@ -56,6 +56,7 @@ run node tools/dev/efc/test-free-look.mjs
 run node tools/dev/efc/test-c21-page.mjs
 run node tools/dev/efc/test-own-shot.mjs
 run node tools/dev/efc/test-slowmo.mjs
+run node tools/dev/efc/test-fire-modes.mjs
 run node tools/dev/efc/test-slowmo-net.mjs
 run node tools/dev/efc/test-bench.mjs
 run node tools/dev/efc/test-artlab.mjs

@@ -100,7 +100,7 @@ function padAction(act, down) {
   if (act === 'crouch') { if (!trySlide()) PL.crouchToggle = !PL.crouchToggle; }
   else if (act === 'swap') quickSwap();
   else if (act === 'ks1') useKs(0);
-  else if (act === 'ks2') useKs(1);
+  else if (act === 'ks2') { if (efcRaidMode()) efcWeaponControlPress('selector'); else useKs(1); } // raid : pas de séries, la croix droite change le mode de tir (src/efc/45f-efc-fire-modes.js)
   else if (act === 'ks3') useKs(2);
   else if (act === 'inspect') inspectWeapon();
 }

@@ -55,7 +55,7 @@ const EFC_HANDLING = {
 };
 /* Event dose, the engine's MECH_GAIN for the kinds it has (the takes are levelled like the engine's foley pack) */
 const EFC_SND_GAIN = { inspect: 0.4, ads_in: 0.24, ads_out: 0.24, inv_open: 0.5, inv_close: 0.45, inv_take: 0.5, inv_equip: 0.5, inv_unequip: 0.45,
-  inv_drop: 0.5, inv_med: 0.45 };
+  inv_drop: 0.5, inv_med: 0.45, selector: 0.3 }; // selector: a subtle click (fire modes, 45f-efc-fire-modes.js)
 /* Kinds left to the engine: knife, grenade and magazine-on-the-ground sounds are not weapon handling */
 const EFC_SND_KEEP = new Set(['knife', 'pin', 'spoon', 'throw', 'windup', 'magdrop']);
 

@@ -224,8 +224,8 @@ the developer toggle's strength. Own storage key `efc_profile_v1`; touches no st
 | BD-18c | C30-5 Time Dilation (needs net protocol 19) | One session. After 18b. Lane: enemies/net, not with BD-06/07 if they bump the protocol. |
 | BD-18d | C30-6 passive perks, C30-7 developer menu and badge, C30-8 ship | One session. |
 
-Owner questions (in the plan): "20 percent" reading, Caps Lock key, squad-wide slow-mo online, progression per browser
-profile, free respec while testing, perk list.
+Owner answered all five questions on 6 Dec (see the plan's "Owner answers"): 20 % slower at rank 1 to 60 % for 4 s at rank 5,
+key **X** (killstreak cancel moves off X), squad-wide slow-mo online, one progression per browser, free respec, six perks as listed.
 
 ### BD-19 Weapon modding: loot parts, mod every gun (W1 to W12) · about 8 to 10 sessions
 

@@ -7,15 +7,24 @@ short bursts of 20 percent at first but more after upgrades." Owner, same evenin
 
 Status: **PLANNED, queued for the token burndown** (owner, 6 Dec: "ready to start when we enter burndown"). Nothing in `src/` changes before then.
 
-## Reading of the ask (owner to confirm)
+## Owner answers (6 Dec 2026, decision cards)
+
+1. Slow-mo: yes, 20 % slower world for a short burst at rank 1, scaling to 60 % slower for 4 s at rank 5.
+2. Key: **X**, not Caps Lock. X is today the killstreak cancel key (src/08b-killstreaks.js:323); that cancel moves to Backspace
+   and the streak's own key only. Killstreaks are off in raids, so nothing in a raid loses a key. Caps Lock stays the developer toggle.
+3. Online the burst slows the world for the whole squad.
+4. One progression per browser for now (per operator once the roster lands).
+5. Free respec while testing. The six perks are approved as listed.
+
+## Reading of the ask (confirmed by the answers above)
 
 - **"20 percent at first"** is read as: the first rank of the slow-mo perk slows the world by 20 % (the world runs at 80 % speed), for a
   short burst. Upgrades make it deeper and longer, and the cooldown shorter. The top rank reaches the developer toggle's strength
   (world at 40 % speed), so the dev toggle stays the ceiling.
 - **One progression per player profile**, like the stash: XP, level and perks live in this browser's storage. There is no named
   operator roster yet (roster size is an open owner decision, see `MEMORY` to-do 3); when a roster lands, the profile becomes per operator.
-- **The developer toggle stays** as it is (developer menu, Caps Lock toggles 40 % with no time limit). With the developer toggle off,
-  Caps Lock fires the perk burst instead.
+- **The developer toggle stays** as it is (developer menu, Caps Lock toggles 40 % with no time limit). The perk burst is on **X**,
+  a separate key, so both can be used in the same build.
 
 ## Design
 
@@ -64,7 +73,7 @@ Recoil, damage and health perks are left out on purpose: they change gunfights b
 | 4 | 50 % | 3.5 s | 45 s | level 11 |
 | 5 | 40 % (the dev toggle) | 4.0 s | 40 s | level 14 |
 
-- **Key**: Caps Lock (the existing slow-mo key), rebindable through the engine binds list as "Time Dilation".
+- **Key**: **X** (owner, 6 Dec), rebindable through the engine binds list as "Time Dilation". Caps Lock stays the dev toggle.
 - Burst and cooldown count in **real seconds**, not slowed game time, so a burst cannot stretch itself.
 - HUD: the existing SLOW-MO overlay shows the real percentage (`SLOW-MO 20%`), its strength scales with the rank (a 20 % burst gets a
   lighter tint and quieter audio chain than 60 %), and a small cooldown pip sits in the bodycam OSD corner.
@@ -93,8 +102,7 @@ Recoil, damage and health perks are left out on purpose: they change gunfights b
 
 Every card: start from `origin/beta`, branch `claude/burndown-C30-<n>` (or one branch for the whole group), read AGENTS.md and this file,
 run `python3 build.py`, `python3 tools/dev/check_decl.py`, `node tools/dev/efc/smoke.mjs` plus the card's own test, commit with
-`feat(C30-n): ...`. Cloud container only; any live check stays muted (owner rule). Until the owner answers the open questions below,
-build with the provisional answers in "Reading of the ask" and keep every number in one tunable table (`EFC_PERKS`, `EFC_LEVELS`).
+`feat(C30-n): ...`. Cloud container only; any live check stays muted (owner rule). Build with the owner answers at the top and keep every number in one tunable table (`EFC_PERKS`, `EFC_LEVELS`).
 
 ### C30-1 Profile store
 - New file `src/efc/24b-efc-profile.js` (owned by C30). Storage key `efc_profile_v1`, shape above. Load never throws: corrupt or
@@ -135,7 +143,9 @@ build with the provisional answers in "Reading of the ask" and keep every number
 ### C30-5 Time Dilation (slow-mo perk)
 - 78-efc-slowmo.js. Rank table from "Time Dilation ranks". New state: `mode: 'dev' | 'perk'`, `burstEnd`, `coolEnd` (real time,
   `performance.now()` based, not `MATCH.time`).
-- Caps Lock: developer toggle on, keep today's behaviour exactly. Off: ask the host for a burst with `{ burst: true, rank }`.
+- Caps Lock: developer toggle, keep today's behaviour exactly. X (bind `timeDilation`): ask the host for a burst with
+  `{ burst: true, rank }`; nothing happens at rank 0 or during the cooldown (a short dry click and the cooldown pip flashes).
+  While the developer toggle runs, a burst request is refused.
 - Host: clamp rank to 1..5, refuse while any slow-mo runs or the player's own cooldown runs (per player id map, cleared on
   `raid:begin`), broadcast `slowmo { on, by, f, dur }`, end the burst itself after `dur` real seconds, then broadcast `on: false`.
   Clients apply `f` as `EFC_SLOWMO.factor` for that burst; the dev toggle restores 0.4.
@@ -143,7 +153,10 @@ build with the provisional answers in "Reading of the ask" and keep every number
   slow-down (k = (1 - f) / 0.6); heartbeat only from rank 3. Cooldown pip in the bodycam OSD (64-efc-bodycam-hud.js, HUD package:
   read a service `slowmo:cool` returning 0..1, one line there).
 - `NET_PROTO` 18 to 19 in src/09c-net.js (engine file; one-line change noted in the commit).
-- Bind: "Time Dilation" entry in src/08a-binds.js default CapsLock so it can be rebound.
+- Bind: "Time Dilation" entry `['timeDilation', 'KeyX', 'Time Dilation']` in src/08a-binds.js (raid row, beside raidSafety) so it
+  can be rebound. In src/08b-killstreaks.js:323 drop `code === 'KeyX' ||` (cancel stays on Backspace and the streak's own key).
+  50-efc-ui-downed.js already blocks KeyX while downed: keep it blocked (no slow-mo while downed). Check BIND conflicts in the
+  binds screen (no other default uses X).
 - Accept: extend `test-slowmo.mjs` (rank 1 burst gives scale 0.8 and ends after 2 s real time; second press during cooldown does
   nothing; dev toggle still unlimited at 0.4; no rank, no burst) and `test-slowmo-net.mjs` (client asks with forged rank 9, host
   applies rank 5 at most; host ends the burst on both clients; a client's cooldown blocks a re-ask).
@@ -171,13 +184,7 @@ one for C30-4, one for C30-5, one for C30-6 to C30-8.
 
 ## Open questions for the owner
 
-1. Is "20 percent" right as **20 % slower for a short burst** (world at 80 %), growing to the dev toggle's 60 % slower at rank 5?
-2. Keep **Caps Lock** for the ability, or a different key?
-3. Online, a burst **slows the world for the whole squad** (as the dev toggle does). Fine, or should it only slow time for the user
-   (much harder: it would need per-player time in a shared world; not planned)?
-4. One progression **per browser profile** now, moved to per operator when the roster lands. OK?
-5. Free respec while testing?
-6. Any perks to add or drop from the six above?
+None. All five were answered on 6 Dec 2026 (see "Owner answers" at the top).
 
 ## Coordination
 

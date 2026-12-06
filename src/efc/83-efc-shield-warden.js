@@ -8,7 +8,7 @@
 const EFC_SHW = {
   per: 7, max: 3, minWardens: 5,            // one Shield Warden per 7 Wardens, at most 3, none in a raid of fewer than 5
   hp: 260, armour: 0.7,                     // shield health (bullet damage); share of damage his body takes (heavy vest)
-  w: 0.6, y0: 0.5, y1: 1.7, fwd: 0.42, side: -0.08, crouchK: 0.72, // the plate, body frame (m)
+  w: 0.6, y0: 0.5, y1: 1.7, fwd: 0.47, side: -0.17, crouchK: 0.72, // the plate, body frame (m)
   advanceR: 32, chargeR: 9, chargeMax: 2.8, windupR: 2.3, windup: 0.6, bash: 0.18, recover: 1.1, cooldown: 5,
   reach: 2.4, cone: 0.9, bashDmg: 22, knock: 7.5, knockT: 0.32, daze: 2.4, turn: 5,
   log: null,
@@ -75,7 +75,7 @@ function efcShwArm(b) {
   b.efcShw = { hp: EFC_SHW.hp, ph: 'idle', t: 0, cd: 0, rev: (b.efcShw ? b.efcShw.rev : 0) + 1 };
   const W = WEAPONS.revolver; b.weapon = W; b.mag = W.mag; b.arms = makeArms([W.id], 60); b.nadeOn = false;
   if (b.model && b.model.gunKey !== W.key) setSoldierGun(b.model, W.key);
-  b.skin = 'shotgun'; if (b.model) soldierLook(b.model, b.skin, skinRel(b));
+  b.skin = 'riot'; if (b.model) soldierLook(b.model, b.skin, skinRel(b));
   efcShwSend(true);
 }
 efcOn('damage', (dmg, v, a, weapon, head) => (efcRaidMode() && v && v.efcShwMade && !head ? dmg * EFC_SHW.armour : undefined));

@@ -56,7 +56,7 @@ try {
   assert.deepEqual(seen, { made: true, hp: 260, mesh: true }, 'the guest sees the shield');
   // the guest fires at the plate from its own spot: the bullet stops, the host's shield takes it
   const shot = await guest.evaluate(([id, dx, dz]) => {
-    const w = netEntity(id), o = new V3(PL.ent.pos.x, PL.ent.pos.y + 1.2, PL.ent.pos.z), d = new V3(w.pos.x - o.x, 0, w.pos.z - o.z).normalize();
+    const w = netEntity(id), o = new V3(PL.ent.pos.x, PL.ent.pos.y + 1.2, PL.ent.pos.z), P = efcShwPlate(w.pos.x, w.pos.y, w.pos.z, w.yaw, w.crouchAmt), d = new V3(P.cx - o.x, 0, P.cz - o.z).normalize(); // at the plate's centre (it sits left of his body)
     const h = fireRay(PL.ent, o, d, WEAPONS.ak47, null, false);
     return { ent: !!h };
   }, [lane.id, lane.dx, lane.dz]);

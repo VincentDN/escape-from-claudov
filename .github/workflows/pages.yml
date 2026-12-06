@@ -42,13 +42,6 @@ jobs:
           for tree in production staging; do
             if [[ -f "$tree/tools/dev/anim/sealed-clips.sh" ]]; then bash "$tree/tools/dev/anim/sealed-clips.sh" open; fi
           done
-      - name: Open the sealed weapon packs
-        env:
-          EFC_FPPACK_KEY: ${{ secrets.EFC_FPPACK_KEY }}
-        run: |
-          for tree in production staging; do
-            if [[ -f "$tree/tools/dev/anim/sealed-fppack.sh" ]]; then bash "$tree/tools/dev/anim/sealed-fppack.sh" open; fi
-          done
       - run: python3 build.py
         working-directory: production
       - run: python3 build.py

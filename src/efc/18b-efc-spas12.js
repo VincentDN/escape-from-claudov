@@ -1,7 +1,7 @@
 /* SPAS-12 (owner, 6 Dec 2026: "add two shotguns ... the Remington and the SPAS12 - spas is more rare, remington would be a basic
    weapon"). The Remington 870 already exists; the SPAS-12 is a new pump shotgun built on it: eight shells, a slightly harder hit, a
-   quarter of the loot weight of other shotguns (lootW, read by 24-efc-loot-tables.js). In first person it shows its own pack
-   (80-efc-fppack.js); elsewhere (third person, the range table, no pack) it uses the Remington's procedural model. */
+   quarter of the loot weight of other shotguns (lootW, read by 24-efc-loot-tables.js). It uses the Remington's procedural
+   model everywhere (the weapon packs were deprecated on 6 Dec 2026). */
 {
   const base = WEAPONS.rem870;
   const def = {

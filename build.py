@@ -271,18 +271,6 @@ html=html.replace('<meta name="menu-music" content="'+music+'">','<meta name="me
 print("musique :",music or "aucune pour les menus,",len(tracks),"pistes dans dist/music,",sum(os.path.getsize(("dist/" if n.startswith("music/") else "")+n) for n in tracks.values())//1024,"Ko")
 # Identifiant de version : condensat de la page elle-même (marqueur compris), inscrit dans la page et dans dist/version.json.
 # Le jeu compare les deux pour se recharger quand une nouvelle version est en ligne (voir src/09h-update.js et vercel.json).
-# First-person weapon packs (src/efc/80-efc-fppack.js): assets/fppack/<name>.glb, opened from the sealed copy by the Pages workflow
-# (tools/dev/anim/sealed-fppack.sh), go beside the page as dist/fppack/<name>.<hash>.glb, listed in an efc-fppack meta. None: our viewmodel.
-fppack={}
-os.makedirs("dist/fppack",exist_ok=True)
-for f in sorted(glob.glob("assets/fppack/*.glb")):
-    data=open(f,"rb").read(); key=os.path.basename(f)[:-4]
-    name="fppack/"+key+"."+hashlib.sha1(data).hexdigest()[:8]+".glb"; fppack[key]=name
-    if not os.path.exists("dist/"+name): open("dist/"+name,"wb").write(data)
-for f in glob.glob("dist/fppack/*.glb"):
-    if "fppack/"+os.path.basename(f) not in fppack.values(): os.remove(f)
-html=html.replace('<meta name="efc-music"','<meta name="efc-fppack" content="'+_html.escape(json.dumps(fppack),quote=True)+'">\n<meta name="efc-music"',1)
-print("weapon packs:",len(fppack),sum(os.path.getsize("dist/"+n) for n in fppack.values())//1024,"KB")
 build_id=hashlib.sha1(html.encode("utf-8")).hexdigest()[:12]
 html=html.replace("__BUILD_ID__",build_id)
 print("identifiant de version :",build_id)

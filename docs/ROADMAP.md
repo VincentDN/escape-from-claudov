@@ -25,33 +25,32 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 | **Inventory foley**: weighty close-mic sounds by item class and weight, hideout, stash and raid. | 24d55ad |
 | **Barks times four** (16 takes per bank) and a distant, garbled lost-contact radio. | 50d8d6c |
 | **C7 performance, part 1**: screen effects CPU from 10.5 ms to 0.02 ms a frame. | `docs/perf.md` |
-| **Weapon packs** (M4, AK-47, G3, L96, Remington 870, new SPAS-12): pack arms and guns, iron sights, twitch fixed, hand-tuned hip and aimed placement per gun. | `80-efc-fppack*.js` |
+| **Weapon packs deprecated** (owner, 6 Dec): every gun is back on our own models and animations; the pack work is kept on branch `external-weapon-pack-animation-bakes`. | that branch |
 | Owner polish: execution horror, lost-contact radio call, Wardens fight from cover, long and short rifle slots, anthem and lament on the radios, title screen with camp walla, Sentry and Harbour Guard outfits. | `SOL-PROGRESS.md` (6 Dec) |
 
 ### Ranked open work
 
 | Order | What | Notes and needs |
 | --- | --- | --- |
-| 1 | **Finish the weapon packs**: the Remington's cut left sleeve shows when aimed; the M4's left hand and arm sprawl. | Tune loop in `tools/dev/efc/fppack-ads.mjs`. |
-| 2 | **Flaky two-player Shield Warden test** (`test-shield-warden-net.mjs`), plus the older failures in `check_i18n`, `test-warden-pace` and `test-warden-outfits`. | Keep the suite green; never loosen a check to pass. |
-| 3 | **C25-3c support hand** stays on the handguard through aim, recoil, sprint and reload. | Before 4 and 5 (same viewmodel files). |
-| 4 | **Bren rear-sight leaf**: fold or hide the tall leaf while aiming so the sight line is clear. | Part of an unnamed body mesh. |
-| 5 | **C25-3 turn and stop inertia**: weapon over-rotation on turns and overshoot on stops, from the V4R numbers. | Tunable in the F12 range panel. |
-| 6 | **C4 Breacher Warden**: shotgun, pushes rooms, flashbang or grenade bark first. | Telegraph rule: bark 0.6 s before acting. |
-| 7 | **C4 Heavy Warden**: slow, armoured, LMG suppression with a suppress bark. | Uses the heavy outfit build. |
-| 8 | **C5 AI upgrade** for every hostile: flank, fall back, grenades, all telegraphed. | Cards first, then C5-1. Builds on the 6 Dec cover AI. |
-| 9 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
-| 10 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
-| 11 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
-| 12 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
-| 13 | **Infima Assault Rifle animation pack pilot**, baked offline (Route B). | **Waits on the owner buying it on Fab** (about EUR 67). |
-| 14 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
-| 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
-| 16 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
-| 17 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
-| 18 | **C30 operator progression**: XP from raids, levels, a perk board; slow-mo becomes the Time Dilation perk (20 % at rank 1, deeper with upgrades). | [Plan](plans/2026-12-06-operator-progression.md), C30-1 to C30-8, about 4 sessions. Owner questions in the plan. |
-| 19 | **Weapon modding W1 to W12**: every raid gun takes parts, parts drop as loot (gunsmith toolboxes), Partisan-style 3D bench as our own code, optics that aim true, field mods. | [Plan](plans/2026-12-06-weapon-modding.md), about 8 to 10 sessions. Owner decisions M1 to M6. Replaces the platform part of C2 and C3. |
-| 20 | **C31 militia player looks and cosmetics**: players as militia (no helmet or chest rig; balaclava, bandana or shemagh), Wardens stay army; a simple free cosmetic screen in the hideout, purely visual. | [Plan](plans/2026-12-06-militia-looks.md), C31-0 to C31-10, about 5 to 6 sessions. C31-0 look-dev sheet is a gate for the owner. Owner questions in the plan. |
+| 1 | **Flaky two-player Shield Warden test** (`test-shield-warden-net.mjs`), plus the older failures in `check_i18n`, `test-warden-pace` and `test-warden-outfits`. | Keep the suite green; never loosen a check to pass. |
+| 2 | **C25-3c support hand** stays on the handguard through aim, recoil, sprint and reload. | Before 4 and 5 (same viewmodel files). |
+| 3 | **Bren rear-sight leaf**: fold or hide the tall leaf while aiming so the sight line is clear. | Part of an unnamed body mesh. |
+| 4 | **C25-3 turn and stop inertia**: weapon over-rotation on turns and overshoot on stops, from the V4R numbers. | Tunable in the F12 range panel. |
+| 5 | **C4 Breacher Warden**: shotgun, pushes rooms, flashbang or grenade bark first. | Telegraph rule: bark 0.6 s before acting. |
+| 6 | **C4 Heavy Warden**: slow, armoured, LMG suppression with a suppress bark. | Uses the heavy outfit build. |
+| 7 | **C5 AI upgrade** for every hostile: flank, fall back, grenades, all telegraphed. | Cards first, then C5-1. Builds on the 6 Dec cover AI. |
+| 8 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
+| 9 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
+| 10 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
+| 11 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
+| 12 | **Infima Assault Rifle animation pack pilot**, baked offline (Route B). | **Waits on the owner buying it on Fab** (about EUR 67). |
+| 13 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
+| 14 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
+| 15 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
+| 16 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
+| 17 | **C30 operator progression**: XP from raids, levels, a perk board; slow-mo becomes the Time Dilation perk (20 % at rank 1, deeper with upgrades). | [Plan](plans/2026-12-06-operator-progression.md), C30-1 to C30-8, about 4 sessions. Owner questions in the plan. |
+| 18 | **Weapon modding W1 to W12**: every raid gun takes parts, parts drop as loot (gunsmith toolboxes), Partisan-style 3D bench as our own code, optics that aim true, field mods. | [Plan](plans/2026-12-06-weapon-modding.md), about 8 to 10 sessions. Owner decisions M1 to M6. Replaces the platform part of C2 and C3. |
+| 19 | **C31 militia player looks and cosmetics**: players as militia (no helmet or chest rig; balaclava, bandana or shemagh), Wardens stay army; a simple free cosmetic screen in the hideout, purely visual. | [Plan](plans/2026-12-06-militia-looks.md), C31-0 to C31-10, about 5 to 6 sessions. C31-0 look-dev sheet is a gate for the owner. Owner questions in the plan. |
 
 **Burndown:** every row above is a ready-to-run card in
 [`plans/2026-12-06-burndown-roadmap.md`](plans/2026-12-06-burndown-roadmap.md) (BD-01 to BD-20, with lanes, waves and the

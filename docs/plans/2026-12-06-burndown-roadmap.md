@@ -52,20 +52,10 @@ Suggested waves are in section 3. Refill from the top of the ranked list.
 
 ## 1. Cards in ranked order
 
-### BD-01 Finish the weapon packs (Remington sleeve, M4 left hand) · S
+### BD-01 Withdrawn: weapon packs deprecated
 
-Why: the owner chose hand-tuned placement per pack gun (6 Dec, beta 28cacfd); two visible faults remain.
-Read: `src/efc/80-efc-fppack.js` (`EFC_FPPACK.guns`, `efcFpPackTune`), `80c-efc-fppack-sights.js`, `tools/dev/efc/fppack-ads.mjs`.
-Steps:
-1. The sealed packs need `EFC_FPPACK_KEY`. If the container lacks it, stop after step 4 and say so; the tune loop cannot run.
-2. Remington 870: the cut end of the left sleeve shows when aimed. Try the rig's `Head_Cam_014` bone as camera reference, or
-   hide the sleeve's open end (scale the forearm end bone, or move the aimed pose 1 to 2 cm so the cut leaves the frame).
-   Also confirm the loose shell stays hidden outside shell clips.
-3. M4: the left arm sprawls. Tune the M4 `hip` and `aim` entries (x, y, z cm and pitch, yaw, roll) and, if the pose itself is
-   wrong, rotate the left upper arm bone a few degrees toward the body after the clip is applied.
-4. Tune loop: `FPPACK_TUNE='{..}' FPPACK_PACK_ONLY=1 FPPACK_W=960 FPPACK_H=540 node tools/dev/efc/fppack-ads.mjs` (about 3 min).
-Test: `tools/dev/efc/test-fppack.mjs` green; a hip and aimed sheet for all six pack guns next to the Riposte originals.
-Done when: no cut sleeve and no sprawling arm on the sheet.
+The owner deprecated the weapon packs on 6 Dec 2026 (native models and animations only). The pack work is kept on branch
+`external-weapon-pack-animation-bakes`. Skip this card.
 
 ### BD-02 Keep the suite green: flaky two-player Shield Warden test and three old failures · S
 

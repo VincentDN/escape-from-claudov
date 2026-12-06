@@ -58,3 +58,36 @@ function efcFpSightAlign(P, G, m, a) {
   if (ahead < need) P.root.position.addScaledVector(want, (need - ahead) * a);
   P.root.updateMatrixWorld(true);
 }
+
+/* Hand-tuned placement (owner, 6 Dec 2026: "hand-tune each gun" against the Riposte originals): EFC_FPPACK.guns[id].hip and .aim are
+   [x, y, z cm, pitch, yaw, roll degrees], turned about our gun's sight point and added in VM.holder space after the box fit; aimed
+   (a = 0..1) blends from hip to aim. Starting aim values were measured with efcFpSightAlign (sights on our line), then tuned by eye
+   on the side-by-side sheet (tools/dev/efc/fppack-ads.mjs). */
+const EFC_FPTUNE = { q: new THREE.Quaternion(), e: new THREE.Euler(), v: new THREE.Vector3(), d: Math.PI / 180 };
+function efcFpPackTune(P, G, m, a) {
+  const h = G.hip || [0, 0, 0, 0, 0, 0], t = G.aim || h, T = EFC_FPTUNE, k = (i) => h[i] + (t[i] - h[i]) * a;
+  if (!m || (!G.hip && !G.aim)) return;
+  const pv = new THREE.Vector3(m.sightX || 0, m.sightY || 0, 0).applyMatrix4(m.group.matrix); // our sight point, holder space
+  T.e.set(k(3) * T.d, k(4) * T.d, k(5) * T.d, 'YXZ'); T.q.setFromEuler(T.e);
+  P.root.position.sub(pv).applyQuaternion(T.q).add(pv).add(T.v.set(k(0), k(1), k(2)).multiplyScalar(0.01));
+  P.root.quaternion.premultiply(T.q);
+}
+/* dev: the aim values that put the pack's sights on our line at eye relief `relief` (m), from the current fitted pose */
+function efcFpPackMeasureAim(P, G, m, relief) {
+  const keep = [P.root.position.clone(), P.root.quaternion.clone()], hip = G.hip, aim = G.aim, rel = G.sightRelief;
+  G.sightRelief = relief; P.root.position.copy(P.fit.p); P.root.quaternion.copy(P.fit.q); P.root.scale.setScalar(P.fit.s);
+  P.sight = efcFpSightFind(P, G, m); P.sightGun = m; const p0 = P.root.position.clone(), q0 = P.root.quaternion.clone();
+  efcFpSightAlign(P, G, m, 1);
+  const q = P.root.quaternion.clone().multiply(q0.clone().invert()), pv = new THREE.Vector3(m.sightX || 0, m.sightY || 0, 0).applyMatrix4(m.group.matrix);
+  const t = P.root.position.clone().sub(pv).sub(p0.clone().sub(pv).applyQuaternion(q)), e = new THREE.Euler().setFromQuaternion(q, 'YXZ');
+  P.root.position.copy(keep[0]); P.root.quaternion.copy(keep[1]); G.hip = hip; G.aim = aim; G.sightRelief = rel;
+  return [t.x * 100, t.y * 100, t.z * 100, e.x / EFC_FPTUNE.d, e.y / EFC_FPTUNE.d, e.z / EFC_FPTUNE.d].map((v) => +v.toFixed(1));
+}
+
+/* a pack's loose rounds (G.loose, mesh or material names) float beside the gun outside its reload clips: shown only while shells go in */
+function efcFpPackLoose(P, G, clip) {
+  if (!G.loose) return;
+  if (!P.loose) { P.loose = []; P.root.traverse((o) => { if (o.isMesh && G.loose.test(o.name + ' ' + (o.material && o.material.name))) P.loose.push(o); }); }
+  const on = clip === 'shellStart' || clip === 'shell' || clip === 'shellEnd';
+  for (const o of P.loose) o.visible = on;
+}

@@ -431,11 +431,23 @@ function efcRangeMenuEntry() {
   after.after(b);
 }
 /* The menu entry starts the range in place (no page reload): the map is registered, the #range route set without a hashchange, then the match */
-function efcRangeOpen() {
-  if (EFC_RANGE.active || MATCH.state !== 'menu') return;
+/* One click: full screen and the pointer capture are asked inside the click itself, because the map build outlasts the click's user activation
+   (asked later, the game showed "click to play" and needed a second click). The engine's loading screen shows while the range builds. */
+async function efcRangeOpen() {
+  if (EFC_RANGE.active || EFC_RANGE.opening || MATCH.state !== 'menu' || UI.busy) return;
+  EFC_RANGE.opening = true;
   history.replaceState(null, '', location.pathname + location.search + EFC_RANGE_ROUTE);
   efcRangeRegister();
-  efcRangeStart().catch((e) => console.error('[efc] the shooting range could not start', e));
+  enterGameFullscreen();
+  LOCK.inputT = performance.now(); requestLock(true);
+  const F = { map: 'range', raid: true };
+  UI.busy = true; UI.flow = F; uiHide();
+  try {
+    if (!await menuLoading(F)) return; // the load failed: the loading screen shows the error and its Back button
+    $('matchload').classList.add('hidden');
+    UI.busy = false; UI.flow = null;
+    await efcRangeStart();
+  } catch (e) { console.error('[efc] the shooting range could not start', e); } finally { EFC_RANGE.opening = false; }
 }
 function efcRangeRegister() {
   if (!MAPS.some((m) => m.id === 'range')) MAPS.push({ id: 'range', name: 'Shooting range', tag: 'Animation test', ok: true, desc: 'Every weapon on a table, steel downrange.' });

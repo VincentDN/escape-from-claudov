@@ -33,6 +33,8 @@ function efcPickW(rng, entries) {
 function efcWeaponIds(cats) {
   return Object.values(EFC_ITEMS).filter((d) => d.kind === 'weapon' && !d.noLoot && typeof WEAPONS !== 'undefined' && WEAPONS[d.weapon.wkey] && cats.includes(WEAPONS[d.weapon.wkey].cat)).map((d) => d.id);
 }
+/* One weapon item id, weighted by WEAPONS[wkey].lootW (default 1; the SPAS-12 is rare at 0.25) */
+function efcPickWeapon(rng, ids) { return efcPickW(rng, ids.map((id) => [WEAPONS[EFC_ITEMS[id].weapon.wkey].lootW ?? 1, id]))[1]; }
 /* A weapon item with part of its magazine and reserve (share: 0..1 of the full magazine / half reserve) */
 function efcLootWeapon(rng, id, lo, hi) {
   const it = efcItemNorm({ id, n: 1 }); if (!it) return null;
@@ -48,7 +50,7 @@ function efcLootPart(rng, common, weapon) {
 }
 function efcLootEntry(rng, e) {
   if (e[1].startsWith('P:')) return efcLootPart(rng, e[1] === 'P:common');
-  if (e[1].startsWith('W:')) { const ids = efcWeaponIds([e[1].slice(2)]); return ids.length ? efcLootWeapon(rng, efcPick(rng, ids), 0.2, 1) : null; }
+  if (e[1].startsWith('W:')) { const ids = efcWeaponIds([e[1].slice(2)]); return ids.length ? efcLootWeapon(rng, efcPickWeapon(rng, ids), 0.2, 1) : null; }
   const lo = e[2] || 1, hi = e[3] || lo;
   return efcItemNorm({ id: e[1], n: lo + Math.floor(efcRand(rng) * (hi - lo + 1)) });
 }
@@ -57,7 +59,7 @@ function efcAmmoFor(wid) { const d = efcItemDef(wid); return d && d.weapon ? 'am
 function efcLootWarden(rng, elite) {
   const out = [], add = (it) => { if (it) efcStackInto(out, it); };
   const cats = elite ? (efcRand(rng) < 0.3 ? ['sniper'] : ['ar']) : (efcRand(rng) < 0.25 ? ['pistol'] : efcRand(rng) < 0.5 ? ['smg', 'shotgun'] : ['ar', 'smg']);
-  const ids = efcWeaponIds(cats), wid = ids.length ? efcPick(rng, ids) : null;
+  const ids = efcWeaponIds(cats), wid = ids.length ? efcPickWeapon(rng, ids) : null;
   if (wid) {
     const weapon = efcLootWeapon(rng, wid, elite ? 0.4 : 0.1, elite ? 1 : 0.7);
     const mounted = efcRand(rng) < (elite ? 0.58 : 0.18) && efcLootPart(rng, !elite, weapon);

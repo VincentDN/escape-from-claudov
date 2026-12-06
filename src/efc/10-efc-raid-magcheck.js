@@ -2,13 +2,12 @@
    Box-magazine guns play the slow check (EFC_WEAPON_CHECK_TIMELINES.magHeld, 10-efc-weapon-check.js) with loud close-mic
    ElevenLabs foley (realism_body cues c21_m1..m7, tools/sfx/c21_magcheck.py): glove rustle, release click, the magazine dragged
    out, rounds shifting, a thumb on the top round while it is held up to the lens, then reseat, latch and a hard palm slap.
-   The opening check of a raid (auto) runs the same gesture by itself and cannot be cancelled. Bolt, SKS and pump guns keep the
-   short 1.55 s timeline. */
+   Jump, sprint, fire, aim, reload or a switch cancel it (owner, 6 Dec 2026). Bolt, SKS and pump guns keep the short 1.55 s timeline. */
 const EFC_MAG_CHECK_HOLD = 0.30;
 const EFC_MAG_CHECK_VIEW = 0.76;
 const EFC_MAG_CHECK_RETURN = 0.42;
-/* Slow check, pose seconds: release pressed, view reached (held there), readout shown, magazine latched; auto: hold at the view */
-const EFC_MAG_SLOW = { release: 0.9, view: 2.3, readout: 2.1, seat: 2.9, autoHold: 1.7 };
+/* Slow check, pose seconds: release pressed, view reached (held there), readout shown, magazine latched */
+const EFC_MAG_SLOW = { release: 0.9, view: 2.3, readout: 2.1, seat: 2.9 };
 /* [pose time, cue, gain, kick]: fired once as the pose clock passes them (the return starts at the view) */
 const EFC_MAG_FOLEY = [
   [0.02, 'm7', 0.6], [0.86, 'm1', 1.0, 'release'], [1.0, 'm2', 1.0, 'pull'], [1.75, 'm3', 0.75],
@@ -23,7 +22,7 @@ function efcRaidMagCheckReady() {
 }
 
 function efcRaidMagCheckPress() {
-  if (!efcRaidMagCheckReady() || efcWeaponCheckLocked()) return;
+  if (!efcRaidMagCheckReady()) return;
   efcRaidMagCheck = { weapon: curW(), start: MATCH.time, active: false };
 }
 
@@ -37,22 +36,14 @@ function efcRaidMagCheckSend(on, kind, stow = false) {
   if (MATCH.online) netEvent(event);
 }
 
-/* Starts the check now: hold-R once past the tap threshold, or the opening check (auto) */
+/* Starts the check now: hold-R once past the tap threshold */
 function efcRaidMagCheckBegin(check) {
   efcWeaponCheckCancel();
   check.active = true;
   const kind = efcWeaponCheckKind(check.weapon.def);
-  vmStartAction('raidCheck', Infinity, { kind: kind === 'mag' ? 'magHeld' : kind, magazine: true, auto: !!check.auto });
+  vmStartAction('raidCheck', Infinity, { kind: kind === 'mag' ? 'magHeld' : kind, magazine: true });
   efcRaidMagCheckSend(true, kind);
   if (typeof sfxLoad === 'function' && AU.ctx && SFX_PACKS.realism_body && !sfxReady('realism_body')) sfxLoad('realism_body');
-}
-
-/* The opening check of a raid (10-efc-weapon-check.js): plays the whole slow check by itself, no key held */
-function efcRaidMagCheckAuto() {
-  if (!efcRaidMagCheckReady()) return false;
-  efcRaidMagCheck = { weapon: curW(), start: MATCH.time, active: false, auto: true };
-  efcRaidMagCheckBegin(efcRaidMagCheck);
-  return true;
 }
 
 /* Pose time where the return starts: the view, or for an early release the matching point on the way back */
@@ -82,7 +73,7 @@ function efcRaidMagCheckCancel(putBack = false) {
 
 function efcRaidMagCheckRelease() {
   const check = efcRaidMagCheck;
-  if (!check || check.auto) return;
+  if (!check) return;
   efcRaidMagCheckCancel(check.active);
   if (!check.active && MATCH.time - check.start < EFC_MAG_CHECK_HOLD &&
     efcRaidMagCheckReady() && check.weapon === curW()) startReload();
@@ -139,20 +130,14 @@ function efcRaidMagCheckTick(input, hold) {
   const check = efcRaidMagCheck;
   const pose = efcRaidMagCheckPose();
   if (!check && !pose) return;
-  const auto = !!(check?.auto || pose?.auto);
-  if (!efcRaidMagCheckReady() || (check && ((!auto && !KEYS.KeyR) || check.weapon !== curW() || (check.active && !pose)))) {
+  if (!efcRaidMagCheckReady() || (check && (!KEYS.KeyR || check.weapon !== curW() || (check.active && !pose)))) {
     efcRaidMagCheckCancel();
     return;
   }
-  if (auto) {
-    efcWeaponCheckLockInput(input);
-    if (check && VM.actionT >= EFC_MAG_SLOW.view + EFC_MAG_SLOW.autoHold) efcRaidMagCheckCancel(true);
-    else if (check && (VM.rlS || 0) >= EFC_MAG_SLOW.readout) efcEmit('mag:readout', check.weapon);
-    return;
-  }
-  if (check && MATCH.time - check.start < EFC_MAG_CHECK_HOLD) return;
-  if (hold || input.ads || input.fire || input.firePressed || input.sprint || PL.sprinting ||
-    PL.reload || PL.boltT > 0 || PL.knifeOut) {
+  if (check && MATCH.time - check.start < EFC_MAG_CHECK_HOLD) return; // still a tap: R released now reloads
+  // any of these cancels it at once, before or during the check (jump and leaving the ground included, owner 6 Dec 2026)
+  if (hold || input.ads || input.fire || input.firePressed || input.sprint || input.jump || PL.sprinting || !PL.onGround ||
+    PL.reload || PL.boltT > 0 || PL.knifeOut || PL.nadeState) {
     efcRaidMagCheckCancel();
     return;
   }

@@ -1,6 +1,5 @@
-// Opening weapon check (owner, 5 Dec 2026): it starts by itself after about 3 s of walking in a raid, plays the slow magazine
-// check on box-magazine guns (the short check on bolt, SKS and pump guns), and aiming, firing, sprinting, reloading or switching
-// cannot cancel it; it ends with the weapon at rest and the ammunition unchanged.
+// Weapon check (owner, 6 Dec 2026): no automatic check at raid start, even after walking; the hold-R check is cancelled at once
+// by jump, sprint, fire or aim, and the jump still happens. Ends at rest with the ammunition unchanged.
 import assert from 'node:assert/strict';
 import { openGame, startSolo } from './harness.mjs';
 
@@ -14,48 +13,48 @@ try {
     const atRest = () => VM.cur.mag.position.distanceTo(VM.cur.magHome) < 1e-6 &&
       (!VM.cur.efcCheckHandle || VM.cur.efcCheckHandle.position.z === 0) && (!VM.cur.pump || VM.cur.pump.position.z === 0);
     for (const ent of entities) if (ent !== PL.ent) ent.alive = false;
-    const out = [];
-    for (const [id, kind] of [['ak47', 'magHeld'], ['l96', 'bolt'], ['rem870', 'pump']]) {
-      PL.ent.arms = makeArms([id]);
-      vmEquip(curW().def);
-      VM.action = null; PL.noFireT = 0; PL.ent.health = 100;
-      efcEmit('raid:begin');
+    PL.ent.arms = makeArms(['ak47']);
+    vmEquip(curW().def);
+    VM.action = null; PL.noFireT = 0; PL.ent.health = 100;
+    efcEmit('raid:begin');
+    key(true, 'KeyW');
+    let auto = false;
+    for (let i = 0; i < 480; i++) { step(1); auto ||= VM.action === 'raidCheck'; }
+    key(false, 'KeyW');
+    step(30);
+    const out = { auto };
+    const ways = {
+      jump: [() => key(true, 'Space'), () => key(false, 'Space')],
+      sprint: [() => { key(true, 'KeyW'); key(true, 'ShiftLeft'); }, () => { key(false, 'ShiftLeft'); key(false, 'KeyW'); }],
+      fire: [() => window.dispatchEvent(new MouseEvent('mousedown', { button: 0 })), () => window.dispatchEvent(new MouseEvent('mouseup', { button: 0 }))],
+      aim: [() => { PL.adsWant = true; }, () => { PL.adsWant = false; }],
+    };
+    for (const [name, [press, release]] of Object.entries(ways)) {
       const before = [curW().mag, curW().reserve];
-      step(150); // standing still: nothing
-      const idle = VM.action;
-      key(true, 'KeyW');
-      let startedAt = null;
-      for (let i = 0; i < 300 && !startedAt; i++) { step(1); if (VM.action === 'raidCheck') startedAt = i / 60; }
-      const started = VM.action === 'raidCheck' && VM.actionData.kind === kind;
-      step(20);
-      // try everything that used to cancel it
-      PL.adsWant = true; window.dispatchEvent(new MouseEvent('mousedown', { button: 0 })); key(true, 'ShiftLeft');
-      step(30);
-      const stillAfterInputs = VM.action === 'raidCheck';
-      const ads = !!PL.ads;
-      PL.adsWant = false; window.dispatchEvent(new MouseEvent('mouseup', { button: 0 })); key(false, 'ShiftLeft');
-      key(true, 'Digit2'); key(false, 'Digit2'); key(true, 'KeyR'); step(2); key(false, 'KeyR');
-      const stillAfterSwitch = VM.action === 'raidCheck' && !PL.reload;
-      let readout = false;
-      for (let i = 0; i < 400 && VM.action === 'raidCheck'; i++) { step(1); readout ||= $('efcMagCheck').classList.contains('show'); }
-      key(false, 'KeyW');
-      step(5);
-      out.push({ id, idle, startedAt, started, stillAfterInputs, ads, stillAfterSwitch, readout, ended: VM.action !== 'raidCheck',
-        rest: atRest(), before, after: [curW().mag, curW().reserve], pending: efcWeaponCheckPending });
+      key(true, 'KeyR');
+      step(70); // past the tap threshold: the slow check is on
+      const started = VM.action === 'raidCheck' && !!efcRaidMagCheck?.active;
+      const y0 = PL.ent.pos.y;
+      press();
+      step(2);
+      const cancelled = VM.action !== 'raidCheck' && !efcRaidMagCheck;
+      const left = name === 'jump' ? PL.ent.pos.y > y0 + 0.01 || !PL.ent.onGround : true;
+      release();
+      key(false, 'KeyR');
+      step(90);
+      out[name] = { started, cancelled, left, rest: atRest(), reloading: !!PL.reload, ammo: name === 'fire' ? true : String([curW().mag, curW().reserve]) === String(before) };
     }
     return out;
   });
-  for (const r of results) {
-    const msg = JSON.stringify(r);
-    assert.equal(r.idle, null, 'no check while standing still ' + msg);
-    assert.ok(r.started && r.startedAt > 2.5 && r.startedAt < 4.5, 'starts after about 3 s of walking ' + msg);
-    assert.ok(r.stillAfterInputs && !r.ads, 'aim, fire and sprint do not cancel it ' + msg);
-    assert.ok(r.stillAfterSwitch, 'switch and reload do not cancel it ' + msg);
-    assert.ok(r.ended && r.rest && !r.pending, 'ends at rest, once per raid ' + msg);
-    assert.deepEqual(r.after, r.before, 'no shot fired, ammunition unchanged ' + msg);
-    if (r.id === 'ak47') assert.ok(r.readout, 'the slow check shows the magazine readout');
+  const msg = JSON.stringify(results);
+  assert.equal(results.auto, false, 'no automatic check after 8 s of walking ' + msg);
+  for (const name of ['jump', 'sprint', 'fire', 'aim']) {
+    const r = results[name];
+    assert.ok(r.started, `hold R starts the check (${name}) ` + msg);
+    assert.ok(r.cancelled, `${name} cancels the check at once ` + msg);
+    assert.ok(r.left, 'the jump happens ' + msg);
+    assert.ok(r.rest && !r.reloading && r.ammo, `ends at rest, no reload, ammo unchanged (${name}) ` + msg);
   }
   assert.deepEqual(errors, []);
-  console.log('opening check starts after 3 s of walking, cannot be cancelled, ends at rest with ammo unchanged:',
-    results.map((r) => `${r.id} ${r.startedAt.toFixed(2)} s`).join(', '));
+  console.log('no opening check; hold-R check cancelled by jump, sprint, fire and aim');
 } finally { await browser.close(); }

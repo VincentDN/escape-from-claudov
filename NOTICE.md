@@ -95,9 +95,9 @@ repository https://github.com/mohsenheydari/three-fps. Changes: only the motion 
 retargeted onto this game's own arms and AK-47 (`tools/dev/anim/fpclip-bake.mjs`, `fpclip-pack.mjs`); no mesh or texture from the
 source is used. The data file is under CC BY 4.0, not the MIT License.
 
-## First-person weapon packs (M4, AK-47, G3, L96)
+## First-person weapon packs (M4, AK-47, G3, L96, Remington 870, SPAS-12)
 
-The M4, AK-47, G3 and L96 first-person arms, gun models and animations (`src/efc/80-efc-fppack.js`) come from these Sketchfab packs.
+The M4, AK-47, G3, L96, Remington 870 and SPAS-12 first-person arms, gun models and animations (`src/efc/80-efc-fppack.js`) come from these Sketchfab packs.
 They are committed only sealed (`assets/fppack-sealed.enc`), opened when the site is built. Changes: textures resized to 1024 px WebP,
 clips resampled, and the M4 gun mesh rescaled and turned to match its arms; the packs are fitted onto our guns in the game.
 
@@ -105,5 +105,7 @@ clips resampled, and the M4 gun mesh rescaled and turned to match its arms; the 
 - "fps AK animated" by DJMaesen (https://sketchfab.com/bumstrum), https://sketchfab.com/3d-models/fps-ak-animated-b0b1bae40337449189483f6187cf7af7, CC BY 4.0. Used for the AK-47.
 - "battle rifle animated" by DJMaesen, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/). Used for the G3; our adapted copy of this pack is shared under CC BY-SA 4.0 too.
 - "sniper animated" by DJMaesen, https://sketchfab.com/3d-models/sniper-animated-b48999a250b2433da59f705c371a49b2, CC BY 4.0. Used for the L96A1.
+- "FPS Arms remington (shotgun)" by Cransh (https://sketchfab.com/ccransh), https://sketchfab.com/3d-models/fps-arms-remington-shotgun-e68ef617fe8a48cca8610d016ffd5881, CC BY 4.0. Used for the Remington 870.
+- "FPS Character Animation Pack Saps-12" by Cristian David Duque Camacho (https://sketchfab.com/DuqueCD7), https://sketchfab.com/3d-models/fps-character-animation-pack-saps-12-3e5ebbd4ace24f2e92eadb7252927b31, CC BY 4.0. Used for the SPAS-12.
 
 The owner checked the rights of these packs on 6 Dec 2026.

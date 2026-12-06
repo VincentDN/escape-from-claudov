@@ -1,6 +1,5 @@
 /* C1 insertion choreography. Timelines use the existing viewmodel hand solver and foley. */
 const EFC_WEAPON_CHECK_DURATION = 1.55;
-Settings.efcWeaponCheck ??= true;
 const EFC_WEAPON_CHECK_GUN = [
   [0, 0, 0, 0, 0, 0, 0], [0.24, -0.045, 0.033, 0.022, 0.12, 0.27, 0.42],
   [0.54, -0.056, 0.04, 0.035, 0.14, 0.36, 0.60],
@@ -33,7 +32,7 @@ for (const timeline of Object.values(EFC_WEAPON_CHECK_TIMELINES)) {
   timeline.dur = EFC_WEAPON_CHECK_DURATION;
   timeline.gun = EFC_WEAPON_CHECK_GUN;
 }
-/* Slow magazine check (box-magazine guns, hold R and the opening check): roll the rifle over, thumb the release, drag the
+/* Slow magazine check (box-magazine guns, hold R): roll the rifle over, thumb the release, drag the
    magazine out a centimetre at a time, bring it up close to the lens and hold it there (EFC_MAG_SLOW.view, 10-efc-raid-magcheck.js)
    while R is held, then guide it home, latch, slap. Close-mic foley from 10-efc-raid-magcheck.js, not engine events. */
 EFC_WEAPON_CHECK_TIMELINES.magHeld = {
@@ -47,11 +46,8 @@ EFC_WEAPON_CHECK_TIMELINES.magHeld = {
     [2.6, -0.03, -0.045, 0.02, 1, 1, 1, 1], [2.86, 0, -0.006, 0, 1, 1, 1, 1], [2.9, 0, 0, 0, 1, 1, 1, 1], [2.91, 0, 0, 0, 1, 1, 1, 0],
     [2.98, 0, -0.045, 0, 1, 1, 1, 0], [3.04, 0, 0.002, 0, 1, 1, 1, 0], [3.2, 0, -0.04, 0.01, 1, 1, 1, 0], [3.65, 0, 0, 0, 3, 0, 0, 0]],
 };
-/* Opening check: plays on its own once the player has walked this long in a raid, and nothing but death, the end of the raid
-   or a menu stops it (owner, 5 Dec 2026). */
-const EFC_WEAPON_CHECK_MOVE_SECS = 3;
-let efcWeaponCheckPending = false;
-const EFC_WEAPON_CHECK_WALK = { t: 0, last: 0 };
+/* The automatic opening check at raid start was removed (owner, 6 Dec 2026): the check only plays when the player holds R, and
+   jump, sprint, fire, aim, reload or a switch cancel it (10-efc-raid-magcheck.js). */
 function efcWeaponCheckKind(def) {
   if (def.id === 'sks') return 'sks';
   if (def.bolt) return 'bolt';
@@ -65,41 +61,10 @@ function efcWeaponCheckResetPose() {
   if (VM.cur?.pump) VM.cur.pump.position.z = 0;
 }
 function efcWeaponCheckCancel() {
-  efcWeaponCheckPending = false;
   if (VM.action !== 'raidCheck' || VM.actionData.magazine) return;
   efcWeaponCheckResetPose();
   PL.ent.efcWeaponCheck = null;
   if (MATCH.online) netEvent({ k: 'weaponCheck', on: false });
-}
-/* True while an opening check runs: input is locked and the check cannot be cancelled */
-function efcWeaponCheckLocked() {
-  return !!efcRaidMagCheck?.auto || (VM.action === 'raidCheck' && (!!VM.actionData.auto || !VM.actionData.magazine));
-}
-/* No aim, shot, sprint or jump while the opening check plays (it cannot be cancelled) */
-function efcWeaponCheckLockInput(input) {
-  input.ads = false; input.fire = false; input.firePressed = false; input.sprint = false; input.jump = false;
-  PL.queued = false; PL.runShot = false;
-}
-function efcWeaponCheckTick(input, hold) {
-  if (VM.action === 'raidCheck' && !VM.actionData.magazine) {
-    if (PL.ent.efcDowned) efcWeaponCheckCancel(); else efcWeaponCheckLockInput(input);
-    return;
-  }
-  if (VM.action === 'raidCheck' || efcRaidMagCheck) return;
-  if (!efcWeaponCheckPending) return;
-  if (Settings.efcWeaponCheck === false) { efcWeaponCheckPending = false; return; }
-  const W = EFC_WEAPON_CHECK_WALK, dt = clamp(MATCH.time - W.last, 0, 0.1);
-  W.last = MATCH.time;
-  if (!hold && PL.onGround && hyp(PL.ent.vel.x, PL.ent.vel.z) > 0.8) W.t += dt;
-  if (W.t < EFC_WEAPON_CHECK_MOVE_SECS || hold || VM.action || input.ads || input.fire || input.firePressed || input.sprint ||
-    PL.sprinting || PL.reload || PL.ent.efcDowned || PL.boltT > 0 || PL.switching > 0 || PL.knifeOut || busy() || efcCall('ui:busy')) return;
-  efcWeaponCheckPending = false;
-  const kind = efcWeaponCheckKind(curW().def);
-  if (kind === 'mag') { efcRaidMagCheckAuto(); return; }
-  PL.ent.efcWeaponCheck = { kind, start: MATCH.time };
-  vmStartAction('raidCheck', EFC_WEAPON_CHECK_DURATION, { kind });
-  efcWeaponCheckLockInput(input);
-  if (MATCH.online) netEvent({ k: 'weaponCheck', on: true, kind });
 }
 function efcWeaponCheckRemote(entity, event) {
   if (event.on === true && Object.hasOwn(EFC_WEAPON_CHECK_TIMELINES, event.kind)) {
@@ -130,11 +95,7 @@ function efcWeaponCheckPose(entity) {
   const magPull = check.held && check.kind === 'mag' ? env(t, 0.4, 0.65, 0.78, 1.04) : 0;
   return { kind: check.kind, tilt: env(t, 0, 0.45, 0.95, EFC_WEAPON_CHECK_DURATION), reach: env(t, 0.20, 0.48, 0.98, 1.26), magPull };
 }
-efcOn('raid:begin', () => {
-  efcWeaponCheckPending = Settings.efcWeaponCheck !== false && location.hash !== '#artlab' && location.hash !== '#bench';
-  EFC_WEAPON_CHECK_WALK.t = 0; EFC_WEAPON_CHECK_WALK.last = MATCH.time;
-  PL.ent.efcWeaponCheck = null;
-});
+efcOn('raid:begin', () => { PL.ent.efcWeaponCheck = null; });
 efcOn('raid:over', efcWeaponCheckCancel);
 efcOn('match:left', efcWeaponCheckCancel);
 efcOn('died', (victim) => { if (victim === PL.ent) efcWeaponCheckCancel(); });

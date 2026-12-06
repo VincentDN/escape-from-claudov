@@ -35,7 +35,8 @@ const screen = async (page, name, root, shot, family = 'Inter') => {
           total: candidates.length,
           inScreen: candidates.filter((element) => target.contains(element)).length,
           fonts: [...document.fonts].filter((face) => face.family.replace(/^["']|["']$/g, '') === family && face.status === 'loaded').map((face) => face.weight),
-          overflow: candidates.filter((element) => element.scrollWidth > element.clientWidth + 1).map((element) => ({
+          // the bodycam compass is a heading tape wider than its clipped window on purpose
+          overflow: candidates.filter((element) => !element.closest('#efcCompass') && element.scrollWidth > element.clientWidth + 1).map((element) => ({
             selector: element.id ? '#' + element.id : element.tagName.toLowerCase() + (element.classList.length ? '.' + [...element.classList].join('.') : ''),
             sample: element.textContent.trim().replace(/\s+/g, ' ').slice(0, 65),
             client: element.clientWidth,

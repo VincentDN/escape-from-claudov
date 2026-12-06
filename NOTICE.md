@@ -88,3 +88,9 @@ The raid StG 44 model is a reduced derivative of the Partisan Project Neuro-Bash
 - `ak74-drum.glb` — aayushsahaywork · https://sketchfab.com/3d-models/8ae00f51dc1649b8b5b592d153f3a3f4
 - `gp25.glb` — DU1701 · https://sketchfab.com/3d-models/8dbdec74bad944a9b7eca73b2a6269fa
 - `g3-bipod.glb` — GoldbergR · https://sketchfab.com/3d-models/b525a696d09d48a484db53c2002d02fb
+
+**First-person AK-47 clip** (`src/efc/79-efc-fpclip-ak47-data.js`): hand, finger, magazine and gun motion baked from "Ak47" by
+kursat_sokmen (https://skfb.ly/6UEL9), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via the MIT example
+repository https://github.com/mohsenheydari/three-fps. Changes: only the motion of the `reload_empty` and `idle` clips was kept and
+retargeted onto this game's own arms and AK-47 (`tools/dev/anim/fpclip-bake.mjs`, `fpclip-pack.mjs`); no mesh or texture from the
+source is used. The data file is under CC BY 4.0, not the MIT License.

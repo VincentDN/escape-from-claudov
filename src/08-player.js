@@ -118,7 +118,6 @@ addEventListener('blur', () => { for (const k in KEYS) KEYS[k] = false; PL.held 
 function busy() { return PL.switching > 0 || PL.knifeT > 0 || PL.nadeState || !PL.ent.alive || !!KS.mode || !!PILOT.d || !!MECHA_P.me; }
 function startReload() { efcWeaponCheckCancel(); PL.ent.busy = busy(); ctlStartReload(PL.ent); }
 function switchWeapon(i) {
-  if (efcWeaponCheckLocked()) return; // EFC: the opening weapon check cannot be cancelled (10-efc-weapon-check.js)
   efcWeaponCheckCancel();
   if (PL.knifeT > 0 || PL.nadeState || !PL.ent.alive || KS.mode) return;
   if (PL.knifeOut) { knifeStow(i); return; }
@@ -127,7 +126,6 @@ function switchWeapon(i) {
 /* Changer d'arme (Q, molette, bouton) : l'autre arme, ou, couteau en main, celle qu'on tenait avant */
 function quickSwap() { switchWeapon(PL.knifeOut ? PL.cur : 1 - PL.cur); }
 function knife() {
-  if (efcWeaponCheckLocked()) return; // EFC: the opening weapon check cannot be cancelled (10-efc-weapon-check.js)
   if (PL.knifeT > 0 || PL.nadeState || !PL.ent.alive || KS.mode || playHold()) return;
   kcEvent('knife', { sid: PL.ent.kcI, neu: PL.knifeOut }); // la killcam rejoue le coup
   PL.actT = MATCH.time; // le joueur agit : sa touche a sa croix (hitFeedback), comme une balle
@@ -194,7 +192,6 @@ function inspectWeapon() {
    Un appui bref lance dès la goupille retirée, mèche pleine. Temps en secondes. */
 const NADE_ANIM = { pin: 0.24, pull: 0.42, release: 0.12, raise: 0.19, throw: 0.38 };
 function cookNade() {
-  if (efcWeaponCheckLocked()) return; // EFC: the opening weapon check cannot be cancelled (10-efc-weapon-check.js)
   if (PL.nades <= 0 || PL.nadeState || PL.knifeT > 0 || PL.switching > 0 || !PL.ent.alive || KS.mode || playHold()) return;
   PL.nadeState = 'pull'; PL.nadeT = 0; PL.cookT = 0; PL.nadeQueued = false; PL.nadePin = false; PL.nadeFuse = false; PL.nadeThrown = false;
   if (PL.nadeType === 'knife') { PL.nadeT = NADE_ANIM.pin + 0.01; PL.nadePin = true; } // couteau de lancer : pas de goupille, il est en main tout de suite
@@ -356,7 +353,6 @@ function updatePlayer(dt, now) {
   I.mz = fw; I.mx = st; I.sprint = run && !lockMove && !(canShoot && (PL.held || PL.runShot)); I.crouch = PL.crouchToggle || !!KEYS.ControlLeft; I.jump = !!KEYS.Space && !lockMove;
   I.ads = PL.adsWant && !hold && !healing; I.fire = (PL.held || PL.runShot) && !hold; I.firePressed = PL.queued && !hold;
   efcDownedInput(e, I); // raid: downed, crawling, no shot (src/efc/23a-efc-downed.js)
-  efcWeaponCheckTick(I, hold);
   efcRaidMagCheckTick(I, hold);
   if (hold) PL.queued = false; // un tir demandé pendant le décompte ne part pas au départ (une gâchette tenue, si)
   e.busy = busy(); e.blockSprint = !!PL.nadeState || healing; e.sprintBusyOk = KS_PHONE.has(KS.mode);

@@ -295,7 +295,6 @@ const OPT_TABS = [
     ['check', 'efcHudBodycam', 'Bodycam HUD in raids (compass only; hold R for status)', () => efcBhudSync()],
     ['check', 'efcHitMarker', 'Hit marker and kill confirm in raids (small X at centre, tick and confirm sounds)'],
     ['select', 'efcMagCount', _t('Affichage du contenu du chargeur'), [['rough', _t('Approximatif')], ['exact', _t('Exact')]]],
-    ['check', 'efcWeaponCheck', 'Raid-start weapon check'],
     ['check', 'efcBarkCaptions', 'Enemy bark captions', efcBarkCaptionUpdate],
     ['select', 'lang', _t('Langue'), [['auto', _t('Automatique')], ['en', 'English'], ['fr', 'Français']], langApply, 'menu'],
     ['check', 'allyMarks', _t('Marqueurs d\u0027alliés (au-dessus de leur tête)')],

@@ -6,7 +6,7 @@
 const EFC_WOUND = {
   gap: 1.2, // s between two vocals of one body (plan section 5)
   last: new Map(), // victim key -> raid time of its last vocal (host)
-  breathT: 0, // player's own breathing: seconds to the next breath
+  breath: null, // player's own breathing: the looping B13 voice while wounded, or null
   log: null, // array: every reaction played { k, x, z } (tests)
 };
 /* Voices: men B1 to B6, women B7 to B12, same order (hit, hard hit, choke, dying, downed, stomach) */
@@ -76,17 +76,29 @@ function efcHitMarkerSound(head, kill, chain) {
   efcEmit('hit:confirm', !!head, !!kill, chain || 1); return false;
 }
 
-/* The player's own wound: shaky breaths in front of the mix below 60 health, closer together below 30 */
-efcOn('tick', (dt) => {
+/* The player's own wound: shaky breathing in front of the mix below 60 health, louder and a touch faster below 30. B13 is a
+   6 s seamless loop (docs/audio/c21/README.md), so it plays as one looping voice while wounded and fades out when healed, dead or
+   out of the raid (6 Dec 2026: restarting it every 1.3 to 3 s stacked several takes at once and sounded like a rapid loop). */
+function efcWoundBreathStop() {
+  if (EFC_WOUND.breath && typeof AU !== 'undefined' && AU.ctx) sfxFadeOut(EFC_WOUND.breath, AU.ctx.currentTime, 0.4);
+  EFC_WOUND.breath = null;
+}
+efcOn('tick', () => {
   const e = PL.ent;
-  if (!AU.ready || !efcWoundReady() || !e.alive || e.health >= 60 || !efcWoundOn()) { EFC_WOUND.breathT = 0; return; }
-  EFC_WOUND.breathT -= dt;
-  if (EFC_WOUND.breathT > 0) return;
-  const low = e.health < 30;
-  EFC_WOUND.breathT = (low ? 1.3 : 2.2) + Math.random() * (low ? 0.6 : 1.2);
-  sfxPlay('c21_b13', uiOut(low ? 0.5 : 0.32), AU.ctx.currentTime, { rate: rand(0.94, 1.04) });
+  if (!AU.ready || !efcWoundReady() || !e.alive || e.health >= 60 || !efcWoundOn()) { if (EFC_WOUND.breath) efcWoundBreathStop(); return; }
+  const t = AU.ctx.currentTime, low = e.health < 30, gain = low ? 0.5 : 0.32, rate = low ? 1.06 : 1;
+  let v = EFC_WOUND.breath;
+  if (!v) {
+    v = EFC_WOUND.breath = sfxPlay('c21_b13', uiOut(1), t, { loop: true, gain: 0, rate });
+    if (!v) return;
+    v.g.gain.setTargetAtTime(gain, t, 0.35); v.low = low;
+  } else if (v.low !== low) {
+    v.low = low; v.g.gain.setTargetAtTime(gain, t, 0.5); v.s.playbackRate.setTargetAtTime(rate, t, 0.8);
+  }
 });
 efcOn('raid:begin', () => {
-  EFC_WOUND.last.clear(); EFC_WOUND.breathT = 0;
+  EFC_WOUND.last.clear(); efcWoundBreathStop();
   if (AU.ctx && SFX_PACKS.realism_body) sfxLoad('realism_body');
 });
+efcOn('raid:over', efcWoundBreathStop);
+efcOn('match:left', efcWoundBreathStop);

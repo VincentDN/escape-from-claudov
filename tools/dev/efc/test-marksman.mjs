@@ -67,13 +67,14 @@ try {
   assert.ok(guest.r && guest.same && guest.a && guest.b, JSON.stringify(guest));
 
   // killed: he falls off the roof and stays dead
-  for (let k = 0; k < 15 && await page.evaluate(() => entities.find((e) => e.efcMarksman).efcMk.state === 'move'); k++) await simRun(page, 1, 'PL.ent.health = 100;'); // shot at his next perch
+  for (let k = 0; k < 30 && await page.evaluate(() => entities.find((e) => e.efcMarksman).efcMk.state === 'move'); k++) await simRun(page, 1, 'PL.ent.health = 100;'); // shot at his next perch
   const death = await page.evaluate(() => {
     const m = entities.find((e) => e.efcMarksman), dir = new V3().subVectors(m.pos, PL.ent.pos).setY(0).normalize();
     window.mkRoof = m.pos.y; window.mkAt = { pos: m.pos.toArray(), state: m.efcMk.state, perch: m.efcMk.perch && [m.efcMk.perch.x, m.efcMk.perch.z], edge: efcMkEdge(m) && efcMkEdge(m).d };
     applyDamage(m, 500, PL.ent, 'test', false, dir);
-    return { alive: m.alive };
+    return { alive: m.alive, state: mkAt.state };
   });
+  assert.notEqual(death.state, 'move', 'shot at a perch, not mid-dash');
   assert.equal(death.alive, false);
   await simRun(page, 6, `const m = entities.find((e) => e.efcMarksman); if (m.model.rag) mkTrack.low = Math.min(mkTrack.low ?? 99, ...m.model.rag.p.slice(0, 15).map((q) => q.y));`);
   const after = await page.evaluate(() => {

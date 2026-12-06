@@ -173,7 +173,8 @@ function efcMkRelocate(b, M, now) {
   const roof = M.roof, cur = M.perch, others = roof ? roof.perches.filter((p) => p !== cur) : [];
   b.efcMkGlint = 0; M.target = null; M.shots = 0; M.seenFor = 0;
   if (!others.length) { M.state = 'hide'; M.hideT = now + 3.5; efcMkLog('hide', b); return; } // a single perch: duck behind the edge, come back up
-  const next = others.sort((a, c) => Math.hypot(c.x - cur.x, c.z - cur.z) - Math.hypot(a.x - cur.x, a.z - cur.z))[0];
+  const dist = (p) => Math.hypot(p.x - cur.x, p.z - cur.z), near = others.filter((p) => dist(p) >= 5 && dist(p) <= 22); // a short dash, not a stroll
+  const next = (near.length ? near : others).sort((a, c) => dist(a) - dist(c))[near.length ? Math.floor(Math.random() * near.length) : 0];
   const path = efcMkRoofPath(roof, efcMkNearestNode(roof, b.pos), next.n);
   if (!path) { M.state = 'hide'; M.hideT = now + 3.5; return; }
   M.state = 'move'; M.perch = next; b.path = path; b.pathI = 0; b.goal = path[path.length - 1].clone();

@@ -50,7 +50,7 @@ function efcMkGlintUpdate() {
     const fx = -Math.sin(e.yaw), fz = -Math.cos(e.yaw), head = e.model && e.model.J ? e.model.J[J_HEAD] : null;
     s.position.set(head ? head.x : e.pos.x, (head ? head.y : e.pos.y + 1.55) - 0.04, head ? head.z : e.pos.z).add(new V3(fx * 0.55, Math.sin(e.pitch || 0) * 0.55, fz * 0.55));
     const d = s.position.distanceTo(cam), pulse = 0.82 + 0.18 * Math.sin(now * 11 + e.id) + 0.12 * Math.sin(now * 3.1);
-    const size = Math.max(1, d * 0.1) * (0.4 + 0.6 * k) * pulse; // about 6 degrees wide at any range, the bright core about 1.5
+    const size = Math.max(1.3, d * 0.13) * (0.4 + 0.6 * k) * pulse; // about 7.5 degrees wide at any range, the bright core about 2 (owner: 30 % bigger, 6 Dec)
     s.scale.set(size, size, 1);
     s.material.opacity = clamp(k * 1.15, 0, 1);
   }

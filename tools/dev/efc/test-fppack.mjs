@@ -14,12 +14,13 @@ await new Promise((r) => setTimeout(r, 800));
 process.env.EFC_TEST_URL = `http://127.0.0.1:${PORT}/index.html`;
 const { openGame, startSolo } = await import('./harness.mjs');
 const W = 960, H = 540, GUNS = (process.env.FPPACK_GUNS || 'm4,ak47,g3,l96,rem870,spas12').split(',');
-const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' }, keepCsp: true, init: process.env.FPPACK_DEBUG ? 'window.FPPACK_DEBUG = 1' : undefined });
+const { browser, page, errors } = await openGame({ w: W, h: H, settings: { quality: 'medium' }, keepCsp: true, init: (process.env.FPPACK_DEBUG ? 'window.FPPACK_DEBUG = 1;' : '') });
 const shots = [], results = {}, WEAPONS_PUMP = new Set(['rem870', 'spas12']);
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
   await startSolo(page);
   await page.evaluate(() => { for (const e of entities) if (!e.isPlayer) e.off = true; GPUX.halt = true; });
+  const WEAPONS_AUTO = await page.evaluate((ids) => Object.fromEntries(ids.map((id) => [id, !!WEAPONS[id].auto])), GUNS);
   for (const id of GUNS) {
     await page.evaluate((id) => { PL.ent.arms = makeArms([id]); vmEquip(WEAPONS[id]); PL.ent.armsIdx = 0; for (let i = 0; i < 5; i++) matchTick(1 / 30, false); }, id);
     for (let k = 0; k < 120; k++) { // the GLB loads and decodes asynchronously
@@ -33,7 +34,7 @@ try {
       const look = () => { out.clips.push((EFC_FPPACK.st.clip || '-') + (VM.action ? '' : '') ); out.acts = (out.acts || []).concat(VM.action || '-'); const p = EFC_FPPACK.packs[EFC_FPPACK.guns[id].file].root; if (p && !Number.isFinite(p.position.x + p.scale.x)) out.nan = true; };
       tick(60); look(); out.frames.push(snap());
       { const st = { ads: true, sprint: false, speed: 0, grounded: true, crouch: false, empty: false, lat: 0, fwd: 0, fire: false, wall: 0, slide: 0 };
-        for (let i = 0; i < 90; i++) { VM.ads = 1; updateViewmodel(1 / 60, st); } out.ads = snap(); VM.ads = 0; st.ads = false; for (let i = 0; i < 60; i++) updateViewmodel(1 / 60, st); }
+        for (let i = 0; i < 90; i++) { VM.ads = 1; updateViewmodel(1 / 60, st); } out.ads = snap(); out.sd = EFC_FPPACK.packs[EFC_FPPACK.guns[id].file].sightDbg; out.sgt = [VM.cur.sightY, VM.cur.adsZ]; { const P = EFC_FPPACK.packs[EFC_FPPACK.guns[id].file], m = VM.cur; if (P.sight && !WEAPONS[id].scope) { VM.holder.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(VM.holder.matrixWorld).invert(), g2h = new THREE.Matrix4().multiplyMatrices(inv, m.group.matrixWorld); const o0 = new THREE.Vector3(m.sightX || 0, m.sightY, 0).applyMatrix4(g2h), w = new THREE.Vector3(m.sightX || 0, m.sightY, -1).applyMatrix4(g2h).sub(o0).normalize(); const off = (ref) => { const d = efcFpSightVertex(ref, inv, new THREE.Vector3()).sub(o0); return d.sub(w.clone().multiplyScalar(d.dot(w))).length(); }; out.sightErr = (EFC_FPPACK.guns[id].sightRear === false ? [off(P.sight.F)] : [off(P.sight.F), off(P.sight.R)]).map((v) => +(v * 1000).toFixed(1)); } else out.sightErr = P.sight === null ? 'none' : 'scope'; } VM.ads = 0; st.ads = false; for (let i = 0; i < 60; i++) updateViewmodel(1 / 60, st); }
       const w = curW(); w.mag = 4; vmKick(WEAPONS[id], false); tick(3); look(); out.frames.push(snap()); tick(20);
       if (WEAPONS[id].pump) { vmStartAction('pump', 0.6); tick(9); out.pump = EFC_FPPACK.st.clip; tick(15); }
       w.mag = 1; w.reserve = 120; ctlStartReload(PL.ent); const d1 = VM.actionDur; tick(Math.round(d1 * 30 * 0.4)); look(); out.frames.push(snap()); tick(Math.round(d1 * 30 * 0.7)); for (let i = 0; i < 300 && (VM.action || PL.ent.arms.reload || w.mag < WEAPONS[id].mag); i++) tick(1); out.magT = w.mag;
@@ -46,7 +47,8 @@ try {
     shots.push(...r.frames, r.ads); results[id] = { ...r, frames: r.frames.length };
     assert.equal(r.state, 'ready', id + ' pack loaded');
     assert.ok(r.fit && r.fit.n > 0 && r.fit.s > 0, id + ' pack fitted onto our gun (' + JSON.stringify(r.fit && [r.fit.n, r.fit.s]) + ')');
-    assert.deepEqual(r.clips.slice(0, 2), ['idle', 'fire'], id + ' idle then fire');
+    assert.deepEqual(r.clips.slice(0, 2), ['idle', WEAPONS_AUTO[id] ? 'idle' : 'fire'], id + ' idle then fire (automatic guns: spring recoil only)');
+    if (Array.isArray(r.sightErr)) assert.ok(Math.max(...r.sightErr) < 3, id + ' aimed: pack sights on our sight line, mm off ' + r.sightErr);
     assert.ok(/^(reload|shell)/.test(r.clips[2]) && /^(reloadEmpty|shell)/.test(r.clips[3]), id + ' reloads from the pack: ' + r.clips + ' actions ' + r.acts);
     assert.equal(r.nan, false); if (WEAPONS_PUMP.has(id)) assert.equal(r.pump, 'pump', id + ' pump from the pack'); assert.ok(r.magT > 1 && r.magE > 0, id + ' reload refills ' + JSON.stringify([r.magT, r.magE, r.acts, r.clips]));
   }

@@ -242,6 +242,7 @@ addEventListener('message',event=>{
   const name=data.screen;
   desiredShot=SHOTS[Object.hasOwn(SHOTS,name)?name:menuShots[name]]||SHOTS.general;
   paused=data.paused===true;
+ }else if(data?.type==='claudov-opening-skip'){PUSH.t=1;
  }else if(data?.type==='claudov-opening-look'&&Number.isFinite(data.x)&&Number.isFinite(data.y)){
   want.x=T.MathUtils.clamp(data.x,-1,1);want.y=T.MathUtils.clamp(data.y,-1,1);
  }

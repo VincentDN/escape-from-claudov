@@ -36,11 +36,20 @@ function efcPartisanOpeningScene() {
   }
 }
 addEventListener('message', event => {
-  if (event.origin === location.origin && event.source === EFC_OPENING.frame?.contentWindow && event.data?.type === 'claudov-opening-ready') EFC_OPENING.ready = true;
+  if (event.origin === location.origin && event.source === EFC_OPENING.frame?.contentWindow && event.data?.type === 'claudov-opening-ready') {
+    EFC_OPENING.ready = true;
+    if (EFC_OPENING.skip) event.source.postMessage({ type: 'claudov-opening-skip' }, location.origin);
+  }
 });
 addEventListener('pointermove', event => {
   const frame = EFC_OPENING.frame;
   if (!efcOpeningMotion() || !EFC_OPENING.ready || !frame || frame.hidden) return;
   frame.contentWindow.postMessage({ type: 'claudov-opening-look', x: event.clientX / Math.max(1, innerWidth) * 2 - 1, y: event.clientY / Math.max(1, innerHeight) * 2 - 1 }, location.origin);
 }, { passive: true });
-EFC_EXT.opening = { scene: efcPartisanOpeningScene, hide: efcPartisanOpeningHide, enabled: efcPartisanOpeningEnabled };
+/* Skip the opening: the black veil goes at once and the camera jumps to the end of its push-in (now, or as soon as the scene is ready) */
+function efcPartisanOpeningSkip() {
+  EFC_OPENING.skip = true;
+  const bg = $('menuBg'); bg.classList.add('efc-lit', 'efc-skip');
+  if (EFC_OPENING.ready) EFC_OPENING.frame?.contentWindow.postMessage({ type: 'claudov-opening-skip' }, location.origin);
+}
+EFC_EXT.opening = { scene: efcPartisanOpeningScene, hide: efcPartisanOpeningHide, enabled: efcPartisanOpeningEnabled, skip: efcPartisanOpeningSkip };

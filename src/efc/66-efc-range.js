@@ -3,7 +3,7 @@
    layout follows the range of the V4R bodycam demo (docs/plans/2026-12-05-shooting-range.md); the geometry is our own. It is the
    animation test level: look at a weapon and press F to take it (long guns go to the primary slot, pistols to the sidearm), ammunition
    never runs out, nobody else is there. The range is a raid on map 'range' with no Wardens, Scavengers, extracts or containers and the
-   free kit, like the art lab (47-efc-artlab.js), so the stored loadout is never at risk. Leaving the match reloads the main menu.
+   free kit, like the art lab (47-efc-artlab.js), so the stored loadout is never at risk. The menu entry starts it in place; leaving the match reloads the main menu (no title screen).
    Without the #range hash this file only adds the main menu entry. */
 const EFC_RANGE = {
   active: false, guns: [], group: null, hover: null, prev: null, freeKit: null, prompt: null, hint: null, ray: null, t: 0,
@@ -394,6 +394,7 @@ function efcRangeRestore() {
 }
 function efcRangeLeave() {
   EFC_RANGE.active = false;
+  try { sessionStorage.setItem('efcSkipTitle', '1'); } catch (e) { /* storage unavailable */ } // back at the menu, not the title screen (57-efc-title.js)
   history.replaceState(null, '', location.pathname + location.search);
   location.reload();
 }
@@ -426,13 +427,23 @@ function efcRangeMenuEntry() {
   const b = document.createElement('button');
   b.className = 'mbtn m2'; b.type = 'button'; b.id = 'efcMmRange';
   b.innerHTML = '<b>Shooting range</b><span>Every weapon on a table, animation test</span>';
-  b.addEventListener('click', () => { location.hash = 'range'; });
+  b.addEventListener('click', efcRangeOpen);
   after.after(b);
 }
-efcRangeMenuEntry();
-addEventListener('hashchange', () => { if (location.hash === EFC_RANGE_ROUTE && !EFC_RANGE.active) location.reload(); });
-if (location.hash === EFC_RANGE_ROUTE) {
-  MAPS.push({ id: 'range', name: 'Shooting range', tag: 'Animation test', ok: true, desc: 'Every weapon on a table, steel downrange.' });
+/* The menu entry starts the range in place (no page reload): the map is registered, the #range route set without a hashchange, then the match */
+function efcRangeOpen() {
+  if (EFC_RANGE.active || MATCH.state !== 'menu') return;
+  history.replaceState(null, '', location.pathname + location.search + EFC_RANGE_ROUTE);
+  efcRangeRegister();
+  efcRangeStart().catch((e) => console.error('[efc] the shooting range could not start', e));
+}
+function efcRangeRegister() {
+  if (!MAPS.some((m) => m.id === 'range')) MAPS.push({ id: 'range', name: 'Shooting range', tag: 'Animation test', ok: true, desc: 'Every weapon on a table, steel downrange.' });
   CLOTH_BREEZE.range = [0.4, 0.2, 1.5];
+}
+efcRangeMenuEntry();
+addEventListener('hashchange', () => { if (location.hash === EFC_RANGE_ROUTE && !EFC_RANGE.active) location.reload(); }); // a typed #range URL
+if (location.hash === EFC_RANGE_ROUTE) {
+  efcRangeRegister();
   efcRangeWaitBoot();
 }

@@ -3,7 +3,11 @@
    minimal main menu (styles in shell.html). Hovering or moving the focus along the menu plays the soft UI click. */
 const EFC_TITLE = { stage: null, pad: null, eatClick: 0 };
 /* Tests skip the title unless they ask for it (window.EFC_TEST_TITLE) */
-function efcTitleWanted() { return !window.EFC_TEST || !!window.EFC_TEST_TITLE; }
+function efcTitleWanted() {
+  let back = false; try { back = sessionStorage.getItem('efcSkipTitle') === '1'; sessionStorage.removeItem('efcSkipTitle'); } catch (e) { /* storage unavailable */ }
+  if (back || /^#(range|artlab|bench)$/.test(location.hash)) return false; // back from the range, or a developer route
+  return !window.EFC_TEST || !!window.EFC_TEST_TITLE;
+}
 function efcTitleParts() { const m = $('scr-main'); return [m.querySelector('.mlist'), m.querySelector('.mfoot'), $('efcBuild')].filter(Boolean); }
 function efcTitleShow() {
   EFC_TITLE.stage = 'title';
@@ -17,7 +21,7 @@ function efcTitleShow() {
 function efcTitleReveal(how) {
   if (EFC_TITLE.stage !== 'title') return;
   EFC_TITLE.stage = 'menu';
-  $('menuBg').classList.add('efc-lit'); // a press during the fade lets it finish
+  EFC_EXT.opening?.skip(); // a press during the fade and push-in jumps to their end
   if (MATCH.state === 'menu') initAudio();
   const ui = $('ui'); ui.classList.remove('efc-title'); ui.classList.add('efc-reveal');
   setTimeout(() => {
@@ -59,11 +63,15 @@ efcOn('ui:screen', (name) => {
   // only when the main menu is the first screen after the load
   if (name === 'main' && efcTitleWanted()) efcTitleShow(); else EFC_TITLE.stage = 'menu';
 });
-efcOn('ui:init', () => {
-  const nav = $('scr-main').querySelector('.mlist');
+/* Main menu and pause menu lines: the soft click on hover and on keyboard focus moves, one lit line at a time */
+function efcMenuLines(nav) {
   for (const b of nav.querySelectorAll('.mbtn')) b.addEventListener('mouseenter', () => {
-    const a = document.activeElement; if (a && a !== b && nav.contains(a)) a.blur(); // one lit line at a time
+    const a = document.activeElement; if (a && a !== b && nav.contains(a)) a.blur();
     sfxUi('hover');
   });
   nav.addEventListener('focusin', () => { if (document.body.classList.contains('kbnav')) sfxUi('hover'); }); // the gamepad plays its own (09qc-manette.js)
+}
+efcOn('ui:init', () => {
+  efcMenuLines($('scr-main').querySelector('.mlist'));
+  efcMenuLines($('pause').querySelector('.pm-rail'));
 });

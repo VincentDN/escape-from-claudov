@@ -193,8 +193,9 @@ function decideTactic(b, now) {
   if (!wantCover && vis && dist > 16 && !justLeft) wantCover = Math.random() < 0.18 * (1 - b.aggr);
   if (def.ai.sniper && vis && !justLeft) wantCover = wantCover || Math.random() < 0.45;
   let wantPush = !wantCover && (targetWeak || (def.ai.rush && dist > ideal + 4) || Math.random() < b.aggr * 0.35);
+  if (efcRaidMode()) [wantCover, wantPush] = efcWcWant(b, now, vis, dist, wantCover, wantPush, targetWeak, justLeft); // raid: cover over strafing (src/efc/40c-efc-warden-cover.js)
   if (vis) {
-    if (wantCover) { const c = findCover(b, eye, coverR); if (efcBotBarkCover(b, c)) return; }
+    if (wantCover) { const c = findCover(b, eye, efcWcCoverR(b, coverR)); if (efcBotBarkCover(b, c)) return; }
     if (wantPush) {
       const push = () => {
         releaseCover(b); b.atCover = false; b.tactic = 'push';
@@ -335,11 +336,12 @@ function updateBot(b, dt, now) {
         if (b.peekT <= 0) { b.peeking = !b.peeking && !hide; b.peekT = b.peeking ? rand(1.1, 2.6) : rand(0.6, 1.5); if (b.peeking) b.peekSide = Math.random() < 0.5 ? -1 : 1; }
         if (hide) b.peeking = false;
         if (C.low) {
+          if (efcWcOn(b)) efcWcPeek(b, C, now); // raid: after a few rises, a new angle (src/efc/40c-efc-warden-cover.js)
           b.wantCrouch = !b.peeking; canShoot = vis && b.peeking;
           if (dd > 0.35) { wishX = (C.x - b.pos.x) / dd; wishZ = (C.z - b.pos.z) / dd; speed = 1.6; }
         } else {
-          // mur plein : on sort de côté pour tirer, puis on se replie
-          const px = C.x - C.nz * b.peekSide * (b.peeking ? 1.15 : 0), pz = C.z + C.nx * b.peekSide * (b.peeking ? 1.15 : 0);
+          // mur plein : on sort de côté pour tirer, puis on se replie (raid : un demi-pas et l'on se penche, efcWcPeek)
+          const off = efcWcPeek(b, C, now), px = C.x - C.nz * b.peekSide * (b.peeking ? off : 0), pz = C.z + C.nx * b.peekSide * (b.peeking ? off : 0);
           const ex = px - b.pos.x, ez = pz - b.pos.z, ed = hyp(ex, ez);
           if (ed > 0.2) { wishX = ex / ed; wishZ = ez / ed; speed = 2.6; }
           b.wantCrouch = b.peeking && def.ai.sniper; canShoot = vis && b.peeking;
@@ -388,7 +390,7 @@ function updateBot(b, dt, now) {
         sprint = (!vis && d > 6) || (vis && b.rush && d > 6); speed = sprint ? 5.9 : 3.5; canShoot = vis;  // b.rush : il fonce sur l'adversaire qu'il voit, comme un joueur qui veut le contact
         if (!vis && !sprint) lookAtKnown();
         if (sprint) faceYaw = Math.atan2(-wishX, -wishZ);
-        if (vis && !sprint) { const rx = Math.cos(faceYaw), rz = -Math.sin(faceYaw); b.strafeDir = b.strafeDir || 1; wishX += rx * b.strafeDir * 0.5; wishZ += rz * b.strafeDir * 0.5; b.strafeT -= dt; if (b.strafeT <= 0) { b.strafeT = rand(0.4, 0.9); b.strafeDir = botSide(b, faceYaw, -b.strafeDir) || -b.strafeDir; } }
+        if (vis && !sprint && !efcWcOn(b)) { const rx = Math.cos(faceYaw), rz = -Math.sin(faceYaw); b.strafeDir = b.strafeDir || 1; wishX += rx * b.strafeDir * 0.5; wishZ += rz * b.strafeDir * 0.5; b.strafeT -= dt; if (b.strafeT <= 0) { b.strafeT = rand(0.4, 0.9); b.strafeDir = botSide(b, faceYaw, -b.strafeDir) || -b.strafeDir; } }
       } else if (vis) { b.tactic = 'fight'; b.rush = false; }
       else { b.tactic = 'hunt'; b.rush = false; }
       break;
@@ -405,7 +407,8 @@ function updateBot(b, dt, now) {
     case 'fight': {
       const ideal = def.ai.ideal;
       b.moveT -= dt;
-      if (b.moveT <= 0) {
+      if (b.moveT <= 0 && efcWcOn(b)) efcWcFightMove(b, dist, faceYaw); // raid: hold, crouch or one slow step (src/efc/40c-efc-warden-cover.js)
+      else if (b.moveT <= 0) {
         const close = dist < 12, r = Math.random();
         const sd = botSide(b, faceYaw, Math.random() < 0.5 ? -1 : 1), both = sd !== 0 && botRoom(b, Math.cos(faceYaw) * -sd, -Math.sin(faceYaw) * -sd, 1.3) >= 1.2; // place d'un côté, des deux pour le va-et-vient
         if (def.ai.sniper || (dist > 24 && r < 0.4)) { b.move = 'crouch'; b.moveT = rand(1.0, 2.2); }
@@ -419,6 +422,7 @@ function updateBot(b, dt, now) {
       const rx = Math.cos(faceYaw), rz = -Math.sin(faceYaw), fx = -Math.sin(faceYaw), fz = -Math.cos(faceYaw);
       b.wantCrouch = b.move === 'crouch';
       if (b.move === 'strafe') { wishX = rx * b.strafeDir; wishZ = rz * b.strafeDir; speed = def.ai.rush ? 3.4 : 2.7; }
+      else if (b.move === 'step') { wishX = rx * b.strafeDir; wishZ = rz * b.strafeDir; speed = 1.5; }
       else if (b.move === 'jiggle') { b.jigT -= dt; if (b.jigT <= 0) { b.jigT = rand(0.2, 0.5); b.jigS = -b.jigS; } wishX = rx * b.jigS; wishZ = rz * b.jigS; speed = 3.2; }
       if (dist > ideal + 8) { if (b.fwdOk) { wishX += fx * 0.7; wishZ += fz * 0.7; speed = Math.max(speed, 2.8); b.wantCrouch = false; } else if (vis) { b.tactic = 'push'; setPath(b, T.pos); break; } } // la cible est en vue mais pas en ligne droite : on la rejoint par le réseau
       else if (dist < ideal * 0.45 && !def.ai.shotgun && b.backOk) { wishX -= fx * 0.6; wishZ -= fz * 0.6; speed = Math.max(speed, 2.6); b.wantCrouch = false; }
@@ -519,6 +523,7 @@ function updateBot(b, dt, now) {
   }
   if (b.slideT > 0) sprint = false; // pendant la glissade, ni course ni épaulé interdit : il peut viser et tirer
   // gâchette : le bot « appuie » comme un joueur (rafales tenues, tirs coup par coup), le contrôleur fait le reste
+  efcWcLeanTick(b, dt); // raid: a Warden leaning out of cover (src/efc/40c-efc-warden-cover.js)
   const I = b.input, A = b.arms;
   I.fire = false; I.jump = false;
   if (A.shots !== (b.lastShots || 0)) { b.burstLeft = (b.burstLeft || 0) - (A.shots - (b.lastShots || 0)); b.lastShots = A.shots; if (def.auto && b.burstLeft <= 0) b.pauseT = rand(0.18, 0.5) + dist * 0.004; }

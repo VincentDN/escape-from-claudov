@@ -3,7 +3,7 @@
    efcCall and events (docs/contracts/CONTRACT.md); every result may be undefined while a package is missing. */
 const EFC_UI = { map: null, raidL: null, depTitle: '' };
 const EFC_UI_KINDS = [['weapon', 'Weapons'], ['ammo', 'Ammunition'], ['armor', 'Armour'], ['pack', 'Packs'], ['med', 'Medical'], ['attachment', 'Attachments'], ['loot', 'Valuables']];
-const EFC_UI_SLOTS = [['primary', 'Primary'], ['sidearm', 'Sidearm'], ['armor', 'Armour'], ['pack', 'Pack']];
+const EFC_UI_SLOTS = [['primary', 'Long rifle'], ['sidearm', 'Short rifle'], ['armor', 'Armour'], ['pack', 'Pack']];
 const EFC_UI_EQUIP = { weapon: 1, armor: 1, pack: 1 }; // kinds that go into a slot
 const EFC_UI_SRC = 'https://github.com/VincentDN/escape-from-claudov';
 

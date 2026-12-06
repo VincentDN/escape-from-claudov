@@ -80,21 +80,28 @@ try {
     }
     if (bot.efcSpot === undefined) return null;
     window.efcBarkSeen = []; efcOn('bark', (b) => window.efcBarkSeen.push({ kind: b.kind, line: b.line, at: b.at }));
-    EFC_EXEC.log = [];
+    EFC_EXEC.log = []; EFC_EXH.log = []; PL.yaw = bot.efcSpot * Math.PI / 8 + Math.PI; // looking away from him
     applyDamage(me, 150, bot, 'test', false, new V3(0, 0, -1));
     return { bot: bot.name, gun: bot.weapon.key, downed: !!me.efcDowned };
   });
   assert.ok(placed, 'found an open spot for the Warden'); assert.ok(placed.downed);
   const exec = await page.evaluate((calm) => {
-    const step = new Function(calm), me = PL.ent; let pistol = false;
+    const step = new Function(calm), me = PL.ent; let pistol = false, aimErr = null;
     for (let i = 0; i < 20 * 30 && me.alive && MATCH.state === 'playing'; i++) {
       matchTick(1 / 30, false); step();
       const b = entities.find((e) => e.efcTest); if (b.weapon.key === 'm9') pistol = true;
+      if (b.efcExec && b.efcExec.phase === 'final') { const h = entHead(b, new V3()).sub(entEye(me, new V3())); aimErr = Math.abs(angDiff(PL.yaw, Math.atan2(-h.x, -h.z))); }
     }
+    const exh = { log: EFC_EXH.log.map((r) => r.k), msg: EFC_EXH.el && EFC_EXH.el.textContent, hold: EFC_RAID.overAt - MATCH.time, aimErr };
     for (let i = 0; i < 10 && MATCH.state === 'playing'; i++) { matchTick(1 / 30, false); step(); } // the job closes on the next step
     const b = entities.find((e) => e.efcTest);
-    return { alive: me.alive, killer: PL.efcKiller, log: EFC_EXEC.log, barks: window.efcBarkSeen.filter((x) => /^execute_/.test(x.kind)), pistol, gunAfter: b.weapon.key };
+    return { alive: me.alive, killer: PL.efcKiller, log: EFC_EXEC.log, barks: window.efcBarkSeen.filter((x) => /^execute_/.test(x.kind)), pistol, gunAfter: b.weapon.key, exh };
   }, calm);
+  // owner, 6 Dec 2026: the view turned to him, the build-up, the shot, the line, the summary held for it (45e-efc-exec-horror.js)
+  assert.deepEqual(exec.exh.log, ['start', 'final', 'shot'], 'horror sequence ' + JSON.stringify(exec.exh));
+  assert.ok(exec.exh.aimErr !== null && exec.exh.aimErr < 0.2, 'the view faces the executioner ' + exec.exh.aimErr);
+  assert.equal(exec.exh.msg, 'OPFOR got you... better luck next time, human');
+  assert.ok(exec.exh.hold > 5.5, 'the raid summary waits for the moment ' + exec.exh.hold);
   const kinds = exec.log.map((r) => r.k);
   assert.equal(exec.alive, false, 'the shot kills ' + JSON.stringify(exec.log));
   assert.equal(exec.killer, placed.bot, 'the kill counts for the executioner');

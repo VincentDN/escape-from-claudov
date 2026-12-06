@@ -44,13 +44,14 @@ function deckLooksLike() {
 const COARSE = !DECK && typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches && (navigator.maxTouchPoints || 0) > 0;
 const VIEW = { w: innerWidth, h: innerHeight, set: false }; // taille de la vue 3D (viewSync)
 const EFC_MENU_TRACKS = {
+  'radio-yantis-a': { title: 'Yantis Must Be Free', author: 'Escape From Claudov' }, // owner, 6 Dec 2026: anthem take A on the workbench radio
   'menu-theme': { title: 'Tension', author: 'Tsorthan Grove', licence: 'CC0' },
   'duce-uniform': { title: 'The Duce Puts On His Uniform', author: 'Partisan Project' },
   abdulena: { title: 'Abdulena', author: 'Partisan Project' },
   'campaign-acoustic-guitars': { title: '3 Acoustic Guitars', author: 'Aussens@iter', licence: 'CC0' },
 };
 
-const Settings = { binds: {}, touch: 'auto', tcRun: 'stick', tcStick: 'float', tcLay: null, aimAssist: 'normal', tpMode: 'auto', tpSeen: false, tpHint: false, tpAuto: true, tpDblAds: true, adsToggle: false, tcAuto: true, tcDblAds: true, tcQuick: true, tcVib: true, tcAlpha: '1', tcV: 0, gfxSafe: false, gfxSafeAuto: '', padSeen: false, padSens: 1.0, padAdsMul: 0.65, adsMul: 1.0, padDead: 0.1, padCurve: 'reactive', padAccel: 'normal', padRun: 'click', padLay: 'default', padVib: true, sens: 1.0, fov: 62, quality: 'auto', dynres: true, eco: null, fpsMax: '0', perf: false, ao: false, rays: true, grass: true, difficulty: 2, loadout: 0, mode: 'raid', limit: 75, limitFfa: 20, limitDom: 150, minutes: 10, map: 'sable', volume: 0.8, music: 0.5, menuTrack: 'campaign-acoustic-guitars', voice: true, nadeArc: true, invertY: false, fsGame: false, allyMarks: true, hudScale: '1', skin: 'assault', lang: 'auto', sv: 9 };
+const Settings = { binds: {}, touch: 'auto', tcRun: 'stick', tcStick: 'float', tcLay: null, aimAssist: 'normal', tpMode: 'auto', tpSeen: false, tpHint: false, tpAuto: true, tpDblAds: true, adsToggle: false, tcAuto: true, tcDblAds: true, tcQuick: true, tcVib: true, tcAlpha: '1', tcV: 0, gfxSafe: false, gfxSafeAuto: '', padSeen: false, padSens: 1.0, padAdsMul: 0.65, adsMul: 1.0, padDead: 0.1, padCurve: 'reactive', padAccel: 'normal', padRun: 'click', padLay: 'default', padVib: true, sens: 1.0, fov: 62, quality: 'auto', dynres: true, eco: null, fpsMax: '0', perf: false, ao: false, rays: true, grass: true, difficulty: 2, loadout: 0, mode: 'raid', limit: 75, limitFfa: 20, limitDom: 150, minutes: 10, map: 'sable', volume: 0.8, music: 0.5, menuTrack: 'radio-yantis-a', voice: true, nadeArc: true, invertY: false, fsGame: false, allyMarks: true, hudScale: '1', skin: 'assault', lang: 'auto', sv: 10 };
 try {
   const s = JSON.parse(localStorage.getItem('dc_settings') || 'null');
   // réglages d'avant la version 2 : la qualité « Haute » y était la valeur par défaut, on passe en automatique
@@ -69,6 +70,7 @@ try {
     Settings.sv = 8;
   }
   if (s && s.sv < 9) { if (Settings.menuTrack === 'menu-theme') Settings.menuTrack = 'campaign-acoustic-guitars'; Settings.sv = 9; }
+  if (s && s.sv < 10) { Settings.menuTrack = 'radio-yantis-a'; Settings.sv = 10; } // the Yantis anthem (take A) on the opening workbench radio, once for everyone
   if (Settings.aimAssist !== 'off') Settings.aimAssist = 'normal';
 } catch (e) { /* stockage indisponible */ }
 const EFC_BENCH_BOOT = (() => {

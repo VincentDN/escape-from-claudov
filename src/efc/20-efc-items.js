@@ -44,6 +44,9 @@ const EFC_ITEM_LIST = [
 /* Weapons of the free loadout only (P6): their own weight and low value, never in a loot table nor on a Warden (noLoot) */
 const EFC_FREE_ONLY = { sks: { w: 3.9, value: 600 } };
 
+const EFC_SHORT_CATS = new Set(['pistol', 'smg', 'shotgun']);
+/* Display names of the weapon slots (keys kept for saved stashes) */
+const EFC_SLOT_LABELS = { primary: 'Long rifle', sidearm: 'Short rifle', armor: 'Armour', pack: 'Pack' };
 /* Builds the weapon items from the engine table (called once at load; WEAPONS is defined by the engine before src/efc) */
 function efcWeaponItems() {
   const out = [];
@@ -54,7 +57,9 @@ function efcWeaponItems() {
     const w = W.mass ?? (wkey === 'm82' ? 12.9 : wkey === 'stg44' ? 4.6 : base[0]);
     const d = {
       id: 'w_' + wkey, name: W.name || wkey, kind: 'weapon', w, value: Math.round((base[1] * (0.7 + dmg * 0.6)) / 50) * 50,
-      weapon: { wkey, fam: EFC_AMMO_BY_CAT[cat], slot: cat === 'pistol' ? 'sidearm' : 'primary' },
+      // owner, 6 Dec 2026: the two weapon slots are the long rifle (key 'primary': assault rifles, battle rifles, sniper rifles) and the
+      // short rifle (key 'sidearm': anything shorter than an assault rifle, pistols, SMGs, shotguns). Keys kept for saved stashes.
+      weapon: { wkey, fam: EFC_AMMO_BY_CAT[cat], slot: EFC_SHORT_CATS.has(cat) ? 'sidearm' : 'primary', short: EFC_SHORT_CATS.has(cat), cat },
     };
     if (EFC_FREE_ONLY[wkey]) Object.assign(d, EFC_FREE_ONLY[wkey], { noLoot: true });
     out.push(d);
@@ -73,7 +78,7 @@ const EFC_GRID_STORAGE = {
 };
 const EFC_ITEMS = {};
 for (const d of efcWeaponItems().concat(EFC_ITEM_LIST, efcCall('weaponmods:parts') || [])) {
-  d.size ||= d.weapon ? (d.weapon.slot === 'sidearm' ? [2, 1] : [5, 2]) : EFC_GRID_ITEM_SIZES[d.id] || EFC_GRID_ITEM_SIZES[d.kind];
+  d.size ||= d.weapon ? (d.weapon.cat === 'pistol' ? [2, 1] : [5, 2]) : EFC_GRID_ITEM_SIZES[d.id] || EFC_GRID_ITEM_SIZES[d.kind];
   if (EFC_GRID_STORAGE[d.id]) d.storage = EFC_GRID_STORAGE[d.id];
   EFC_ITEMS[d.id] = d;
 }

@@ -61,7 +61,7 @@ try {
   assert.ok(modules.ok() && (await modules.text()).includes('StG 44 weapon workbench'));
   await dialog.getByRole('button', { name: 'Close' }).click();
   assert.ok(await dialog.isHidden());
-  assert.match(await page.evaluate(() => MUS.url), /campaign-acoustic-guitars\.mp3$/);
+  assert.match(await page.evaluate(() => MUS.url), /music\/radio-yantis-a\.[0-9a-f]+\.ogg$/);
   await page.waitForFunction(() => MUS.el?.els.some(audio => !audio.paused));
   await page.evaluate(() => uiGo('hideout'));
   await page.evaluate(() => mapEnsure(Settings.map));

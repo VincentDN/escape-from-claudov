@@ -122,7 +122,7 @@ function efcOperatorTone(def) {
 }
 
 const EFC_OPERATOR_SLOTS = [['head', 'Head'], ['face', 'Face'], ['armor', 'Armour'], ['rig', 'Rig'],
-  ['pack', 'Backpack'], ['primary', 'Primary'], ['secondary', 'Secondary'], ['sidearm', 'Sidearm']];
+  ['pack', 'Backpack'], ['primary', 'Long rifle'], ['sidearm', 'Short rifle']]; // owner, 6 Dec 2026: two weapon slots, long and short
 const EFC_OPERATOR_EDITABLE = new Set(['armor', 'pack', 'primary', 'sidearm']);
 
 function efcOperatorItemAttrs(item) {
@@ -164,7 +164,7 @@ function efcOperatorEquipment(id, inv) {
   const primary = slots.primary;
   const attachments = primary ? efcCall('weaponmods:slots', primary) : null;
   const hideout = id === 'efcOpHideoutGrids', field = !hideout && efcHas('weaponmods:mountCarried');
-  const mounts = Array.isArray(attachments) && attachments.length ? `<section class="efc-op-section"><p class="lbl">Primary attachments</p>
+  const mounts = Array.isArray(attachments) && attachments.length ? `<section class="efc-op-section"><p class="lbl">Long rifle attachments</p>
     <ul class="efc-op-attachments">${attachments.map(({ slot, label, item, field: swappable }) => {
       const name = item ? efcUiDef(item.id).name : 'Empty';
       const editable = hideout ? efcHas('weaponmods:stashDrag') : field && swappable;
@@ -260,9 +260,9 @@ function efcOperatorGetSource(view, node) {
   return item?.id === d.efcId ? { kind, key, item, container } : null;
 }
 
-function efcOperatorSlot(item) {
+function efcOperatorSlot(item, inv) {
   const def = efcUiDef(item.id);
-  if (def.kind === 'weapon') return def.weapon?.slot;
+  if (def.kind === 'weapon') return ['primary', 'sidearm'].find((k) => inv?.slots[k] === item) || def.weapon?.slot;
   return def.kind === 'armor' || def.kind === 'pack' ? def.kind : null;
 }
 
@@ -275,7 +275,7 @@ function efcOperatorCanMove(view, source, target) {
     && efcCall('weaponmods:fit', view.inv?.slots.primary, item.id) === opKey;
   if (opTarget === 'stash') return view.hideout && (kind === 'slot' || kind === 'bag');
   if (opTarget === 'slot') {
-    if (opKey !== efcOperatorSlot(item)) return false;
+    if (!efcCall('slot:accepts', opKey, item.id)) return false;
     if (kind === 'bag') return true;
     const empty = !view.inv?.slots[opKey];
     if (kind === 'stash') return empty;
@@ -295,11 +295,11 @@ function efcOperatorMove(view, source, target) {
   }
   if (opTarget === 'hands') {
     if (view.hideout) return kind === 'slot' || efcHoMove(() => efcCall('stash:equip', key));
-    const slot = efcOperatorSlot(source.item);
     if (kind === 'bag') {
       if (!efcCall('inv:equip', EFC.inv, key)) return false;
       efcUirChanged();
     }
+    const slot = efcOperatorSlot(source.item, EFC.inv);
     const engineKey = efcUiDef(source.item.id).weapon.wkey;
     const index = PL.ent.arms?.slots.findIndex(arm => arm.def.id === engineKey);
     if (!(index >= 0) || EFC.inv?.slots[slot]?.id !== source.item.id) return false;
@@ -312,13 +312,13 @@ function efcOperatorMove(view, source, target) {
   }
   if (view.hideout) {
     const service = kind === 'stash' ? 'stash:toLoadout' : opTarget === 'stash' ? 'stash:toStash' : 'stash:equip';
-    return efcHoMove(() => efcCall(service, key));
+    return efcHoMove(() => efcCall(service, key, service === 'stash:equip' && opTarget === 'slot' ? opKey : undefined));
   }
   if (container) {
     const placement = opTarget === 'slot' ? { rev: container.rev, slot: opKey } : undefined;
     return efcCall('world:take', container.id, key, placement) !== false;
   }
-  if (efcCall('inv:equip', EFC.inv, key)) { efcUirChanged(); return true; }
+  if (efcCall('inv:equip', EFC.inv, key, opTarget === 'slot' ? opKey : undefined)) { efcUirChanged(); return true; }
   return false;
 }
 
@@ -327,7 +327,7 @@ function efcOperatorQuickMove(view, source) {
   const fallback = view.root.querySelector(
     source.kind === 'stash' ? '[data-op-target="carried"]' : '[data-op-target="stash"]'
   );
-  const slot = efcOperatorSlot(source.item);
+  const slot = efcOperatorSlot(source.item, view.inv);
   const target = !view.hideout && source.kind === 'bag' && slot
     ? view.root.querySelector(`[data-op-target="slot"][data-op-key="${slot}"]`) : fallback;
   return efcOperatorMove(view, source, target);

@@ -133,7 +133,8 @@ efcOn('died', (v, a) => {
   const name = MATCH.online && NET.nick ? NET.nick : v.name;
   efcCall('world:body', { x: v.pos.x, y: v.pos.y, z: v.pos.z }, efcClone(efcCall('inv:all', EFC.inv) || []), name);
   EFC_RAID.killer = a && a !== v ? a.name : '';
-  efcRaidEnd('dead', 2.5);
+  const hold = efcCall('raid:deadHold', v, a); // an execution holds the summary for its flash, ringing and line (45e-efc-exec-horror.js)
+  efcRaidEnd('dead', Number.isFinite(hold) ? hold : 2.5);
 });
 function efcRaidExtract(x) {
   const e = PL.ent;

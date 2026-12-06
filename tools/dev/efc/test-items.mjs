@@ -82,7 +82,7 @@ function makeCtx(store) {
   const ls = new Map([[key, JSON.stringify(original)]]);
   const first = makeCtx(ls).ctx.call('stash:get');
   const saved = ls.get(key), migrated = JSON.parse(saved);
-  ok(first.v === 2 && first.freeKit && first.loadout.slots.primary.mag === 9 && first.loadout.slots.primary.res === 13, 'v1 migration preserves preference and weapon ammo');
+  ok(first.v === 2 && first.freeKit && first.loadout.slots.sidearm.mag === 9 && first.loadout.slots.sidearm.res === 13 && !first.loadout.slots.primary, 'v1 migration preserves preference and weapon ammo (an MP5 saved as primary moves to the short rifle slot)');
   ok(first.items.some(it => it.id === 'armor_t3') && first.items.some(it => it.id === 'ammo_rifle'), 'migration banks overflow without deleting paid gear');
   ok(migrated.grids.stash[0].entries.length === first.items.length && migrated.grids.loadout.pockets.entries.length === first.loadout.bag.length, 'v2 storage includes layouts');
   const second = makeCtx(ls).ctx.call('stash:get');
@@ -167,7 +167,7 @@ function makeCtx(store) {
   const before = C('stash:get').items.length;
   C('raid:commit', 'extracted', kit);
   const after = C('stash:get');
-  ok(after.items.some((i) => i.id === 'loot_dispatch') && after.items.some((i) => i.id === 'w_mp5' && i.mag === 3) && after.items.length > before, 'extracted: items banked with their rounds');
+  ok(after.items.some((i) => i.id === 'loot_dispatch') && after.items.some((i) => i.id === 'w_ak47' && i.mag === 3) && after.items.length > before, 'extracted: items banked with their rounds');
   ok(C('inv:all', after.loadout).length === 0, 'loadout empty after commit');
   // dead loses everything
   const i2 = after.items.findIndex((i) => i.id === 'w_ak47'); C('stash:toLoadout', i2);
@@ -203,14 +203,17 @@ function makeCtx(store) {
     const s2 = Cf('stash:get');
     ok(JSON.stringify(s2.loadout) === lo0 && s2.items.some((i) => i.id === 'loot_chrono') && !s2.items.some((i) => i.id === 'w_sks'), 'extracted with the free kit: loot kept, SKS not banked, loadout untouched');
     const k3 = Cf('raid:kit', { free: false });
-    ok(k3.slots.primary && k3.slots.primary.id === 'w_mp5' && !k3.slots.primary.free && Cf('inv:all', Cf('stash:get').loadout).length === 0, 'option free: false overrides the flag: own loadout taken out');
+    ok(k3.slots.primary && k3.slots.primary.id === 'w_ak47' && !k3.slots.primary.free && Cf('inv:all', Cf('stash:get').loadout).length === 0, 'option free: false overrides the flag: own loadout taken out');
     Cf('raid:commit', 'dead', k3);
     ok(isFreeKit(Cf('raid:kit', true), Cf), 'bare boolean option');
   }
   // a bag weapon is equipped rather than adding the free pistol
   const bagW = new Map([['efc_stash_v1', JSON.stringify({ v: 1, items: [], loadout: { slots: {}, bag: [{ id: 'w_mp5', n: 1 }] } })]]);
   const bk = makeCtx(bagW).ctx.call('raid:kit');
-  ok(bk.slots.primary && bk.slots.primary.id === 'w_mp5' && !bk.slots.sidearm, 'bag weapon equipped for the raid');
+  ok(bk.slots.sidearm && bk.slots.sidearm.id === 'w_mp5' && !bk.slots.primary, 'bag weapon equipped for the raid (an SMG: short rifle slot)');
+  { const inv = makeCtx(new Map()).ctx.call('inv:new'), C2 = makeCtx(new Map()).ctx.call;
+    ok(C2('slot:accepts', 'sidearm', 'w_mp5') && C2('slot:accepts', 'sidearm', 'w_m1014') && !C2('slot:accepts', 'primary', 'w_mp5') && C2('slot:accepts', 'primary', 'w_m4') && !C2('slot:accepts', 'sidearm', 'w_m4'), 'long rifle and short rifle slots: SMGs, shotguns and pistols short');
+    ok(C2('slot:label', 'primary') === 'Long rifle' && C2('slot:label', 'sidearm') === 'Short rifle', 'slot labels'); void inv; }
   // corrupt storage
   for (const bad of ['{not json', 'null', '[]', '{"v":2}', '{"v":1,"items":"x"}', JSON.stringify({ v: 1, items: [null, 5, { id: 'zzz' }, { id: 'ammo_smg', n: 'many' }], loadout: { slots: { primary: { id: 'w_m9' }, armor: 7 }, bag: 'x' } })]) {
     let threw = false, s;
@@ -220,9 +223,9 @@ function makeCtx(store) {
   }
   const partial = makeCtx(), P = partial.ctx.call;
   const initial = P('stash:get');
-  const source = initial.items.findIndex(it => it.id === 'ammo_rifle');
+  const source = initial.items.findIndex(it => it.id === 'ammo_pistol');
   ok(P('stash:toLoadout', source, 12), 'stash can send part of a stack to the loadout');
-  const sent = P('stash:get'), received = sent.loadout.bag.findIndex(it => it.id === 'ammo_rifle');
+  const sent = P('stash:get'), received = sent.loadout.bag.findIndex(it => it.id === 'ammo_pistol');
   ok(sent.items[source].n === initial.items[source].n - 12 && sent.loadout.bag[received].n === 12, 'partial send conserves rounds');
   ok(P('stash:toStash', received, 5) && P('stash:get').loadout.bag[received].n === 7, 'loadout can return part of a stack');
   const afterReturn = JSON.stringify(P('stash:get'));
@@ -230,7 +233,7 @@ function makeCtx(store) {
   ok(!P('stash:toStash', 'primary', 2) && JSON.stringify(P('stash:get')) === afterReturn, 'invalid slot count leaves both inventories unchanged');
   const persisted = partial.ctx.localStorage.getItem('efc_stash_v1');
   const restored = makeCtx(new Map([['efc_stash_v1', persisted]])).ctx.call('stash:get');
-  const rounds = items => items.filter(it => it.id === 'ammo_rifle').reduce((total, it) => total + it.n, 0);
+  const rounds = items => items.filter(it => it.id === 'ammo_pistol').reduce((total, it) => total + it.n, 0);
   ok(rounds(restored.items) === rounds(initial.items) - 7 && rounds(restored.loadout.bag) === 7, 'split moves survive reload');
   partial.ctx.localStorage.setItem = () => { throw new Error('disk full'); };
   ok(!P('stash:toStash', received, 1) && !P('stash:toLoadout', source, 1) && JSON.stringify(P('stash:get')) === afterReturn,

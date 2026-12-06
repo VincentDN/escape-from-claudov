@@ -36,6 +36,10 @@ function efcSlotFor(id) {
   return null;
 }
 
+/* Does slot accept item id? Long rifle (primary): assault rifles and longer; short rifle (sidearm): pistols, SMGs, shotguns */
+function efcSlotAccepts(slot, id) { return !!slot && efcSlotFor(id) === slot; }
+/* Slots an item may go to, preferred first */
+function efcSlotsFor(id) { const p = efcSlotFor(id); return p ? [p, ...EFC_SLOTS.filter((s) => s !== p && efcSlotAccepts(s, id))] : []; }
 /* Merges a stackable item into a list of stacks (fills existing stacks, then appends new ones). Mutates `list`. */
 function efcStackInto(list, it) {
   const max = efcStackMax(it.id);
@@ -48,8 +52,8 @@ function efcStackInto(list, it) {
 function efcInvAdd(inv, item) {
   if (!efcInvOk(inv)) return false;
   const it = efcItemNorm(item); if (!it) return false;
-  const slot = efcSlotFor(it.id);
-  if (slot && !inv.slots[slot]) { inv.slots[slot] = it; return true; }
+  const slot = efcSlotsFor(it.id).find((k) => !inv.slots[k]);
+  if (slot) { inv.slots[slot] = it; return true; }
   if (!efcFits(efcInvWeight(inv) + efcItemWeight(it), efcInvCap(inv))) return false;
   const bag = efcClone(inv.bag);
   efcStackInto(bag, it);
@@ -69,9 +73,12 @@ function efcInvRemove(inv, bagIdx, n) {
 }
 /* Equips bag entry bagIdx into its slot, swapping the slot's item into the bag at the same index. Refused when the bag would end
    over the (new) carry limit. */
-function efcInvEquip(inv, bagIdx) {
+function efcInvEquip(inv, bagIdx, want) {
   if (!efcInvOk(inv) || !Number.isInteger(bagIdx) || !inv.bag[bagIdx]) return false;
-  const it = inv.bag[bagIdx], slot = efcSlotFor(it.id); if (!slot) return false;
+  const it = inv.bag[bagIdx], ok = efcSlotsFor(it.id);
+  // a slot asked for (dragged onto it) must accept the item; else the first free one that does, else the preferred one
+  const slot = want !== undefined && want !== null ? (ok.includes(want) ? want : null) : ok.find((k) => !inv.slots[k]) || ok[0];
+  if (!slot) return false;
   const old = inv.slots[slot];
   const bag = inv.bag.slice(); if (old) bag[bagIdx] = old; else bag.splice(bagIdx, 1);
   const cap = efcInvCap({ slots: Object.assign({}, inv.slots, { [slot]: it }), bag });
@@ -115,6 +122,8 @@ efcProvide('inv:value', efcInvValue);
 efcProvide('inv:add', efcInvAdd);
 efcProvide('inv:remove', efcInvRemove);
 efcProvide('inv:equip', efcInvEquip);
+efcProvide('slot:accepts', efcSlotAccepts);
+efcProvide('slot:label', (slot) => EFC_SLOT_LABELS[slot] || slot);
 efcProvide('inv:unequip', efcInvUnequip);
 efcProvide('inv:all', efcInvAll);
 efcProvide('inv:weapons', efcInvWeapons);
@@ -124,7 +133,7 @@ efcProvide('inv:weaponItems', efcInvWeaponItems);
 efcOn('loot:give', (item, containerId, cell, slot) => {
   if (!item) return;
   const swap = slot && slot !== 'pack' && efcInvOk(EFC.inv) && efcItemNorm(item);
-  if (swap && efcSlotFor(swap.id) === slot) { // dragged onto an equipment slot: equip it, the old item goes on the ground
+  if (swap && efcSlotAccepts(slot, swap.id)) { // dragged onto an equipment slot: equip it, the old item goes on the ground
     const old = EFC.inv.slots[slot];
     EFC.inv.slots[slot] = swap;
     if (old) efcCall('world:put', null, old);

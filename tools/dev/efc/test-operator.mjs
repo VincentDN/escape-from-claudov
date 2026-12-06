@@ -12,9 +12,10 @@ try {
   const drawTime = await page.evaluate(() => EFC_OPERATOR_VIEWS.get('efcOpHideout').drawTime);
   await page.waitForFunction(t => EFC_OPERATOR_VIEWS.get('efcOpHideout').drawTime > t, drawTime);
   assert.equal(await page.locator('#efcOpStash [data-efc-id="med_kit"]').getAttribute('data-tone'), 'green');
-  assert.equal(await page.locator('#scr-hideout .efc-op-slot').count(), 8);
+  assert.equal(await page.locator('#scr-hideout .efc-op-slot[data-op-target="slot"]').count(), 7); // head, face, armour, rig, pack, long rifle, short rifle
+  assert.deepEqual(await page.locator('#scr-hideout .efc-op-slot[data-op-target="slot"] > span').allTextContents().then((a) => a.filter(Boolean)), ['Head', 'Face', 'Armour', 'Rig', 'Backpack', 'Long rifle', 'Short rifle']);
   assert.equal(await page.locator('#scr-hideout .efc-op-quick button').count(), 9);
-  assert.match(await page.locator('#scr-hideout .efc-op-hands').textContent(), /MP5/i);
+  assert.match(await page.locator('#scr-hideout .efc-op-hands').textContent(), /AK-47/i);
 
   const angle = () => page.evaluate(() => EFC_OPERATOR_VIEWS.get('efcOpHideout').angle);
   const firstAngle = await angle();
@@ -28,6 +29,7 @@ try {
   assert.match(await page.locator('#efcPrev').textContent(), /Weight/);
   await page.mouse.move(4, 4);
   const stashTarget = page.locator('#efcOpHideoutGrids [data-op-target="carried"]').first();
+  await stashTarget.evaluate((el) => el.scrollIntoView({ block: 'center' })); // the long rifle's attachment list sits above the grids
   const sourceRect = await stash.boundingBox(), targetRect = await stashTarget.boundingBox();
   await page.mouse.move(sourceRect.x + sourceRect.width / 2, sourceRect.y + sourceRect.height / 2);
   await page.mouse.down();
@@ -45,10 +47,11 @@ try {
 
   const rifleAmmo = page.locator('#efcOpStash [data-efc-id="ammo_rifle"]').first();
   const previousAmmo = Number(await rifleAmmo.getAttribute('data-efc-n'));
+  const carriedAmmo = await page.evaluate(() => efcCall('stash:get').loadout.bag.filter(item => item.id === 'ammo_rifle').reduce((t, item) => t + item.n, 0));
   await rifleAmmo.click({ modifiers: ['Control'] });
   assert.equal(Number(await rifleAmmo.getAttribute('data-efc-n')), Math.ceil(previousAmmo / 2));
   assert.equal(await page.evaluate(() => efcCall('stash:get').loadout.bag.filter(item => item.id === 'ammo_rifle')
-    .reduce((total, item) => total + item.n, 0)), Math.floor(previousAmmo / 2));
+    .reduce((total, item) => total + item.n, 0)), carriedAmmo + Math.floor(previousAmmo / 2));
 
   const quick = page.locator('#scr-hideout [data-op-target="quick"][data-op-key="0"]');
   await page.locator('#efcOpHideoutGrids [data-efc-id="med_kit"]').dragTo(quick);
@@ -65,7 +68,7 @@ try {
   await page.keyboard.press('Tab');
   await page.locator('#efcInv').waitFor();
   assert.equal(await page.evaluate(() => MATCH.state === 'playing' && efcCall('ui:busy') && !PL.held), true);
-  assert.equal(await page.locator('#efcInv .efc-op-slot').count(), 8);
+  assert.equal(await page.locator('#efcInv .efc-op-slot[data-op-target="slot"]').count(), 7);
   await page.keyboard.press('Escape');
   await page.locator('#efcInv').waitFor({ state: 'hidden' });
 

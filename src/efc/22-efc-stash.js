@@ -10,10 +10,11 @@ let efcStashCur = null, efcStashFreeRaid = false; // efcStashFreeRaid: the raid 
 
 function efcStashStarter() {
   const loadout = efcInvNew();
-  for (const it of [{ id: 'w_mp5', n: 1 }, { id: 'w_m9', n: 1 }, { id: 'armor_t1', n: 1 }, { id: 'pack_s', n: 1 },
-    { id: 'ammo_smg', n: 60 }, { id: 'ammo_pistol', n: 30 }, { id: 'med_bandage', n: 2 }]) efcInvAdd(loadout, it);
+  // long rifle AK-47, short rifle MP5 (owner, 6 Dec 2026: the two weapon slots are long and short)
+  for (const it of [{ id: 'w_ak47', n: 1 }, { id: 'w_mp5', n: 1 }, { id: 'armor_t1', n: 1 }, { id: 'pack_s', n: 1 },
+    { id: 'ammo_rifle', n: 60 }, { id: 'ammo_smg', n: 60 }, { id: 'med_bandage', n: 2 }]) efcInvAdd(loadout, it);
   const items = [];
-  for (const it of [{ id: 'w_ak47', n: 1 }, { id: 'w_usp', n: 1 }, { id: 'ammo_rifle', n: 90 }, { id: 'ammo_pistol', n: 36 },
+  for (const it of [{ id: 'w_m9', n: 1 }, { id: 'w_usp', n: 1 }, { id: 'ammo_rifle', n: 30 }, { id: 'ammo_pistol', n: 66 },
     { id: 'med_bandage', n: 3 }, { id: 'med_kit', n: 1 }]) { const n = efcItemNorm(it); if (n) efcStackInto(items, n); }
   return { v: 2, items, loadout };
 }
@@ -22,8 +23,13 @@ function efcInvSanitize(raw) {
   const inv = efcInvNew();
   if (!raw || typeof raw !== 'object') return inv;
   const slots = raw.slots && typeof raw.slots === 'object' ? raw.slots : {};
-  for (const s of EFC_SLOTS) { const it = efcItemNorm(slots[s]); if (it && efcSlotFor(it.id) === s) inv.slots[s] = it; }
+  const moved = []; // a weapon saved in a slot it no longer fits (the long and short rifle slots, 6 Dec 2026): to its own slot, else the bag
+  for (const s of EFC_SLOTS) {
+    const it = efcItemNorm(slots[s]); if (!it) continue;
+    if (efcSlotAccepts(s, it.id)) inv.slots[s] = it; else if (efcItemDef(it.id).kind === 'weapon') moved.push(it);
+  }
   if (Array.isArray(raw.bag)) efcGridStoredItems(inv.bag, raw.bag);
+  for (const it of moved) { const s = efcSlotFor(it.id); if (!inv.slots[s]) inv.slots[s] = it; else inv.bag.push(it); } // (overflow goes to the stash on load)
   return inv;
 }
 function efcStashLoad() {
@@ -160,9 +166,9 @@ efcProvide('raid:freeKit', efcFreeKit);
 efcProvide('raid:kit', efcRaidKit);
 efcProvide('raid:commit', efcRaidCommit);
 /* Hideout: equip a bag item of the stored loadout into its slot, and save */
-function efcStashEquip(bagIdx) {
+function efcStashEquip(bagIdx, slot) {
   const st = efcStash();
-  if (!efcInvEquip(st.loadout, bagIdx)) return false;
+  if (!efcInvEquip(st.loadout, bagIdx, slot)) return false;
   efcStashSave();
   return true;
 }

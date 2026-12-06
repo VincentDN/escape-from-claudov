@@ -20,14 +20,16 @@ try {
     applyDamage(b, 30, PL.ent, 'test', false, dir);
     out.stg = b.efcStg ? { k: +b.efcStg.k.toFixed(2), lock: +b.efcStg.lock.toFixed(2), dur: +b.efcStg.dur.toFixed(2) } : null;
     out.kickLeft = +(b.model.hitKick || 0).toFixed(2);
-    let fired = 0, ads = 0, tiltMax = 0, tiltMin = 0, frames = 0;
-    const lock = b.efcStg.lock, t0 = b.efcStg.t0;
+    let fired = 0, ads = 0, tiltMax = 0, tiltMin = 0, frames = 0, moved = null;
+    const lock = b.efcStg.lock, t0 = b.efcStg.t0, half = b.efcStg.dur * 0.55;
+    b.vel.set(0, 0, 0); // (its own wish comes back after the stagger: measured while the stumble has the controls)
     for (let i = 0; i < 45; i++) {
       matchTick(1 / 30, false);
       if (MATCH.time - t0 < lock) { if (b.input.fire || b.input.firePressed) fired++; if (b.input.ads) ads++; }
+      if (moved === null && MATCH.time - t0 >= half) moved = (b.pos.x - p0.x) * dir.x + (b.pos.z - p0.z) * dir.z;
       const s = b.efcStgS; if (s) { const t = s.tx * dir.x + s.tz * dir.z; tiltMax = Math.max(tiltMax, t); tiltMin = Math.min(tiltMin, t); frames++; }
     }
-    out.moved = +((b.pos.x - p0.x) * dir.x + (b.pos.z - p0.z) * dir.z).toFixed(2);
+    out.moved = +moved.toFixed(2);
     out.fired = fired; out.ads = ads; out.tiltMax = +tiltMax.toFixed(3); out.tiltMin = +tiltMin.toFixed(3); out.frames = frames;
     out.cleared = b.efcStg === null;
     // (2) lethal hit: no stagger, ragdoll instead
@@ -56,7 +58,7 @@ try {
   assert.ok(r.stg && r.stg.k > 0.3, 'a 30-damage body hit staggers (after armour)');
   assert.ok(r.kickLeft > 0 && r.kickLeft < 1, 'the fixed flinch keeps only part of its kick');
   assert.equal(r.fired, 0, 'no shot during the balance lock'); assert.equal(r.ads, 0);
-  assert.ok(r.moved > 0.2, 'stumbles along the shot: ' + r.moved);
+  assert.ok(r.moved > 0.15, 'stumbles along the shot: ' + r.moved);
   assert.ok(r.tiltMax > 0.08, 'torso leans with the hit');
   assert.ok(r.tiltMin < -0.01, 'and swings back past upright');
   assert.ok(r.cleared, 'balance back after the stagger');

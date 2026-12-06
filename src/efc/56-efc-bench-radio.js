@@ -106,8 +106,9 @@ function efcBradioBuild(ctx) {
   efcBradioLoop(ctx, efcBradioFire(ctx), fire); fire.connect(efcBradioFilter(ctx, 'lowpass', 2600)).connect(firePan).connect(camp);
   const wind = efcBradioGain(ctx, 0.35), windTone = efcBradioFilter(ctx, 'lowpass', 420);
   efcBradioLoop(ctx, efcBradioNoise(ctx, 6, true), wind); wind.connect(windTone).connect(camp);
-  // Walla: gruff Yantesian soldiers round the camp (ElevenLabs takes, assets/music/camp-walla.ogg), nearer and clearer than the murmur
-  G.walla = efcBradioGain(ctx, 0.75); const wallaTone = efcBradioFilter(ctx, 'lowpass', 3200);
+  // Walla: gruff Yantesian soldiers round the camp (ElevenLabs takes, assets/music/camp-walla.ogg), nearer and clearer than the murmur,
+  // about 7 dB under the radio at the default mix: clearly heard, not on top of the song
+  G.walla = efcBradioGain(ctx, 1.6); const wallaTone = efcBradioFilter(ctx, 'lowpass', 3200);
   G.walla.connect(wallaTone); wallaTone.connect(G.amb); wallaTone.connect(efcBradioReverb(ctx, 1.8)).connect(efcBradioGain(ctx, 0.35)).connect(G.amb);
   efcWallaLoad(ctx);
   // Scheduler 1.5 s ahead, so background-tab timer throttling does not gap it; idle while the camp is silent
@@ -123,7 +124,7 @@ function efcBradioBuild(ctx) {
   return G;
 }
 /* Camp walla: one take at a time from the packed file, sometimes overlapping the next speaker, each from its own spot round the fire */
-const EFC_WALLA_SEGS = []; // [start s, length s, voice] from tools/sfx/camp_walla.py
+const EFC_WALLA_SEGS = [[0.0,14.556,0],[14.806,15.524,0],[30.58,11.448,1],[42.278,11.164,1],[53.692,14.526,2],[68.468,15.7,2],[84.418,9.004,3],[93.673,8.684,3],[102.606,10.696,1],[113.552,13.944,1],[127.747,10.549,0]]; // [start s, length s, voice] from tools/sfx/camp_walla.py
 const EFC_WALLA = { buf: null, loading: false, next: 0, recent: [], pans: [-0.6, 0.55, -0.2, 0.8] };
 function efcWallaLoad(ctx) {
   const url = typeof efcMusicUrl === 'function' ? efcMusicUrl('camp-walla') : '';

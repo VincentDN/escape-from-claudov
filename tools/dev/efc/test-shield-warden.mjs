@@ -11,6 +11,8 @@ try {
   const r = await page.evaluate(() => {
     const out = {};
     out.count = [3, 5, 14, 21, 40].map(efcShwCount);
+    out.pack = !!SFX_PACKS.barks_shield;
+    out.bank = efcBarkVoiceBank({ voice: 'h', kind: 'spot' });
     out.picked = (efcCall('shield:info') || []).length;
     const P = efcShwPlate(0, 0, 0, 0, 0); // facing -z, plate centre about 0.42 m in front
     out.front = +efcShwRayT(P, new V3(0, 1.1, -10), new V3(0, 0, 1), 50).toFixed(2);
@@ -75,6 +77,7 @@ try {
   });
   console.log(JSON.stringify(r));
   assert.deepEqual(r.count, [0, 1, 2, 3, 3]);
+  assert.ok(r.pack, 'the shout pack is built'); assert.equal(r.bank, 'bark_x_spot', 'other barks fall back to the specials voice');
   assert.ok(r.picked >= 1, 'a raid with enough Wardens fields a Shield Warden');
   assert.ok(r.front > 9 && r.front < 9.8, 'the plate sits in front of him: ' + r.front);
   assert.equal(r.high, -1); assert.equal(r.wide, -1);

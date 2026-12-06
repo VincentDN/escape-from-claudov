@@ -7,10 +7,11 @@ const SHOTS = process.env.SHOTS || '/tmp';
 const fails = [];
 const check = (ok, what, extra) => { console.log((ok ? 'ok   ' : 'FAIL ') + what + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); if (!ok) fails.push(what); };
 
-// credits screen lists every source of assets/sfx/credits.json that is not plain CC0
+// credits screen lists every source of assets/sfx/credits.json that owes attribution
+// (not CC0, not our own generated work, not ElevenLabs output made on the owner's paid account)
 const shell = fs.readFileSync(path.join(REPO, 'shell.html'), 'utf8');
 const sfx = JSON.parse(fs.readFileSync(path.join(REPO, 'assets/sfx/credits.json'), 'utf8')).sources;
-const owed = Object.keys(sfx).filter((k) => !/^CC0/.test(sfx[k].licence));
+const owed = Object.keys(sfx).filter((k) => !/^CC0|^Own work|^ElevenLabs/.test(sfx[k].licence));
 check(owed.every((k) => shell.includes(`data-src="${k}"`)), 'credits list every non-CC0 sound source', owed.filter((k) => !shell.includes(`data-src="${k}"`)));
 
 const { browser, page, errors } = await openGame({ w: 1280, h: 720 });

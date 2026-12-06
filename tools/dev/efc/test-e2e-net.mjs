@@ -113,7 +113,7 @@ if (landing) {
 }
 
 // the guest dies: its body, with its kit, exists on the host, and the host can loot it
-const gd = await guest.evaluate(() => { const carried = efcCall('inv:all', EFC.inv).length, p = { x: PL.ent.pos.x, z: PL.ent.pos.z }; PL.ent.protT = 0; applyDamage(PL.ent, 999, entities.find((e) => !e.isPlayer), 'M4A1', false, new V3(1, 0, 0)); return { carried, p, alive: PL.ent.alive }; });
+const gd = await guest.evaluate(() => { const carried = efcCall('inv:all', EFC.inv).length, p = { x: PL.ent.pos.x, z: PL.ent.pos.z }; PL.ent.protT = 0; const bot = entities.find((e) => !e.isPlayer); /* the first hit downs (C16-9), the second kills */ for (let i = 0; i < 2; i++) applyDamage(PL.ent, 999, bot, 'M4A1', false, new V3(1, 0, 0)); return { carried, p, alive: PL.ent.alive }; });
 const LIVE = 'if (PL.ent.alive) { PL.ent.health = 100; PL.ent.protT = 1; }'; // the host must survive to loot the body
 await settle(300); await stepBoth(both, 1, LIVE); await settle(300); await stepBoth(both, 3, LIVE); await settle(300);
 const hb = await host.evaluate((p) => { const b = (efcCall('world:list') || []).find((c) => c.kind === 'body' && Math.hypot(c.x - p.x, c.z - p.z) < 3); if (!b) return null; PL.ent.pos.set(b.x + 0.8, b.y, b.z); PL.ent.vel.set(0, 0, 0); return { id: b.id, items: b.items.length, name: b.name }; }, gd.p);

@@ -12,11 +12,12 @@ const activate = async (page, selector) => {
   await control.waitFor({ state: 'visible', timeout: 45_000 });
   await control.evaluate((button) => button.click());
 };
-const screen = async (page, name, root, shot) => {
+// family: the font a screen's text must use. The raid HUD uses the bodycam OSD font since C26-5, everything else Inter.
+const screen = async (page, name, root, shot, family = 'Inter') => {
   for (const size of sizes) {
     await page.setViewportSize(size);
     await page.locator(root).waitFor({ state: 'visible', timeout: 45_000 });
-    const results = await page.evaluate(async (root) => {
+    const results = await page.evaluate(async ([root, family]) => {
       const target = document.querySelector(root);
       const settle = (element) => Promise.allSettled(element.getAnimations({ subtree: true }).filter(
         (animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime)
@@ -29,11 +30,11 @@ const screen = async (page, name, root, shot) => {
         await document.fonts.ready;
         const candidates = [...document.querySelectorAll('*')].filter((element) =>
           element instanceof HTMLElement && element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
-          getComputedStyle(element).fontFamily.split(',').some((name) => name.trim().replace(/^["']|["']$/g, '') === 'Inter'));
+          getComputedStyle(element).fontFamily.split(',').some((name) => name.trim().replace(/^["']|["']$/g, '') === family));
         return {
           total: candidates.length,
           inScreen: candidates.filter((element) => target.contains(element)).length,
-          fonts: [...document.fonts].filter((face) => face.family === 'Inter' && face.status === 'loaded').map((face) => face.weight),
+          fonts: [...document.fonts].filter((face) => face.family.replace(/^["']|["']$/g, '') === family && face.status === 'loaded').map((face) => face.weight),
           overflow: candidates.filter((element) => element.scrollWidth > element.clientWidth + 1).map((element) => ({
             selector: element.id ? '#' + element.id : element.tagName.toLowerCase() + (element.classList.length ? '.' + [...element.classList].join('.') : ''),
             sample: element.textContent.trim().replace(/\s+/g, ' ').slice(0, 65),
@@ -47,13 +48,13 @@ const screen = async (page, name, root, shot) => {
           await settle(warning);
         }
       }
-    }, root);
+    }, [root, family]);
     const label = `${name} at ${size.width}×${size.height}`;
     if (!results.fonts.length || !results.inScreen || results.overflow.length) {
       console.error('FAIL', label, JSON.stringify(results));
       failed++;
     } else {
-      console.log('PASS', label, `(${results.total} Inter elements, ${results.inScreen} in screen)`);
+      console.log('PASS', label, `(${results.total} ${family} elements, ${results.inScreen} in screen)`);
     }
     if (shot && screenshots && size.width === sizes[0].width) {
       if (shot === 'hideout') {
@@ -78,7 +79,7 @@ try {
     await activate(page, root + ' [data-back]');
   }
   await startSolo(page);
-  await screen(page, 'raid HUD', '#hud', 'raid-hud');
+  await screen(page, 'raid HUD', '#hud', 'raid-hud', 'EFC OSD');
   await page.keyboard.press('Tab');
   await screen(page, 'operator inventory', '#efcInv');
   await page.keyboard.press('Tab');

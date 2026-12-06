@@ -25,7 +25,7 @@ for (const f of files) {
   total += fs.statSync(path.join(DIR, f)).size;
   let s; try { s = decode(f); } catch (e) { check('(1) decodes: ' + f, false, String(e).slice(0, 200)); continue; }
   const frames = s.length / 2; let peak = 0; for (let i = 0; i < s.length; i++) peak = Math.max(peak, Math.abs(s[i]));
-  check('(1) decodes: ' + f, frames > RATE, { seconds: +(frames / RATE).toFixed(1) });
+  check('(1) decodes: ' + f, frames > (/squelch/.test(f) ? RATE / 10 : RATE), { seconds: +(frames / RATE).toFixed(1) });
   check('(1) peak below 0 dBFS: ' + f, peak < 0.999, { peakDb: +db(peak).toFixed(2) });
   if (!LOOPS.test(f)) continue;
   // loop seam: the last 50 ms run into the first 50 ms without a jump in level or in the waveform
@@ -38,11 +38,14 @@ for (const f of files) {
   const dur = frames / RATE;
   if (f.startsWith('menu-theme')) check('(1) menu theme is 2 to 4 minutes', dur >= 120 && dur <= 240, { seconds: +dur.toFixed(1) });
 }
-check('(1) total under 12 MB', total < 12e6, { MB: +(total / 1e6).toFixed(2) });
+// 13 MB since the range radio songs (Yantis anthem and lament, 6 Dec 2026)
+check('(1) total under 13 MB', total < 13e6, { MB: +(total / 1e6).toFixed(2) });
+// a CC source needs its https url; our own songs (the Yantis radio songs) need no url
+const efcMusicSourceOk = (src) => (/^CC/.test(src.licence) && /^https:\/\//.test(src.url)) || /our own content/i.test(src.licence);
 const cred = JSON.parse(fs.readFileSync(path.join(DIR, 'credits.json'), 'utf8'));
 const ids = new Set(cred.sons.map((x) => x.id));
 check('(1) every file has a credits entry', files.every((f) => ids.has(f.slice(0, -4))), files.filter((f) => !ids.has(f.slice(0, -4))));
-check('(1) every credits entry has a file and a source with url and licence', cred.sons.every((x) => files.includes(x.id + '.ogg') && cred.sources[x.source] && /^https:\/\//.test(cred.sources[x.source].url) && /^CC/.test(cred.sources[x.source].licence)));
+check('(1) every credits entry has a file and a source with url and licence', cred.sons.every((x) => files.includes(x.id + '.ogg') && cred.sources[x.source] && efcMusicSourceOk(cred.sources[x.source])), cred.sons.filter((x) => !(files.includes(x.id + '.ogg') && cred.sources[x.source] && efcMusicSourceOk(cred.sources[x.source]))).map((x) => x.id));
 check('(1) four beds/menu loops, four stings', files.filter((f) => LOOPS.test(f)).length === 4 && files.filter((f) => f.startsWith('sting-')).length === 4);
 
 // ---------- (2) game ----------
@@ -101,7 +104,8 @@ check('(d) music stops on raid end', !r.live && !r.bed && c.some((x) => x.what =
 // (e) killed sting, once
 await fresh();
 await simRun(page, 50, KEEP);
-await ev(() => { const b = entities.find((e) => !e.isPlayer && e.alive); applyDamage(PL.ent, 500, b, 'test', false); });
+// a body hit that would kill downs the player (C16-9); the next hit kills, through the normal death path
+await ev(() => { const b = entities.find((e) => !e.isPlayer && e.alive); applyDamage(PL.ent, 500, b, 'test', false); applyDamage(PL.ent, 500, b, 'test', false); });
 await simRun(page, 15);
 c = await calls();
 check('(e) killed sting, once', c.filter((x) => x.what === 'sting' && x.kind === 'dead').length === 1, c.filter((x) => x.what === 'sting'));

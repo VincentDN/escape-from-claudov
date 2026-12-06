@@ -1154,7 +1154,6 @@ Niveau supérieur ⇒ Level up
 Notifications : {0} non lue ⇒ Notifications: {0} unread
 Notifications : {0} non lues ⇒ Notifications: {0} unread
 Notifications ⇒ =
-Art Lab ⇒ =
 à l'instant ⇒ just now
 il y a {0} min ⇒ {0} min ago
 il y a {0} h ⇒ {0} h ago
@@ -1771,7 +1770,7 @@ Contents ⇒ =
 Take all ⇒ =
 Raid over ⇒ =
 Raid again ⇒ =
-a fork of Riposte ⇒ =
+A fork of Riposte ⇒ =
 Weapon handling uses ElevenLabs Foley. The original reference takes were supplied by Partisan Project. ⇒ =
 Carabine ⇒ Carbine
 Vieille carabine semi-automatique à dix coups, chargée cartouche par cartouche. Lente et rude, mais elle ne coûte rien. ⇒ An old ten-round semi-automatic carbine, loaded one round at a time. Slow and rough, but it costs nothing.
@@ -1804,3 +1803,5 @@ Quick slots ⇒ =
 Vicinity ⇒ =
 Open selected weapon in workbench ⇒ =
 Kotwica emblem drawing by Paweł Kruczyński, Wikimedia Commons, CC BY-SA 4.0 (site icon and intro flag adapted from it). ⇒ =
+Press any button ⇒ =
+Slow-mo (Caps Lock in a raid, slows everyone online) ⇒ =

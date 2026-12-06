@@ -11,7 +11,7 @@
    Fonts: tools/build_osd_fonts.py. North is the map's -z axis. */
 Settings.efcHudBodycam ??= true;
 const EFC_BHUD = {
-  el: null, strip: null, head: null, deg: null, ppd: 2, // compass: font pixels per degree
+  el: null, strip: null, head: null, headN: null, size: null, deg: null, ppd: 2, // compass: font pixels per degree
   osd: {}, check: null, t: 0, seen: new Set(), dec: new Set(),
   hold: 0.45, dur: 0.7, stagger: 0.09, // decode: seconds fully in Yantis, seconds per element, delay between elements
   replay: 'once', // 'once': a text decodes the first time it appears in a raid; 'always': every time it reappears
@@ -133,7 +133,7 @@ function efcBhudBuild() {
   const [state, stateBar, hp] = mk('efcOsdBL', ['efcb-state', 'efcb-sbar', 'efcb-hp']);
   const [wpn, ammo, ticks, dist] = mk('efcOsdBR', ['efcb-wpn', 'efcb-ammo', 'efcb-tk', 'efcb-dist efcb-f']);
   const [title, prompt, bar] = mk('efcOsdC', ['efcb-title', 'efcb-prompt', 'efcb-pbar']);
-  Object.assign(EFC_BHUD, { el, strip: el.firstChild, head: el.lastChild, osd: { hint, clock, ext, state, stateBar, hp, wpn, ammo, ticks, dist, title, prompt, bar } });
+  Object.assign(EFC_BHUD, { el, strip: el.firstChild, head: el.lastChild, headN: el.lastChild.lastChild, osd: { hint, clock, ext, state, stateBar, hp, wpn, ammo, ticks, dist, title, prompt, bar } });
   efcBhudCompassLabels();
 }
 
@@ -213,15 +213,18 @@ efcOn('tick', (dt) => {
   const deg = Math.round(efcBhudHeading(typeof efcFreeLookYaw === 'function' ? efcFreeLookYaw() : PL.yaw) * 2) / 2;
   if (deg === EFC_BHUD.deg) return;
   EFC_BHUD.deg = deg;
-  const p = $('hud').clientHeight / 540, half = EFC_BHUD.el.clientWidth / 2;
-  EFC_BHUD.strip.style.transform = `translateX(${half - (deg + 360) * EFC_BHUD.ppd * p}px)`;
-  EFC_BHUD.head.innerHTML = '^<br>' + String(Math.round(deg) % 360).padStart(3, '0');
+  // C7: sizes are read once per resize, not per frame (reading them after this frame's HUD writes forced a full layout, about 7 ms a frame while turning)
+  let sz = EFC_BHUD.size;
+  if (!sz) { sz = { p: $('hud').clientHeight / 540, half: EFC_BHUD.el.clientWidth / 2 }; if (sz.p > 0 && sz.half > 0) EFC_BHUD.size = sz; }
+  EFC_BHUD.strip.style.transform = `translateX(${sz.half - (deg + 360) * EFC_BHUD.ppd * sz.p}px)`;
+  EFC_BHUD.headN.data = String(Math.round(deg) % 360).padStart(3, '0');
 });
 efcOn('mag:readout', (weapon) => { EFC_BHUD.check = weapon || null; EFC_BHUD.t = 0; });
 efcOn('raid:begin', () => {
-  efcBhudSync(); EFC_BHUD.deg = null; EFC_BHUD.check = null; EFC_BHUD.seen.clear(); EFC_BHUD.dec.clear();
+  efcBhudSync(); EFC_BHUD.deg = null; EFC_BHUD.size = null; EFC_BHUD.check = null; EFC_BHUD.seen.clear(); EFC_BHUD.dec.clear();
   if (!EFC_BHUD.strip) return;
   for (const n of Object.values(EFC_BHUD.osd)) { n.__bt = null; n.__key = undefined; n.__hp = undefined; n.__h = undefined; n.innerHTML = ''; }
   efcBhudCompassLabels();
 });
 efcOn('ui:init', efcBhudSync);
+if (typeof addEventListener === 'function') addEventListener('resize', () => { EFC_BHUD.size = null; EFC_BHUD.deg = null; });

@@ -7,7 +7,7 @@
    How it plays: the pack hangs under VM.holder, fitted once so its gun lies on ours (bounding boxes, then EFC_FPPACK.guns[id].fit),
    so hip, aim, sway and our spring recoil still move it; its clips give the arms and the gun's own motion:
    idle (loop), fire (from the start at each shot), reload and empty reload (fitted to the engine's reload time), bolt (L96), pump and shell-by-shell loading (shotguns), draw.
-   Any other action (mag check, inspect...) hands the view back to our procedural arms until it ends. */
+   Any other action (mag check, inspect...) keeps the pack at rest while the engine moves the view; a change of clip cross-fades. */
 Settings.efcFpPack ??= true;
 const EFC_FPPACK = {
   guns: {
@@ -17,18 +17,19 @@ const EFC_FPPACK = {
       reloadEmpty: ['Armature|Reload', 0, 2.083], draw: ['Armature|Take', 0, 0.625] } },
     ak47: { file: 'ak', clips: { idle: ['allanims', 6.45, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 3.3],
       reload: ['allanims', 3.3, 5.07], draw: ['allanims', 5.07, 6.45] } },
-    g3: { file: 'g3', clips: { idle: ['allanims', 6.6, 7.7], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
+    g3: { file: 'g3', clips: { idle: ['allanims', 6.6, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
       reload: ['allanims', 3.0, 4.95], draw: ['allanims', 4.95, 6.6] } },
-    l96: { file: 'sniper', clips: { idle: ['allanims', 5.0, 6.1], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
+    l96: { file: 'sniper', clips: { idle: ['allanims', 5.0, 6.0], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
       reload: ['allanims', 1.7, 3.3], reloadEmpty: ['allanims', 1.7, 3.3], draw: ['allanims', 3.3, 5.0] } },
     // shotguns: pump after each shot, shells loaded one by one (start, one per shell, end); the Remington pack has no draw clip
     rem870: { file: 'rem870', arms: /\smaterial$/, clips: { idle: ['Armature|SG_FPS_Idle', 0, 2.48], fire: ['Armature|SG_FPS_Shot', 0, 0.35],
       pump: ['Armature|SG_FPS_Shot', 0.35, 0.98], shellStart: ['Armature|SG_FPS_Reload', 0, 0.6], shell: ['Armature|SG_FPS_Reload', 1.73, 3.07],
       shellEnd: ['Armature|SG_FPS_Reload', 5.2, 6.8] } },
-    spas12: { file: 'spas12', fitSkip: /Case/, fit: { s: 0.5 }, clips: { idle: ['RIG_UE5_Comando_Idle', 0, 2.5], fire: ['RIG_UE5_Comando_Fire', 0, 0.8],
+    spas12: { file: 'spas12', fitSkip: /Case/, fit: { s: 0.58, p: [0.015, 0.05, 0.03] }, clips: { idle: ['RIG_UE5_Comando_Idle', 0, 2.5], fire: ['RIG_UE5_Comando_Fire', 0, 0.8],
       pump: ['RIG_UE5_Comando_Accion_Fire', 0, 1.25], shellStart: ['RIG_UE5_Comando_IdleToReload', 0, 1.0], shell: ['RIG_UE5_Comando_Reload', 0, 1.667],
       shellEnd: ['RIG_UE5_Comando_ReloadToIdle', 0, 0.917], draw: ['RIG_UE5_Comando_Equip', 0, 1.167] } },
   },
+  blend: 0.12, // seconds of cross-fade between two clips
   packs: {}, // file -> { state: 'loading'|'ready'|'failed', root, mixer, clips, gunMeshes, fit }
   st: { id: '', clip: '', t: 0, fireT: -1, trig: 0, drawT: -1, lowWas: 1, hidden: null },
 };
@@ -52,6 +53,7 @@ function efcFpPackFor(def) {
   return P.state === 'ready' ? P : null;
 }
 function efcFpPackSetup(P, g, G) {
+  P.G = G;
   const root = g.scene, gunMeshes = [];
   root.traverse((o) => {
     if (o.isLight) o.visible = false;
@@ -62,20 +64,43 @@ function efcFpPackSetup(P, g, G) {
   // the M4 pack's gun is stored 10,000 times too large and upside down next to its arms (an export slip): put back in the arms' space
   if (G.gunGeomScale) for (const o of gunMeshes) { o.geometry.scale(G.gunGeomScale, G.gunGeomScale, G.gunGeomScale); o.geometry.rotateX(Math.PI); }
   const holder = new THREE.Group(); holder.name = 'efcFpPack'; holder.add(root); holder.visible = false;
-  P.root = holder; P.mixer = new THREE.AnimationMixer(root); P.clips = {}; P.gunMeshes = gunMeshes; P.fit = null;
+  P.root = holder; P.mixer = new THREE.AnimationMixer(root); P.clips = {}; P.clipsB = {}; P.gunMeshes = gunMeshes; P.fit = null;
   for (const c of g.animations) P.clips[c.name] = c;
   P.state = 'ready';
+  if (typeof efcEmit === 'function') efcEmit('fppack:ready', P);
 }
-/* play clip spec [name, from, to] at time t seconds into it */
-function efcFpPackPose(P, spec, t) {
+/* play clip spec [name, from, to] at time t seconds into it. With dt, a change of clip cross-fades over EFC_FPPACK.blend seconds from
+   the pose the previous clip was left in (two actions on separate copies of the clips: the DJMaesen packs cut every action from one
+   timeline, so idle and fire are the same clip); without dt the pose is set at once (fitting). */
+function efcFpPackPose(P, spec, t, dt) {
   const c = P.clips[spec[0]]; if (!c) return;
-  if (P.cur !== c) { P.mixer.stopAllAction(); P.act = P.mixer.clipAction(c); P.act.play(); P.act.paused = true; P.cur = c; }
-  P.act.time = Math.min(spec[2], spec[1] + Math.max(0, t)); P.mixer.update(0);
+  if (!P.slots) { P.slots = [{}, {}]; P.k = 0; P.cur = 0; }
+  let A = P.slots[P.cur];
+  if (A.spec !== spec || dt === undefined) {
+    if (dt === undefined) { P.mixer.stopAllAction(); P.slots = [{}, {}]; P.cur = 0; } else P.cur ^= 1;
+    A = P.slots[P.cur];
+    if (A.clip !== spec[0]) { if (A.act) A.act.stop(); const clip = P.cur ? (P.clipsB[spec[0]] || (P.clipsB[spec[0]] = c.clone())) : c; A.act = P.mixer.clipAction(clip); A.clip = spec[0]; }
+    A.spec = spec; A.act.reset(); A.act.play(); A.act.paused = true; P.k = dt === undefined ? 1 : 0;
+  }
+  A.act.time = Math.min(spec[2], spec[1] + Math.max(0, t));
+  const B = P.slots[P.cur ^ 1];
+  P.k = Math.min(1, P.k + (dt || 0) / EFC_FPPACK.blend); const k = P.k * P.k * (3 - 2 * P.k);
+  A.act.setEffectiveWeight(B.act ? k : 1);
+  if (B.act) { if (P.k >= 1) { B.act.stop(); B.act = null; B.clip = null; B.spec = null; } else B.act.setEffectiveWeight(1 - k); }
+  P.mixer.update(0);
 }
 /* once per pack and gun: turn, scale and move the pack so its gun lies on ours (in VM.holder space): the gun bone's longest box axis
    (the barrel) onto our -z, its tallest across axis onto our +y, then the boxes' centres and lengths matched; EFC_FPPACK.guns[id].fit
    adds a turn (r, applied after), a position (p, metres) and a scale factor (s) */
-function efcFpPackFit(P, G, m) {
+/* The pack's gun at its idle pose: rotation q turning it onto our axes (barrel -z, up +y) and its box in that turned pack space */
+function efcFpPackGunFrame(P, G) {
+  const keep = [P.root.position.clone(), P.root.quaternion.clone(), P.root.scale.clone()];
+  try { return efcFpPackGunFrame0(P, G); } finally { // the measuring pose and frame must not leak into what is drawn
+    P.root.position.copy(keep[0]); P.root.quaternion.copy(keep[1]); P.root.scale.copy(keep[2]); P.root.updateMatrixWorld(true);
+    P.root.traverse((o) => { if (o.isSkinnedMesh) o.skeleton.update(); });
+  }
+}
+function efcFpPackGunFrame0(P, G) {
   efcFpPackPose(P, G.clips.idle, 0);
   P.root.position.set(0, 0, 0); P.root.quaternion.identity(); P.root.scale.setScalar(1); P.root.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(P.root.matrixWorld).invert(), F = G.fit || {};
@@ -102,9 +127,14 @@ function efcFpPackFit(P, G, m) {
   q.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...(F.r || [0, 0, 0]))));
   const box = new THREE.Box3(), tmp = new THREE.Box3(), rotInv = new THREE.Matrix4().makeRotationFromQuaternion(q).multiply(inv);
   for (const o of fitMeshes) efcFpPackMeshBox(o, rotInv, box);
+  return { q, box, rotInv, fitMeshes, F };
+}
+function efcFpPackFit(P, G, m) {
+  const { q, box, F } = efcFpPackGunFrame(P, G), tmp = new THREE.Box3();
   VM.holder.updateMatrixWorld(true);
   const hinv = new THREE.Matrix4().copy(VM.holder.matrixWorld).invert(), ours = new THREE.Box3();
-  P.dbg = 0; m.group.traverse((o) => { if (!o.isMesh || !o.visible || efcFpPackInFlash(o)) return; P.dbg++; o.geometry.computeBoundingBox(); tmp.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(hinv, o.matrixWorld)); ours.union(tmp); });
+  P.dbg = 0; const hid = EFC_FPPACK.st.hidden && EFC_FPPACK.st.hidden.gun === m ? EFC_FPPACK.st.hidden.list : []; // ours may already be hidden (a refit)
+  m.group.traverse((o) => { if (!o.isMesh || !(o.visible || hid.includes(o)) || efcFpPackInFlash(o)) return; P.dbg++; o.geometry.computeBoundingBox(); tmp.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(hinv, o.matrixWorld)); ours.union(tmp); });
   const ps = box.getSize(new V3()), os = ours.getSize(new V3());
   const s = (os.z / Math.max(1e-6, ps.z)) * (F.s || 1);
   const pc = box.getCenter(new V3()), oc = ours.getCenter(new V3());
@@ -137,7 +167,7 @@ function efcFpPackClip(G, dt) {
   if (VM.action) {
     const u = VM.actionDur ? Math.min(1, VM.actionT / VM.actionDur) : 0;
     const name = VM.action === 'reload' ? (VM.actionData && VM.actionData.empty ? 'reloadEmpty' : 'reload') : EFC_FPPACK_ACTIONS.has(VM.action) ? VM.action : null;
-    if (!name || !C[name]) return null;
+    if (!name || !C[name]) { S.last = null; return { name: 'idle', t: 0, other: true }; } // mag check, inspect...: the pack stays, at rest (no swap to our arms)
     S.gap = 0; S.last = { name, t: u * (C[name][2] - C[name][1]) };
     return S.last;
   }
@@ -147,11 +177,11 @@ function efcFpPackClip(G, dt) {
   if (VM.trigT > S.trig + 1e-4) S.fireT = 0; // a shot (vmKick sets VM.trigT)
   S.trig = VM.trigT;
   if (S.fireT >= 0 && C.fire) { S.fireT += dt; if (S.fireT < C.fire[2] - C.fire[1]) return { name: 'fire', t: S.fireT }; S.fireT = -1; }
-  if (S.lowWas > 0.5 && VM.lower < S.lowWas && VM.lower < 0.6) S.drawT = 0; // coming up from off screen: draw
-  S.lowWas = VM.lower;
+  if (S.gunWas !== VM.cur) { S.gunWas = VM.cur; S.drawT = 0; } // a gun drawn (not the lowering near walls, which only moves the view)
   if (S.drawT >= 0 && C.draw) { S.drawT += dt; if (S.drawT < C.draw[2] - C.draw[1]) return { name: 'draw', t: S.drawT }; S.drawT = -1; }
-  const len = Math.max(1e-3, C.idle[2] - C.idle[1]); S.idleT = ((S.idleT || 0) + dt) % len;
-  return { name: 'idle', t: C.idle[2] > C.idle[1] ? S.idleT : 0 };
+  // idle back and forth: a cut of a longer timeline does not end where it starts, a plain loop would jump each time round
+  const len = Math.max(1e-3, C.idle[2] - C.idle[1]); S.idleT = ((S.idleT || 0) + dt) % (2 * len);
+  return { name: 'idle', t: C.idle[2] > C.idle[1] ? (S.idleT < len ? S.idleT : 2 * len - S.idleT) : 0 };
 }
 
 /* our gun's meshes (not the muzzle flash) and arms hidden or shown */
@@ -174,8 +204,11 @@ function efcFpPackUpdate(m, def, dt) {
   if (!clip) { if (S.hidden) efcFpPackHideOurs(S.hidden.gun, false); return; }
   if (P.root.parent !== VM.holder) VM.holder.add(P.root);
   if (!P.fit || P.fit.gun !== m) efcFpPackFit(P, G, m);
-  efcFpPackPose(P, G.clips[clip.name], clip.t);
+  efcFpPackPose(P, G.clips[clip.name], clip.t, dt);
   P.root.position.copy(P.fit.p); P.root.quaternion.copy(P.fit.q); P.root.scale.setScalar(P.fit.s);
   P.root.visible = VM.sling < 0.5;
   efcFpPackHideOurs(m, true);
 }
+
+/* all packs start loading shortly after the page opens, so world models (range table, other soldiers, loot) can use them */
+setTimeout(() => { if (Settings.efcFpPack !== false) for (const id in EFC_FPPACK.guns) efcFpPackFor({ id }); }, 1500);

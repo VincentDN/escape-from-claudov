@@ -353,6 +353,7 @@ function updatePlayer(dt, now) {
   I.mz = fw; I.mx = st; I.sprint = run && !lockMove && !(canShoot && (PL.held || PL.runShot)); I.crouch = PL.crouchToggle || !!KEYS.ControlLeft; I.jump = !!KEYS.Space && !lockMove;
   I.ads = PL.adsWant && !hold && !healing; I.fire = (PL.held || PL.runShot) && !hold; I.firePressed = PL.queued && !hold;
   efcDownedInput(e, I); // raid: downed, crawling, no shot (src/efc/23a-efc-downed.js)
+  efcShieldDazeInput(e, I, dt); // raid: shoved and dazed by a Shield Warden's bash (src/efc/83b-efc-shield-model.js)
   efcRaidMagCheckTick(I, hold);
   if (hold) PL.queued = false; // un tir demandé pendant le décompte ne part pas au départ (une gâchette tenue, si)
   e.busy = busy(); e.blockSprint = !!PL.nadeState || healing; e.sprintBusyOk = KS_PHONE.has(KS.mode);

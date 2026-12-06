@@ -35,7 +35,8 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 
 | Lane | Cards |
 | --- | --- |
-| Viewmodel (`80-efc-fppack*`, `06f-hands.js`, `68`, `69`, `74`, `76`) | BD-01, BD-03, BD-04, BD-05, BD-13 |
+| Viewmodel (`06f-hands.js`, `68`, `69`, `74`, `76`) | BD-03, BD-04, BD-05, BD-19f, BD-20e |
+| Menu UI (`build.py`, `50-efc-ui-menu.js`, `57-efc-title.js`) | BD-00 |
 | Enemies (`07*.js`, `40*`, `82*`, `83*`, new `84*`/`85*`) | BD-06, BD-07, BD-08, BD-09 |
 | Tests | BD-02 (alone on the machine: two-client tests break under CPU load) |
 | Map and HUD (`64`, new map module) | BD-10 |
@@ -51,6 +52,34 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 Suggested waves are in section 3. Refill from the top of the ranked list.
 
 ## 1. Cards in ranked order
+
+### BD-00 Beta "Update List" popup · S · **priority 1** (owner, 6 Dec 2026)
+
+Why: the owner wants every beta visit to say what changed and what to test, so playtests follow the work.
+What: a small popup, **on the beta build only**, listing the latest changelog entries and a "Needs testing" checklist.
+Read: `build.py` (it already prepends `const EFC_BETA_PAGES`, true only in the Pages beta build), `.github/workflows/pages.yml`,
+`CHANGELOG.md`, `outbound/BETA_PLAYTEST_CHECKLIST.md`, `src/efc/57-efc-title.js` and `50-efc-ui-menu.js` (where it shows),
+`docs/hud.md` (OSD style).
+Steps:
+1. **Data at build time.** `build.py` reads the newest dated sections of `CHANGELOG.md` (up to the last 3 dates, about 30
+   bullets, bold lead kept, the rest trimmed to one sentence) and a new short file `docs/beta-test.md` (one `- [ ]` line per
+   thing to try, grouped by date, newest first), and embeds both as `const EFC_BETA_NOTES = {build, date, changes, tests}`,
+   only when `EFC_BETA_PAGES` is true (main stays clean). `build` is the short commit hash (`GITHUB_SHA`, or `git rev-parse`).
+   Seed `docs/beta-test.md` from today's changelog: one line per change that needs a human (feel, look, sound).
+2. **Popup.** New `src/efc/86-efc-beta-notes.js`: after the title screen, on the main menu, a small centred panel (about
+   560 px wide, scrolls inside, never covers the whole menu) in the bodycam OSD style: header "Beta update, <date>, build
+   <hash>", two tabs or sections **What changed** and **Needs testing**. Test lines have checkboxes the player can tick (stored
+   per build in `localStorage` `efc_beta_notes_v1`); a "Copy my notes" button copies the ticked and unticked lines as plain
+   text for the owner's feedback. Close with the button, Escape or a click outside; keyboard operable with visible focus.
+3. **When it shows.** Once per new build (compare `build` to the stored one); never in a raid; never on `main`. A small
+   "Update list" entry in the main menu (beta only) opens it again. No sound (owner rule: audio stays quiet).
+4. **Keeping it fed.** Add one line to `AGENTS.md` hard rules: "Every user-visible change pushed to beta adds a CHANGELOG
+   bullet and, if a person must check it, a line in `docs/beta-test.md`." (Docs rule only; no hook.)
+Test: `tools/dev/efc/test-beta-notes.mjs`: with `EFC_BETA_PAGES` false the panel never exists; true: shows once per build, not
+again after closing, again for a new build hash, reopens from the menu, ticks persist, Escape closes, no element overflows at
+1280 by 720. Screenshot of the popup at 1280 by 720 in `outbound/wip-images/`.
+Done when: the beta site shows the popup after the next Pages deploy (check `/beta/` with a fetch of `index.html` for
+`EFC_BETA_NOTES`, no audio), and `main` has no trace of it.
 
 ### BD-01 Withdrawn: weapon packs deprecated
 
@@ -73,8 +102,7 @@ Test: ten clean runs of the net test in a row; full suite green on a dispatched 
 ### BD-03 C25-3c support hand stays on the handguard · M
 
 Why: SOL-PROGRESS next step since 5 Dec; the left hand floats off the gun in aim, recoil, sprint and reload.
-Read: `src/06f-hands.js` (procedural IK arms), `68-efc-recoil-v4r.js`, `69-efc-vm-poses.js`, `76-efc-vm-sway.js`, `80-efc-fppack.js`
-(pack guns bring their own arms: leave them alone).
+Read: `src/06f-hands.js` (procedural IK arms), `68-efc-recoil-v4r.js`, `69-efc-vm-poses.js`, `76-efc-vm-sway.js`.
 Steps:
 1. Per weapon, find the handguard grip point on the gun model (a named node, or the front of the handguard mesh bounds).
 2. New module `src/efc/84-efc-support-hand.js`: each frame after recoil and pose offsets, solve the left arm IK to that point
@@ -162,10 +190,11 @@ Test: contact sheet of four spots per map before and after; frame cost under 0.3
 Starts only when the owner's `#bench` JSON from the laptop is in `docs/perf.md`. Then: lens grain and title grade cost on a
 real GPU, host tick sleep for far bots, draw-call merges, a 20-minute heap check (`docs/HANDOFF-CODEX.md` C7).
 
-### BD-13 Infima Assault Rifle pack pilot · L · **waits on the owner buying it**
+### BD-13 Withdrawn: Infima pack pilot
 
-Starts only when the pack is bought on Fab and its FBX zip is staged. Route B (bake offline to our arms), as proven with the
-AK clip (`79-efc-fpclips.js`, `tools/dev/anim/fpclip-bake.mjs`). Seal it like the other packs. Estimate 6 to 9 sessions.
+The owner deprecated external weapon packs on 6 Dec 2026 (native guns and animations only; the pack work is on branch
+`external-weapon-pack-animation-bakes`). A bought animation pack would be the same route, so this card is parked until the
+owner asks for it again.
 
 ### BD-14 C21 sound leftovers: source space, rustle and wind · M
 
@@ -221,8 +250,8 @@ key **X** (killstreak cancel moves off X), squad-wide slow-mo online, one progre
 
 Plan: [`2026-12-06-weapon-modding.md`](2026-12-06-weapon-modding.md). Extends the A9 workbench (today only the StG 44 and
 AK-47 take parts) to all 18 raid guns, rarity-tiered loot and a gunsmith toolbox container, a Partisan-style 3D bench ported as
-our own code (no Partisan rifles, meshes or audio), parts on pack guns, optics that aim true with picture-in-picture scopes, and
-timed field mods. It replaces the platform part of C2 and C3. Owner decisions M1 to M6 are in its section 2.
+our own code (no Partisan rifles, meshes or audio), optics that aim true with picture-in-picture scopes, and
+timed field mods. It replaces the platform part of C2 and C3. Owner decisions M1 to M6 all answered 6 Dec (its section 2): own port of the Partisan bench, native guns only (W8 dropped), picture-in-picture scopes, any part swappable in a raid, barrels and stocks as parts, no wear.
 
 | Thread | Cards | Notes |
 | --- | --- | --- |
@@ -231,35 +260,35 @@ timed field mods. It replaces the platform part of C2 and C3. Owner decisions M1
 | BD-19c | W7 hideout flow | After 19b. |
 | BD-19d | W5 workbench stage (Partisan port, part 1) | Large. After 19a. |
 | BD-19e | W6 workbench panel (Partisan port, part 2) | Large. After 19d. |
-| BD-19f | W8 step 1 (procedural gun when a pack gun has parts), W9 optics that aim true | Viewmodel lane: not with BD-01/03/05. |
+| BD-19f | W9 optics that aim true (picture-in-picture for 4x and up) | Viewmodel lane: not with BD-03/05. |
 | BD-19g | W10 field mods, W11 others see and hear it | After 19c. W11 needs two-client tests: run alone. |
-| BD-19h | W8 step 2 (parts on pack-gun bones, per gun), W12 balance and docs | Last. |
+| BD-19h | W12 balance and docs | Last. (W8, parts on pack guns, was dropped with the packs.) |
 
 Lanes: 19a to 19c and 19g touch the stash and weapon-mod files (`19-efc-weaponmods.js`, `21`, `22`, `25`); run one at a time.
 19d and 19e touch the workbench UI (`50-efc-ui-workbench.js`) and can run beside them.
 
-### BD-20 Militia player looks and cosmetics (C31) · about 5 to 6 sessions
+### BD-20 Militia player looks and cosmetics (C31) · about 6 to 8 sessions
 
-Plan: [`2026-12-06-militia-looks.md`](2026-12-06-militia-looks.md) (cards C31-0 to C31-10). Players become Yantesian militia:
+Plan: [`2026-12-06-militia-looks.md`](2026-12-06-militia-looks.md) (cards C31-0 to C31-12; order 0 to 6, 11, 7, 12, 8, 9, 10). Players become Yantesian militia:
 no helmet, no chest rig, belt kit and shoulder bag, balaclava, bandana or shemagh; Wardens keep the army outfits. A simple
-cosmetic system: a few slots picked in one hideout screen with a live preview, all free, purely visual. Own save key
-`efc_look_v1`. Owner questions 1 to 7 are in the plan.
+cosmetic system: a few slots picked in one hideout screen with a live preview, purely visual, with optional level unlocks from
+C30 and transmog slots. Own save key `efc_look_v1`. Owner answers are in the plan (6 Dec).
 
 | Thread | Cards | Notes |
 | --- | --- | --- |
 | BD-20a | C31-0 look-dev sheet | **Gate:** three mock-up turnarounds for the owner. No `src/` work. Nothing below starts until the owner says yes or paints over. |
 | BD-20b | C31-1 rigless militia base, C31-2 face covers | Outfit lane. |
 | BD-20c | C31-3 clothes, C31-4 fabric and shemagh textures, colourways | Outfit lane. After 20b. |
-| BD-20d | C31-5 catalogue and outfit entries, C31-6 look store | Outfit lane. After 20c. |
-| BD-20e | C31-7 appearance screen, C31-8 first person | C31-8 is in the viewmodel lane: not with BD-01, BD-03, BD-05, BD-19f. C31-7 adds its hideout button next to C30's. |
+| BD-20d | C31-5 catalogue and outfit entries, C31-6 look store, C31-11 visual gear (vests, carriers, satchel, frame pack) | Outfit lane. After 20c. May need two sessions. |
+| BD-20e | C31-7 appearance screen, C31-12 transmog slots, C31-8 first person (our own arms only) | C31-8 is in the viewmodel lane: not with BD-03, BD-05, BD-19f. C31-7 adds its hideout button next to C30's. |
 | BD-20f | C31-9 online check, C31-10 ship | Two-client test: run alone. |
 
 ## 3. Suggested burndown order
 
-Wave 1 (five threads, plus the BD-20a sheet): BD-01, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
+Wave 1 (five threads, plus the BD-20a sheet): BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-17. BD-12 and BD-13 only when the owner has done their part.
+Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-17. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown
 

@@ -3,7 +3,7 @@
 Owner ask, 6 Dec 2026 (Vincent): "Add a leveling system where operators can earn xp and select perks. Slowmo is one such ability, only
 short bursts of 20 percent at first but more after upgrades." Owner, same evening: **plan only, do not start yet.**
 
-Status: **PLANNED, not started.** Nothing in `src/` changes until the owner says go.
+Status: **PLANNED, queued for the token burndown** (owner, 6 Dec: "ready to start when we enter burndown"). Nothing in `src/` changes before then.
 
 ## Reading of the ask (owner to confirm)
 
@@ -89,23 +89,83 @@ Recoil, damage and health perks are left out on purpose: they change gunfights b
 
 ## Cards (in order; each is one commit, build + check_decl + smoke before each)
 
-- **C28-1 Profile store** (`src/efc/24b-efc-profile.js`): load/save/sanitise `efc_profile_v1`, level curve, services
-  `profile:get`, `profile:addXp`, `profile:spend`, `profile:respec`, `perk:rank(id)`; event `profile:changed`. Harness test
-  `test-profile.mjs` (curve, clamps, corrupt storage, respec).
-- **C28-2 XP from raids** (same file): counters for headshot kills and finished searches during the raid, XP parts computed at
-  `raid:over` from the summary, added once per raid (guard against the summary showing twice). Harness test with a fake summary.
-- **C28-3 Summary XP block** (50-efc-ui-summary.js): lines, total, animated bar (instant under reduced motion), level-up line.
-- **C28-4 Perk board** (`src/efc/50-efc-ui-perks.js` + a hideout button and markup): spend, respec, locks; Playwright check on
-  keyboard focus and spending.
-- **C28-5 Time Dilation** (78-efc-slowmo.js): rank table, burst timer in real time, cooldown, host clamp and per-player cooldown,
-  message fields `f` and `dur`, overlay percentage and strength, cooldown pip, NET_PROTO 19. Dev toggle untouched. Tests: extend
-  `test-slowmo.mjs` (burst ends, cooldown blocks, dev toggle still unlimited) and `test-slowmo-net.mjs` (host clamps a forged rank 9,
-  ends the burst for both clients).
-- **C28-6 Passive perks**: the five filters above, each one line at the read site plus the perk table; harness test per perk.
-- **C28-7 Dev menu + badge**: grant XP, reset; level badge on the main menu.
-- **C28-8 Full suite** on GitHub checks (dispatch `checks.yml` on the branch), then merge to beta and deploy; ROADMAP row.
+Every card: start from `origin/beta`, branch `claude/burndown-C28-<n>` (or one branch for the whole group), read AGENTS.md and this file,
+run `python3 build.py`, `python3 tools/dev/check_decl.py`, `node tools/dev/efc/smoke.mjs` plus the card's own test, commit with
+`feat(C28-n): ...`. Cloud container only; any live check stays muted (owner rule). Until the owner answers the open questions below,
+build with the provisional answers in "Reading of the ask" and keep every number in one tunable table (`EFC_PERKS`, `EFC_LEVELS`).
 
-Estimated size: about 700 to 900 new lines, mostly the profile store and the perk board.
+### C28-1 Profile store
+- New file `src/efc/24b-efc-profile.js` (owned by C28). Storage key `efc_profile_v1`, shape above. Load never throws: corrupt or
+  missing storage gives level 1, 0 XP, no perks.
+- Level curve `efcProfileNeed(level) = 600 + 200 * (level - 1)`, cap 20; `efcProfileLevelOf(xp)`.
+- Services: `profile:get` (a copy with `level`, `xp`, `xpInLevel`, `xpForNext`, `points`, `perks`), `profile:addXp(n, parts)`
+  (returns `{ before, after, levelsGained }`), `profile:spend(perkId)` (checks points, max rank, level lock), `profile:respec`,
+  `perk:rank(id)` (0 when absent). Event `profile:changed` after every write.
+- `EFC_PERKS` table: id, name, ranks, per-rank effect text, per-rank unlock level, per-rank values.
+- Accept: `tools/dev/efc/test-profile.mjs` (harness, no rendering) covers the curve at levels 1, 2, 10, 20; XP past level 20 is kept but
+  gives no level; corrupt JSON; unknown perk ids dropped; ranks above the level lock clamped on load; spend with 0 points refused;
+  respec returns every point.
+
+### C28-2 XP from raids
+- Same file. Raid counters reset on `raid:begin`: headshot kills from `hit:confirm (head, kill)`, finished searches (add an event
+  `search:done` where 50-efc-ui-raid.js finishes a hold, owner of that file: UI package; one `efcEmit` line, note it in the commit).
+- At `raid:over (S)`: parts = kills x 100, headshot kills x 50, searches x 15, `min(150, floor(S.time / 10))`, and when extracted 400
+  plus `floor(S.value / 250)`. Add once per raid (guard flag reset on `raid:begin`), store `last: { xp, parts, levelsGained }`.
+  Online each player counts their own raid; nothing goes over the network.
+- Accept: harness test feeds fake summaries for extracted, dead, MIA; a second `raid:over` in the same raid adds nothing; the
+  shooting range (`#range`) and the menus never add XP.
+
+### C28-3 Summary XP block
+- 50-efc-ui-summary.js (UI package): under the stats, one line per non-zero part, the total, a bar from the old to the new
+  position (0.8 s fill; instant under reduced motion), and "Level N reached, 1 perk point" per level gained. Reads
+  `profile:get().last`; the block hides when the profile module is not loaded.
+- Accept: Playwright check opens a raid, forces `raid:over` with a fake summary, reads the lines and the level-up text; screenshot
+  copy in `outbound/wip-images/`.
+
+### C28-4 Perk board
+- New file `src/efc/50-efc-ui-perks.js` + markup in index.html (`scr-perks` screen) and an "Operator" button on the hideout.
+  Level, XP bar, points left, one row per perk: rank pips, current and next effect in one line each, the lock note ("Level 8"),
+  a Spend button; a Respec button with a one-line confirm in place (no browser dialog).
+- Keyboard and pad: arrows move between rows, Enter spends, Escape back to the hideout, visible focus. CRT bodycam style, EFC OSD font
+  for numbers (see the bodycam HUD rules in docs/hud.md).
+- Accept: Playwright spends two points, checks the pips and points, respecs, checks the reset; focus visible on every control.
+
+### C28-5 Time Dilation (slow-mo perk)
+- 78-efc-slowmo.js. Rank table from "Time Dilation ranks". New state: `mode: 'dev' | 'perk'`, `burstEnd`, `coolEnd` (real time,
+  `performance.now()` based, not `MATCH.time`).
+- Caps Lock: developer toggle on, keep today's behaviour exactly. Off: ask the host for a burst with `{ burst: true, rank }`.
+- Host: clamp rank to 1..5, refuse while any slow-mo runs or the player's own cooldown runs (per player id map, cleared on
+  `raid:begin`), broadcast `slowmo { on, by, f, dur }`, end the burst itself after `dur` real seconds, then broadcast `on: false`.
+  Clients apply `f` as `EFC_SLOWMO.factor` for that burst; the dev toggle restores 0.4.
+- Feedback: overlay tag reads the real percentage (`SLOW-MO 20%`); overlay opacity and the crisp chain's wet gain scale with the
+  slow-down (k = (1 - f) / 0.6); heartbeat only from rank 3. Cooldown pip in the bodycam OSD (64-efc-bodycam-hud.js, HUD package:
+  read a service `slowmo:cool` returning 0..1, one line there).
+- `NET_PROTO` 18 to 19 in src/09c-net.js (engine file; one-line change noted in the commit).
+- Bind: "Time Dilation" entry in src/08a-binds.js default CapsLock so it can be rebound.
+- Accept: extend `test-slowmo.mjs` (rank 1 burst gives scale 0.8 and ends after 2 s real time; second press during cooldown does
+  nothing; dev toggle still unlimited at 0.4; no rank, no burst) and `test-slowmo-net.mjs` (client asks with forged rank 9, host
+  applies rank 5 at most; host ends the burst on both clients; a client's cooldown blocks a re-ask).
+
+### C28-6 Passive perks
+- One filter or service per perk at its read site, each a single line, numbers from `EFC_PERKS`:
+  `perk:searchTime` in 50-efc-ui-raid.js (need x (1 - 0.12 x rank)); `perk:carry` in `efcInvCap` (+2 kg x rank);
+  `perk:med` in 23-efc-vitals.js (time x (1 - 0.15 x rank), bandage heal + 5 x rank); `raid:extractHold` service used by
+  10-efc-raid.js, 10-efc-raidhud.js and 64-efc-bodycam-hud.js (7 s - 1.5 s x rank); `perk:sway` in 76-efc-vm-sway.js (x (1 - 0.1 x rank)).
+- Online: search, carry, meds and sway are local feel. The extract hold is decided by the host today (10-efc-raid.js runs on each
+  player's own machine for its own extract; check, and if the host decides, send the rank with `raid:out`, clamped).
+- Accept: `test-perks.mjs` (harness) sets each perk's rank and reads the effective number; carry change never drops items already
+  carried after a respec (overflow goes to the stash like efcStashBankOverflow).
+
+### C28-7 Developer menu and badge
+- Developer menu (56-efc-devmenu.js): "Grant 5,000 XP", "Reset progression". Main menu: level badge beside the operator name.
+- Accept: smoke passes; screenshot of the badge and board in `outbound/wip-images/`.
+
+### C28-8 Ship
+- Dispatch `.github/workflows/checks.yml` on the branch (long runs go to GitHub checks), fix failures, merge to beta, ROADMAP row
+  to done, SOL-PROGRESS log line, project memory `claudov-progression` updated.
+
+Estimated size: about 700 to 900 new lines, mostly the profile store and the perk board. About one burndown session for C28-1 to C28-3,
+one for C28-4, one for C28-5, one for C28-6 to C28-8.
 
 ## Open questions for the owner
 

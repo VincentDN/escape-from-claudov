@@ -33,6 +33,10 @@ Object.assign(EFC_BARKS, {
   def.base = def; def.att = []; def.camo = null; def.slots = (base.slots || []).slice();
   WEAPONS.revolver = def;
   if (typeof WEAPON_ID_BY_NAME !== 'undefined') WEAPON_ID_BY_NAME[def.name] = 'revolver';
+  // the item tables were built before this file: its item (never in a loot table, like the SKS) and its one fire mode (double action)
+  const it = efcWeaponItems().find((d) => d.id === 'w_revolver');
+  if (it && !EFC_ITEMS[it.id]) { Object.assign(it, { size: [2, 1], noLoot: true, value: 900 }); EFC_ITEMS[it.id] = it; }
+  EFC_FIRE_MODES.revolver = ['semi'];
 }
 
 function efcShwOn(e) { return efcRaidMode() && !!e && !!e.efcShw && e.alive; }

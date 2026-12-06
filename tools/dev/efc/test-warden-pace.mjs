@@ -146,7 +146,7 @@ const r0 = await page.evaluate(() => {
   EFC.cfg.wardenPace = true;
   const eye = new V3(), at = new V3();
   for (const w of idleW()) {
-    if (w === W || w === TW) continue;
+    if (w === W || w === TW || w.efcShwMade || w.efcMarksman) continue; // the Shield Warden and the Marksman run their own AI
     for (let id = 0; id < NAV.count; id++) {
       if (NAV.comp[id] !== NAV.mainComp) continue;
       const d = hyp(NAV.nx[id] - w.pos.x, NAV.nz[id] - w.pos.z); if (d < 9 || d > 13) continue;

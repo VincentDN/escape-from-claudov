@@ -1,7 +1,7 @@
 /* Escape From Claudov radio intercept (owner, 6 Dec 2026): what the player hears and reads when the Wardens lose contact with a
-   wiped post ('radio:lostContact', 40b-efc-lost-contact.js). A squelch and radio static open the call, Warden command answers in our
-   invented language (the C16 specials voice, bark_x_lost, then a Warden acknowledging, bark_w_search; pack barks) through a narrow
-   radio band, and a tooltip in radio green, unlike the white bark captions, reads "We lost contact with squad Echo! Investigate".
+   wiped post ('radio:lostContact', 40b-efc-lost-contact.js). A squelch and radio static open the call, Warden command calls the lost
+   squad by callsign into silence, then orders the search and a Warden acknowledges, in our invented language (pack barks, keys
+   radio_*; see efcRadioSound), as a quiet, distant, garbled transmission, and a tooltip in radio green, unlike the white bark captions, reads "We lost contact with squad Echo! Investigate".
    Heard by every player in the raid, wherever they are (it is the enemy net, picked up). Captions follow Settings.efcBarkCaptions;
    voices follow Settings.efcBarkVoice. Reduced motion: no type-in. */
 const EFC_RADIO_UI = { root: null, t: 0, dur: 6, log: null };
@@ -30,35 +30,48 @@ function efcRadioUiInit() {
 }
 function efcRadioLine(call) { return `We lost contact with squad ${call}! Investigate.`; }
 
-/* Radio sound: squelch, static bed, two voice takes through a 400 Hz to 2.8 kHz band, squelch out */
+/* Radio sound: squelch, static bed, voice takes, squelch out. Dedicated takes (x4 batch, 6 Dec 2026; tools/sfx/radio_far.py) are
+   already distant and garbled at -28 LUFS: command calls the lost squad by callsign (radio_call_<callsign>), a dead pause of static,
+   an order (radio_order) and a Warden acknowledging (radio_ack). Without them the call falls back to bark_x_lost + bark_w_search
+   through the narrow band and drive below. EFC_RADIO_GAIN keeps the whole intercept well under the near barks. */
+const EFC_RADIO_GAIN = { far: 0.75, fallback: 0.5, staticBed: 0.035, silence: 1.3 };
 function efcRadioSquelch(dest, t, gain) {
   const ctx = AU.ctx, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
   s.buffer = AU.noise; f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 1.2;
   g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
   s.connect(f); f.connect(g); g.connect(dest); s.start(t); s.stop(t + 0.2);
 }
+function efcRadioTake(bank, n) { const takes = SFX.bank.get(bank); return takes[((n % takes.length) + takes.length) % takes.length]; }
+/* The banks and pauses of one intercept: [bank, take index seed, pause after] */
+function efcRadioPlan(d) {
+  const has = (b) => typeof sfxHas === 'function' && sfxHas(b), call = 'radio_call_' + String(d.call || '').split(' ')[0].toLowerCase(), k = d.post | 0;
+  if (has(call) && has('radio_order') && has('radio_ack'))
+    return { far: true, steps: [[call, k, EFC_RADIO_GAIN.silence], ['radio_order', k * 3 + 1, 0.45], ['radio_ack', k * 5 + 2, 0.2]] };
+  return { far: false, steps: [['bark_x_lost', k, 0.35], ['bark_w_search', k + 1, 0.35]].filter((s) => has(s[0])) };
+}
 function efcRadioSound(d) {
   if (typeof AU === 'undefined' || !AU.ready || !AU.ctx || !AU.noise || !AU.hud) return 0;
-  const ctx = AU.ctx, t = ctx.currentTime + 0.05, out = ctx.createGain(); out.gain.value = 0.9; out.connect(AU.hud);
+  const plan = efcRadioPlan(d), ctx = AU.ctx, t = ctx.currentTime + 0.05, out = ctx.createGain();
+  out.gain.value = plan.far ? EFC_RADIO_GAIN.far : EFC_RADIO_GAIN.fallback; out.connect(AU.hud);
   const hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), drive = ctx.createWaveShaper();
-  hp.type = 'highpass'; hp.frequency.value = 400; lp.type = 'lowpass'; lp.frequency.value = 2800;
-  const curve = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 127.5 - 1; curve[i] = Math.tanh(2.2 * x); } drive.curve = curve;
+  hp.type = 'highpass'; hp.frequency.value = plan.far ? 300 : 500; lp.type = 'lowpass'; lp.frequency.value = plan.far ? 3200 : 2400;
+  const curve = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 127.5 - 1; curve[i] = Math.tanh((plan.far ? 1 : 2.6) * x); } drive.curve = curve;
   hp.connect(lp); lp.connect(drive); drive.connect(out);
-  efcRadioSquelch(out, t, 0.5);
+  efcRadioSquelch(out, t, 0.35);
   let at = t + 0.22, end = at + 1.2;
   const voice = typeof Settings === 'undefined' || Settings.efcBarkVoice !== false;
-  for (const bank of voice ? ['bark_x_lost', 'bark_w_search'] : []) {
-    if (typeof sfxHas !== 'function' || !sfxHas(bank)) continue;
-    const takes = SFX.bank.get(bank), e = takes[(d.post + (bank === 'bark_x_lost' ? 0 : 1)) % takes.length];
-    const v = sfxPlay(bank, hp, at, { e, gain: 1.3 });
-    if (v) { at += e.d + 0.35; end = at; if (bank === 'bark_x_lost') efcRadioSquelch(out, at - 0.3, 0.35); }
+  for (const [bank, n, pause] of voice ? plan.steps : []) {
+    const e = efcRadioTake(bank, n), v = sfxPlay(bank, hp, at, { e, gain: plan.far ? 1 : 1.1 });
+    if (!v) continue;
+    at += e.d + pause; end = at;
+    if (!plan.far) efcRadioSquelch(out, at - 0.3, 0.25);
   }
-  // static under the whole call
-  const s = ctx.createBufferSource(), sf = ctx.createBiquadFilter(), sg = ctx.createGain();
-  s.buffer = AU.noise; s.loop = true; sf.type = 'bandpass'; sf.frequency.value = 1600; sf.Q.value = 0.7;
-  sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(0.05, t + 0.1); sg.gain.setValueAtTime(0.05, end); sg.gain.exponentialRampToValueAtTime(0.0001, end + 0.25);
+  // static under the whole call, softer when the takes carry their own
+  const s = ctx.createBufferSource(), sf = ctx.createBiquadFilter(), sg = ctx.createGain(), bedGain = EFC_RADIO_GAIN.staticBed * (plan.far ? 0.6 : 1);
+  s.buffer = AU.noise; s.loop = true; sf.type = 'bandpass'; sf.frequency.value = 1500; sf.Q.value = 0.8;
+  sg.gain.setValueAtTime(0.0001, t); sg.gain.exponentialRampToValueAtTime(bedGain, t + 0.1); sg.gain.setValueAtTime(bedGain, end); sg.gain.exponentialRampToValueAtTime(0.0001, end + 0.25);
   s.connect(sf); sf.connect(sg); sg.connect(out); s.start(t); s.stop(end + 0.3);
-  efcRadioSquelch(out, end, 0.45);
+  efcRadioSquelch(out, end, 0.3);
   return end - t + 0.4;
 }
 

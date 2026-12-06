@@ -115,3 +115,31 @@ During combat, firing and reload warnings use their full lead even while ordinar
 - Voices: Wardens "Akh - Strong & Sharp" (u8J6IRF3HyYJ3965FyUk), Scavengers "Q. Patrick" (7oES1ORyeFJLVrsZXtP7), specials "Rich - Raspy/deep rough" (ZPQIhmOU6dxcnhcAjNkS). Elite Warden posts speak as specials.
 - Processing: `python3 tools/sfx/c16_barks.py <download folder>` (radio band 300 to 3,400 Hz, soft clip, squelch, -16 LUFS, MP3 capped at -1 dBTP; measured peaks -1.3 dBTP at most). Per-take table: docs/audio/c16/durations.csv; prompts: docs/audio/c16/manifest.json. Masters stay in assets-incoming/ (not committed).
 - Playback: src/efc/45d-efc-bark-voice.js. Listen on the #c21 page, section "Enemy radio barks". Settings.efcBarkVoice = false mutes the voices; captions stay.
+
+## x4 batch and lost-contact radio (6 Dec 2026)
+
+Owner, 6 Dec 2026: "4x the amount of radio babble voice lines we have, go to ElevenLabs and get me more variety. The radio voices indicating a squad has been wiped should have a much stronger and distant garbled radio feeling, be more quiet, as if you are picking up a distant transmission."
+
+- Barks: three new lines per cue and group (L5 to L7), four takes each, so every bank grows from 4 to **16 takes** (153 lines, 612 takes; 816 bark takes in all). Same stems as before so players keep learning them, new endings and deliveries (calm, shouted over gunfire, breathless). Keys `bark_<g>_<kind>-5` to `-16`; the game picks a take by hash as before.
+- Lost-contact intercept: 20 dedicated lines, two takes each. Command (specials voice) calls the wiped squad by its callsign into silence (`radio_call_<callsign>`, all 14), then gives the order (`radio_order`, 3 lines) and a Warden acknowledges (`radio_ack`, 3 lines). Played by src/efc/50-efc-ui-radio.js as call, a dead pause of static, order, ack; the old bark_x_lost + bark_w_search pair is the fallback.
+- Processing: `python3 tools/sfx/c16_barks_x4.py <download folder>` (barks through the C16 radio chain at -16 LUFS; radio_* through tools/sfx/radio_far.py: 550 Hz to 2.2 kHz, 8 kHz crush, fading and dropouts, static, crackle and a faint whistle, -28 LUFS, so 12 LU under the near barks). Flow S8csMcfnwTmTqVVlTmBK, eleven_v4. Raw takes stay on the owner's PC (Downloads-Temp/claudov-barks-x4). Pack barks grows from 3.5 MB to 17 MB.
+
+| Cue | Wardens L5 to L7 | Scavengers L5 to L7 | Specials L5 to L7 |
+| --- | --- | --- | --- |
+| `spot` | VEkosh... ta! / VEkra... ren! / VEkal... VEkal... ta! | VEkosh... ka! / VEkra... lek! / VEkal... VEkal... ka! | VEkosh... tho! / VEkra... vek! / VEkal... VEkal... tho! |
+| `lost` | NEshra... ta. / NElor... ren. / NEshek... ta. | NEshra... ka. / NElor... lek. / NEshek... ka. | NEshra... tho. / NElor... vek. / NEshek... tho. |
+| `flank_left` | TAvek sen... ta! / TAvra sen... ren! / TAvosh sen... ta! | TAvek sen... ka! / TAvra sen... lek! / TAvosh sen... ka! | TAvek sen... tho! / TAvra sen... vek! / TAvosh sen... tho! |
+| `flank_right` | TAvek dor... ta! / TAvra dor... ren! / TAvosh dor... ta! | TAvek dor... ka! / TAvra dor... lek! / TAvosh dor... ka! | TAvek dor... tho! / TAvra dor... vek! / TAvosh dor... tho! |
+| `frag` | ZHEvik karu... ta! / ZHEvik karo, karo... ren! / ZHEvra karosh... ta! | ZHEvik karu... ka! / ZHEvik karo, karo... lek! / ZHEvra karosh... ka! | ZHEvik karu... tho! / ZHEvik karo, karo... vek! / ZHEvra karosh... tho! |
+| `flash` | ZHEvik sheno... ta! / ZHEvik shen, shen... ren! / ZHEvra shekul... ta! | ZHEvik sheno... ka! / ZHEvik shen, shen... lek! / ZHEvra shekul... ka! | ZHEvik sheno... tho! / ZHEvik shen, shen... vek! / ZHEvra shekul... tho! |
+| `smoke` | ZHEvik moro... ta! / ZHEvik moru, moru... ren! / ZHEvra morak... ta! | ZHEvik moro... ka! / ZHEvik moru, moru... lek! / ZHEvra morak... ka! | ZHEvik moro... tho! / ZHEvik moru, moru... vek! / ZHEvra morak... tho! |
+| `suppress` | KRAvosh... ta! / KRAvek... ren! / KRAval... KRAval... ta! | KRAvosh... ka! / KRAvek... lek! / KRAval... KRAval... ka! | KRAvosh... tho! / KRAvek... vek! / KRAval... KRAval... tho! |
+| `reload` | NErako... ta! / NErash... ren! / NErakel... ta! | NErako... ka! / NErash... lek! / NErakel... ka! | NErako... tho! / NErash... vek! / NErakel... tho! |
+| `move_up` | SOvra... ta! / SOvosh... ren! / SOvaren... ta! | SOvra... ka! / SOvosh... lek! / SOvaren... ka! | SOvra... tho! / SOvosh... vek! / SOvaren... tho! |
+| `fall_back` | DArash... ta! / DArvek... ren! / DArokum... ta! | DArash... ka! / DArvek... lek! / DArokum... ka! | DArash... tho! / DArvek... vek! / DArokum... tho! |
+| `help` | RAkul... ta! / RAkosh... RAkosh... ren! / RAkumi... ta! | RAkul... ka! / RAkosh... RAkosh... lek! / RAkumi... ka! | RAkul... tho! / RAkosh... RAkosh... vek! / RAkumi... tho! |
+| `man_down` | MAvrosh... ta! / MAvra... ren! / MAvrenu... ta! | MAvrosh... ka! / MAvra... lek! / MAvrenu... ka! | MAvrosh... tho! / MAvra... vek! / MAvrenu... tho! |
+| `search` | SHAvek... ta. / SHAvra... ren. / SHAvorim... ta. | SHAvek... ka. / SHAvra... lek. / SHAvorim... ka. | SHAvek... tho. / SHAvra... vek. / SHAvorim... tho. |
+| `all_clear` | LOrash... ta. / LOrvi... ren. / LOrenta... ta. | LOrash... ka. / LOrvi... lek. / LOrenta... ka. | LOrash... tho. / LOrvi... vek. / LOrenta... tho. |
+| `execute_taunt` | GHOrash... ta. / GHOrvi... ren. / GHOrunek... ta. | GHOrash... ka. / GHOrvi... lek. / GHOrunek... ka. | GHOrash... tho. / GHOrvi... vek. / GHOrunek... tho. |
+| `execute_final` | ULvesh moro... ta. / ULvesh mak... ren. / ULvesh morak... ta. | ULvesh moro... ka. / ULvesh mak... lek. / ULvesh morak... ka. | ULvesh moro... tho. / ULvesh mak... vek. / ULvesh morak... tho. |

@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { openGame, startSolo, simRun } from './harness.mjs';
 
-const { browser, page, errors } = await openGame({ w: 480, h: 270 });
+const { browser, page, errors } = await openGame({ w: 480, h: 270, init: 'window.EFC_SIMOUN_DERIVED = true;' }); // the engine's Simoun layout, spawn in the open (82-efc-simoun-raid.js)
 const restart = () => page.evaluate(() => {
   if (MATCH.state !== 'menu') { endMatch(); toMenu('main'); }
   Settings.mode = 'raid'; LOCK.fallback = true; startMatch({});

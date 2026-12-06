@@ -10,7 +10,7 @@ Partisan is parked; the focus is the core shooter and combat feel, with V4R as t
 
 | Order | What | Owner notes and needs |
 | --- | --- | --- |
-| done | **Maps: keep three.** Only Claudov, Khamsin and Simoun are offered; the other seven are flagged `dep` in `src/02-map.js` (code kept, `?cartesRetirees=1` reopens them). Simoun is still not raidable (no hidden insert at its edge), so the raid picker shows Claudov and Khamsin until Simoun gets hand-made raid data. | Owner, 6 Dec 2026. |
+| done | **Maps: keep three.** Only Claudov, Khamsin and Simoun are offered; the other seven are flagged `dep` in `src/02-map.js` (code kept, `?cartesRetirees=1` reopens them). Simoun is raidable since 6 Dec 2026 with hand-made raid data (`src/efc/82-efc-simoun-raid.js`: five hidden inserts in tin shacks, four Warden posts, three extracts, 33 loot spots, pisé cover; checked by `tools/dev/efc/test-simoun-raid.mjs`), so the raid picker offers all three. | Owner, 6 Dec 2026. |
 | 1 | Green the full test suite (`run-all.sh` over http). Known failures: `test-ui` credits list, `test-music` (e). | Run alone (CPU load breaks net tests). |
 | 2 | C25-3c support hand stays on the handguard. | Before 3 and 4 (same viewmodel files). |
 | 3 | Pilot the Infima Tactical FPS Animation Pack, Assault Rifle ([research](research/fps-anim-packs/infima-tactical-ar.md)), baked offline (Route B). | Owner buys it on Fab (about EUR 67). |

@@ -4,7 +4,7 @@
 // the 'damage' filter in applyDamage and the 'died' event in killEnt (RAID), 'world:body' (WORLD) and 'loot:roll' (ITEMS).
 import { openGame, startSolo, simRun } from './harness.mjs';
 const RESPAWN = +(process.env.RESPAWN || 75);
-const { browser, page, errors } = await openGame({ settings: { map: 'simoun', mode: 'raid' } });
+const { browser, page, errors } = await openGame({ settings: { map: 'simoun', mode: 'raid' }, init: 'window.EFC_SIMOUN_DERIVED = true;' }); // the engine's Simoun layout (82-efc-simoun-raid.js)
 const fails = [], ok = (cond, msg, info) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg + (info !== undefined ? ' ' + JSON.stringify(info) : '')); if (!cond) fails.push(msg); };
 const stand = await page.evaluate((RESPAWN) => {
   const used = [];

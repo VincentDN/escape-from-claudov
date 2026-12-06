@@ -34,13 +34,15 @@ function musicInit() {
 /* Retour au menu principal (partie quittée ou terminée) : le thème repart du début de la piste, en fondu */
 function musicRestart() {
   MUS.vol = 0;
+  if (typeof efcMenuMusicWant === 'function') return; // Escape From Claudov : la chanson reprend où elle en était (56-efc-bench-radio.js)
   if (!MUS.el) return;
   MUS.el.vol = 0; efcLoopRewind(MUS.el);
 }
 /* Appelée à chaque image de la boucle de jeu */
 function musicTick(dt) {
   const M = MUS; if (M.dead) return;
-  const want = MATCH.state === 'menu' && !UI.flow && !document.hidden && !M.off; // le lancement d'une partie (chargement compris) coupe la musique
+  // Escape From Claudov (56-efc-bench-radio.js) : le thème passe à la radio et continue d'un niveau à l'autre (chargement, début de partie)
+  const want = typeof efcMenuMusicWant === 'function' ? efcMenuMusicWant() : MATCH.state === 'menu' && !UI.flow && !document.hidden && !M.off;
   const target = want ? clamp(Settings.music * Settings.volume, 0, 1) : 0;
   M.vol += (target - M.vol) * Math.min(1, dt * (target > M.vol ? MUS_FADE_IN : MUS_FADE_OUT));
   if (!M.el) {

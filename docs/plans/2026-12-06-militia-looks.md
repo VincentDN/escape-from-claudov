@@ -4,19 +4,26 @@ Owner ask, 6 Dec 2026 (Vincent): "Add a plan for new player character models tha
 balaclava, bandana or shemagh. Add a simple cosmetic system feature alongside that feature." Same evening: **plan only**, commit the
 roadmap to `beta` so the cards are ready for the weekly burndown.
 
+Owner answers, 6 Dec 2026 evening (Vincent): **militia only**, plus **transmog slots** so cosmetics stay independent of any gear added
+later; **visual rigs**: players start rigless, but an equipped rig or armour shows on the model; same heavy build; some pieces unlock
+by level (C30 progression); static shemagh tail; scavengers keep the poncho. Weapon packs are deprecated (native viewmodel only), so
+the pack-sleeve question is gone. Folded in below: new cards C31-11 (visual gear) and C31-12 (transmog).
+
 Status: **PLANNED, not started.** Nothing in `src/` changes until the owner says go. Package id **C31** (given by the roadmap
 thread: C28 is the shooting range, C29 the Shield shouts, C30 operator progression, renamed from C28).
 
-## Reading of the ask (owner to confirm)
+## Reading of the ask (confirmed by the owner, 6 Dec evening)
 
-- **Players are the militia, Wardens stay the army.** The player's operator becomes a Yantesian irregular: civilian and surplus
-  clothes, no helmet, **no chest rig or plate carrier**, a belt kit and a shoulder bag for magazines, and a face cover. The ten Riposte
+- **Players are the militia, Wardens stay the army** (owner: militia only). The player's operator becomes a Yantesian irregular: civilian and surplus
+  clothes, no helmet, **no chest rig or plate carrier** at the start (equipped armour shows, see below), a belt kit for magazines, and a face cover. The ten Riposte
   outfits and the new Sentry and Harbour Guard stay on the Wardens and scavengers. That gives a friend-or-foe read at bodycam distance
   from the silhouette alone (soft heads and slim torsos against helmets and plate carriers), on top of the existing arm bands.
 - **"Simple cosmetic system"** means: a few slots (face cover, headwear, top, trousers, footwear, gloves, colours), each picked from a
-  short list in one hideout screen with a live preview, saved per operator. No shop, no currency, no loot boxes. Everything is free at
-  first; an optional level lock can come from operator progression (C30) later.
-- **Purely visual.** Looks never change hit volumes, armour, speed or noise. The head hit sphere stays as it is.
+  short list in one hideout screen with a live preview, saved per operator. No shop, no currency, no loot boxes. Most pieces are free;
+  some unlock by operator level (C30 progression, table below).
+- **Gear shows, cosmetics stay.** The rigless militia look is the base. When the player equips armour or a pack, it appears on the
+  model. **Transmog slots** let the player choose how each gear slot looks, so the clothes and face cover never change when gear does.
+- **Purely visual.** Looks and transmog never change hit volumes, armour, speed or noise. The head hit sphere stays as it is.
 - **Original designs only** (AGENTS.md): generic militia clothing, our own colourways and our own shemagh weave. No item, pattern or
   silhouette lifted from an existing extraction shooter's scav or faction kit.
 
@@ -57,8 +64,8 @@ thread: C28 is the shooting range, C29 the Shield shouts, C30 operator progressi
 
 Fixed on every militia look (not cosmetic, the faction's identity):
 
-- **Belt kit**: a belt with two rifle magazine pouches and a pistol magazine pouch at the hips, and a canvas **shoulder bag** across
-  the body, hanging on the left hip. This is where the magazines live without a chest rig.
+- **Belt kit**: a belt with two rifle magazine pouches and a pistol magazine pouch at the hips. This is where the magazines live
+  without a chest rig. (A bag only shows when a pack is equipped, see "Visual gear and transmog".)
 - **Yantis armband** (white and red) on the left upper arm, and the engine's recognition band on the right upper arm. The head band
   goes round the cap, the shemagh's brow wrap or the balaclava's brow (a `tagHead` per head piece), never floating.
 - **Heavy build** (`EFC_BULK_HEAVY`), like every other outfit, so militia are not slimmer than Wardens once the vest is gone. One
@@ -74,38 +81,107 @@ Count: 5 x 4 x 3 x 4 x 3 x 2 x 3 x 6 x 4 is about 100,000 combinations. Only the
   editing the engine.
 - Textures are keyed by **colourway**, not by look id, so eight players in eight looks share at most a handful of textures.
 
+### Level unlocks (owner: some pieces unlock by level)
+
+Read from C30's `profile:get` through `efcCall`. When C30 is not loaded every piece is open, so C31 never waits on it.
+
+| Piece | Level |
+| --- | --- |
+| Clear shooting glasses | 2 |
+| Knit pullover | 3 |
+| Boonie hat | 4 |
+| Shemagh colours black and white, plain black | 5 |
+| Track trousers | 6 |
+| Winter colourway | 8 |
+| Shemagh wrap (the full head wrap; the scarf is free) | 10 |
+
+Everything else is free from level 1: the balaclava, the bandana and the shemagh scarf are always available, so the ask's three face
+covers are there from the first raid. A locked piece shows in the screen with its level and cannot be picked. One table
+(`EFC_LOOK_PARTS[*].lvl`), easy to retune.
+
+## Visual gear and transmog (owner, 6 Dec evening)
+
+### What gear shows
+
+Equipped gear slots (CONTRACT.md `Inventory.slots`) map to a **gear visual** in C31's own table, by item id with a fallback by class,
+so the ITEMS package needs no change and a new item gets a sensible look without a code change:
+
+| Gear slot | Item (today) | Gear visual | Built from |
+| --- | --- | --- | --- |
+| Armour, tier 1 | `armor_t1` Padded work vest | **Soft vest**: quilted vest over the top, two magazine pouches, no plates | new, C31-11 |
+| Armour, tier 2 | `armor_t2` Stevedore plate carrier | **Slim plate carrier**: front and back plates, cummerbund, three magazine pouches | new, C31-11 |
+| Armour, tier 3 | `armor_t3` Harbour guard cuirass | **Full carrier**: the engine's vest (`soldierVest`, `pouches: 'ar'`) with shoulder pads | engine builder |
+| Pack, small | `pack_s` Canvas satchel | **Satchel** across the body, left hip | new, C31-11 |
+| Pack, medium | `pack_m` Oilskin rucksack | **Rucksack** | engine `pack` part, recoloured |
+| Pack, large | `pack_l` Rigger frame pack | **Frame pack**, taller, a rolled mat on top | new, C31-11 |
+| Headgear (future) | none yet | reserved slot; a helmet item would show over the face cover, hiding headwear | later |
+
+- Players **start rigless** (no armour equipped, nothing shows). Loot or equip armour in the hideout or in a raid and it appears.
+- Rig colours follow the item (drab, black, sand), not the clothing colourway, so the gear reads as gear.
+
+### Transmog slots
+
+- One transmog slot per gear slot: **Armour look**, **Pack look** (and **Headgear look** once that slot exists). Each is either
+  **As equipped** (default) or a chosen visual of the **same class** that the operator has unlocked.
+- A visual is unlocked for transmog the first time the operator equips an item that shows it (kept in the save's `seen` list), plus
+  the level unlocks above if the owner wants some rigs as rewards later.
+- **Transmog changes the look, never the presence.** With armour equipped, some armour visual always shows (a tier 3 carrier can look
+  like a soft vest, but not like bare clothes); with no armour equipped, nothing shows whatever the transmog says. This keeps a
+  player's silhouette honest in co-op and PvP. One switch, `EFC.cfg.transmogHide` (default `false`), allows "Hidden" if the owner
+  wants it later.
+- Cosmetic slots (face, headwear, eyes, top, trousers, footwear, gloves, colours) are never touched by gear. A future helmet would hide
+  only the headwear piece, and the Appearance screen says so.
+
+### Changing gear mid-raid
+
+- The outfit id carries the gear visuals (see ids below), so equipping armour changes the id. The engine already swaps a soldier's
+  geometry when its outfit id changes, locally and for remote players (`soldierLook` on a new `sk`, 09c-net.js:934); no rebuild code.
+- To avoid a hitch, the raid load **pre-builds** the player's look with every gear visual its kit could produce (armour none/1/2/3
+  times pack none/s/m/l, at most 16 geometries at `lo` plus the current one at `hi`), and the same for each remote player once their
+  presence arrives. Budget: under 0.5 s total per player during the load screen.
+- A dead body keeps the look it died in; looting its armour does not change the body (as today).
+
 ## How it works (technical)
 
 ### Look ids and outfit entries
 
 - A look is a small object: `{ face, head, eyes, top, legs, feet, hands, col, cloth }` (each a short string id from the catalogue).
-- Its outfit id is `mil~` followed by the nine ids joined with dots, in that order, for example
-  `mil~shw.none.dark.jkt.cargo.boot.fing.olive.redw`. Parsing is strict: unknown parts, wrong count or an illegal pair (shemagh wrap plus
-  a cap) parse to `null`.
+- The worn outfit adds the **gear visuals** after transmog: `{ armor, pack }` (`none` or a gear visual id).
+- Its outfit id is `mil~` followed by the nine look ids joined with dots, then `~` and the two gear visuals, for example
+  `mil~shw.none.dark.jkt.cargo.boot.fing.olive.redw~slim.none`. Parsing is strict: unknown parts, wrong count or an illegal pair
+  (shemagh wrap plus a cap) parse to `null`. Locks are not checked when parsing (a remote player's level is theirs).
 - **Lazy outfit entries**: at load, `84b-efc-militia-looks.js` defines a lazy getter on `SKINS` for every valid id, so `hasKey` (and
   therefore `skinId`, the net path and every engine lookup) accepts them, but the outfit object (`parts`, `gear`, `camo`, `model`,
   `tone`, `bulk`, `tagHead`) is only built on first read and then cached. If 100,000 getters turn out too slow to define (measure in
   C31-5: budget 20 ms at load), the fallback is to register an id on first sight: in `look:set` for the player and in an `efcFilter`
   on the incoming presence `sk` for remote players.
-- `model(B, skin, hi)` for a militia outfit calls the piece builders in order: belt kit, bag, top extras (collar, hood, pockets),
-  trousers extras, footwear, gloves, face cover, headwear, armband. The vest is skipped (`parts.vest === false`, read by the
-  `soldierVest` wrapper).
+- `model(B, skin, hi)` for a militia outfit calls the piece builders in order: belt kit, top extras (collar, hood, pockets),
+  trousers extras, footwear, gloves, face cover, headwear, armband, then the gear visuals (armour over the top, pack last). The engine
+  vest is skipped (`parts.vest === false`, read by the `soldierVest` wrapper) unless the armour visual is the full carrier, which calls
+  the original builder.
+- The count of possible ids grows to about 1.6 million, so the lazy getters become a **register-on-first-sight** rule if the
+  getters cost too much (C31-5 measures both).
 
 ### Save data (compatible with C30 progression and the workbench weapon-modding save)
 
 - New storage key **`efc_look_v1`**, its own, like `efc_profile_v1` (C30) and the stash's `efc_stash_v1`. This package never reads or
   writes those two:
   ```
-  { v: 1, looks: { default: Look }, last: Look|null }
+  { v: 1, looks: { default: Look }, tm: { default: { armor: 'auto', pack: 'auto' } }, seen: { default: { armor: [], pack: [] } },
+    last: Look|null }
   ```
+  `tm` holds the transmog choices (`auto` = as equipped, or a gear visual id), `seen` the gear visuals unlocked for transmog.
 - `looks` is keyed by **operator id**, ready for the roster (MEMORY to-do 3, 4 operators recommended). Until a roster exists the key is
   `default`. When the roster lands, the roster package provides `profile:operator` (current operator id); this package asks it with
   `efcCall` and falls back to `default`, so no migration is needed.
 - **Weapon finishes stay with the workbench**: weapon looks live on the weapon item (`Item.mods.finish`, CONTRACT.md) inside the
   stash save. This plan adds no weapon cosmetics.
-- **Level locks (optional, later)**: a catalogue piece may carry `lvl: n`. The store asks `efcCall('profile:get')?.level`; when C30 is
-  absent the answer is `undefined` and every piece is open. No piece is locked in the first catalogue.
-- **Mirror into the engine**: after every change the composed id is written to `Settings.skin` and the engine settings are saved, so
+- **Level locks** (owner: yes): a catalogue piece may carry `lvl: n` (table above). The store asks `efcCall('profile:get')?.level`;
+  when C30 is absent the answer is `undefined` and every piece is open. A stored piece above the operator's level (after a reset) falls
+  back to the default for that slot.
+- **Gear is read, not saved**: the equipped armour and pack come from `EFC.inv.slots` (raid) or the stash loadout (hideout), on
+  `inv:changed`. This package never writes inventory.
+- **Mirror into the engine**: after every change (look, transmog or `inv:changed`) the composed id is written to `Settings.skin` and the engine settings are saved, so
   `skinMine()`, the viewmodel, the self-body, the killcam and the net presence all pick it up with no engine change. `efc_look_v1` stays
   the source of truth: on load, if `Settings.skin` is not a valid `mil~` id (an old save, or a Riposte outfit picked earlier), the stored
   look (or the default look) is written back.
@@ -119,7 +195,9 @@ Count: 5 x 4 x 3 x 4 x 3 x 2 x 3 x 6 x 4 is about 100,000 combinations. Only the
 | `look:get` | `() -> Look` | A copy of the current operator's look |
 | `look:set` | `(partial Look) -> Look` | Merges, sanitises (illegal pairs fixed, locked pieces refused), saves, mirrors, emits `look:changed` |
 | `look:random` | `() -> Look` | A plausible random look (one colourway, legal pairs); does not save |
-| `look:skin` | `(Look) -> string` | The outfit id |
+| `look:skin` | `(Look, gear?) -> string` | The outfit id; gear defaults to the equipped gear after transmog |
+| `look:transmog` | `(slot, visualId or 'auto') -> boolean` | Refuses a visual not in `seen` or of another class |
+| `look:gearVisual` | `(item or null) -> string` | The gear visual for an item (table above), `none` for null |
 | `look:parse` | `(string) -> Look or null` | Strict |
 | `look:catalogue` | `() -> { slot: [{ id, name, lvl? }] }` | For the screen |
 | event `look:changed` | `(look, skinId)` | The operator preview and the viewmodel refresh on it |
@@ -135,8 +213,8 @@ Count: 5 x 4 x 3 x 4 x 3 x 2 x 3 x 6 x 4 is about 100,000 combinations. Only the
 
 - Viewmodel sleeves take the top's colourway and texture, the hands take the glove piece (bare hands use the face skin tone). This is
   the engine's `vmSetLook` path; the militia outfit only has to provide `gear.glove`, the sleeve texture and a hand style.
-- **Weapon packs** (80-efc-fppack.js: M4, AK-47, G3, L96, Remington 870, SPAS-12) bring their own photographed arms and sleeves.
-  They will not follow the look. Option in C31-8: tint the pack's sleeve material towards the colourway (owner question 6).
+- Weapon packs are deprecated (owner, 6 Dec evening: native viewmodel only), so every gun uses our own arms and follows the look.
+- Armour does not show in first person (the camera sits inside the chest), only on the self-body shadow and to others.
 
 ## Cards (in order; each is one commit, `python3 build.py`, `python3 tools/dev/check_decl.py` and `node tools/dev/efc/smoke.mjs` before each)
 
@@ -152,7 +230,7 @@ Files owned by C31: `src/efc/84-efc-militia-parts.js`, `84b-efc-militia-looks.js
 
 ### C31-1 Rigless militia base
 - Size: medium, about 300 lines.
-- `84-efc-militia-parts.js`: `soldierVest` wrapper (skips when `parts.vest === false`), belt kit, shoulder bag, Yantis armband, a
+- `84-efc-militia-parts.js`: `soldierVest` wrapper (skips when `parts.vest === false`), belt kit, Yantis armband, a
   fixed militia outfit `mil~` + default look registered directly (no catalogue yet), heavy build plus the torso tweak.
 - Player default becomes that look (written to `Settings.skin`); Wardens untouched.
 - Accept: build, check_decl, smoke; harness test `test-militia.mjs`: the outfit exists, `soldierGeometry` builds for `hi` and `lo`,
@@ -209,9 +287,8 @@ Files owned by C31: `src/efc/84-efc-militia-parts.js`, `84b-efc-militia-looks.js
   `Settings.skin`, Escape restores, the preview redraws once per change, focus is never lost; axe check on the panel.
 
 ### C31-8 First person
-- Size: small, about 80 lines.
+- Size: small, about 60 lines.
 - Viewmodel sleeves and hands follow the look on `look:changed` (`vmSetLook`), bare-hand skin tone, glove styles.
-- Option (owner question 6): tint the weapon packs' sleeve material towards the colourway.
 - Accept: `test-militia-fp.mjs` screenshots the viewmodel for two looks with our own arms; the sleeve colour differs.
 
 ### C31-9 Online check
@@ -220,12 +297,32 @@ Files owned by C31: `src/efc/84-efc-militia-parts.js`, `84b-efc-militia-looks.js
   sees the other's `mil~` id on the remote soldier, the geometry is built before the raid starts, the killcam shows the killer's look.
 - Accept: test green; no `NET_PROTO` change.
 
+### C31-11 Visual gear
+- Size: medium to large, about 450 lines.
+- In `84-efc-militia-parts.js` (or `84d-efc-militia-gear.js` if the parts file passes 600 lines): soft vest, slim plate carrier,
+  satchel and frame pack builders; full carrier through the original `soldierVest`; rucksack through the engine pack part. The gear
+  visual table by item id and class; the `~armor.pack` id segment; `inv:changed` recomposes the worn id and mirrors it.
+- Pre-build at raid load (own look and every remote look, all gear combinations at `lo`).
+- Accept: `test-militia-gear.mjs` (harness): each gear item gives its visual, a new armour item of tier 2 falls back to the slim
+  carrier, equipping and unequipping changes `Settings.skin` and the soldier's geometry, no geometry is built on a frame after the raid
+  starts. Sheet: one look with each armour and each pack. **Owner checkpoint** on the sheet.
+
+### C31-12 Transmog slots
+- Size: medium, about 250 lines.
+- Store: `tm` and `seen`, service `look:transmog`, `seen` updated on equip. Appearance screen: an "Armour look" and a "Pack look" row
+  below the cosmetic rows, showing "As equipped" or a seen visual, with the note "Shows only while armour is equipped". Preview shows the
+  equipped gear with transmog, and a "Gear on / off" toggle to judge the clothes alone.
+- Accept: `test-looks.mjs` adds: a visual not in `seen` refused, a visual of another class refused, no armour equipped means no armour
+  visual whatever `tm` says, `transmogHide` false refuses "Hidden". `test-appearance.mjs` adds the two rows by keyboard.
+
 ### C31-10 Ship
 - Size: small.
 - Contact sheet of 12 random looks plus the defaults; perf note (build time per look, texture count) in `docs/perf.md`.
 - Full suite on GitHub checks (`checks.yml` on the branch), then merge to `beta` and deploy; ROADMAP row and CHANGELOG line.
 
-Estimated size: about 1,400 to 1,800 new lines, most of it in the piece builders (C31-2 and C31-3).
+**Order:** C31-0, 1, 2, 3, 4, 5, 6, 11, 7, 12, 8, 9, 10 (visual gear lands before the screen, transmog after it; C31-10 ships last).
+
+Estimated size: about 2,100 to 2,500 new lines, most of it in the piece and gear builders (C31-2, C31-3, C31-11).
 
 ## Lanes: which cards touch the outfit files
 
@@ -234,26 +331,33 @@ Estimated size: about 1,400 to 1,800 new lines, most of it in the piece builders
   files (`soldierVest` in C31-1, `gearTextures` in C31-4), the way 76-efc-bulk-body.js wraps `soldierGeometry`.
 - **Shared runtime surfaces** (same lane as the outfit work, so do not run in parallel with other outfit cards): C31-1 and C31-4 (the
   wrappers change what every soldier geometry and texture build goes through), C31-5 (adds entries to `SKINS`).
-- **Viewmodel lane**: C31-8 touches the look of the first-person arms (`vmSetLook` path, optionally the fppack sleeve tint); keep it away
-  from the open weapon-pack and C25-3 viewmodel cards.
-- **Hideout UI lane**: C31-7 adds one button to the hideout markup, next to operator progression's button.
+- **Viewmodel lane**: C31-8 touches the look of the first-person arms (`vmSetLook` path); keep it away from the C25-3 viewmodel cards
+  and the weapon-pack deprecation.
+- **Outfit lane** also: C31-11 (gear builders, calls the original `soldierVest`).
+- **Inventory**: C31-11 and C31-12 only *listen* to `inv:changed` and read `EFC.inv.slots`; no inventory or ITEMS file changes.
+- **Hideout UI lane**: C31-7 and C31-12 (same screen); C31-7 adds one button to the hideout markup, next to operator progression's button.
 - Independent: C31-0, C31-6, C31-9.
 
-## Open questions for the owner (provisional answers are what the cards build)
+## Owner decisions (6 Dec 2026 evening) and what is still open
 
-1. **Players militia only** and the Riposte outfits for Wardens only? (Provisional: yes. The engine's Outfits screen stays hidden.)
-2. **Armour**: with an armour item equipped, does the body stay rigless (armour invisible, provisional) or show a slim plate carrier over
-   the clothes (truer to what protects you, but it brings the chest rig back)?
-3. **Heavy build** on militia like every other outfit? (Provisional: yes.)
-4. **Unlocks**: everything free now (provisional), with level locks from C30 later?
-5. **Shemagh tail**: static (provisional) or simulated cloth like the Breach poncho (costs CPU per soldier)?
-6. **Weapon pack arms**: leave their own sleeves, or tint them towards the colourway?
-7. **Scavengers** in militia pieces too (they are irregulars) or keep the Breach poncho? (Provisional: keep, decide after C31-4.)
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | Players militia only? | **Yes**, plus transmog slots so cosmetics stay independent of later gear |
+| 2 | Armour on the model? | **Visual rigs**: start rigless, equipped armour and packs show (C31-11), transmog changes their look (C31-12) |
+| 3 | Heavy build? | **Yes**, same as every outfit |
+| 4 | Unlocks? | **Some pieces by level** (C30), table above; the three face covers free |
+| 5 | Shemagh tail | **Static** |
+| 6 | Weapon-pack sleeves | Moot: weapon packs deprecated, native viewmodel only |
+| 7 | Scavengers | **Keep the poncho** |
+
+Still open (provisional answer in bold, built unless the owner says otherwise):
+- May transmog **hide** equipped armour? **No** (`EFC.cfg.transmogHide = false`), so a player's silhouette never lies about armour.
+- Are some rig looks level rewards too, or only unlocked by equipping the item once? **Equipping once.**
 
 ## Coordination
 
 - **C30 progression** (`docs/plans/2026-12-06-operator-progression.md`): own key `efc_profile_v1`. This plan only reads `profile:get`
-  for optional level locks and `profile:operator` for the roster, both through `efcCall`, both optional. Both plans add one hideout
+  for level locks and `profile:operator` for the roster, both through `efcCall`, both optional. Both plans add one hideout
   button; whichever lands second adds its button next to the other's.
 - **Workbench weapon modding**: weapon finishes and parts stay on the weapon item in the stash save. This plan never touches
   `efc_stash_v1` or the weapon-mod services.

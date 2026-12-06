@@ -580,6 +580,7 @@ const VM_BODY = {
 const _sR = new V3(), _sL = new V3(), _pR = new V3(), _pL = new V3(), _pLd = new V3();
 const _hInv = new THREE.Matrix4();
 function placeHands(m, gR, gL) {
+  if (typeof efcFpClipHands === 'function' && efcFpClipHands(m, gR, gL)) return; // baked first-person clips (src/efc/79-efc-fpclips.js)
   const pistol = m.kind === 'pistol', M = gunMaterials(), LF = lHandFrame(m);
   VM.holder.updateMatrix(); _hInv.copy(VM.holder.matrix).invert();
   const toGun = (v) => v.clone().applyMatrix4(_hInv);

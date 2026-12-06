@@ -1057,6 +1057,13 @@
    "licence": "ElevenLabs generated-output terms",
    "url": "https://elevenlabs.io/app/flows/gOgAtO1tgojA3S1eBzX4",
    "preuve": "Owner asked for louder, more intense M4, AK and MP5 shots in the style of the C21 A2/A3 takes on 5 December 2026 (ElevenLabs credits approved the same day). Generation IDs and prompts in docs/audio/c21/gunshots.json"
+  },
+  "elevenlabs-inventory": {
+   "nom": "Inventory handling foley",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/wHz0zEPnL3UkSnIUX1Pc",
+   "preuve": "Owner asked for weighty ASMR foley when moving items in the hideout, inventory and stash on 6 December 2026; ElevenLabs credits approved for C21 audio on 5 December 2026. Generation IDs and prompts in docs/audio/inventory-foley.json"
   }
  },
  "sons": [
@@ -12112,6 +12119,706 @@
    "source": "elevenlabs-gunshots",
    "fichier": "6vN92EB5Ey9RdRVpMYSB",
    "detail": "1.8 s single 9mm submachine gun shot in a narrow concrete street, loud snappy bang, hard slapback and fast flutter echo between walls. Original video game sound effect, no music, no voice-over."
+  },
+  {
+   "id": "invf_rifle_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "i8URzqdtM3SMeUx2gkze",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle lifted out of a canvas backpack, nylon sling slithering, polymer stock scraping fabric, faint metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "nXhVWXTc7v3yHNUj5aCN",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle lifted out of a canvas backpack, nylon sling slithering, polymer stock scraping fabric, faint metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "t9YTtkmSt838EXZXNIDb",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle lifted out of a canvas backpack, nylon sling slithering, polymer stock scraping fabric, faint metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "tbqKTwdf8U7mIsoiEIrk",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle lifted out of a canvas backpack, nylon sling slithering, polymer stock scraping fabric, faint metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "b24KlxbXlpO3lKhC1mhF",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle laid down into a packed canvas backpack, weighty dull thud on fabric, sling buckle clink, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "dIDUZkAVHwDMGgmz6pP2",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle laid down into a packed canvas backpack, weighty dull thud on fabric, sling buckle clink, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "iyhS1mh5rkQSm1FkQDQJ",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle laid down into a packed canvas backpack, weighty dull thud on fabric, sling buckle clink, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "vWUo5CzIRm97ljWqjMXM",
+   "detail": "Extreme close-mic ASMR Foley: heavy steel assault rifle laid down into a packed canvas backpack, weighty dull thud on fabric, sling buckle clink, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_equip-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "A3avHe1fR2g3FUy9fvgi",
+   "detail": "Extreme close-mic ASMR Foley: soldier slinging a heavy rifle over the shoulder, nylon sling tightening, rifle settling against a plate carrier with a solid knock, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_equip-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "AB9mjgPCcVMySoUk0xOa",
+   "detail": "Extreme close-mic ASMR Foley: soldier slinging a heavy rifle over the shoulder, nylon sling tightening, rifle settling against a plate carrier with a solid knock, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_equip-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "lnu4Igfb6Vigy6j2RW90",
+   "detail": "Extreme close-mic ASMR Foley: soldier slinging a heavy rifle over the shoulder, nylon sling tightening, rifle settling against a plate carrier with a solid knock, dry, no reverb"
+  },
+  {
+   "id": "invf_rifle_equip-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "suSXfiGdS36qdzlif0DL",
+   "detail": "Extreme close-mic ASMR Foley: soldier slinging a heavy rifle over the shoulder, nylon sling tightening, rifle settling against a plate carrier with a solid knock, dry, no reverb"
+  },
+  {
+   "id": "invf_short_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "FHA8cupPRDyf2pUbQ88A",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol picked up from a canvas bag, grip scraping fabric, small metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_short_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "PwmJxjFCHItaM4e0aAf2",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol picked up from a canvas bag, grip scraping fabric, small metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_short_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "XNMQPr67L1X9tVITyUG2",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol picked up from a canvas bag, grip scraping fabric, small metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_short_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "prKsD8ZmJrtqKR7MMC67",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol picked up from a canvas bag, grip scraping fabric, small metal rattle, dry, no reverb"
+  },
+  {
+   "id": "invf_short_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "HoNWmrECTKtr1zxdQPuP",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol set down into a canvas bag, short solid thunk on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_short_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "JF6kLvzsM1XwjlYIPDQV",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol set down into a canvas bag, short solid thunk on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_short_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "MLXKNKB7XhfXGRqlxazH",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol set down into a canvas bag, short solid thunk on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_short_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "qyq7Q3zm2eL3QwZcH1ce",
+   "detail": "Extreme close-mic ASMR Foley: compact steel pistol set down into a canvas bag, short solid thunk on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_short_equip-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "nQ7kfki9Ga9Y8Tpz9tY5",
+   "detail": "Extreme close-mic ASMR Foley: pistol pushed firmly into a stiff nylon holster, leather and polymer friction, retention clip snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_short_equip-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "rmbQWsQKuxLuinmqqk1Z",
+   "detail": "Extreme close-mic ASMR Foley: pistol pushed firmly into a stiff nylon holster, leather and polymer friction, retention clip snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_short_equip-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "v9pPqj4uwaC47TnNcaRO",
+   "detail": "Extreme close-mic ASMR Foley: pistol pushed firmly into a stiff nylon holster, leather and polymer friction, retention clip snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_short_equip-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "zvi8MJy0CaqlZN13lP0u",
+   "detail": "Extreme close-mic ASMR Foley: pistol pushed firmly into a stiff nylon holster, leather and polymer friction, retention clip snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "TpreUeJffGxYB0vZRdPI",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine picked up from a canvas pouch, rounds shifting inside, metal scraping fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "cGi5gT6dFqXVajRKNjSO",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine picked up from a canvas pouch, rounds shifting inside, metal scraping fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "nckXbFipuM5ldoAQunuU",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine picked up from a canvas pouch, rounds shifting inside, metal scraping fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "tBT7fk4g6oD9ecZ56qhr",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine picked up from a canvas pouch, rounds shifting inside, metal scraping fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "3gL5VvqKp3VC7kxps7H8",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine dropped into a canvas backpack beside other magazines, solid metallic clack, cartridges rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "AsvYcahyzW95Tp7HqSDg",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine dropped into a canvas backpack beside other magazines, solid metallic clack, cartridges rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "F5ZRkQVuisKNXyoojICc",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine dropped into a canvas backpack beside other magazines, solid metallic clack, cartridges rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_mag_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "eqUHQynBe5luCRLflJlr",
+   "detail": "Extreme close-mic ASMR Foley: loaded steel rifle magazine dropped into a canvas backpack beside other magazines, solid metallic clack, cartridges rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "F14ZaeIvKbILBYeHjjFM",
+   "detail": "Extreme close-mic ASMR Foley: handful of loose brass rifle cartridges scooped up from a cardboard box, bright metallic jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "XdsY6kpLXhCkk6vfTD0h",
+   "detail": "Extreme close-mic ASMR Foley: handful of loose brass rifle cartridges scooped up from a cardboard box, bright metallic jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "cllTXFjdYLz6c23mSgas",
+   "detail": "Extreme close-mic ASMR Foley: handful of loose brass rifle cartridges scooped up from a cardboard box, bright metallic jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "zKGzNzJOtKGh3ODOujJf",
+   "detail": "Extreme close-mic ASMR Foley: handful of loose brass rifle cartridges scooped up from a cardboard box, bright metallic jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "bpWnWnZPws2jCm0mbsJj",
+   "detail": "Extreme close-mic ASMR Foley: small cardboard box of loose brass cartridges set down into a canvas bag, rounds rattling and settling, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "i5GujNJxO1XvBI7byWYn",
+   "detail": "Extreme close-mic ASMR Foley: small cardboard box of loose brass cartridges set down into a canvas bag, rounds rattling and settling, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "sGMBAN4nkFG9xZQkId38",
+   "detail": "Extreme close-mic ASMR Foley: small cardboard box of loose brass cartridges set down into a canvas bag, rounds rattling and settling, dry, no reverb"
+  },
+  {
+   "id": "invf_ammo_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "yddVHiC8hnHDQGr9pr6V",
+   "detail": "Extreme close-mic ASMR Foley: small cardboard box of loose brass cartridges set down into a canvas bag, rounds rattling and settling, dry, no reverb"
+  },
+  {
+   "id": "invf_med_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "FV3ByaPJnD0uKLpZ0SZN",
+   "detail": "Extreme close-mic ASMR Foley: soft vacuum-sealed field dressing and plastic med pouch picked up from a backpack, crinkly plastic wrapper, velcro tick, dry, no reverb"
+  },
+  {
+   "id": "invf_med_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "FYlnyekj6HgyXsWZu3aC",
+   "detail": "Extreme close-mic ASMR Foley: soft vacuum-sealed field dressing and plastic med pouch picked up from a backpack, crinkly plastic wrapper, velcro tick, dry, no reverb"
+  },
+  {
+   "id": "invf_med_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "a6cPH34DJVJCbZeF3wPo",
+   "detail": "Extreme close-mic ASMR Foley: soft vacuum-sealed field dressing and plastic med pouch picked up from a backpack, crinkly plastic wrapper, velcro tick, dry, no reverb"
+  },
+  {
+   "id": "invf_med_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "jtfPkdQBZGn0szfwC70u",
+   "detail": "Extreme close-mic ASMR Foley: soft vacuum-sealed field dressing and plastic med pouch picked up from a backpack, crinkly plastic wrapper, velcro tick, dry, no reverb"
+  },
+  {
+   "id": "invf_med_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "67cuEcY3RrWSEzqKx5Tp",
+   "detail": "Extreme close-mic ASMR Foley: padded nylon trauma kit pouch set down into a backpack, soft muffled thump, plastic packets crinkling inside, zipper pull jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_med_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "C6H7LH3HlfmQjNK53K11",
+   "detail": "Extreme close-mic ASMR Foley: padded nylon trauma kit pouch set down into a backpack, soft muffled thump, plastic packets crinkling inside, zipper pull jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_med_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "P3fU4QtNbHHQRGzGDtaw",
+   "detail": "Extreme close-mic ASMR Foley: padded nylon trauma kit pouch set down into a backpack, soft muffled thump, plastic packets crinkling inside, zipper pull jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_med_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "VsKUk6aVRliVXIU5u32T",
+   "detail": "Extreme close-mic ASMR Foley: padded nylon trauma kit pouch set down into a backpack, soft muffled thump, plastic packets crinkling inside, zipper pull jingle, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "BzsT9XWqfP0Ga040e9Ez",
+   "detail": "Extreme close-mic ASMR Foley: heavy canvas rucksack lifted by its straps, thick fabric rustling, webbing and metal buckles jingling, gear shifting inside, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "J8SKaBfX0yeEoLNLa2cf",
+   "detail": "Extreme close-mic ASMR Foley: heavy canvas rucksack lifted by its straps, thick fabric rustling, webbing and metal buckles jingling, gear shifting inside, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "ePgD0pIhvyGdMcZeE1dU",
+   "detail": "Extreme close-mic ASMR Foley: heavy canvas rucksack lifted by its straps, thick fabric rustling, webbing and metal buckles jingling, gear shifting inside, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "k2QDgF0cwQTJNnFP86c9",
+   "detail": "Extreme close-mic ASMR Foley: heavy canvas rucksack lifted by its straps, thick fabric rustling, webbing and metal buckles jingling, gear shifting inside, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "3RaEsGEyx1dMtWKElWX2",
+   "detail": "Extreme close-mic ASMR Foley: folded canvas rucksack dropped onto a wooden floor, soft heavy fabric flump, buckles tapping, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "OddSDk6CKSfjQIwk4tI8",
+   "detail": "Extreme close-mic ASMR Foley: folded canvas rucksack dropped onto a wooden floor, soft heavy fabric flump, buckles tapping, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "Yg5rnOYIACd0frZYGUcn",
+   "detail": "Extreme close-mic ASMR Foley: folded canvas rucksack dropped onto a wooden floor, soft heavy fabric flump, buckles tapping, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "wWvikfkZ9NMJ7RNngQmY",
+   "detail": "Extreme close-mic ASMR Foley: folded canvas rucksack dropped onto a wooden floor, soft heavy fabric flump, buckles tapping, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_equip-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "13Ya8lBRFzL5kBB0zM1u",
+   "detail": "Extreme close-mic ASMR Foley: shrugging a heavy backpack onto the shoulders, straps cinched tight with nylon webbing zip, chest buckle snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_equip-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "UDKTHHCb80x6gdbgpmC7",
+   "detail": "Extreme close-mic ASMR Foley: shrugging a heavy backpack onto the shoulders, straps cinched tight with nylon webbing zip, chest buckle snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_equip-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "kEqrptqIX5wXlLinaOwo",
+   "detail": "Extreme close-mic ASMR Foley: shrugging a heavy backpack onto the shoulders, straps cinched tight with nylon webbing zip, chest buckle snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_fabric_equip-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "oMxOTBr51uIMUndDrx6A",
+   "detail": "Extreme close-mic ASMR Foley: shrugging a heavy backpack onto the shoulders, straps cinched tight with nylon webbing zip, chest buckle snapping shut, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "FgY6wLruC8bhQfgGqxj5",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates lifted off a table, dense fabric creak, hard plates knocking inside, velcro and buckles rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "RIrZRw4zxH1Out7wjJgu",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates lifted off a table, dense fabric creak, hard plates knocking inside, velcro and buckles rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "nPFGc9NfLvbCzBocZldM",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates lifted off a table, dense fabric creak, hard plates knocking inside, velcro and buckles rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "yQaSNDg1YtXHx9Xi1OFB",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates lifted off a table, dense fabric creak, hard plates knocking inside, velcro and buckles rattling, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "IcWl1guq35AnLvWT6zOT",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates dropped onto a wooden floor, deep weighty thud, dull metallic knock of plates, fabric slump, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "QPWhOttBlVmyqiQ7pi31",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates dropped onto a wooden floor, deep weighty thud, dull metallic knock of plates, fabric slump, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "fUUakYzST3Mt500yGWk5",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates dropped onto a wooden floor, deep weighty thud, dull metallic knock of plates, fabric slump, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "k8l9irks7Uo62BTd3NkJ",
+   "detail": "Extreme close-mic ASMR Foley: heavy plate carrier with steel armour plates dropped onto a wooden floor, deep weighty thud, dull metallic knock of plates, fabric slump, dry, no reverb"
+  },
+  {
+   "id": "invf_plate_equip-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "jToO9xDXpvZYmdNn1tdd",
+   "detail": "Extreme close-mic ASMR Foley: putting on a heavy armour plate carrier, vest dropping over the shoulders, side velcro cummerbund ripped open and pressed shut, plates settling against the chest, dry, no"
+  },
+  {
+   "id": "invf_plate_equip-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "k3IBum4RrwuF6FbxIQyj",
+   "detail": "Extreme close-mic ASMR Foley: putting on a heavy armour plate carrier, vest dropping over the shoulders, side velcro cummerbund ripped open and pressed shut, plates settling against the chest, dry, no"
+  },
+  {
+   "id": "invf_plate_equip-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "oCWdwC1je5g6qa512PBV",
+   "detail": "Extreme close-mic ASMR Foley: putting on a heavy armour plate carrier, vest dropping over the shoulders, side velcro cummerbund ripped open and pressed shut, plates settling against the chest, dry, no"
+  },
+  {
+   "id": "invf_plate_equip-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "ySvCvcsoV3zol9gUQheo",
+   "detail": "Extreme close-mic ASMR Foley: putting on a heavy armour plate carrier, vest dropping over the shoulders, side velcro cummerbund ripped open and pressed shut, plates settling against the chest, dry, no"
+  },
+  {
+   "id": "invf_metal_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "ecS3wgHZpjjsym1XCaAl",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part and tools lifted out of a canvas bag, dense metal clank, tools shifting against each other, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "kvJJ0fAqrxskUlqhHyUq",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part and tools lifted out of a canvas bag, dense metal clank, tools shifting against each other, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "mbWph8gNrh5UuGSz0aZg",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part and tools lifted out of a canvas bag, dense metal clank, tools shifting against each other, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "vEUcx4pUXP7twDHv1UXB",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part and tools lifted out of a canvas bag, dense metal clank, tools shifting against each other, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "4ZYqY8kM9WD0glfgO2x7",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part set down into a canvas backpack on top of other gear, weighty muffled metal clunk, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "epPjF989vDTSKkLvyCwH",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part set down into a canvas backpack on top of other gear, weighty muffled metal clunk, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "kPeVI1U9Fl78yIqXSKFa",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part set down into a canvas backpack on top of other gear, weighty muffled metal clunk, dry, no reverb"
+  },
+  {
+   "id": "invf_metal_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "og0tM3AGWsZmkYzld4bl",
+   "detail": "Extreme close-mic ASMR Foley: heavy iron machine part set down into a canvas backpack on top of other gear, weighty muffled metal clunk, dry, no reverb"
+  },
+  {
+   "id": "invf_small_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "BeHneoYokWfdBNkC8qbm",
+   "detail": "Extreme close-mic ASMR Foley: small object picked up from a canvas pocket, leather-bound notebook, tobacco tin and key ring, paper rustle and light tin tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "uKrk2GSMNcITdeIwas4k",
+   "detail": "Extreme close-mic ASMR Foley: small object picked up from a canvas pocket, leather-bound notebook, tobacco tin and key ring, paper rustle and light tin tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "v3fph3BLKYlCDdYsqJMd",
+   "detail": "Extreme close-mic ASMR Foley: small object picked up from a canvas pocket, leather-bound notebook, tobacco tin and key ring, paper rustle and light tin tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "wq0OkaHVOsHI4u9UUITG",
+   "detail": "Extreme close-mic ASMR Foley: small object picked up from a canvas pocket, leather-bound notebook, tobacco tin and key ring, paper rustle and light tin tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "Lod25fssBIi7nTpspZke",
+   "detail": "Extreme close-mic ASMR Foley: small tin and a leather notebook tucked into a canvas pocket, soft fabric brush, light tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "YDQbO27NbRTg1GbRRQ4u",
+   "detail": "Extreme close-mic ASMR Foley: small tin and a leather notebook tucked into a canvas pocket, soft fabric brush, light tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "aUVITzFtfneGOVnAM7l0",
+   "detail": "Extreme close-mic ASMR Foley: small tin and a leather notebook tucked into a canvas pocket, soft fabric brush, light tap, dry, no reverb"
+  },
+  {
+   "id": "invf_small_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "mH39ErDEm5H9OXprdXl9",
+   "detail": "Extreme close-mic ASMR Foley: small tin and a leather notebook tucked into a canvas pocket, soft fabric brush, light tap, dry, no reverb"
+  },
+  {
+   "id": "invf_part_pick-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "JIbZ4Pkj6yhQINKfwKjm",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope and small weapon parts picked up from a padded case, precise metal tick, foam squeak, dry, no reverb"
+  },
+  {
+   "id": "invf_part_pick-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "MJaHECE0YbMgXLghADjA",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope and small weapon parts picked up from a padded case, precise metal tick, foam squeak, dry, no reverb"
+  },
+  {
+   "id": "invf_part_pick-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "Ohmgp2ZvKmEzFdEFmPim",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope and small weapon parts picked up from a padded case, precise metal tick, foam squeak, dry, no reverb"
+  },
+  {
+   "id": "invf_part_pick-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "QaHf7mwYhWVClSI2AgB9",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope and small weapon parts picked up from a padded case, precise metal tick, foam squeak, dry, no reverb"
+  },
+  {
+   "id": "invf_part_place-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "5t6MrPvY9mBcU0Hj9lBe",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope set down into a canvas bag, short solid metal knock on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_part_place-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "DyuCmAMe0MM4YswExXhS",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope set down into a canvas bag, short solid metal knock on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_part_place-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "OIbLwQMB658h380oGA4d",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope set down into a canvas bag, short solid metal knock on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_part_place-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "Prfzaba81cXXkHBfXNa6",
+   "detail": "Extreme close-mic ASMR Foley: aluminium rifle scope set down into a canvas bag, short solid metal knock on fabric, dry, no reverb"
+  },
+  {
+   "id": "invf_turn-1",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "cmGZFWuPTzB7cFk8awIU",
+   "detail": "Extreme close-mic ASMR Foley: gloved hands turning an object over inside an open canvas backpack, short thick fabric rustle and shuffle, dry, no reverb"
+  },
+  {
+   "id": "invf_turn-2",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "dN3nMTcP6swGwN3uQ7fr",
+   "detail": "Extreme close-mic ASMR Foley: gloved hands turning an object over inside an open canvas backpack, short thick fabric rustle and shuffle, dry, no reverb"
+  },
+  {
+   "id": "invf_turn-3",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "lSQogRjuKAJIJsXMMHmp",
+   "detail": "Extreme close-mic ASMR Foley: gloved hands turning an object over inside an open canvas backpack, short thick fabric rustle and shuffle, dry, no reverb"
+  },
+  {
+   "id": "invf_turn-4",
+   "pack": "inventory_foley",
+   "source": "elevenlabs-inventory",
+   "fichier": "uYaV24i2UlHvFXym5L0R",
+   "detail": "Extreme close-mic ASMR Foley: gloved hands turning an object over inside an open canvas backpack, short thick fabric rustle and shuffle, dry, no reverb"
   }
  ]
 }

@@ -88,3 +88,22 @@ The raid StG 44 model is a reduced derivative of the Partisan Project Neuro-Bash
 - `ak74-drum.glb` — aayushsahaywork · https://sketchfab.com/3d-models/8ae00f51dc1649b8b5b592d153f3a3f4
 - `gp25.glb` — DU1701 · https://sketchfab.com/3d-models/8dbdec74bad944a9b7eca73b2a6269fa
 - `g3-bipod.glb` — GoldbergR · https://sketchfab.com/3d-models/b525a696d09d48a484db53c2002d02fb
+
+**First-person AK-47 clip** (`src/efc/79-efc-fpclip-ak47-data.js`): hand, finger, magazine and gun motion baked from "Ak47" by
+kursat_sokmen (https://skfb.ly/6UEL9), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via the MIT example
+repository https://github.com/mohsenheydari/three-fps. Changes: only the motion of the `reload_empty` and `idle` clips was kept and
+retargeted onto this game's own arms and AK-47 (`tools/dev/anim/fpclip-bake.mjs`, `fpclip-pack.mjs`); no mesh or texture from the
+source is used. The data file is under CC BY 4.0, not the MIT License.
+
+## First-person weapon packs (M4, AK-47, G3, L96)
+
+The M4, AK-47, G3 and L96 first-person arms, gun models and animations (`src/efc/80-efc-fppack.js`) come from these Sketchfab packs.
+They are committed only sealed (`assets/fppack-sealed.enc`), opened when the site is built. Changes: textures resized to 1024 px WebP,
+clips resampled, and the M4 gun mesh rescaled and turned to match its arms; the packs are fitted onto our guns in the game.
+
+- "Animated FPS M4A4" by JUST (https://sketchfab.com/teenjust500), https://sketchfab.com/3d-models/animated-fps-m4a4-a82fbbb731724390bc88d38940b8b01c, CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Used for the M4A1.
+- "fps AK animated" by DJMaesen (https://sketchfab.com/bumstrum), https://sketchfab.com/3d-models/fps-ak-animated-b0b1bae40337449189483f6187cf7af7, CC BY 4.0. Used for the AK-47.
+- "battle rifle animated" by DJMaesen, https://sketchfab.com/3d-models/battle-rifle-animated-83307e082fe14162960712d22d25b5e4, CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0/). Used for the G3; our adapted copy of this pack is shared under CC BY-SA 4.0 too.
+- "sniper animated" by DJMaesen, https://sketchfab.com/3d-models/sniper-animated-b48999a250b2433da59f705c371a49b2, CC BY 4.0. Used for the L96A1.
+
+The owner checked the rights of these packs on 6 Dec 2026.

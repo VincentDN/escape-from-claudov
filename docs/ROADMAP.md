@@ -10,14 +10,14 @@ Partisan is parked; the focus is the core shooter and combat feel, with V4R as t
 
 | Order | What | Owner notes and needs |
 | --- | --- | --- |
-| 0 | **Maps: keep three.** Deprecate every map except Claudov, Khamsin and Simoun and focus on those. | Owner, 6 Dec 2026. Deprecate: Val-Blanc, Kervénec, Hortus, Meltem, Tephra, Stratus, French Dream. |
+| done | **Maps: keep three.** Only Claudov, Khamsin and Simoun are offered; the other seven are flagged `dep` in `src/02-map.js` (code kept, `?cartesRetirees=1` reopens them). Simoun is still not raidable (no hidden insert at its edge), so the raid picker shows Claudov and Khamsin until Simoun gets hand-made raid data. | Owner, 6 Dec 2026. |
 | 1 | Green the full test suite (`run-all.sh` over http). Known failures: `test-ui` credits list, `test-music` (e). | Run alone (CPU load breaks net tests). |
 | 2 | C25-3c support hand stays on the handguard. | Before 3 and 4 (same viewmodel files). |
 | 3 | Pilot the Infima Tactical FPS Animation Pack, Assault Rifle ([research](research/fps-anim-packs/infima-tactical-ar.md)), baked offline (Route B). | Owner buys it on Fab (about EUR 67). |
 | 4 | C25-3 turns and stops: weapon inertia and stop overshoot from the V4R numbers. | After 2 and 3. |
 | done | Lament takes on the range radio (0aa1123, 6 Dec 2026). | |
-| 6 | C27 hit reactions: cards, then stagger first. **Add near-miss indicators** when a player is nearly hit. | Owner, 6 Dec 2026. Shares `src/07b-tactics.js` with the Warden cover AI. |
-| 7 | C7 performance pass on the 5 Dec screen effects (lens, shot FX, flash, HDR, spaces). | A `#bench` run on the target laptop helps. |
+| 6 | C27 hit reactions: cards, then stagger first. **Add near-miss indicators** when a player is nearly hit. | Owner, 6 Dec 2026. **C27-1 stagger and C27-N near-miss done** (6 Dec, [plan](plans/2026-12-06-hit-reactions.md)); next C27-2 to C27-4 (balance arms, spasm, tip-over ragdoll). |
+| 7 | C7 performance pass on the 5 Dec screen effects (lens, shot FX, flash, HDR, spaces). Part 1 done 6 Dec: effects CPU 10.5 ms to 0.02 ms a frame (bodycam compass layout), see `docs/perf.md`. | Part 2 needs a `#bench` run on the target laptop (lens grain, title grade). |
 | 8 | C4 Marksman Warden. **High, static positions on several maps** (rooftops and other high points); a **very clear scope glint** and telegraphing (bark) before he starts shooting; he **moves only across rooftops**; when killed he **falls down** from his position. | Owner, 6 Dec 2026. |
 
 Open owner decisions: buy the Infima pack; confirm "stay on three.js" (blocks the r147 to r187 spike only); slow prone and

@@ -146,14 +146,15 @@ const EFC_SLOWMO_CSS = `
   background: radial-gradient(ellipse 72% 66% at 50% 50%, #0b1a2200 50%, #0b1a2273 78%, #050b0fd9 100%); }
 #efcSlowmo .c { position: absolute; inset: 0; box-shadow: inset 6px 0 18px -8px #ff2a4a99, inset -6px 0 18px -8px #20e0ff99,
   inset 0 0 0 1px #c8f4ff22; }
-#efcSlowmo .s { position: absolute; inset: 0; opacity: .14;
+#efcSlowmo { overflow: hidden; }
+#efcSlowmo .s { position: absolute; top: -60px; right: 0; bottom: 0; left: 0; opacity: .14; will-change: transform;
   background: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px); animation: efcSlowmoScan 6s linear infinite; }
 #efcSlowmo .t { position: absolute; left: 50%; top: 17%; transform: translateX(-50%); font: 14px/1 "EFC OSD", "Barlow Condensed", monospace;
   letter-spacing: .18em; color: #dff7ff; text-shadow: 1px 0 #ff2a4a, -1px 0 #20e0ff, 0 0 8px #20e0ff66; white-space: nowrap; }
 #efcSlowmo .t::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .6em; border-radius: 50%;
   background: #ff3348; vertical-align: .08em; animation: efcSlowmoDot 1.9s steps(2, jump-none) infinite; }
 #efcSlowmo .t[data-by]:not([data-by=""])::after { content: "  " attr(data-by); opacity: .6; }
-@keyframes efcSlowmoScan { to { background-position: 0 60px; } }
+@keyframes efcSlowmoScan { to { transform: translateY(60px); } } /* C7: moved by the compositor, not repainted every frame */
 @keyframes efcSlowmoDot { 50% { opacity: .15; } }
 @media (prefers-reduced-motion: reduce) { #efcSlowmo .s, #efcSlowmo .t::before { animation: none; } }
 `;

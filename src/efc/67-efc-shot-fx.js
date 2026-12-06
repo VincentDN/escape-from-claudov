@@ -78,9 +78,11 @@ function efcStreakFan(p, dx, dy, dz, count, spread, lo, hi) {
   }
 }
 
+/* C7: no arrays are built per streak, and only the live part of the buffers is sent to the GPU (nothing once the last streak is gone) */
 function efcStreakUpdate(dt) {
   const S = EFC_SHOTFX; if (!S.mesh) return;
-  const P = S.mesh.geometry.attributes.position.array, C = S.mesh.geometry.attributes.color.array, cam = camera.position;
+  if (!S.n && !S.drawn) return;
+  const pa = S.mesh.geometry.attributes.position, ca = S.mesh.geometry.attributes.color, P = pa.array, C = ca.array, cam = camera.position, E = S.spark;
   let i = 0;
   while (i < S.n) {
     S.life[i] -= dt;
@@ -97,17 +99,22 @@ function efcStreakUpdate(dt) {
     S.p[k] += S.v[k] * dt; S.p[k + 1] += S.v[k + 1] * dt; S.p[k + 2] += S.v[k + 2] * dt;
     const L = S.k * S.len[i], hx = S.p[k], hy = S.p[k + 1], hz = S.p[k + 2], tx = hx - S.v[k] * L, ty = hy - S.v[k + 1] * L, tz = hz - S.v[k + 2] * L;
     _efcSA.set(hx - tx, hy - ty, hz - tz); _efcSB.set(hx - cam.x, hy - cam.y, hz - cam.z); _efcSA.cross(_efcSB);
-    const sl = _efcSA.length() || 1, wh = S.w[i] / sl, wt = wh * 0.3, ax = _efcSA.x, ay = _efcSA.y, az = _efcSA.z;
-    P.set([hx + ax * wh, hy + ay * wh, hz + az * wh, hx - ax * wh, hy - ay * wh, hz - az * wh,
-      tx + ax * wt, ty + ay * wt, tz + az * wt, tx - ax * wt, ty - ay * wt, tz - az * wt], i * 12);
-    const a = S.life[i] / S.maxLife[i], E = S.spark, b = (hot === 2 ? E.bright : S.bright) * (hot === 2 ? Math.min(1, a * 2.2, (1 - a) * 6 + 0.15) : a); // embers fade in as they leave the muzzle
-    const head = hot === 1 ? [b, b * 0.92, b * 0.7] : hot === 2 ? [b * E.col[0], b * E.col[1], b * E.col[2]] : [b, b * 0.55, b * 0.16];
-    const tail = hot === 1 ? [b * 0.6, b * 0.35, b * 0.1] : hot === 2 ? [b * E.col[0] * 0.35, b * E.col[1] * 0.25, b * E.col[2] * 0.1] : [b * 0.5, b * 0.2, b * 0.04];
-    C.set([...head, ...head, ...tail, ...tail], i * 12);
+    const sl = _efcSA.length() || 1, wh = S.w[i] / sl, wt = wh * 0.3, ax = _efcSA.x, ay = _efcSA.y, az = _efcSA.z, o = i * 12;
+    P[o] = hx + ax * wh; P[o + 1] = hy + ay * wh; P[o + 2] = hz + az * wh; P[o + 3] = hx - ax * wh; P[o + 4] = hy - ay * wh; P[o + 5] = hz - az * wh;
+    P[o + 6] = tx + ax * wt; P[o + 7] = ty + ay * wt; P[o + 8] = tz + az * wt; P[o + 9] = tx - ax * wt; P[o + 10] = ty - ay * wt; P[o + 11] = tz - az * wt;
+    const a = S.life[i] / S.maxLife[i], b = (hot === 2 ? E.bright : S.bright) * (hot === 2 ? Math.min(1, a * 2.2, (1 - a) * 6 + 0.15) : a); // embers fade in as they leave the muzzle
+    let h0, h1, h2, t0, t1, t2;
+    if (hot === 1) { h0 = b; h1 = b * 0.92; h2 = b * 0.7; t0 = b * 0.6; t1 = b * 0.35; t2 = b * 0.1; }
+    else if (hot === 2) { h0 = b * E.col[0]; h1 = b * E.col[1]; h2 = b * E.col[2]; t0 = h0 * 0.35; t1 = h1 * 0.25; t2 = h2 * 0.1; }
+    else { h0 = b; h1 = b * 0.55; h2 = b * 0.16; t0 = b * 0.5; t1 = b * 0.2; t2 = b * 0.04; }
+    C[o] = C[o + 3] = h0; C[o + 1] = C[o + 4] = h1; C[o + 2] = C[o + 5] = h2;
+    C[o + 6] = C[o + 9] = t0; C[o + 7] = C[o + 10] = t1; C[o + 8] = C[o + 11] = t2;
     i++;
   }
   S.mesh.geometry.setDrawRange(0, S.n * 6);
-  S.mesh.geometry.attributes.position.needsUpdate = S.mesh.geometry.attributes.color.needsUpdate = true;
+  pa.updateRange.offset = ca.updateRange.offset = 0; pa.updateRange.count = ca.updateRange.count = S.n * 12;
+  pa.needsUpdate = ca.needsUpdate = S.n > 0;
+  S.drawn = S.n > 0;
 }
 
 /* The player's shot: called from playerShotFx (src/08-player.js); true means the engine skips its own smoke and sparks */
@@ -138,6 +145,11 @@ function efcImpactStreaks(p, n, m, big) {
   efcStreakFan(p, n.x, n.y, n.z, Math.round(count * (big ? 1.5 : 1) * rand(0.7, 1.2)), 0.7, 4, 14);
 }
 
-efcOn('tick', (dt) => { efcStreakUpdate(dt); if (EFC_SHOTFX.smokeP) EFC_SHOTFX.smokeP.update(dt); });
-efcOn('raid:begin', () => { EFC_SHOTFX.n = 0; if (EFC_SHOTFX.smokeP) { EFC_SHOTFX.smokeP.n = 0; EFC_SHOTFX.smokeP.update(0); } if (EFC_SHOTFX.mesh) efcStreakUpdate(0); });
-efcOn('raid:over', () => { EFC_SHOTFX.n = 0; if (EFC_SHOTFX.mesh) efcStreakUpdate(0); });
+/* C7: an empty smoke pool is updated once more (to clear its draw range), then left alone instead of re-sending its buffers every frame */
+efcOn('tick', (dt) => {
+  efcStreakUpdate(dt);
+  const sp = EFC_SHOTFX.smokeP; if (!sp || (!sp.n && !EFC_SHOTFX.smokeDrawn)) return;
+  sp.update(dt); EFC_SHOTFX.smokeDrawn = sp.n > 0;
+});
+efcOn('raid:begin', () => { EFC_SHOTFX.n = 0; EFC_SHOTFX.drawn = true; if (EFC_SHOTFX.smokeP) { EFC_SHOTFX.smokeP.n = 0; EFC_SHOTFX.smokeP.update(0); EFC_SHOTFX.smokeDrawn = false; } if (EFC_SHOTFX.mesh) efcStreakUpdate(0); });
+efcOn('raid:over', () => { EFC_SHOTFX.n = 0; EFC_SHOTFX.drawn = true; if (EFC_SHOTFX.mesh) efcStreakUpdate(0); });

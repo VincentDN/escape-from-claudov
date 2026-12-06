@@ -1,0 +1,162 @@
+[
+ {
+  "cue": "bark_h_charge_1",
+  "id": "YNqKGozvTr95TuSAlB6T",
+  "session": "g3bBDU1jgid5Edlg1Ob5",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[furious battle roar, charging forward] KHAAR... DUrak!",
+  "credits": 55
+ },
+ {
+  "cue": "bark_h_charge_2",
+  "id": "bXWJVR5qfXF4zuDSmBQJ",
+  "session": "e8wFCLfy1dAZxKV3Ngu2",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[furious battle roar, charging forward] KHAAR... DUrak!",
+  "credits": 55
+ },
+ {
+  "cue": "bark_h_charge_3",
+  "id": "jQ7dIMvdQJUNN6va6OxP",
+  "session": "ENIxGquXU43q4zlV3WTS",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[bellowing as he charges, out of breath] DUrak! DUrak... vek!",
+  "credits": 61
+ },
+ {
+  "cue": "bark_h_charge_4",
+  "id": "P0mSd3loscN2ddOJA1yL",
+  "session": "uMvz2egv8VmuZ35wc5DG",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[bellowing as he charges, out of breath] DUrak! DUrak... vek!",
+  "credits": 61
+ },
+ {
+  "cue": "bark_h_charge_5",
+  "id": "ED9nKcxMD6eufAkeGdri",
+  "session": "LFIWIFhsEcT4Y2H5Mjt5",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[savage war cry, running] GRAAAH... KHAR DUrak tho!",
+  "credits": 51
+ },
+ {
+  "cue": "bark_h_charge_6",
+  "id": "AVv271MhPh63I2EVEsIk",
+  "session": "blH7keyYhIdsUd4OUZ0K",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[savage war cry, running] GRAAAH... KHAR DUrak tho!",
+  "credits": 51
+ },
+ {
+  "cue": "bark_h_charge_7",
+  "id": "ULccpEKl1LWrD4eoafHh",
+  "session": "vnloInWYFfDorAGFzwiw",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[roaring a challenge, charging] KHAAR VOdek... DUrak!",
+  "credits": 53
+ },
+ {
+  "cue": "bark_h_charge_8",
+  "id": "j3LpXGlliIWH5oGoUKDU",
+  "session": "KLYnSTDKMGI11tttzgFg",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[roaring a challenge, charging] KHAAR VOdek... DUrak!",
+  "credits": 53
+ },
+ {
+  "cue": "bark_h_shield_break_1",
+  "id": "RjzWteyBAxhCIe4y8pbH",
+  "session": "IVqxA3KajXUo4MtmLh8X",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[shocked and furious, his shield shattered] SKAren... DRUsh!",
+  "credits": 60
+ },
+ {
+  "cue": "bark_h_shield_break_2",
+  "id": "Sj3ORPpN7mIwYyDOfMhZ",
+  "session": "Rsr5uoJ0D5r9rm60Hw4r",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[shocked and furious, his shield shattered] SKAren... DRUsh!",
+  "credits": 60
+ },
+ {
+  "cue": "bark_h_shield_break_3",
+  "id": "kp72vCfKpVmXLVGiC3VV",
+  "session": "C5Tj1UfumQ8NnEZmTvdS",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[enraged snarl] SKAren DRUsh... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_h_shield_break_4",
+  "id": "9XUEckAtxcPb0rgS5N4i",
+  "session": "X8Np3YInE5xSTodrA39X",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[enraged snarl] SKAren DRUsh... vek!",
+  "credits": 36
+ },
+ {
+  "cue": "bark_h_windup_1",
+  "id": "goJSuyNM49Z9KzgnZo0l",
+  "session": "p2TpLt6Mx8FBjEHQAKfj",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[guttural effort, heaving a heavy shield back to strike] HUUP... BRAkka!",
+  "credits": 72
+ },
+ {
+  "cue": "bark_h_windup_2",
+  "id": "te0HAYvebeJBCC4sNEe9",
+  "session": "RG1qRuvnEC5djVkldWSe",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[guttural effort, heaving a heavy shield back to strike] HUUP... BRAkka!",
+  "credits": 72
+ },
+ {
+  "cue": "bark_h_windup_3",
+  "id": "00g6bEYJluW7zvxxN89x",
+  "session": "SPQTpvi5o6pd5WTAOoGZ",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[through clenched teeth, winding up a blow] NNNGH... BRAkka tho!",
+  "credits": 64
+ },
+ {
+  "cue": "bark_h_windup_4",
+  "id": "iHRZ1rFnjOM9zZnZsOsq",
+  "session": "Cv0tItneM4Nv4OyWSX7W",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[through clenched teeth, winding up a blow] NNNGH... BRAkka tho!",
+  "credits": 64
+ },
+ {
+  "cue": "bark_h_windup_5",
+  "id": "qEaS6G8FnZ1FK4mXfEfD",
+  "session": "LcSWV48XlhrAAFN0sBVf",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[low growl rising into a shout] GRRR... BRAKK!",
+  "credits": 46
+ },
+ {
+  "cue": "bark_h_windup_6",
+  "id": "74n7kt38JvrBpEvPfHlj",
+  "session": "y7z3IFg4sbb4dJ3F6LuY",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[low growl rising into a shout] GRRR... BRAKK!",
+  "credits": 46
+ },
+ {
+  "cue": "bark_h_windup_7",
+  "id": "gaDEfSHFemUu3i519IlG",
+  "session": "mlSXe7t2rvX6z8ptOfex",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[sharp intake of breath, then a savage grunt] HAAH... BRAkka vek!",
+  "credits": 65
+ },
+ {
+  "cue": "bark_h_windup_8",
+  "id": "KUUeVbCOxH5MmsjFRkfd",
+  "session": "sNmdB8lIITCb20LTLEOa",
+  "voice": "qQ6yw8h6WDUGtFoZPHRq",
+  "prompt": "[sharp intake of breath, then a savage grunt] HAAH... BRAkka vek!",
+  "credits": 65
+ }
+]

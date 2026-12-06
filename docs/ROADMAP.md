@@ -15,7 +15,7 @@ Partisan is parked; the focus is the core shooter and combat feel, with V4R as t
 | 2 | C25-3c support hand stays on the handguard. | Before 3 and 4 (same viewmodel files). |
 | 3 | Pilot the Infima Tactical FPS Animation Pack, Assault Rifle ([research](research/fps-anim-packs/infima-tactical-ar.md)), baked offline (Route B). | Owner buys it on Fab (about EUR 67). |
 | 4 | C25-3 turns and stops: weapon inertia and stop overshoot from the V4R numbers. | After 2 and 3. |
-| 5 | Lament takes on the range radio. | Branch on the owner's PC; push needs approval. |
+| done | Lament takes on the range radio (0aa1123, 6 Dec 2026). | |
 | 6 | C27 hit reactions: cards, then stagger first. **Add near-miss indicators** when a player is nearly hit. | Owner, 6 Dec 2026. Shares `src/07b-tactics.js` with the Warden cover AI. |
 | 7 | C7 performance pass on the 5 Dec screen effects (lens, shot FX, flash, HDR, spaces). | A `#bench` run on the target laptop helps. |
 | 8 | C4 Marksman Warden. **High, static positions on several maps** (rooftops and other high points); a **very clear scope glint** and telegraphing (bark) before he starts shooting; he **moves only across rooftops**; when killed he **falls down** from his position. | Owner, 6 Dec 2026. |

@@ -56,7 +56,7 @@ const a = await page.evaluate(() => {
 console.log('posts', JSON.stringify(a.posts));
 ok(a.mode === 'raid', '(a) match runs in raid mode', a.mode);
 ok(a.posts.length > 1, '(a) guard posts from map:data', a.posts.length);
-ok(a.bots.length === a.n && a.n === 7 && a.bots.every((b) => b.squad === 'w' && /^Warden /.test(b.name)), '(a) the raid fields the map\'s Warden number (Simoun: 7), each a Warden (squad w, Warden name); the other bots are out of play', a.bots.map((b) => b.name));
+ok(a.bots.length === a.n && a.n === 7 && a.bots.every((b) => b.squad === 'w' && /^(Shield )?Warden /.test(b.name)), '(a) the raid fields the map\'s Warden number (Simoun: 7), each a Warden (squad w, Warden or Shield Warden name); the other bots are out of play', a.bots.map((b) => b.name));
 ok(a.bots.every((b) => b.alive), '(a) every Warden is alive');
 ok(a.bots.every((b) => b.d !== null && b.d <= b.r + 3), '(a) every Warden within its post radius + 3 m', a.bots.map((b) => b.d));
 ok(a.posts.every((p) => p.m >= 1) && a.bots.some((b) => b.elite) === a.posts.some((p) => p.elite), '(a) every post manned, elite flag follows the post');
@@ -121,7 +121,7 @@ if (c0) {
 // (d) kill a Warden through the engine damage path, reinforcement rules
 const d0 = await page.evaluate(() => {
   const avoid = window.CP;
-  const w = entities.find((e) => e.alive && e.squad === 'w' && e.efcPost !== avoid && !e.efcElite) || entities.find((e) => e.alive && e.squad === 'w');
+  const w = entities.find((e) => e.alive && e.squad === 'w' && e.efcPost !== avoid && !e.efcElite && !e.efcShwMade) || entities.find((e) => e.alive && e.squad === 'w');
   window.W = w; T.bodies.length = 0; const at = w.pos.clone(), p = EFC.wd.posts[w.efcPost];
   // elite damage filter, checked on the same path the raid uses
   const el = entities.find((e) => e.efcElite), fe = el ? [efcFilter('damage', 100, el, PL.ent, 'test', false), efcFilter('damage', 100, el, PL.ent, 'test', true)] : null, fn = efcFilter('damage', 100, w, PL.ent, 'test', false);

@@ -107,7 +107,9 @@ Steps:
    freeze host bots (`off`) during holds and wait on game state instead of fixed sleeps.
 2. Find the cause (timing in the test, or a real replication bug in `83-efc-shield-warden.js` messages `shw`/`shh`/`shb`).
    Fix a real bug in code, a timing assumption in the test.
-3. Same for `check_i18n` (credit line), `test-warden-pace` (6) and `test-warden-outfits`: each either follows a deliberate
+3. Same for `check_i18n` (credit line), `test-warden-pace` (6), `test-warden-outfits` (rotation shows 2 of 4 outfits),
+   `test-warden` (a: Marksman and Shield names, the Marksman's perch outside the post radius) and `test-music` (b, f: the menu
+   theme still plays in a raid and at music volume 0; check this one first, it may be a real bug from the title radio): each either follows a deliberate
    change (update the test) or is a bug (fix it). Write each verdict into `docs/bugs-2026-12.md`.
 Test: ten clean runs of the net test in a row; full suite green on a dispatched GitHub run.
 

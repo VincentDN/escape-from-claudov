@@ -225,6 +225,7 @@ efcProvide('map:data', () => {
    this table is out of date). */
 // 14 November 2026 run: Simoun has no hidden spot at its edge (open desert); Givre, Meltem and Tephra are too small for a Warden to be
 // reinforced away from the player, and Givre starts one within 40 m. They are not offered.
+// 6 December 2026: only Claudov, Khamsin and Simoun are offered (src/02-map.js, MAPS_DEPRECATED); the deprecated rows stay for ?cartesRetirees=1.
 EFC.raidable = { claudov: true, sable: true, embruns: true, floreal: true, stratus: true, lotissement: true };
 efcProvide('map:raidable', (id) => {
   if (!id || typeof MAP_DEFS === 'undefined' || !MAP_DEFS[id]) return false;

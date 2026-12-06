@@ -287,7 +287,7 @@ const acctKpis = (list) => `<div class="ac-kpis">${list.map(([v, l]) => `<div cl
 function acctGamesHtml(list, xp) {
   const RES = { win: [_t('Victoire'), 'w'], loss: [_t('Défaite'), 'l'], draw: [_t('Égalité'), ''], quit: [_t('Abandon'), ''] };
   const rows = list.map((m) => {
-    const info = hasKey(MAP_DEFS, m.map) ? mapById(m.map).name : m.map, md = hasKey(MODES, m.mode) ? MODES[m.mode].btn : m.mode, [rl, rc] = hasKey(RES, m.result) ? RES[m.result] : [m.result, ''];
+    const info = mapName(m.map), md = hasKey(MODES, m.mode) ? MODES[m.mode].btn : m.mode, [rl, rc] = hasKey(RES, m.result) ? RES[m.result] : [m.result, ''];
     const d = new Date(m.played_at), ds = isNaN(d) ? '' : fmtDate(d, { day: 'numeric', month: 'short' });
     return `<tr><td>${esc(info)}</td><td>${esc(md)} <small>${m.online ? _t('en ligne') : _t('solo')}</small></td><td class="${rc}">${esc(rl)}</td><td>${m.kills} / ${m.deaths}</td>${xp ? `<td>+${m.xp} XP</td>` : ''}<td>${esc(ds)}</td></tr>`;
   }).join('');

@@ -17,24 +17,33 @@ const VOID = { on: false, floor: -200, kill: -1e9 };
 const MAPS = [
   { id: 'sable', name: 'Khamsin', tag: _t('Village de ruelles'), ok: true,
     desc: _t('Un village écrasé de soleil où il ne se passe jamais rien. Sauf aujourd\u0027hui.') },
-  { id: 'givre', name: 'Val-Blanc', tag: _t('Gare de montagne enneigée'), ok: true,
+  { id: 'givre', dep: true, name: 'Val-Blanc', tag: _t('Gare de montagne enneigée'), ok: true,
     desc: _t('Une gare de montagne sous la neige. Le prochain train a du retard depuis 1987.') },
-  { id: 'embruns', name: 'Kervénec', tag: _t('Port de pêche et criée'), ok: true,
+  { id: 'embruns', dep: true, name: 'Kervénec', tag: _t('Port de pêche et criée'), ok: true,
     desc: _t('Un port breton au soleil couchant. Il fait beau, ce qui inquiète tout le monde.') },
-  { id: 'floreal', name: 'Hortus', tag: _t('Jardin botanique et grande serre'), ok: true,
+  { id: 'floreal', dep: true, name: 'Hortus', tag: _t('Jardin botanique et grande serre'), ok: true,
     desc: _t('Un jardin botanique en pleine floraison. Prière de ne pas marcher sur les pelouses, même mort.') },
-  { id: 'meltem', name: 'Meltem', tag: _t('Île des Cyclades'), ok: true,
+  { id: 'meltem', dep: true, name: 'Meltem', tag: _t('Île des Cyclades'), ok: true,
     desc: _t('Un village blanc au bord de la mer Égée. Le vent y souffle depuis l\u0027Antiquité, personne n\u0027a pensé à l\u0027éteindre.') },
-  { id: 'tephra', name: 'Tephra', tag: _t('Station volcanologique'), ok: true,
+  { id: 'tephra', dep: true, name: 'Tephra', tag: _t('Station volcanologique'), ok: true,
     desc: _t('Une station de recherche au pied d\u0027un volcan en éruption. Le volcan avait prévenu.') },
-  { id: 'stratus', name: 'Stratus', tag: _t('Îles flottantes'), ok: true,
+  { id: 'stratus', dep: true, name: 'Stratus', tag: _t('Îles flottantes'), ok: true,
     desc: _t('Des îles suspendues au-dessus des nuages, reliées par des ponts de cordes. Personne ne les a jamais fait réviser.') },
   { id: 'simoun', name: 'Simoun', tag: _t('Mer de dunes'), ok: true,
     desc: _t('Une oasis au milieu des dunes. Au-delà, il n\u0027y a que du sable et ceux qui sont partis vérifier.') },
-  { id: 'lotissement', name: 'French Dream', tag: _t('Lotissement pavillonnaire'), ok: true,
+  { id: 'lotissement', dep: true, name: 'French Dream', tag: _t('Lotissement pavillonnaire'), ok: true,
     desc: _t('Un lotissement où toutes les maisons se ressemblent. Le syndic décline toute responsabilité.') },
 ];
+/* Cartes retirées (propriétaire, 6 décembre 2026) : seules Claudov, Khamsin et Simoun restent proposées. Les sept autres (dep) gardent leur
+   code et leurs ressources mais sortent de MAPS : ni menus, ni salons, ni listes de serveurs, ni défis. Pour les rouvrir en développement :
+   ?cartesRetirees=1 dans l'adresse, ou window.EFC_DEPRECATED_MAPS = true avant le chargement (outils de tools/dev/visual). */
+const MAPS_DEP_ON = typeof window !== 'undefined' && (window.EFC_DEPRECATED_MAPS === true || (typeof location !== 'undefined' && /[?&]cartesRetirees=1\b/.test(location.search)));
+const MAPS_DEPRECATED = MAPS_DEP_ON ? [] : MAPS.filter((m) => m.dep);
+for (const m of MAPS_DEPRECATED) MAPS.splice(MAPS.indexOf(m), 1);
 const mapById = (id) => MAPS.find((m) => m.id === id && m.ok) || MAPS[0];
+/* Carte connue, proposée ou retirée (historique des parties, défis déjà réussis : on ne perd pas les données d'une carte retirée) */
+const mapKnown = (id) => MAPS.some((m) => m.id === id) || MAPS_DEPRECATED.some((m) => m.id === id);
+const mapName = (id) => (MAPS.find((m) => m.id === id) || MAPS_DEPRECATED.find((m) => m.id === id) || { name: String(id) }).name;
 /* Carte chargée : entrée de MAPS et définition (null hors partie : le démarrage ne construit aucune carte) */
 const CURMAP = { id: null, info: null, def: null };
 /* Carte de répartition du sol de la carte chargée : origine, taille (m), pixels par mètre */

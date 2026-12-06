@@ -336,7 +336,7 @@ function arsApply(s, merge) {
   const px = Number.isFinite(+s.px) && +s.px > 0 ? Math.min(1e8, Math.floor(+s.px)) : 0;
   // défis (06s-defis.js ; leur liste n'existe pas encore au chargement : on garde tout compteur bien formé) et cartes où une partie a été terminée
   const ch = {}; if (s.ch && typeof s.ch === 'object') for (const k in s.ch) if (/^[a-zA-Z]{2,16}$/.test(k) && Number.isFinite(+s.ch[k]) && +s.ch[k] > 0) ch[k] = Math.min(1e6, Math.floor(+s.ch[k]));
-  const cm = Array.isArray(s.cm) ? s.cm.map(String).filter((m, i, a) => MAPS.some((x) => x.id === m) && a.indexOf(m) === i) : [];
+  const cm = Array.isArray(s.cm) ? s.cm.map(String).filter((m, i, a) => mapKnown(m) && a.indexOf(m) === i) : [];
   if (merge) { ARS.wxp = join(ARS.wxp, wxp); ARS.k = join(ARS.k, num(s.k)); ARS.h = join(ARS.h, num(s.h)); ARS.px = Math.max(ARS.px, px); ARS.ch = join(ARS.ch, ch); for (const m of cm) if (!ARS.chMaps.includes(m)) ARS.chMaps.push(m); }
   else { ARS.wxp = wxp; ARS.k = num(s.k); ARS.h = num(s.h); ARS.px = px; ARS.ch = ch; ARS.chMaps = cm; }
   /* Classes personnalisées et configuration des armes : la copie retouchée le plus récemment (lt) l'emporte, entière, classes supprimées comprises.

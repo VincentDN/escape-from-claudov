@@ -49,6 +49,13 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 | 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
 | 16 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
 | 17 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
+| 18 | **C30 operator progression**: XP from raids, levels, a perk board; slow-mo becomes the Time Dilation perk (20 % at rank 1, deeper with upgrades). | [Plan](plans/2026-12-06-operator-progression.md), C30-1 to C30-8, about 4 sessions. Owner questions in the plan. |
+| 19 | **Weapon modding W1 to W12**: every raid gun takes parts, parts drop as loot (gunsmith toolboxes), Partisan-style 3D bench as our own code, optics that aim true, field mods. | [Plan](plans/2026-12-06-weapon-modding.md), about 8 to 10 sessions. Owner decisions M1 to M6. Replaces the platform part of C2 and C3. |
+| 20 | **Militia player models and cosmetics.** | Plan in progress (6 Dec). |
+
+**Burndown:** every row above is a ready-to-run card in
+[`plans/2026-12-06-burndown-roadmap.md`](plans/2026-12-06-burndown-roadmap.md) (BD-01 to BD-20, with lanes, waves and the
+one-line prompt). Rows 18 and 19 can run in parallel with the combat rows; the waves mix them.
 
 **Parked with Partisan** (do not start): C2, C3 and C14 Partisan and Second World War weapons, and the Partisan split from
 step S3 on ([plan](plans/2026-12-05-partisan-split.md)). **Paused** since the realism pivot: C9 and C18 omnimovement.

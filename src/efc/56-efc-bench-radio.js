@@ -1,10 +1,11 @@
 /* Workbench radio sound for the menus, ported from the Partisan opener (partisan-project shared/bench-audio.js, owner, 6 Dec 2026):
    the menu theme plays out of the old radio on the bench (small speaker band, a little driven, panned to the radio) over a crackle bed,
    with a tuning sweep (static, a heterodyne whistle, a snatch of another station) each time the theme starts in the menus, and behind it
-   a far, synthesised partisan camp: muttering voices, a campfire, wind and the odd clank of metal. All generated live with Web Audio.
+   a far, synthesised partisan camp: muttering voices, a campfire, wind and the odd clank of metal, generated live with Web Audio.
+   Over that, gruff Yantesian soldiers talk and laugh round the fire (ElevenLabs takes, assets/music/camp-walla.ogg, owner 6 Dec 2026).
    The theme element (MUS.el, src/09g-music.js, looped by 46-efc-music.js) is routed into the radio once the audio context exists; its
    volume stays Music x Volume. The bed and camp follow the same setting and fade out when a raid loads. */
-const EFC_BRADIO = { g: null, wired: null, playing: false, level: 0, space: '', carryStart: 0, carryEnd: 0 };
+const EFC_BRADIO = { g: null, wired: null, playing: false, started: false, level: 0, space: '', carryStart: 0, carryEnd: 0 };
 const efcBradioRand = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- Building blocks ---------- */
@@ -105,6 +106,10 @@ function efcBradioBuild(ctx) {
   efcBradioLoop(ctx, efcBradioFire(ctx), fire); fire.connect(efcBradioFilter(ctx, 'lowpass', 2600)).connect(firePan).connect(camp);
   const wind = efcBradioGain(ctx, 0.35), windTone = efcBradioFilter(ctx, 'lowpass', 420);
   efcBradioLoop(ctx, efcBradioNoise(ctx, 6, true), wind); wind.connect(windTone).connect(camp);
+  // Walla: gruff Yantesian soldiers round the camp (ElevenLabs takes, assets/music/camp-walla.ogg), nearer and clearer than the murmur
+  G.walla = efcBradioGain(ctx, 0.75); const wallaTone = efcBradioFilter(ctx, 'lowpass', 3200);
+  G.walla.connect(wallaTone); wallaTone.connect(G.amb); wallaTone.connect(efcBradioReverb(ctx, 1.8)).connect(efcBradioGain(ctx, 0.35)).connect(G.amb);
+  efcWallaLoad(ctx);
   // Scheduler 1.5 s ahead, so background-tab timer throttling does not gap it; idle while the camp is silent
   let nextClank = ctx.currentTime + efcBradioRand(4, 10);
   setInterval(() => {
@@ -112,9 +117,35 @@ function efcBradioBuild(ctx) {
     const until = ctx.currentTime + 1.5;
     for (const v of voices) v(until);
     while (nextClank < until) { efcBradioClank(ctx, camp, nextClank); nextClank += efcBradioRand(7, 22); }
+    efcWallaSchedule(ctx, G, until);
     windTone.frequency.setTargetAtTime(efcBradioRand(250, 650), ctx.currentTime, 1.5); // gusts
   }, 250);
   return G;
+}
+/* Camp walla: one take at a time from the packed file, sometimes overlapping the next speaker, each from its own spot round the fire */
+const EFC_WALLA_SEGS = []; // [start s, length s, voice] from tools/sfx/camp_walla.py
+const EFC_WALLA = { buf: null, loading: false, next: 0, recent: [], pans: [-0.6, 0.55, -0.2, 0.8] };
+function efcWallaLoad(ctx) {
+  const url = typeof efcMusicUrl === 'function' ? efcMusicUrl('camp-walla') : '';
+  if (!url || EFC_WALLA.loading) return;
+  EFC_WALLA.loading = true;
+  fetch(url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((buf) => { EFC_WALLA.buf = buf; EFC_WALLA.next = ctx.currentTime + efcBradioRand(1.5, 3.5); }).catch(() => {});
+}
+function efcWallaSchedule(ctx, G, until) {
+  if (!EFC_WALLA.buf) return;
+  if (EFC_WALLA.next < ctx.currentTime - 2) EFC_WALLA.next = ctx.currentTime + 0.5; // back from a raid or a hidden tab
+  while (EFC_WALLA.next < until) {
+    let i = 0;
+    for (let k = 0; k < 8; k++) { i = Math.floor(Math.random() * EFC_WALLA_SEGS.length); if (!EFC_WALLA.recent.includes(i)) break; }
+    EFC_WALLA.recent.push(i); if (EFC_WALLA.recent.length > 4) EFC_WALLA.recent.shift();
+    const [off, len, voice] = EFC_WALLA_SEGS[i], t = EFC_WALLA.next;
+    const src = ctx.createBufferSource(), g = efcBradioGain(ctx, efcBradioRand(0.6, 0.95)), pan = ctx.createStereoPanner();
+    src.buffer = EFC_WALLA.buf; src.playbackRate.value = efcBradioRand(0.96, 1.02);
+    pan.pan.value = Math.max(-1, Math.min(1, EFC_WALLA.pans[voice] + efcBradioRand(-0.15, 0.15)));
+    src.connect(g).connect(pan).connect(G.walla); src.start(t, off, len);
+    // the next speaker cuts in before this one finishes about a third of the time, otherwise a short lull
+    EFC_WALLA.next = t + len / src.playbackRate.value * (Math.random() < 0.35 ? efcBradioRand(0.5, 0.8) : 1) + efcBradioRand(0.4, 3.5);
+  }
 }
 /* Static and a heterodyne whistle sliding into place, then the station fades in over it */
 function efcBradioTune() {
@@ -184,7 +215,8 @@ function efcBradioTick(dt) {
   efcBradioPlace();
   // the tuning sweep each time the theme starts in the menus
   const playing = !!(L && L.playing && MATCH.state === 'menu');
-  if (playing && !EFC_BRADIO.playing) efcBradioTune();
+  // not on the first start: the press that leaves the title screen only switches the radio on (owner, 6 Dec 2026)
+  if (playing && !EFC_BRADIO.playing) { if (EFC_BRADIO.started) efcBradioTune(); EFC_BRADIO.started = true; }
   EFC_BRADIO.playing = playing;
   // bed and camp: Music x Volume in the menus (not while a raid loads), faded out otherwise
   const want = MATCH.state === 'menu' && !UI.flow && !document.hidden && !(typeof MUS !== 'undefined' && MUS.off) ? 1 : 0;

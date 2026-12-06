@@ -4,7 +4,7 @@
    a far, synthesised partisan camp: muttering voices, a campfire, wind and the odd clank of metal. All generated live with Web Audio.
    The theme element (MUS.el, src/09g-music.js, looped by 46-efc-music.js) is routed into the radio once the audio context exists; its
    volume stays Music x Volume. The bed and camp follow the same setting and fade out when a raid loads. */
-const EFC_BRADIO = { g: null, wired: null, playing: false, level: 0 };
+const EFC_BRADIO = { g: null, wired: null, playing: false, level: 0, space: '', carryStart: 0, carryEnd: 0 };
 const efcBradioRand = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- Building blocks ---------- */
@@ -84,8 +84,11 @@ function efcBradioBuild(ctx) {
   for (let i = 0; i < curve.length; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(2.2 * x) / Math.tanh(2.2); }
   drive.curve = curve;
   G.pan = ctx.createStereoPanner(); G.pan.pan.value = 0.35;
-  G.radioIn.connect(G.station).connect(efcBradioFilter(ctx, 'highpass', 320)).connect(efcBradioFilter(ctx, 'lowpass', 3400))
-    .connect(efcBradioFilter(ctx, 'peaking', 1400, 1.2)).connect(drive).connect(G.pan).connect(efcBradioGain(ctx, 0.81)).connect(out);
+  G.hp = efcBradioFilter(ctx, 'highpass', 320); G.lp = efcBradioFilter(ctx, 'lowpass', 3400); G.far = efcBradioFilter(ctx, 'lowpass', 20000);
+  G.space = efcBradioGain(ctx, 0.81); G.wet = efcBradioGain(ctx, 0);
+  G.radioIn.connect(G.station).connect(G.hp).connect(G.lp).connect(efcBradioFilter(ctx, 'peaking', 1400, 1.2)).connect(drive)
+    .connect(G.far).connect(G.pan).connect(G.space).connect(out);
+  G.space.connect(G.wet).connect(efcBradioReverb(ctx, 2.8)).connect(out); // a room or the open air round a far radio
   // The radio's own noise: crackle bed and the tuning sweep, band-limited like the theme
   G.amb = efcBradioGain(ctx, 0); G.amb.connect(out); // Music x Volume, faded out in raids
   G.noiseBus = efcBradioGain(ctx, 0.5);
@@ -128,8 +131,48 @@ function efcBradioTune() {
   efcBradioVoice(ctx, G.noiseBus, { pitch: 140, pan: 0, level: 0.25, start: t + 0.55, stop: t + 1.6 })(t + 0.56); // another station passing by
 }
 
+/* ---------- Where the radio is (owner, 6 Dec: the song keeps playing between levels, with a radio effect and location shifting) ----------
+   bench    the radio on the workbench, panned to where it sits in each menu camera shot;
+   carried  a raid or the range loading: the set is picked up, a narrower band, swaying from side to side;
+   distant  the match has begun: the song is left behind, far, muffled and in the open air, and fades away (12 s, the range 3 s: its own
+            radio takes over), while the raid's own music comes in. Back in the menus it goes on from where it was, tuned in again. */
+const EFC_BRADIO_PAN = { main: 0.35, hideout: 0.12, deploy: -0.15, raid: -0.15, solo: -0.15, multi: -0.15, arsenal: 0.2, skins: 0.2, classes: 0.2 };
+const EFC_BRADIO_CARRY = 12;
+function efcBradioSpace() {
+  if (MATCH.state === 'menu') return UI.flow || UI.busy || (typeof EFC_RANGE !== 'undefined' && EFC_RANGE.opening) ? 'carried' : 'bench';
+  return 'distant';
+}
+/* The menu theme keeps playing (src/09g-music.js asks this): in the menus and their loading screens, then for a while into the match */
+function efcMenuMusicWant() {
+  if (typeof MUS === 'undefined' || MUS.off || document.hidden) return false;
+  if (MATCH.state === 'menu') return true;
+  return performance.now() < EFC_BRADIO.carryEnd;
+}
+/* Which space the radio is in; on entering the match, how long the song is carried (runs every frame, audio or not) */
+function efcBradioTrack() {
+  const sp = efcBradioSpace();
+  if (sp === EFC_BRADIO.space) return sp;
+  if (sp === 'distant') {
+    const secs = typeof EFC_RANGE !== 'undefined' && EFC_RANGE.active ? 3 : EFC_BRADIO_CARRY;
+    EFC_BRADIO.carryStart = performance.now(); EFC_BRADIO.carryEnd = EFC_BRADIO.carryStart + secs * 1000;
+  }
+  return (EFC_BRADIO.space = sp);
+}
+function efcBradioPlace() {
+  const G = EFC_BRADIO.g, t = G.ctx.currentTime, sp = EFC_BRADIO.space;
+  let hp = 320, lp = 3400, far = 20000, pan = EFC_BRADIO_PAN[UI.screen] ?? 0.25, gain = 0.81, wet = 0;
+  if (sp === 'carried') { hp = 480; lp = 2700; pan = Math.sin(t * 0.7) * 0.35; gain = 0.75; wet = 0.04; }
+  else if (sp === 'distant') {
+    const B = EFC_BRADIO, left = Math.max(0, Math.min(1, (B.carryEnd - performance.now()) / Math.max(1, B.carryEnd - B.carryStart)));
+    hp = 260; lp = 2400; far = 700 + 1400 * left; pan = -0.45; gain = 0.6 * left; wet = 0.55;
+  }
+  G.hp.frequency.setTargetAtTime(hp, t, 0.4); G.lp.frequency.setTargetAtTime(lp, t, 0.4); G.far.frequency.setTargetAtTime(far, t, 0.5);
+  G.pan.pan.setTargetAtTime(pan, t, sp === 'carried' ? 0.15 : 0.6); G.space.gain.setTargetAtTime(gain, t, 0.5); G.wet.gain.setTargetAtTime(wet, t, 0.6);
+}
+
 /* ---------- Driving it from the game loop ---------- */
 function efcBradioTick(dt) {
+  efcBradioTrack();
   if (typeof AU === 'undefined' || !AU.ctx || AU.ctx.state !== 'running') return;
   if (!EFC_BRADIO.g) EFC_BRADIO.g = efcBradioBuild(AU.ctx);
   const G = EFC_BRADIO.g, L = typeof MUS !== 'undefined' ? MUS.el : null;
@@ -138,6 +181,7 @@ function efcBradioTick(dt) {
     try { L.g = AU.ctx.createGain(); L.g.gain.value = 0; L.g.connect(G.radioIn); for (const a of L.els) AU.ctx.createMediaElementSource(a).connect(L.g); EFC_BRADIO.wired = L; }
     catch (e) { L.g = null; EFC_BRADIO.wired = L; } // could not route it: it keeps playing as before
   }
+  efcBradioPlace();
   // the tuning sweep each time the theme starts in the menus
   const playing = !!(L && L.playing && MATCH.state === 'menu');
   if (playing && !EFC_BRADIO.playing) efcBradioTune();

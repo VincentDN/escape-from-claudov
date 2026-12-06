@@ -36,6 +36,46 @@ try {
     const c = entities.find((e) => e.squad === 'w' && e.alive && e !== b);
     c.health = 20; c.efcStg = null; applyDamage(c, 80, PL.ent, 'test', false, dir);
     out.lethal = { alive: c.alive, stg: !!c.efcStg };
+    // (2b) C27-2 balance arm on a hard stagger: the support hand goes out to the side
+    const d2 = entities.find((e) => e.squad === 'w' && e.alive && e !== b && e !== c);
+    d2.health = 100; d2.efcStg = null; d2.efcStgS = null; d2.efcTip = null;
+    efcStgStart(d2, 0.8, 1, 0, false, MATCH.time, {});
+    let armOut = 0;
+    for (let i = 0; i < 12; i++) {
+      matchTick(1 / 30, false);
+      const J = d2.model.J, rx = Math.cos(d2.yaw), rz = -Math.sin(d2.yaw);
+      armOut = Math.max(armOut, -((J[J_HAL].x - J[J_SHL].x) * rx + (J[J_HAL].z - J[J_SHL].z) * rz));
+    }
+    out.armOut = +armOut.toFixed(2);
+    // (2c) C27-3 spasm: same seed, same jolts; a low-health body hit sets one off
+    const pa = efcSpzPlan(42, 0), pb = efcSpzPlan(42, 0);
+    out.spzSame = JSON.stringify(pa.j) === JSON.stringify(pb.j); out.spzN = pa.j.length;
+    const rnd = Math.random; Math.random = () => 0.1;
+    d2.health = 40; d2.efcTip = null; d2.efcStg = null; applyDamage(d2, 12, PL.ent, 'test', false, dir);
+    Math.random = rnd;
+    out.spz = !!d2.efcSpz && d2.alive;
+    // (2d) C27-4 tip-over: stacked hits tip a Warden; he lies, then gets back up
+    const e4 = entities.find((e) => e.squad === 'w' && e.alive && e !== b && e !== c && e !== d2) || d2;
+    e4.health = 100; e4.efcStg = null; e4.efcStgS = null; e4.efcTip = null; e4.efcSpz = null;
+    e4.lastForce = { dir: dir.clone(), mag: 3, lift: 0.5, part: 'legs' };
+    applyDamage(e4, 60, PL.ent, 'test', false, dir);
+    if (!e4.efcTip) applyDamage(e4, 40, PL.ent, 'test', false, dir);
+    out.tipStart = e4.efcTip ? e4.efcTip.phase : null;
+    let headMin = 9, tipFired = 0, phases = new Set();
+    for (let i = 0; i < 150 && e4.alive; i++) {
+      matchTick(1 / 30, false);
+      if (e4.efcTip) { phases.add(e4.efcTip.phase); if (e4.input.fire || e4.input.firePressed) tipFired++; }
+      headMin = Math.min(headMin, e4.model.J[J_HEAD].y - e4.pos.y);
+    }
+    out.tip = { alive: e4.alive, headMin: +headMin.toFixed(2), phases: [...phases].join(','), fired: tipFired, done: !e4.efcTip, headEnd: +(e4.model.J[J_HEAD].y - e4.pos.y).toFixed(2) };
+    out.wall = typeof efcStgWall(e4, 1, 0) === 'number';
+    // (2e) a guest plays the host's 'stg' event: same tip-over and spasm seed
+    const g = entities.find((e) => e.squad === 'w' && e.alive && !e.efcTip && e !== e4) || d2;
+    g.efcTip = null; g.efcSpz = null;
+    const host = window.efcIsHost, ne = window.netEntity;
+    window.efcIsHost = () => false; window.netEntity = (id) => (id === 'g1' ? g : null);
+    try { EFC.netClient.stg({ i: 'g1', k: 1.1, x: 1, z: 0, l: 1, t: 1, s: 7 }, 'host'); } finally { window.efcIsHost = host; window.netEntity = ne; }
+    out.guest = { tip: g.efcTip ? g.efcTip.phase : null, spz: g.efcSpz ? g.efcSpz.seed : null };
     // (3) near misses, camera looking down -z
     const played = [], realPlay = sfxPlay, realWhiz = sfxWhiz; let whiz = 0;
     window.sfxPlay = (id, ...a) => { played.push(id); return realPlay(id, ...a); };
@@ -63,6 +103,14 @@ try {
   assert.ok(r.tiltMin < -0.01, 'and swings back past upright');
   assert.ok(r.cleared, 'balance back after the stagger');
   assert.deepEqual(r.lethal, { alive: false, stg: false });
+  assert.ok(r.armOut > 0.3, 'support arm out for balance: ' + r.armOut);
+  assert.ok(r.spzSame && r.spzN >= 4, 'spasm jolts follow the seed'); assert.ok(r.spz, 'low-health body hit spasms');
+  assert.equal(r.tipStart, 'fall', 'stacked hits tip him over');
+  assert.ok(r.tip.alive && r.tip.headMin < 0.8, 'he goes down: head ' + r.tip.headMin);
+  assert.equal(r.tip.phases, 'fall,lie,up'); assert.equal(r.tip.fired, 0);
+  assert.ok(r.tip.done && r.tip.headEnd > 1.2, 'and gets back up: head ' + r.tip.headEnd);
+  assert.ok(r.wall);
+  assert.deepEqual(r.guest, { tip: 'fall', spz: 7 }, 'a guest replays the tip-over and the spasm seed');
   assert.ok(r.right && r.right.whiz && r.right.side === 'r', 'close pass on the right: whiz and right edge');
   assert.ok(r.left && !r.left.whiz && r.left.side === 'l', 'wider pass on the left: edge hint, no whiz');
   assert.equal(r.far, null); assert.equal(r.own, null);

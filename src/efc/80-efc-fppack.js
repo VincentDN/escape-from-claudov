@@ -12,14 +12,15 @@ Settings.efcFpPack ??= true;
 const EFC_FPPACK = {
   guns: {
     // [clip, from s, to s]: DJMaesen packs hold every action in one 'allanims' timeline (cut points measured 6 Dec from the bolt,
-    // magazine and wrist tracks); the M4 pack has separate clips
+    // magazine and wrist tracks; idle cuts re-measured from the gun's speed so they hold no tail of the draw or the next clip: the
+    // owner saw that tail as a twitch); the M4 pack has separate clips
     m4: { file: 'm4', gunGeomScale: 1e-4, clips: { idle: ['Armature|Shoot', 0, 0], fire: ['Armature|Shoot', 0, 0.417], reload: ['Armature|Reload', 0, 2.083],
       reloadEmpty: ['Armature|Reload', 0, 2.083], draw: ['Armature|Take', 0, 0.625] } },
-    ak47: { file: 'ak', clips: { idle: ['allanims', 6.45, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 3.3],
+    ak47: { file: 'ak', clips: { idle: ['allanims', 6.7, 7.35], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 3.3],
       reload: ['allanims', 3.3, 5.07], draw: ['allanims', 5.07, 6.45] } },
-    g3: { file: 'g3', sightRelief: 0.36, clips: { idle: ['allanims', 6.6, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
+    g3: { file: 'g3', sightRelief: 0.36, clips: { idle: ['allanims', 6.68, 7.55], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
       reload: ['allanims', 3.0, 4.95], draw: ['allanims', 4.95, 6.6] } },
-    l96: { file: 'sniper', clips: { idle: ['allanims', 5.0, 6.0], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
+    l96: { file: 'sniper', clips: { idle: ['allanims', 5.02, 5.95], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
       reload: ['allanims', 1.7, 3.3], reloadEmpty: ['allanims', 1.7, 3.3], draw: ['allanims', 3.3, 5.0] } },
     // shotguns: pump after each shot, shells loaded one by one (start, one per shell, end); the Remington pack has no draw clip
     rem870: { file: 'rem870', idleLoop: true, sightRelief: 0.55, arms: /\smaterial$/, clips: { idle: ['Armature|SG_FPS_Idle', 0, 2.48], fire: ['Armature|SG_FPS_Shot', 0, 0.35],

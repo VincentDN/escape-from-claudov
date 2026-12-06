@@ -962,10 +962,12 @@ function netApply(id, P) {
     const cp = Math.cos(e.net.pitch), dir = new V3(-Math.sin(e.net.yaw) * cp, Math.sin(e.net.pitch), -Math.cos(e.net.yaw) * cp);
     muzzleWorldFx(muzzle, dir, e.weapon.silent, e.weapon.feel ? e.weapon.feel.flash : 1); if (!e.weapon.silent) flashLight(muzzle, 2.5, 7, 0.05); sfxGun(e.weapon.sound, muzzle, e);
     kcEvent('shot', { m: muzzle.clone(), d: dir.clone(), kind: e.weapon.sound, sid: e.kcI }); // pour la relecture des killcams
+    const hit = !e.weapon.silent || efcRaidMode() ? rayWorld(muzzle.x, muzzle.y, muzzle.z, dir.x, dir.y, dir.z, 120) : null;
     if (!e.weapon.silent) {
-      const hit = rayWorld(muzzle.x, muzzle.y, muzzle.z, dir.x, dir.y, dir.z, 120), end = muzzle.clone().addScaledVector(dir, hit ? hit.t : 80);
+      const end = muzzle.clone().addScaledVector(dir, hit ? hit.t : 80);
       FX.tracers.add(muzzle, end); kcEvent('ray', { a: muzzle.clone(), b: end.clone(), tr: true, flesh: false, head: false, dir: dir.clone() });
     }
+    if (efcRaidMode()) efcNearMiss(e, muzzle, dir, hit ? hit.t : 120, null); // raid: near-miss cues for my player (src/efc/80-efc-near-miss.js)
     e.recoil = 0.05;
     soundEvents.push({ pos: e.pos.clone(), team: e.team, t: MATCH.time, loud: !!e.weapon.loud, quiet: !!e.weapon.silent }); if (soundEvents.length > 60) soundEvents.shift();
   } else e.net.shots = f; // compteur remis à zéro à la réapparition d'un bot

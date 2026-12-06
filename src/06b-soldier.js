@@ -316,6 +316,7 @@ function poseSoldier(e, dt) {
       _qD.copy(G.qT).multiply(_qI.copy(LOCO.x0.qT).invert()); _qT.premultiply(_qE.identity().slerp(_qD, w));
     }
   }
+  efcStaggerPose(e, _qT, L[J_PEL], dt); // raid: a hit soldier's torso tilts and swings back, knees give (src/efc/79-efc-stagger.js)
   const leanQ = efcLeanTorso(e, _qT, L[J_PEL]); // se pencher : buste roulé, tête à e.leanX de côté (src/efc/42-efc-lean.js)
   L[J_CHE].set(0, SD.trunk + breath, 0).applyQuaternion(_qT).add(L[J_PEL]);
   const hunch = 0.02 + 0.03 * run + 0.02 * amp;

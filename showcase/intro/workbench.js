@@ -25,16 +25,15 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const stage=document.querySelector('#stage'),status=document.querySelector('#status');
 const renderer=new T.WebGLRenderer({antialias:true});
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;stage.append(renderer.domElement);
-// Cold, quiet grade for the title screen: blue-grey haze that swallows the room, the warm lamp the only colour (the page desaturates a touch more).
-const scene=new T.Scene();scene.background=new T.Color(0x0a0d10);scene.fog=new T.Fog(0x0a0d10,1.7,4.4);
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;stage.append(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0x07090a);scene.fog=new T.Fog(0x07090a,2.2,5);
 const camera=new T.PerspectiveCamera(42,1,.05,20);camera.position.copy(SHOTS.main.position);camera.lookAt(SHOTS.main.target);
 
 // ---------- Lighting: one warm work lamp, a cold fill, a dim HDR for the metal ----------
 scene.add(new T.HemisphereLight(0x4a5a66,0x120d08,.35));
 const lamp=new T.SpotLight(0xffc98a,26,4,.62,.55,2);lamp.position.set(.42,1.62,.78);lamp.target.position.set(.02,TABLE.top,.6);
 lamp.castShadow=true;lamp.shadow.mapSize.set(2048,2048);lamp.shadow.bias=-.0004;lamp.shadow.normalBias=.01;scene.add(lamp,lamp.target);
-const fill=new T.DirectionalLight(0x6f8fb0,.45);fill.position.set(-1.5,2,-1);scene.add(fill);
+const fill=new T.DirectionalLight(0x6f8fb0,.35);fill.position.set(-1.5,2,-1);scene.add(fill);
 new RGBELoader().load('../assets/lighting/studio.hdr',hdr=>{hdr.mapping=T.EquirectangularReflectionMapping;scene.environment=hdr;scene.environmentIntensity=.28;});
 
 // ---------- Room and bench (original low-poly geometry) ----------

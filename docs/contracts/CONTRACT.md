@@ -128,6 +128,7 @@ Plan and owners: `docs/plans/2026-12-05-partisan-split.md`. The lead owns `build
 | UI | `shell.html`, `src/09e-menus.js`, `src/09ea-liste.js`, `src/08a-binds.js`, `i18n/en.txt` | `50-efc-ui-*.js` |
 | MAP | `src/02-map.js`, `src/02z-load.js`, `assets/maps/` | `60-efc-claudov*.js` |
 | RANGE (C28) | none | `66-efc-range.js`, `66-efc-range-debug.js`, `66-efc-range-script.js`, `66-efc-range-rooms.js`, `66-efc-range-radio.js` (also `tools/dev/efc/test-range.mjs`, `docs/plans/2026-12-05-shooting-range.md`) |
+| HITREACT (C27) | none; one-line seams in `src/07-bots.js`, `src/07b-tactics.js`, `src/06b-soldier.js`, `src/09c-net.js` (listed in `docs/plans/2026-12-06-hit-reactions.md`) | `79-efc-stagger.js`, `80-efc-near-miss.js` (also `tools/dev/efc/test-hit-react.mjs`) |
 | ARTLAB (L0) | none | `47-efc-artlab*.js` (also `tools/dev/efc/test-artlab.mjs`, `tools/dev/efc/artlab-contact-sheet.mjs`, `docs/artlab/`) |
 
 Everything else is the lead's. If you need a change outside your files, do not make it: describe it in your handoff note.

@@ -574,6 +574,7 @@ function updateBot(b, dt, now) {
   const amt = speed > 0 ? clamp(gs / base, 0, 1) : 0, ll = hyp(lx, lz);
   if (ll > 1e-3) { lx = (lx / ll) * amt * Math.min(1, ll); lz = (lz / ll) * amt * Math.min(1, ll); } else { lx = 0; lz = 0; }
   I.mx = lx; I.mz = lz;
+  efcStaggerDrive(b, I, now); // raid: stumble steps and no shot while a hit Warden gets its balance back (src/efc/79-efc-stagger.js)
   const px0 = b.pos.x, pz0 = b.pos.z;
   const mv = ctlMove(b, dt);
   botBump(b, dt, px0, pz0, now);

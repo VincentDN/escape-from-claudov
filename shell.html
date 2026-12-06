@@ -2698,17 +2698,11 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
 }
 
 /* ---------- Escape From Claudov title and main menu (src/efc/57-efc-title.js), cinematic and minimal: the workbench scene fades in from black
-   with a slow push-in, PRESS ANY BUTTON, then a short left-aligned text menu. Grey lines; the line under the pointer or focus turns white with a
+   with a slow push-in (original colours, no grade: owner, 6 Dec), PRESS ANY BUTTON, then a short left-aligned text menu. Grey lines; the line under the pointer or focus turns white with a
    small green orb beside it. No bars, no gradients, no descriptions (kept for screen readers). ---------- */
 #efcFade { position: absolute; inset: 0; z-index: 2; background: #000; opacity: 1; pointer-events: none; transition: opacity 3.6s cubic-bezier(.45, 0, .2, 1); }
 #menuBg.efc-lit #efcFade { opacity: 0; }
 #menuBg.efc-skip #efcFade { transition-duration: .35s; }
-#menuBg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 55% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
-#efcGrain { position: absolute; inset: -40px; z-index: 1; pointer-events: none; opacity: .07;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: efcGrain .8s steps(5) infinite; }
-@keyframes efcGrain { 0% { transform: translate(0, 0); } 20% { transform: translate(-23px, 11px); } 40% { transform: translate(14px, -19px); } 60% { transform: translate(-9px, -31px); } 80% { transform: translate(27px, 17px); } 100% { transform: translate(0, 0); } }
-#efcIntroFrame { filter: saturate(.52) contrast(1.08) brightness(.88); }
 #menuBg ~ #ui[data-screen="main"] .ui-shade, #menuBg.intro-ready ~ #ui[data-screen="main"] .ui-shade { background: linear-gradient(90deg, rgba(3,4,4,.5) 0%, rgba(3,4,4,.22) 32%, rgba(3,4,4,0) 58%); }
 #menuBg ~ #ui #scr-main, #menuBg.intro-ready ~ #ui #scr-main { justify-content: center; padding: var(--py) var(--px) var(--py) clamp(40px, 6vw, 116px); }
 #menuBg ~ #ui #scr-main .main-col { gap: 0; }
@@ -2759,7 +2753,6 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
 #pause .pm-rail .mbtn:hover b, #pause .pm-rail .mbtn:focus-visible b, .kbnav #pause .pm-rail .mbtn:focus b, .padnav #pause .pm-rail .mbtn:focus b, #pause .pm-rail .mbtn.on b { color: var(--paper); }
 #pause .pm-rail .mbtn:hover::after, #pause .pm-rail .mbtn:focus-visible::after, .kbnav #pause .pm-rail .mbtn:focus::after, .padnav #pause .pm-rail .mbtn:focus::after { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  #efcGrain { animation: none; }
   #efcFade { transition-duration: .4s; }
   #ui.efc-title .efc-press, #ui.efc-title #scr-main .brand, #ui.efc-reveal #scr-main .mlist > *, #ui.efc-reveal #scr-main .mfoot { animation: none; }
 }
@@ -2768,7 +2761,7 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
 </head>
 <body>
 <canvas id="game" aria-label="Vue du jeu"></canvas>
-<div id="menuBg" aria-hidden="true"><div id="efcGrain"></div><div id="efcFade"></div></div>
+<div id="menuBg" aria-hidden="true"><div id="efcFade"></div></div>
 
 <div id="loading">
   <div class="load-inner">

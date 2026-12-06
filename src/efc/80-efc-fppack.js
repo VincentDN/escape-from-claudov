@@ -11,21 +11,24 @@
 Settings.efcFpPack ??= true;
 const EFC_FPPACK = {
   guns: {
+    // hip / aim: hand-tuned placement against the Riposte originals at 1080p, FOV 62 (6 Dec, tools/dev/efc/fppack-ads.mjs):
+    // [x, y, z cm, pitch, yaw, roll deg] about our sight point, added after the box fit and blended by the aim (80c efcFpPackTune)
     // [clip, from s, to s]: DJMaesen packs hold every action in one 'allanims' timeline (cut points measured 6 Dec from the bolt,
-    // magazine and wrist tracks); the M4 pack has separate clips
-    m4: { file: 'm4', gunGeomScale: 1e-4, clips: { idle: ['Armature|Shoot', 0, 0], fire: ['Armature|Shoot', 0, 0.417], reload: ['Armature|Reload', 0, 2.083],
+    // magazine and wrist tracks; idle cuts re-measured from the gun's speed so they hold no tail of the draw or the next clip: the
+    // owner saw that tail as a twitch); the M4 pack has separate clips
+    m4: { file: 'm4', gunGeomScale: 1e-4, hip: [3, -2, 0, 0, 0, 0], aim: [0.2, -1.9, -12, 3.5, 0.6, 0], clips: { idle: ['Armature|Shoot', 0, 0], fire: ['Armature|Shoot', 0, 0.417], reload: ['Armature|Reload', 0, 2.083],
       reloadEmpty: ['Armature|Reload', 0, 2.083], draw: ['Armature|Take', 0, 0.625] } },
-    ak47: { file: 'ak', clips: { idle: ['allanims', 6.45, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 3.3],
+    ak47: { file: 'ak', hip: [0, 2, 6, 0, 0, 0], aim: [-1.1, 3.4, -22, 3.1, -0.4, 0], clips: { idle: ['allanims', 6.7, 7.35], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 3.3],
       reload: ['allanims', 3.3, 5.07], draw: ['allanims', 5.07, 6.45] } },
-    g3: { file: 'g3', sightRelief: 0.36, clips: { idle: ['allanims', 6.6, 7.4], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
+    g3: { file: 'g3', hip: [0, 3, 5, 0, 0, 0], aim: [0.2, 2.4, -10, 0.3, 1.2, 0], clips: { idle: ['allanims', 6.68, 7.55], fire: ['allanims', 0, 0.3], reloadEmpty: ['allanims', 0.3, 2.95],
       reload: ['allanims', 3.0, 4.95], draw: ['allanims', 4.95, 6.6] } },
-    l96: { file: 'sniper', clips: { idle: ['allanims', 5.0, 6.0], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
+    l96: { file: 'sniper', clips: { idle: ['allanims', 5.02, 5.95], fire: ['allanims', 0, 0.3], bolt: ['allanims', 0.3, 1.7],
       reload: ['allanims', 1.7, 3.3], reloadEmpty: ['allanims', 1.7, 3.3], draw: ['allanims', 3.3, 5.0] } },
     // shotguns: pump after each shot, shells loaded one by one (start, one per shell, end); the Remington pack has no draw clip
-    rem870: { file: 'rem870', idleLoop: true, sightRelief: 0.55, arms: /\smaterial$/, clips: { idle: ['Armature|SG_FPS_Idle', 0, 2.48], fire: ['Armature|SG_FPS_Shot', 0, 0.35],
+    rem870: { file: 'rem870', idleLoop: true, loose: /12ge/, hip: [0, 2, 0, 0, 0, 0], aim: [-2, 2.4, -40, 3.7, -1, 0], arms: /\smaterial$/, clips: { idle: ['Armature|SG_FPS_Idle', 0, 2.48], fire: ['Armature|SG_FPS_Shot', 0, 0.35],
       pump: ['Armature|SG_FPS_Shot', 0.35, 0.98], shellStart: ['Armature|SG_FPS_Reload', 0, 0.6], shell: ['Armature|SG_FPS_Reload', 1.73, 3.07],
       shellEnd: ['Armature|SG_FPS_Reload', 5.2, 6.8] } },
-    spas12: { file: 'spas12', idleLoop: true, sightRelief: 0.3, fitSkip: /Case/, fit: { s: 0.58, p: [0.015, 0.05, 0.03] }, clips: { idle: ['RIG_UE5_Comando_Idle', 0, 2.5], fire: ['RIG_UE5_Comando_Fire', 0, 0.8],
+    spas12: { file: 'spas12', idleLoop: true, hip: [0, 3, 3, 0, 0, 0], aim: [1, -1.5, -16, 4.6, 3, -2], fitSkip: /Case/, fit: { s: 0.58, p: [0.015, 0.05, 0.03] }, clips: { idle: ['RIG_UE5_Comando_Idle', 0, 2.5], fire: ['RIG_UE5_Comando_Fire', 0, 0.8],
       pump: ['RIG_UE5_Comando_Accion_Fire', 0, 1.25], shellStart: ['RIG_UE5_Comando_IdleToReload', 0, 1.0], shell: ['RIG_UE5_Comando_Reload', 0, 1.667],
       shellEnd: ['RIG_UE5_Comando_ReloadToIdle', 0, 0.917], draw: ['RIG_UE5_Comando_Equip', 0, 1.167] } },
   },
@@ -210,8 +213,9 @@ function efcFpPackUpdate(m, def, dt) {
   if (!P.fit || P.fit.gun !== m) efcFpPackFit(P, G, m);
   efcFpPackPose(P, G.clips[clip.name], clip.t, dt);
   P.root.position.copy(P.fit.p); P.root.quaternion.copy(P.fit.q); P.root.scale.setScalar(P.fit.s);
-  efcFpSightAlign(P, G, m, smoothstep(0, 1, VM.ads)); // aimed: the pack's sights on our sight line (80c-efc-fppack-sights.js)
+  efcFpPackTune(P, G, m, smoothstep(0, 1, VM.ads)); // hand-tuned hip and aimed placement per gun (80c-efc-fppack-sights.js)
   P.root.visible = VM.sling < 0.5;
+  efcFpPackLoose(P, G, clip.name); // loose rounds shown only while loading them
   efcFpPackHideOurs(m, true);
 }
 

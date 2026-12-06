@@ -329,14 +329,16 @@ function fireRay(shooter, origin, dir, def, muzzle, tracer, dmgMul = 1) {
     w = rayWorld(origin.x + dir.x * off, origin.y + dir.y * off, origin.z + dir.z * off, dir.x, dir.y, dir.z, maxD - off, 1);
   }
   const wt = w ? off + w.t : maxD, wm = w ? w.m : null, wn = w ? new V3(w.nx, w.ny, w.nz) : null, wp = w ? w.prop : null;
-  const eh0 = rayEntities(origin, dir, wt, shooter);
+  // raid: a Shield Warden's plate stops the bullet before the body behind it (src/efc/83-efc-shield-warden.js)
+  const shw = efcRaidMode() ? efcShieldRay(shooter, origin, dir, wt) : null;
+  const eh0 = rayEntities(origin, dir, shw ? shw.t : wt, shooter);
   // l'hélicoptère ennemi encaisse les balles qui le touchent avant tout le reste
   const hz = shooter.isRemote ? null : rayHelis(shooter, origin, dir, eh0 ? eh0.t : wt), eh = hz ? null : eh0;
   // un drone ennemi aussi (08e-fpv.js)
   const dz = shooter.isRemote || !DRONES.length ? null : rayDrones(shooter, origin, dir, hz ? hz.t : eh ? eh.t : wt);
   // et un mecha ennemi (08f-mecha.js) : son blindage arrête la balle
   const mz = dz || shooter.isRemote || !MECHAS.length ? null : rayMechas(shooter, origin, dir, hz ? hz.t : eh ? eh.t : wt);
-  const endT = mz ? mz.t : dz ? dz.t : hz ? hz.t : eh ? eh.t : wt;
+  const endT = mz ? mz.t : dz ? dz.t : hz ? hz.t : eh ? eh.t : shw ? shw.t : wt;
   if (HANGS.length) hangShot(origin, dir, endT, def.dmg[0] * dmgMul, shooter); // seau du puits : poussé au passage, la balle continue
   if (TOILES.length) toilesShot(origin, dir, endT); // linge, drapeaux : poussés au passage (02me-toiles.js)
   const end = origin.clone().addScaledVector(dir, endT);
@@ -362,6 +364,8 @@ function fireRay(shooter, origin, dir, def, muzzle, tracer, dmgMul = 1) {
     const rf = RAGF[def.fam], near = 1 - clamp((endT - rf.near) / rf.far, 0, 1);
     eh.ent.lastForce = { dir: dir.clone(), mag: lerp(rf.min, rf.mag, near) * (eh.part === 'head' ? 1.15 : 1), lift: lerp(rf.lift * 0.4, rf.lift, near), part: eh.part };
     applyDamage(eh.ent, dmg, shooter, def.name, eh.part === 'head', dir);
+  } else if (shw) {
+    efcShieldHit(shw, end, dir, def, endT, dmgMul, shooter);
   } else if (wp) {
     propShotLocal(wp, end, dir, propDamage(def, endT) * dmgMul, shooter);
   } else if (w) {

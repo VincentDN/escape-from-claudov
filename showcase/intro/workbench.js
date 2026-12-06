@@ -144,14 +144,14 @@ function drawLcd(time){
  g.putImageData(img,0,0);lcdTex.needsUpdate=true;
 }
 
-// Polish resistance flag (white over red, the Kotwica of Polska Walcząca in black) draped over the near edge of the bench: most of it lies flat on the table
-// top under the rifle and the rest hangs down towards the operator's knees, swaying a little. The cloth is a grid
-// bent over the edge on the CPU each frame; texture: polish-resistance-flag.png (tools/dev/efc/brand-kotwica.mjs; emblem credit in NOTICE.md).
+// Yantis resistance flag (the owner's white seahorse arms on deep teal green, 6 Dec 2026) draped over the near edge of the bench: most of it lies flat on
+// the table top under the rifle and the rest hangs down towards the operator's knees, swaying a little. The cloth is a grid bent over the edge on the
+// CPU each frame; texture: yantis-resistance-flag.png, drawn by tools/dev/efc/brand-yantis-flag.mjs from assets/brand/yantis-resistance-seahorse-coa.svg.
 const FLAG={x:[-.95,-.25],flat:.3,height:.40,bend:.012,cols:36,rows:26};
 const flagGeo=new T.PlaneGeometry(1,1,FLAG.cols,FLAG.rows);
 // flipY off turns the image 180° together with the +x mapping in drapeFlag (not a mirror image):
 // the crest ends up in view and reads the right way round from above.
-const flagTexture=new T.TextureLoader().load('./polish-resistance-flag.png');flagTexture.flipY=false;flagTexture.colorSpace=T.SRGBColorSpace;flagTexture.anisotropy=8;
+const flagTexture=new T.TextureLoader().load('./yantis-resistance-flag.png');flagTexture.flipY=false;flagTexture.colorSpace=T.SRGBColorSpace;flagTexture.anisotropy=8;
 const flagMat=new T.MeshStandardMaterial({map:flagTexture,roughness:.95,side:T.DoubleSide});
 const flag=new T.Mesh(flagGeo,flagMat);flag.castShadow=flag.receiveShadow=true;flag.frustumCulled=false;scene.add(flag);
 function drapeFlag(time){
@@ -231,9 +231,9 @@ function placeRifle(){
 const look={x:0,y:0},want={x:0,y:0},currentTarget=SHOTS.main.target.clone();
 const basePosition=SHOTS.main.position.clone(),baseTarget=SHOTS.main.target.clone();
 let desiredShot=SHOTS.main,paused=false,parallax=1;
-// Opening push-in: the camera starts pulled back along its line of sight and creeps in to the main shot while the page fades in from black,
-// once per page load (none under reduced motion).
-const PUSH={back:.7,secs:12,t:reducedMotion.matches?1:0},pushDir=SHOTS.main.position.clone().sub(SHOTS.main.target).normalize();
+// Opening push-in: a minor zoom at game start (owner, 6 Dec: shorter, less distance). The camera starts a little back along its line of sight
+// and settles on the main shot while the page fades in from black, once per page load (none under reduced motion).
+const PUSH={back:.18,secs:4.5,t:reducedMotion.matches?1:0},pushDir=SHOTS.main.position.clone().sub(SHOTS.main.target).normalize();
 addEventListener('message',event=>{
  if(event.source!==parent||event.origin!==location.origin)return;
  const data=event.data;

@@ -42,10 +42,13 @@ What remains under its own terms:
    drawing used here is *Kotwica jako symbol Polski Walczącej* by Paweł Kruczyński, from Wikimedia Commons
    (https://commons.wikimedia.org/wiki/File:Kotwica_jako_symbol_Polski_Walcz%C4%85cej.svg), licensed **CC BY-SA 4.0**
    (https://creativecommons.org/licenses/by-sa/4.0/); file page read on 20 November 2026. The site icons (`assets/icon/`,
-   `showcase/assets/img/favicon.svg`) and the intro flag texture (`showcase/intro/polish-resistance-flag.png`) are adaptations
-   (placed on a red tile, and on a white and red flag) made by `tools/dev/efc/brand-kotwica.mjs`, and are shared under the same
-   CC BY-SA 4.0 licence. In Poland the sign is protected by the Act of 10 June 2014 on the protection of the Sign of Fighting Poland:
-   use it respectfully.
+   `showcase/assets/img/favicon.svg`) are adaptations (placed on a red tile) made by `tools/dev/efc/brand-kotwica.mjs`, and are
+   shared under the same CC BY-SA 4.0 licence. In Poland the sign is protected by the Act of 10 June 2014 on the protection of the Sign of Fighting Poland:
+   use it respectfully. (Since 6 December 2026 the intro flag is the Yantis resistance flag, below, not a Kotwica flag.)
+
+6a. **Yantis resistance seahorse coat of arms** (`assets/brand/yantis-resistance-seahorse-coa.svg`): supplied by the owner for the
+   game's own setting. The intro flag texture (`showcase/intro/yantis-resistance-flag.png`) is drawn from it by
+   `tools/dev/efc/brand-yantis-flag.mjs`.
 
 
 7. **UI fonts** (`assets/fonts/`), both under the **SIL Open Font License 1.1**. Each family includes its upstream `OFL.txt`.

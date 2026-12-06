@@ -16,7 +16,8 @@ const svg = fs.readFileSync(path.join(REPO, 'assets/brand/kotwica.svg'), 'utf8')
 const src = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 
 // the canvas-drawn image: the intro flag texture (icons are SVG, drawn further down)
-const JOBS = [['showcase/intro/polish-resistance-flag.png', 760, 424, 'flag']];
+// (the intro flag is now the Yantis flag, tools/dev/efc/brand-yantis-flag.mjs; the Kotwica flag job is retired)
+const JOBS = [];
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

@@ -3,7 +3,8 @@ import { openGame } from './harness.mjs';
 
 const { browser, page, errors } = await openGame({ noMap: true, w: 2048, h: 980 });
 try {
-  await page.evaluate(() => uiOpen('hideout'));
+  // the starter AK-47 is equipped in the long rifle slot since 6 Dec 2026: put it back in the stash so the stash workbench button shows
+  await page.evaluate(() => { efcCall('stash:toStash', 'primary'); uiOpen('hideout'); });
   for (const viewport of [{ width: 2048, height: 980 }, { width: 960, height: 600 }]) {
     await page.setViewportSize(viewport);
     const width = viewport.width;

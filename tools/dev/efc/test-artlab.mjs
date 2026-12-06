@@ -188,7 +188,7 @@ try {
   });
   assert.deepEqual({ ...raid, wardens: raid.wardens > 0 }, {
     mode: 'raid', state: 'playing', labActive: false, labPass: null, panel: false,
-    passes: ['DepthPrepass', 'ScenePass', 'SSAOPass', 'RenderPass', 'UnrealBloomPass', 'RaysPass', 'ShaderPass'], patched: 0, nearest: 0, wardens: true, fov: 62,
+    passes: ['DepthPrepass', 'ScenePass', 'SSAOPass', 'RenderPass', 'UnrealBloomPass', 'RaysPass', 'ShaderPass', 'EFCLensPass'], patched: 0, nearest: 0, wardens: true, fov: 62,
   });
   assert.deepEqual(normal.errors, []);
   ok('a normal raid keeps the engine chain unchanged (no lab pass, no patched material, no texture touched, no panel) and has its Wardens');

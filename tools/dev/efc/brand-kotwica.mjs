@@ -1,3 +1,5 @@
+// RETIRED 6 Dec 2026: the site icons and the intro flag now come from the Yantis seahorse arms (brand-yantis-icon.mjs,
+// brand-yantis-flag.mjs). Running this would put the Kotwica icons back.
 // Draws the Polish-theme brand images from assets/brand/kotwica.svg (CC BY-SA 4.0, see NOTICE.md): the site icons in the
 // style of the Partisan lambda icon (red tile, dark border, dithered drop shadow, Kotwica in the same dark green), the white
 // proposal for the owner (outbound/favicon-proposal-white/), and the flag texture of the menu intro. Run from the repo root:
@@ -16,7 +18,8 @@ const svg = fs.readFileSync(path.join(REPO, 'assets/brand/kotwica.svg'), 'utf8')
 const src = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 
 // the canvas-drawn image: the intro flag texture (icons are SVG, drawn further down)
-const JOBS = [['showcase/intro/polish-resistance-flag.png', 760, 424, 'flag']];
+// (the intro flag is now the Yantis flag, tools/dev/efc/brand-yantis-flag.mjs; the Kotwica flag job is retired)
+const JOBS = [];
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

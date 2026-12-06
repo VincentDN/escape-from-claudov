@@ -2,7 +2,26 @@
 
 Development paused 3 December 2026 for omnimovement. See the [archived build](https://github.com/VincentDN/escape-from-claudov/blob/omnimovement-development-paused/PAUSED-OMNIMOVEMENT.md) and [realism pivot](plans/2026-12-03-realism-pivot.md).
 
-Single status page for the whole project. Updated 28 November 2026. The linked handoffs record what is done, what is assigned, and what needs the owner.
+Single status page for the whole project. Updated 6 December 2026 (next steps only; the tables below date from 28 November). The linked handoffs record what is done, what is assigned, and what needs the owner.
+
+## Next steps (assessed 6 December 2026, owner notes added the same day)
+
+Partisan is parked; the focus is the core shooter and combat feel, with V4R as the reference.
+
+| Order | What | Owner notes and needs |
+| --- | --- | --- |
+| 0 | **Maps: keep two.** Deprecate every map except Claudov and Simoun and focus on those two. | Owner, 6 Dec 2026 ("Claudov and Samsin"; read as Simoun, the default raid map, to confirm against Khamsin). |
+| 1 | Green the full test suite (`run-all.sh` over http). Known failures: `test-ui` credits list, `test-music` (e). | Run alone (CPU load breaks net tests). |
+| 2 | C25-3c support hand stays on the handguard. | Before 3 and 4 (same viewmodel files). |
+| 3 | Pilot the Infima Tactical FPS Animation Pack, Assault Rifle ([research](research/fps-anim-packs/infima-tactical-ar.md)), baked offline (Route B). | Owner buys it on Fab (about EUR 67). |
+| 4 | C25-3 turns and stops: weapon inertia and stop overshoot from the V4R numbers. | After 2 and 3. |
+| 5 | Lament takes on the range radio. | Branch on the owner's PC; push needs approval. |
+| 6 | C27 hit reactions: cards, then stagger first. **Add near-miss indicators** when a player is nearly hit. | Owner, 6 Dec 2026. Shares `src/07b-tactics.js` with the Warden cover AI. |
+| 7 | C7 performance pass on the 5 Dec screen effects (lens, shot FX, flash, HDR, spaces). | A `#bench` run on the target laptop helps. |
+| 8 | C4 Marksman Warden. **High, static positions on several maps** (rooftops and other high points); a **very clear scope glint** and telegraphing (bark) before he starts shooting; he **moves only across rooftops**; when killed he **falls down** from his position. | Owner, 6 Dec 2026. |
+
+Open owner decisions: buy the Infima pack; confirm "stay on three.js" (blocks the r147 to r187 spike only); slow prone and
+mantle (D2, D3); K8 stash names; C12 reference image.
 
 ## Done and merged on `main`
 

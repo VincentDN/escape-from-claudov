@@ -23,8 +23,8 @@ Gaps against the ask:
 
 1. 16 of the 18 raid guns (fire-modes table: m4, scarh, famas, sks, ak74m, g3, m16, spear, mk14, bren, chauchat, mp5, ppsh41, l96,
    m1014, m9) cannot be modded.
-2. The first-person weapon packs (`80-efc-fppack.js`: m4, ak47, g3, l96, rem870, spas12) hide our gun mesh, so **mounted parts are
-   invisible in first person** on those guns.
+2. ~~Weapon packs hide mounted parts~~: no longer a gap. Vincent deprecated the external weapon packs on 6 Dec (M2); they move to
+   branch `external-weapon-pack-animation-bakes`. First person uses our own code-built guns and procedural arms, which already draw parts.
 3. Scopes only change the zoom. With no crosshair in the bodycam HUD, sights are the only aim aid, so each optic must sit on the true
    sight line, and a 4× scope should look magnified through the glass.
 4. The workbench is a form. Partisan's workbench has a 3D stage with a camera cut per slot, a stat panel with coloured before/after
@@ -35,14 +35,16 @@ Gaps against the ask:
 
 | # | Question | Recommendation | Other options |
 | --- | --- | --- | --- |
-| M1 | How do we bring the Partisan workbench in, given the split plan (PXC-1, provisional) sends Partisan content to the private fork? | **Port Partisan's workbench code (stage, camera cuts, stat panel, rail rules) into platform files as our own code, with no Partisan rifles, attachment meshes or audio.** The parts and guns stay the Claudov engine ones. The split stays clean. | Keep the bench in `mods/partisan/` and let the platform show the plain dialog; or move all Partisan rifles in too (undoes the split) |
-| M2 | Mounted parts on pack guns in first person | **First: when a pack gun has a visible part, show our procedural gun for that weapon (parts visible, pack animations off for it). Then, per gun, hang our part meshes on the pack gun's bones** (about one session per gun, same hand-tuning as the sights pass) | Hide parts in first person (bad); drop packs |
+| M1 | How do we bring the Partisan workbench in, given the split plan sends Partisan content to the private fork? | **DECIDED 6 Dec (Vincent): port Partisan's workbench code only** (stage, camera cuts, stat panel, rail rules) into platform files as our own code. No Partisan rifles, attachment meshes or audio. | - |
+| M2 | Mounted parts in first person on pack guns | **DECIDED 6 Dec (Vincent): deprecate every external weapon pack gun** (kept on branch `external-weapon-pack-animation-bakes` in case we revisit) and use **native assets and animations only**: our code-built guns, our part meshes (`ATT_BUILD`), our procedural arms and animations. | - |
 | M3 | Real magnified scopes | **Yes for 4× and up: a picture-in-picture lens (second camera into a small render target), red dot and holo get a glowing reticle on the glass.** Costs one extra small render while aiming through a scope | Zoom only, as today |
 | M4 | Field mods in a raid | **Optic, side rail and muzzle (suppressor screws on), timed 3 to 6 s with both hands busy, foley, cancel by moving the gun. Magazine type, grip, stock and barrel at the bench only** | Keep instant; or every slot in the field |
 | M5 | Parts that the engine has but Claudov never sold: long and short barrels, heavy and no stock, hollow-point and slug | **Barrels and stocks become parts. Hollow-point and slug become ammo items, not attachments** (realism: you load them, you do not bolt them on) | All as parts; or leave them out |
 | M6 | Can parts wear or break? | **No** for this slice | Durability later |
 
 ## 3. Cards
+
+All models and animations are native (M2): code-built guns and parts, procedural arms. No external packs or imported meshes.
 
 Each card: build, `check_decl.py`, `smoke.mjs`, its own harness test; commit as `feat(W<n>)`. Push to `beta` after W4, W7 and W12.
 
@@ -55,13 +57,12 @@ Each card: build, `check_decl.py`, `smoke.mjs`, its own harness test; commit as 
 | W5 | **Workbench stage (Partisan port, part 1).** Full-screen bench with the Partisan lighting, floor and canted view, showing **our** gun built by `buildWorldGun` from the derived key, so every gun and part works with one path. Orbit with mouse or pad; each slot has a hotspot and a camera cut (Partisan `cameras` per slot). Replaces the iframe and thumbnail. | new `50b-efc-bench-stage.js` | render test: one frame per gun with all parts, contact sheet | large |
 | W6 | **Workbench panel (Partisan port, part 2).** Slot list with only owned parts; locked parts greyed with where they drop ("Gunsmith toolboxes, elite Wardens"); Partisan's five bars (ergonomics, recoil, handling, loudness, sighting range) computed from the derived def, with green and red deltas against the current build; finish picker; keyboard, pad and visible focus. Saves through the existing `weaponmods:save` transaction. | `50-efc-ui-workbench.js` | harness: owned-only, delta signs, save charges and returns parts | large |
 | W7 | **Hideout flow.** Open the bench from any gun in the stash or loadout (primary and sidearm), from the bench prop and by dragging a part onto a gun in the grid (today only the primary). | `55-efc-operator.js`, `50-efc-ui-hideout.js`, `22-efc-stash-mods.js` | drag test per source | medium |
-| W8 | **First-person parts on pack guns** (M2). Step 1 fallback to our gun when a part is mounted. Step 2 per gun (M4, AK-47, G3, L96, Remington, SPAS-12) mount points on pack bones, hand-tuned with `fppack-ads.mjs`. | `80-efc-fppack.js`, new `80d-efc-fppack-parts.js` | `test-fppack` with parts; one render per gun | large |
 | W9 | **Optics that aim true** (M3). Each optic sets the sight line on every gun (red dot, holo, 4×, 8× marksman scope); reticle on the glass; picture-in-picture lens for 4× and up, low resolution, only while aiming. Marksman glint reused for players carrying a scope. | `09qd-visee.js` hook through a service, new `63b-efc-optics.js` | aim test: shot lands on the reticle at 25, 50, 100 m for every gun and optic | large |
 | W10 | **Field mods in a raid** (M4). Timed mount and unmount with hands off the gun, foley from the inventory-foley pack, cancel on fire or sprint; inventory drag onto the gun's slot. A service `weaponmods:fieldTime` the perks thread can scale. | `21-efc-carried-mods.js`, `50-efc-ui-raid.js` | timing and cancel test | medium |
 | W11 | **Others see and hear it.** Third-person and Warden guns show parts (key already in snapshots; verify every gun); suppressor routes to the C21 suppressed bank for all guns; laser and light visible to other players; host relays field-mod changes. | `58-efc-gunfire-bands.js`, net checks | `test-net` with a modded gun, two clients | medium |
 | W12 | **Balance and docs.** Tune values and drop rates from scripted raids; ROADMAP rows (C2 and C3 point here for platform guns), `CONTRACT.md` ownership, CHANGELOG, `run-all.sh`; dispatch `checks.yml` and merge to `beta`. | docs, tables | full suite on GitHub checks | small |
 
-Order: W1, W2, W4, W3, W7, W5, W6, W8 step 1, W9, W10, W11, W8 step 2, W12. W1 to W4 already give the loop Vincent asked
+Order: W1, W2, W4, W3, W7, W5, W6, W9, W10, W11, W12 (W8 dropped with the packs). W1 to W4 already give the loop Vincent asked
 for (loot a scope, fit it at the bench, keep it) with the current plain dialog; W5 and W6 make it the Partisan bench.
 
 ## 4. Rules
@@ -73,7 +74,7 @@ for (loot a scope, fit it at the bench, keep it) with the current plain dialog; 
 
 ## 5. Risks
 
-- Pack guns (M2 step 2) need hand-tuning per gun, like the sights pass did.
+- Native only (M2): every new part shape (barrels, stocks in W2) is code-built like the existing `ATT_BUILD` meshes; no imported models.
 - Picture-in-picture scopes cost frame time; W9 measures it on `#bench` and falls back to zoom only if it costs over 1 ms.
 - `buildWorldGun` for 18 guns times many part sets: cache by key (`WDEFS` already does this for stats).
 

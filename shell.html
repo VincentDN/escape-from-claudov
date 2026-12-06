@@ -2697,12 +2697,60 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
   .efc-box.efc-two { grid-template-columns: 1fr; }
 }
 
+/* ---------- Escape From Claudov title and main menu (src/efc/57-efc-title.js), cinematic and minimal: the workbench scene fades in from black
+   with a slow push-in, PRESS ANY BUTTON, then a short left-aligned text menu. Grey lines; the line under the pointer or focus turns white with a
+   small green orb beside it. No bars, no gradients, no descriptions (kept for screen readers). ---------- */
+#efcFade { position: absolute; inset: 0; z-index: 2; background: #000; opacity: 1; pointer-events: none; transition: opacity 3.6s cubic-bezier(.45, 0, .2, 1); }
+#menuBg.efc-lit #efcFade { opacity: 0; }
+#menuBg::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 55% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+#efcGrain { position: absolute; inset: -40px; z-index: 1; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: efcGrain .8s steps(5) infinite; }
+@keyframes efcGrain { 0% { transform: translate(0, 0); } 20% { transform: translate(-23px, 11px); } 40% { transform: translate(14px, -19px); } 60% { transform: translate(-9px, -31px); } 80% { transform: translate(27px, 17px); } 100% { transform: translate(0, 0); } }
+#efcIntroFrame { filter: saturate(.52) contrast(1.08) brightness(.88); }
+#menuBg ~ #ui[data-screen="main"] .ui-shade, #menuBg.intro-ready ~ #ui[data-screen="main"] .ui-shade { background: linear-gradient(90deg, rgba(3,4,4,.5) 0%, rgba(3,4,4,.22) 32%, rgba(3,4,4,0) 58%); }
+#menuBg ~ #ui #scr-main, #menuBg.intro-ready ~ #ui #scr-main { justify-content: center; padding: var(--py) var(--px) var(--py) clamp(40px, 6vw, 116px); }
+#menuBg ~ #ui #scr-main .main-col { gap: 0; }
+#menuBg ~ #ui #scr-main .brand { display: none; }
+#menuBg ~ #ui.efc-title #scr-main .brand { display: block; margin-bottom: clamp(18px, 3vh, 34px); animation: efcRise 2.4s 1.4s cubic-bezier(.2, .6, .2, 1) both; }
+#menuBg ~ #ui #scr-main .brand .logo { width: min(320px, 26vw); min-width: 200px; filter: drop-shadow(0 2px 14px rgba(0,0,0,.6)); }
+#menuBg ~ #ui #scr-main .mlist { gap: 0; max-width: 420px; }
+#menuBg ~ #ui #scr-main .msep { height: 12px; margin: 0; background: none; }
+#menuBg ~ #ui #scr-main .mbtn, #menuBg ~ #ui #scr-main .mbtn:hover, #menuBg ~ #ui #scr-main .mbtn:focus, #menuBg ~ #ui #scr-main .mbtn:active { padding: 9px 24px 9px 26px; background: none; box-shadow: none; outline: none; }
+#menuBg ~ #ui #scr-main .mbtn::before { display: none; }
+#menuBg ~ #ui #scr-main .mbtn::after { content: ""; position: absolute; left: 3px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #e8ffe4 0%, #78e07e 38%, #2f9b41 100%); box-shadow: 0 0 6px 1px rgba(110,220,120,.7), 0 0 16px 4px rgba(80,200,100,.25);
+  opacity: 0; transform: scale(.3); transition: opacity .2s ease, transform .25s cubic-bezier(.3, 1.4, .5, 1); }
+#menuBg ~ #ui #scr-main .mbtn b, #menuBg ~ #ui #scr-main .mbtn.m2 b { font: 600 clamp(17px, 2.15vh, 23px)/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; color: rgba(242,238,227,.5); text-shadow: 0 1px 12px rgba(0,0,0,.7); transition: color .2s ease; }
+#menuBg ~ #ui #scr-main .mbtn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#menuBg ~ #ui #scr-main .mbtn:hover b, #menuBg ~ #ui #scr-main .mbtn:focus-visible b, .kbnav #scr-main .mbtn:focus b, .padnav #scr-main .mbtn:focus b { color: var(--paper); }
+#menuBg ~ #ui #scr-main .mbtn:hover::after, #menuBg ~ #ui #scr-main .mbtn:focus-visible::after, .kbnav #scr-main .mbtn:focus::after, .padnav #scr-main .mbtn:focus::after { opacity: 1; transform: none; }
+#menuBg ~ #ui #scr-main .mfoot { left: clamp(40px, 6vw, 116px); gap: 20px; }
+#menuBg ~ #ui #scr-main .mfoot .link { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: rgba(242,238,227,.38); text-decoration: none; }
+#menuBg ~ #ui #scr-main .mfoot .link:hover, #menuBg ~ #ui #scr-main .mfoot .link:focus-visible { color: var(--paper); }
+#menuBg ~ #ui #scr-main #verTag { font-size: 12px; color: rgba(242,238,227,.3); }
+#scr-main #efcBuild { opacity: .32; background: none; border-color: transparent; transition: opacity .2s; }
+#scr-main #efcBuild:hover, #scr-main #efcBuild:focus-visible { opacity: 1; border-color: #ffffff30; }
+.efc-press { display: none; margin: 0; font: 600 clamp(16px, 2vh, 21px)/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--paper); text-shadow: 0 1px 12px rgba(0,0,0,.75); }
+#ui.efc-title .efc-press { display: block; animation: efcRise 1.6s 2.6s ease both, efcBreathe 3.2s 4.2s ease-in-out infinite; }
+#ui.efc-title #scr-main .mlist, #ui.efc-title #scr-main .mfoot, #ui.efc-title #scr-main #efcBuild { opacity: 0; visibility: hidden; }
+#ui.efc-reveal #scr-main .mlist > *, #ui.efc-reveal #scr-main .mfoot { animation: efcRise .7s ease both; }
+#ui.efc-reveal #scr-main .mlist > :nth-child(2) { animation-delay: .06s; } #ui.efc-reveal #scr-main .mlist > :nth-child(3) { animation-delay: .1s; }
+#ui.efc-reveal #scr-main .mlist > :nth-child(4) { animation-delay: .14s; } #ui.efc-reveal #scr-main .mlist > :nth-child(5) { animation-delay: .2s; }
+#ui.efc-reveal #scr-main .mfoot { animation-delay: .35s; }
+@keyframes efcRise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes efcBreathe { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  #efcGrain { animation: none; }
+  #efcFade { transition-duration: .4s; }
+  #ui.efc-title .efc-press, #ui.efc-title #scr-main .brand, #ui.efc-reveal #scr-main .mlist > *, #ui.efc-reveal #scr-main .mfoot { animation: none; }
+}
 </style>
 <!--SOCLE_UI-->
 </head>
 <body>
 <canvas id="game" aria-label="Vue du jeu"></canvas>
-<div id="menuBg" aria-hidden="true"></div>
+<div id="menuBg" aria-hidden="true"><div id="efcGrain"></div><div id="efcFade"></div></div>
 
 <div id="loading">
   <div class="load-inner">
@@ -2724,8 +2772,9 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
     <div class="main-col">
       <header class="brand">
         <h1 class="logo" role="img" aria-label="Escape From Claudov"></h1>
-        <a class="efc-fork" href="https://github.com/BenDBSS/Riposte-Frontline-Source" target="_blank" rel="noopener">a fork of Riposte</a>
       </header>
+      <!-- Escape From Claudov title screen (src/efc/57-efc-title.js): shown once after the load, until any key, click or gamepad button -->
+      <p class="efc-press" id="efcPress">Press any button</p>
       <nav class="mlist" data-nav data-lm=".mbtn" aria-label="Menu principal">
         <!-- Escape From Claudov: the extraction loop (src/efc/50-efc-ui-menu.js). The engine's entries stay below, hidden. -->
         <button class="mbtn" type="button" id="efcMmRaid" data-go="raid"><b>Raid</b><span>Solo raid against the Wardens</span></button>
@@ -2755,6 +2804,7 @@ body:has(.efc-op-ghost) .efc-prev { visibility: hidden; }
     <footer class="mfoot">
       <button class="link" id="fsBtn" type="button">Plein écran</button>
       <button class="link" id="efcCreditsBtn" type="button" data-go="credits">Credits</button>
+      <a class="link efc-fork" href="https://github.com/BenDBSS/Riposte-Frontline-Source" target="_blank" rel="noopener">A fork of Riposte</a>
       <button class="link efc-off" type="button" data-go="legal">Confidentialité et conditions</button>
       <button class="link efc-off" id="srcBtn" type="button">Code source</button>
       <span id="verTag"></span>

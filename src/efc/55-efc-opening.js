@@ -6,11 +6,12 @@ function efcPartisanOpeningEnabled() {
 function efcPartisanOpeningHide() {
   if (EFC_OPENING.frame) EFC_OPENING.frame.hidden = true;
   EFC_OPENING.screen = null;
-  $('menuBg').classList.remove('intro-ready');
+  $('menuBg').classList.remove('intro-ready', 'efc-lit'); // back to black: the next menu visit fades in again
 }
 function efcPartisanOpeningScene() {
   if (!efcPartisanOpeningEnabled()) {
     efcPartisanOpeningHide();
+    $('menuBg').classList.add('efc-lit'); // no scene to wait for: no black fade
     return false;
   }
   const bg = $('menuBg');
@@ -26,7 +27,7 @@ function efcPartisanOpeningScene() {
   }
   EFC_OPENING.frame.hidden = false;
   if (!EFC_OPENING.ready) return false;
-  bg.classList.add('intro-ready');
+  bg.classList.add('intro-ready', 'efc-lit'); // the black veil fades out over the scene (shell.html, #efcFade)
   const paused = MAPL.state === 'loading' || UI.busy;
   if (EFC_OPENING.screen !== UI.screen || EFC_OPENING.paused !== paused) {
     EFC_OPENING.screen = UI.screen;

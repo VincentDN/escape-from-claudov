@@ -167,3 +167,9 @@ skipped, so 20 ship. Ledger source `elevenlabs-gunshots`.
 Code: `src/efc/77-efc-own-shot.js` (bank by gun and by listener space: open take under the sky, street take in streets and
 indoors; reverb send 1.08x, echo 0.9x, gain 0.6 (owner: 40 % down from the first pass 1.8x, 1.5x, 1.0), indoor tail held 0.9 s instead of 0.16 s), hook in `sfxGun` (src/05-audio.js). Setting
 "Intense own gunshots". Other guns and suppressed shots are unchanged. Test: `tools/dev/efc/test-own-shot.mjs`.
+
+6 Dec 2026, owner: "the intense gun sounds on the AK47 are a great basis; tune that down by another 35 % and make sure every gun uses
+heavy massive sounds like the AK, adapted to their calibre". Every unsuppressed gun the player fires now plays G3 (open) or G4
+(street), with a pitch, level and reverb per calibre (`EFC_OWN_SHOT.calibre` in `77-efc-own-shot.js`; levels are matched to the AK
+whatever the engine's per-gun gain). Reference: gain 0.39, reverb 0.70, echo 0.27 (35 % under the 5 Dec 23:50 values). G1, G2,
+G5 and G6 are no longer played in game and stay on the #c21 page.

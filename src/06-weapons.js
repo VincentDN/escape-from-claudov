@@ -552,6 +552,7 @@ function updateViewmodel(dt, S) {
       const k = VM.action === 'inspect' ? (VM.actK = damp(VM.actK, VM.actFade ? 0 : 1, 16, dt)) : 1;
       if (VM.action === 'inspect' && VM.actFade && VM.actK < 0.02) VM.actionT = VM.actionDur;
       gNow = go.map((v) => v * k);
+      if (typeof efcFpClipOwnsPose === 'function' && efcFpClipOwnsPose(m)) gNow.fill(0); // a baked clip moves the gun (src/efc/79-efc-fpclips.js)
       x += gNow[0]; y += gNow[1]; z += gNow[2]; rx += gNow[3]; ry += gNow[4]; rz += gNow[5];
     }
     else if (VM.action === 'reload') {

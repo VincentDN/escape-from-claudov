@@ -1,7 +1,8 @@
 # Burndown roadmap: ready-to-run cards (6 December 2026)
 
 The ranked list in [`ROADMAP.md`](../ROADMAP.md) "Next steps", written out as cards that one agent thread can take with no
-other briefing. Made for the weekly token burndown (Wednesday 18:00 to Friday 09:00, Brussels), but any session can use it.
+other briefing. Made for the token burndown, which **the owner starts by hand** when he calls for it (no automated schedule,
+owner 6 Dec 2026); any session can use it.
 Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026).
 
 ## 0. How to run a card
@@ -9,26 +10,35 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 **Prompt for a thread** (paste as is, change the card ID):
 
 > Repo VincentDN/escape-from-claudov. Do card **BD-NN** of `docs/plans/2026-12-06-burndown-roadmap.md`, following its
-> section 0. Start from `origin/beta`.
+> section 0. Start from `origin/unstable`. Work with no human oversight.
 
 **Rules every card follows**
 
+0. **No human oversight** (owner, 6 Dec 2026). Nobody watches a burndown thread. Do not ask the owner anything and do not wait
+   for answers: answer your own questions from the plans, the roadmap and the code, pick the option the plan recommends (or the
+   most reversible one), put the choice behind a setting where it changes feel, and write each assumption as one line under
+   "Assumptions" in your `SOL-PROGRESS.md` log entry, so the owner can overturn it later. Only stop a card when it truly needs
+   something no agent can get (a purchase, the owner's PC, a key); then note why and take the next card.
 1. Read `AGENTS.md`, `docs/SOL-PROGRESS.md`, this section and your card. Read only the files the card names, plus what they lead to.
-2. Branch `claude/burndown-BD-NN` from `origin/beta`. Commit style `feat|fix|docs|test(BD-NN): subject`, body says what was verified.
+2. **All burndown work lands on the `unstable` branch** (owner, 6 Dec 2026), which deploys to its own site,
+   https://vincentdn.github.io/escape-from-claudov/unstable/ (own saves and lobbies, separate from beta). Work on
+   `claude/burndown-BD-NN` from `origin/unstable`; when the card's checks pass, `git fetch origin unstable && git merge --no-edit
+   FETCH_HEAD`, rebuild and smoke, then push to `unstable` (other threads push there too: merge, never force-push). Never push
+   to `beta` or `main`; the owner promotes unstable to beta when he has tried it. Commit style `feat|fix|docs|test(BD-NN): subject`, body says what was verified.
 3. Before every commit: `python3 build.py`, `python3 tools/dev/check_decl.py`, `node tools/dev/efc/smoke.mjs`, plus the card's own tests
    (over http: `python3 -m http.server 8231 --directory dist` and `EFC_TEST_URL=http://127.0.0.1:8231/`).
 4. Long runs (the full suite, anything past 10 minutes) go to GitHub: push the branch, then
    `gh api -X POST repos/VincentDN/escape-from-claudov/actions/workflows/checks.yml/dispatches -f ref=claude/burndown-BD-NN`
-   and read the run's result. Never loosen a check to make it pass.
+   and read the run's result (pushes to `unstable` also run the suite). Never loosen a check to make it pass.
 5. Cloud container only. Do not use the owner's PC, and keep all audio muted if a card ever needs it. No ElevenLabs
    generations unless the card says so.
 6. New code: English, `src/efc/NN-efc-<topic>.js`, every top-level name prefixed `efc`/`EFC`, files under 300 lines where possible,
    host authority for anything that touches bots, loot or damage, and a bark 0.6 s before any new enemy action (telegraph rule).
 7. Every new behaviour has a Game, Video or Audio setting when it changes feel, so the owner can A/B it.
 8. Screenshots shown to the owner: also copy to `outbound/wip-images/YYYY-MM-DD_HHMMSS-<topic>.png` and commit.
-9. **Done** = branch pushed, the card's tests green, GitHub checks green, one log line in `docs/SOL-PROGRESS.md`, the card's row in
-   `ROADMAP.md` marked done on the branch, and a short result with the screenshot path. Do not merge to `beta` during the
-   burndown; the owner merges at the end (owner rule, 5 Dec 2026).
+9. **Done** = merged and pushed to `unstable`, the card's tests green, GitHub checks green on `unstable`, the Pages deploy green,
+   one log line in `docs/SOL-PROGRESS.md` (with its assumptions), the card's row in `ROADMAP.md` marked "done on unstable", a
+   CHANGELOG bullet, and a short result with the screenshot path. Then take the next free card in your lane.
 10. **Burn down to 97 % of the weekly limit** (owner, 6 Dec 2026): keep starting cards until the week's usage reaches 97 %, then
     stop new work. Commit and push often (at least after every step), so a thread cut off by the limit or a full context loses
     nothing; before it stops, write the next step into `SOL-PROGRESS.md`.

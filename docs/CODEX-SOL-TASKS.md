@@ -1029,7 +1029,7 @@ Every card: behind `efcRaidMode()`, numbers before and after in `docs/ai.md`, P1
 | C20-4 | Switch multiplayer to protocol 17 | done |
 | C20-5 | Retire assets, editor and controls | done |
 | C20-6 | Verify and capture restored movement | done |
-| C21-1 | FFSL inventory and map (`docs/audio/ffsl-map.md`) | open |
+| C21-1 | FFSL inventory and map (`docs/audio/ffsl-map.md`) | done (5 Dec 2026, eafb115) |
 | C21-2 | Freesound CC0 tool and six synthetic IRs | done (5 Dec 2026; Freesound runs need the owner's token) |
 | C21-3 | Audit gore and impact banks, Freesound additions | done 5 Dec (docs/audio/c21/gore-audit.md; owner listening pass open) |
 | C21-4 | ElevenLabs pilot | done (owner approved 4 Dec 2026) |

@@ -45,7 +45,7 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 | 11 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
 | 12 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
 | 13 | **Infima Assault Rifle animation pack pilot**, baked offline (Route B). | **Waits on the owner buying it on Fab** (about EUR 67). |
-| 14 | **C21 sound leftovers**: C21-1 FFSL gun map, C21-8 source-side space, C21-9 gear rustle and wind. | |
+| 14 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
 | 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
 | 16 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
 | 17 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |

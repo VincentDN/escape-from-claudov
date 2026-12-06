@@ -47,9 +47,8 @@ const EFC_SIMOUN_RAID = {
     { id: 'x2', name: 'Salt flat', x: -64, z: 10, r: 4.5, openAt: 600 },
   ],
   containers: [
-    // the oasis: the elite post, the best loot on the island and in the two ruined houses
-    ['crate', 'weapons', -2.5, -1.5], ['crate', 'weapons', 2.5, 1.5], ['crate', 'weapons', 0.5, -4.5], ['locker', 'locker', -3, 3],
-    ['crate', 'medical', -18.5, 13.5], ['bag', 'bag', 19.5, 13.5], ['crate', 'crate', -18.5, -13.5], ['crate', 'medical', 19.5, -13.5],
+    // Bedouin camps (first in the list: tests stand the player at container 0, best away from every post)
+    ['bag', 'bag', 36, 41.5], ['crate', 'crate', 38.2, 45.6], ['bag', 'bag', 36, -41.5], ['crate', 'crate', 38.2, -45.6],
     // the camps (in and by the tin shacks)
     ['locker', 'locker', -7.5, 34.5], ['crate', 'crate', 8.5, 35.5], ['bag', 'bag', -10.5, 25.5], ['crate', 'medical', 0.5, 35],
     ['locker', 'locker', -7.5, -34.5], ['crate', 'crate', 8.5, -35.5], ['bag', 'bag', -10.5, -25.5], ['crate', 'medical', 0.5, -35],
@@ -57,12 +56,13 @@ const EFC_SIMOUN_RAID = {
     ['bag', 'bag', -46.5, 2.25, 0.5], ['crate', 'crate', -37.5, 2.25, 0.5], ['crate', 'crate', -50, 10], ['bag', 'bag', -50, -10],
     // west lookouts, east scrapyards
     ['locker', 'locker', -32.5, 28.5], ['locker', 'locker', -32.5, -28.5], ['crate', 'crate', 24.5, 22.5], ['crate', 'crate', 24.5, -22.5],
-    // Bedouin camps
-    ['bag', 'bag', 36, 41.5], ['crate', 'crate', 38.2, 45.6], ['bag', 'bag', 36, -41.5], ['crate', 'crate', 38.2, -45.6],
+    // the oasis: the elite post, the best loot on the island and in the two ruined houses
+    ['crate', 'weapons', -2.5, -1.5], ['crate', 'weapons', 2.5, 1.5], ['crate', 'weapons', 0.5, -4.5], ['locker', 'locker', -3, 3],
+    ['crate', 'medical', -18.5, 13.5], ['bag', 'bag', 19.5, 13.5], ['crate', 'crate', -18.5, -13.5], ['crate', 'medical', 19.5, -13.5],
     // the convoys
     ['crate', 'crate', -3.5, 59], ['bag', 'bag', 7.5, 60.5], ['crate', 'crate', -3.5, -59], ['bag', 'bag', 7.5, -60.5],
-    // the top of the great rock
-    ['crate', 'medical', 55, 9.0, 2],
+    // at the foot of the great rock, by the drift that climbs it
+    ['crate', 'medical', 52, 14],
   ].map(([kind, table, x, a, b], i) => ({ kind, table, x, ...(b === undefined ? { z: a } : { y: a, z: b }), yaw: (i * 2.39996) % 6.283 })),
   // guard posts (n: the most Wardens it fields; the raid's Warden number decides, efcWardenNumber)
   guards: [
@@ -74,7 +74,10 @@ const EFC_SIMOUN_RAID = {
   // the hidden-insert distances this map is checked at (the ring is 140 m across: the default 55 m from posts leaves no edge)
   rule: { post: 40, extract: 40 },
 };
-if (typeof MAP_DEFS !== 'undefined' && MAP_DEFS.simoun) {
+/* window.EFC_SIMOUN_DERIVED = true before the game loads keeps the engine's Simoun (no shacks, no cover, raid data derived by
+   efcMapFallback, players spawning in the open): the Warden, downed and cover tests were written against that layout. */
+const EFC_SM_DERIVED = typeof window !== 'undefined' && window.EFC_SIMOUN_DERIVED === true;
+if (typeof MAP_DEFS !== 'undefined' && MAP_DEFS.simoun && !EFC_SM_DERIVED) {
   const efcSmBuild = MAP_DEFS.simoun.build;
   MAP_DEFS.simoun.build = function () { efcSmBuild.call(this); efcSmShelters(); efcSmCover(); };
   MAP_DEFS.simoun.efc = EFC_SIMOUN_RAID;

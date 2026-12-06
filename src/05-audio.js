@@ -348,13 +348,13 @@ function sfxGun(kind, pos, who) {
   const H = (!pos || d < GUN_NEAR) && !S.sup ? S.heavy : null; // poids des armes lourdes (GUN_HEAVY)
   const g0 = ctx.createGain(); g0.gain.value = (pos ? S.world * (d < GUN_NEAR ? GUN_SMP.near : GUN_SMP.far) : S.fp * GUN_SMP.pov) * (S.smp || 1) * (GUN_CLS_GAIN[S.cls] || 1) * (H ? H.drive : 1) * (B ? B.gain : 1) * (typeof efcGunLoud === 'function' ? efcGunLoud(pos) : 1) * rand(0.93, 1.0);
   const sampleGain = own ? own.gain : alt ? S.pov2Gain : 1;
-  const v = sfxPlay(own ? own.id : platform || alt || id, g0, t, { rate: rand(0.97, 1.03) * (S.rate || 1), gain: sampleGain }); if (!v) return;
+  const v = sfxPlay(own ? own.id : platform || alt || id, g0, t, { rate: rand(0.97, 1.03) * (own ? own.rate : S.rate || 1), gain: sampleGain }); if (!v) return;
   let out = g0;
   if (H) {
     out = ctx.createBiquadFilter(); out.type = 'lowshelf'; out.frequency.value = 150; out.gain.value = H.low; g0.connect(out);
     const [f0, f1, du, gs] = H.sub; tn(g0, t, du, f0 * rand(0.95, 1.05), f1, 'sine', gs, 0.003);
   }
-  const vk = (H && H.verb || 1) * (own ? own.verb : 1);
+  const vk = own ? own.verb : H && H.verb || 1; // own shot: absolute send by calibre (77-efc-own-shot.js)
   if (H && H.roll && !pos && !alt && !own && sfxHas('g_far_' + S.cls)) sfxPlay('g_far_' + S.cls, g0, t + H.roll[1], { gain: H.roll[0], rate: rand(0.97, 1.03) });
   if (pos) {
     const dst = auOut(pos, lerp(GUN_VERB.world, GUN_VERB.inside, inside) * vk, 1, 0.8, 5, AU.wpn, B ? B.air : 1);
@@ -362,7 +362,7 @@ function sfxGun(kind, pos, who) {
     if (typeof efcGunCrack === 'function') efcGunCrack(S, pos, who); // C21-7: supersonic crack before the report
     if (S.brass && d < 10 && Math.random() < 0.35 && CURMAP.def) { const sf = surfaceAt(pos); if (sf !== 'water') sfxCasing(sf, pos, t + rand(0.35, 0.5)); }
   } else { out.connect(AU.fpBus); const vb = ctx.createGain(); vb.gain.value = lerp(GUN_VERB.pov, GUN_VERB.inside, inside) * vk; g0.connect(vb); vb.connect(AU.verb); }
-  const e = ctx.createGain(); e.gain.value = S.echo * GUN_VERB.echo * vk * (own ? own.echo / own.verb : 1) * (pos ? 0.5 + far * 0.8 : 1) * (1 - inside * 0.7); g0.connect(e); e.connect(AU.echo);
+  const e = ctx.createGain(); e.gain.value = (own ? own.echo : S.echo * vk) * GUN_VERB.echo * (pos ? 0.5 + far * 0.8 : 1) * (1 - inside * 0.7); g0.connect(e); e.connect(AU.echo);
   if (inside > 0.35) { const h = own ? own.hold : 0.16; v.g.gain.setValueAtTime(sampleGain, t + h); v.g.gain.setTargetAtTime(0, t + h, 0.06 + 0.2 * (1 - inside)); }
   // étouffe le coup précédent du même tireur
   const key = who || (pos ? null : GUN_ME);

@@ -23,6 +23,11 @@ const RIGS = {
     finger: (f, k, s) => (k === 4 ? `f_${f}.03.${s}_end` : `f_${f}.0${k}.${s}`), fingers: ['index', 'middle', 'ring', 'pinky'],
     gun: 'gun', mag: 'magazine', sides: { L: 'L', R: 'R' }, gunFwd: [0, -1, 0], gunUp: [0, 0, 1],
   },
+  just: { // "Animated FPS M4A4" by JUST (Sketchfab): Sketchfab-suffixed names (Hand.R_06), gun bone Base, magazine Mag
+    hand: (s) => `Hand.${s}`, fore: (s) => `LowerArm.${s}`, thumb: (s) => `Thumb_0.${s}`,
+    finger: (f, k, s) => { const F = f[0].toUpperCase() + f.slice(1); return k === 4 ? `${F}_2.${s}_end` : `${F}_${k - 1}.${s}`; }, fingers: ['index', 'middle', 'ring', 'pinky'],
+    gun: 'Base', mag: 'Mag', sides: { L: 'L', R: 'R' }, gunFwd: (process.env.FPCLIP_FWD || '0,1,0').split(',').map(Number), gunUp: (process.env.FPCLIP_UP || '0,0,1').split(',').map(Number),
+  },
   ue5: {
     hand: (s) => `hand_${s}`, fore: (s) => `lowerarm_${s}`, thumb: (s) => `thumb_01_${s}`,
     finger: (f, k, s) => (k === 4 ? `${f}_03_${s}` : `${f}_0${k}_${s}`), fingers: ['index', 'middle', 'ring', 'pinky'],
@@ -50,7 +55,7 @@ if (!inp || !outp) { console.error('usage: fpclip-bake.mjs in.glb out.json [rigi
 const RIG = RIGS[rigName], { json, acc } = readGlb(inp), N = json.nodes;
 const parent = new Array(N.length).fill(-1);
 N.forEach((n, i) => (n.children || []).forEach((c) => (parent[c] = i)));
-const byName = (s) => { const i = N.findIndex((n) => n.name === s); if (i < 0) throw new Error('no node ' + s); return i; };
+const byName = (s) => { let i = N.findIndex((n) => n.name === s); if (i < 0) i = N.findIndex((n) => n.name && n.name.startsWith(s + '_') && /^\d+$/.test(n.name.slice(s.length + 1))); if (i < 0) throw new Error('no node ' + s); return i; };
 const rest = N.map((n) => ({ t: n.translation || [0, 0, 0], r: n.rotation || [0, 0, 0, 1], s: n.scale || [1, 1, 1] }));
 
 function sample(s, t) {
@@ -105,7 +110,7 @@ function handFrame(W, gi, S) {
 }
 
 const W0 = worlds(null, 0), fore = P(W0[byName(RIG.fore(RIG.sides.R))]).distanceTo(P(W0[byName(RIG.hand(RIG.sides.R))])), K = 0.33 / fore;
-const GUN = byName(RIG.gun), MAG = N.findIndex((n) => n.name === RIG.mag);
+const GUN = byName(RIG.gun), MAG = (() => { try { return byName(RIG.mag); } catch { return -1; } })();
 const out = { source: path.basename(inp), rig: rigName, scale: +K.toFixed(5), gunFwd: RIG.gunFwd, gunUp: RIG.gunUp, clips: {} };
 for (const a of anims) {
   const frames = [];

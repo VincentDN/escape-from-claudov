@@ -41,3 +41,5 @@ audio-out/
 
 # C21-2: raw downloads from tools/sfx/freesound_cc0.py, packed into assets/sfx/ only after review
 assets-incoming/
+# first-person weapon packs: only the sealed copy (assets/fppack-sealed.enc, tools/dev/anim/sealed-fppack.sh) is committed
+/assets/fppack/

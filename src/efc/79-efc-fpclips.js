@@ -26,6 +26,7 @@ function efcFpClipOn() { return Settings.efcAkClips !== false; }
 /* the clip set for the gun in hand, or null */
 function efcFpClipData(m) {
   if (!efcFpClipOn() || !m || m.kind === 'pistol' || !VM.curDef) return null;
+  if (typeof efcFpPackFor === 'function' && efcFpPackFor(VM.curDef)) return null; // a full pack (80-efc-fppack.js) has this gun
   const get = EFC_FPCLIP.models[VM.curDef.model || VM.curDef.id];
   return get ? get() : null;
 }

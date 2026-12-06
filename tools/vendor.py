@@ -10,7 +10,7 @@ NM="tools/dev/node_modules/"
 LIBS=["build/three.min.js","examples/js/shaders/CopyShader.js","examples/js/shaders/LuminosityHighPassShader.js","examples/js/postprocessing/EffectComposer.js",
       "examples/js/postprocessing/RenderPass.js","examples/js/postprocessing/ShaderPass.js","examples/js/postprocessing/UnrealBloomPass.js",
       "examples/js/csm/CSMFrustum.js","examples/js/csm/CSMShader.js","examples/js/csm/CSM.js","examples/js/geometries/RoundedBoxGeometry.js",
-      "examples/js/libs/fflate.min.js","examples/js/loaders/EXRLoader.js","examples/js/math/SimplexNoise.js","examples/js/shaders/SSAOShader.js",
+      "examples/js/libs/fflate.min.js","examples/js/loaders/EXRLoader.js","examples/js/loaders/GLTFLoader.js","examples/js/math/SimplexNoise.js","examples/js/shaders/SSAOShader.js",
       "examples/js/postprocessing/SSAOPass.js"]
 HDRI=["park","sky","sunset"]
 def main():

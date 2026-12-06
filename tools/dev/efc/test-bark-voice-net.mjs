@@ -14,7 +14,7 @@ try {
     const ok = await p.evaluate(async () => {
       initAudio(); if (typeof sfxGate === 'function') sfxGate(true);
       await sfxLoad('barks'); EFC_BARKV.log = []; EFC_BARKV.busy.clear();
-      return sfxHas('bark_w_spot') && sfxHas('bark_x_execute_final') && SFX.bank.get('bark_s_frag').length === 4;
+      return sfxHas('bark_w_spot') && sfxHas('bark_x_execute_final') && SFX.bank.get('bark_s_frag').length === 16 && sfxHas('radio_call_echo');
     });
     assert.ok(ok, 'the barks pack loads with every bank');
   }

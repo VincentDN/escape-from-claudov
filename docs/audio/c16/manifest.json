@@ -1630,5 +1630,5221 @@
   "voice": "ZPQIhmOU6dxcnhcAjNkS",
   "prompt": "[low, measured, firm] KRAvri... tho!",
   "credits": 36
+ },
+ {
+  "cue": "bark_s_all_clear_L5_1",
+  "id": "ykoXMeyFpii6fWpnQ3eC",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] LOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L5_2",
+  "id": "QQhVm6TmuYBmQ0IZcYCc",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] LOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L5_3",
+  "id": "5Kai9WzZVqDcuxsNycgz",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] LOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L5_4",
+  "id": "1ba3v9LM0RrHwOLdHIeJ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] LOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L6_1",
+  "id": "a9umAzPl83EvDTWeEicg",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] LOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L6_2",
+  "id": "qmlymMOe51lFZnTWjaRM",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] LOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L6_3",
+  "id": "EhQHuGsmIvYia9TbbG54",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] LOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L6_4",
+  "id": "ogDFg4AvIdsdpA5eN5VA",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] LOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L7_1",
+  "id": "DWoQEq9z3njdvSDvXDrK",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] LOrenta... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L7_2",
+  "id": "jbTfHwNPt4aqa6WS2fcr",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] LOrenta... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L7_3",
+  "id": "jTb49A5R5JjKApzbrfwh",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] LOrenta... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_all_clear_L7_4",
+  "id": "JXCteKwmWnAbHLNsDHkU",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] LOrenta... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L5_1",
+  "id": "7PZHzoCt04Weik6E3FqE",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L5_2",
+  "id": "Ycs0rpPwvk8s6G30em2q",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L5_3",
+  "id": "HkENyIBY0icK0qSSchWO",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L5_4",
+  "id": "Z1qABPSc3yxowo1o7Dc4",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L6_1",
+  "id": "PrxoEVEFwhpbRQ3JIrKm",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L6_2",
+  "id": "Lykif9EyOYeNAubvmRoT",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L6_3",
+  "id": "gMt5ZeI0FBtjFHPrQSvv",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L6_4",
+  "id": "GyMHSBhPedmBH4aUOCQf",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L7_1",
+  "id": "sIVmQr9j2f2kP8w8W2sH",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L7_2",
+  "id": "aSb5gIbaryygekHZVpkB",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L7_3",
+  "id": "a1l1D2l6d3nDZmpaWJDZ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_final_L7_4",
+  "id": "OFL6FzRJtZixNy2KXmNv",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L5_1",
+  "id": "DJOTno2BMxdSRipaRFtM",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L5_2",
+  "id": "oDHr3rpFlzRwhbmSQRYJ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L5_3",
+  "id": "yUdNmar0HeGF2NlP4iZL",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L5_4",
+  "id": "thk62oEfMWDcJ1Mk3HX0",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L6_1",
+  "id": "3XdXwByqg0pl64WABwGM",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] GHOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L6_2",
+  "id": "iWO5YMxm2edYA6Qck18y",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] GHOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L6_3",
+  "id": "7JwNZp1ofzQCWkgpIcpQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] GHOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L6_4",
+  "id": "V4BlRFgzEpddRJ6SwGaY",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[flat, emotionless, close] GHOrvi... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L7_1",
+  "id": "LYLuUbTaSIsX7nbp7UGO",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L7_2",
+  "id": "rbs4V420JVGmphZn1WL2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L7_3",
+  "id": "ItpUeKJztMSHhvCtbOec",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_execute_taunt_L7_4",
+  "id": "zRh7tRnnTQtKp1Wy0DUx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L5_1",
+  "id": "XXjcKgp8TUWZxtURsiKo",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] DArash... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L5_2",
+  "id": "aAfA6TS8bzcHJKeOanaQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] DArash... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L5_3",
+  "id": "AQzhTEt9dlYIYoxkOEkl",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] DArash... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L5_4",
+  "id": "K4yC5U4Wj2iZrewq3CXV",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] DArash... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L6_1",
+  "id": "a3M17mEwWsQaIWBXJ9Dj",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] DArvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L6_2",
+  "id": "PhOe44X1lSgejIPBvQ0u",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] DArvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L6_3",
+  "id": "XWyxM5dsbvFKviFmtWS5",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] DArvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L6_4",
+  "id": "2glKu0AuzXXlsQjDKOLq",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] DArvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L7_1",
+  "id": "Oc9Dwkx6av3LTHCEsi06",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] DArokum... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L7_2",
+  "id": "pINu8iwvMXv8JmE5kDar",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] DArokum... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L7_3",
+  "id": "0ET4gj57Ud8g7zrKBT9P",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] DArokum... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_fall_back_L7_4",
+  "id": "kIp8Tqcm4uMiaqSbv4iv",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] DArokum... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L5_1",
+  "id": "vjxvjcL9BF0WCqcSQKJA",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L5_2",
+  "id": "1TE1OXbaLKOQskFHEHPh",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L5_3",
+  "id": "5FQ0u94kcFCRzakXUIej",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L5_4",
+  "id": "ONJlfDBjcpStMsdqEDIq",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L6_1",
+  "id": "5Fr5a8JtWH7yM6TXj2C2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra sen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L6_2",
+  "id": "wWJRHpM6Ycv75huH2cP4",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra sen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L6_3",
+  "id": "MEaW4UVQg6puXaEHQE4x",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra sen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L6_4",
+  "id": "kBHTIAsIIe2SOyMKr5t2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra sen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L7_1",
+  "id": "NUe8njM7RTsffjw2zo0p",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L7_2",
+  "id": "1JwozclqPlXXcYH5GK0x",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L7_3",
+  "id": "UldbzezON9cCYc82wUWB",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_left_L7_4",
+  "id": "Iu6MpRKbRidjrFfxPCRQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh sen... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L5_1",
+  "id": "5evqagC7JwsBjiisCLZ6",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L5_2",
+  "id": "vRQ1qwDnzqt4syb7RPm4",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L5_3",
+  "id": "eCJO0Mt7Tf9nWASk0zsr",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L5_4",
+  "id": "IDpTuzfwTAsl4qTC4mqC",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] TAvek dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L6_1",
+  "id": "lWshvkayUEECTkkSY71h",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra dor... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L6_2",
+  "id": "UyZkuJjPey29F5Nb1ZVk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra dor... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L6_3",
+  "id": "PA317Ojayw5v7Ky7jQdS",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra dor... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L6_4",
+  "id": "R9ReW2fJL0w3sonASley",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] TAvra dor... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L7_1",
+  "id": "3YafbZ8LwFfGZewAmUJy",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L7_2",
+  "id": "dgeZA4pXRIzul5Yg33ZM",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L7_3",
+  "id": "wRzfK8m9ofgzCuHDIIk0",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flank_right_L7_4",
+  "id": "Ilq1Y0kqkBuTZ9m86OfC",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] TAvosh dor... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L5_1",
+  "id": "3OWccYbU9LU2j16TW0rx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik sheno... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L5_2",
+  "id": "i3yfvVznRlUP8yof4n44",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik sheno... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L5_3",
+  "id": "0Q96D3qTe3tXDloV36P1",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik sheno... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L5_4",
+  "id": "CVavq7NXZ2I3mL8hjDvu",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik sheno... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L6_1",
+  "id": "Ns5u33YQ2H0l2uXhgDSZ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik shen, shen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L6_2",
+  "id": "ULWwsa8Uq7v06ViyZtsF",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik shen, shen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L6_3",
+  "id": "RccTBUXb6H1aJKpHY5fT",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik shen, shen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L6_4",
+  "id": "tJntwSBmZoMVjtLfzhcE",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik shen, shen... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L7_1",
+  "id": "9z4T9v3yAAjxXEZgQkSL",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra shekul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L7_2",
+  "id": "jaNZJjjHFS6eJZepjS0o",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra shekul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L7_3",
+  "id": "5MtEVB2ybV4bJgQU72U3",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra shekul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_flash_L7_4",
+  "id": "1lnJ2E8yygkCIe2wmqrK",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra shekul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L5_1",
+  "id": "SCrvn05MdwUfhI95saxS",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik karu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L5_2",
+  "id": "E7FSKLy3I6ybOvGzJddM",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik karu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L5_3",
+  "id": "Pp8Q9iXPqYZwr1M0MEwA",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik karu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L5_4",
+  "id": "pERXWRpGCq6mku3X1x6G",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik karu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L6_1",
+  "id": "HdlAZiR3XVdCTrSctlQN",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik karo, karo... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L6_2",
+  "id": "nKfB8werJy8tjqjFgpKF",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik karo, karo... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L6_3",
+  "id": "YY70httdeqVao9LxfXdT",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik karo, karo... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L6_4",
+  "id": "3YPCJpvXL8kO40VEorQk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik karo, karo... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L7_1",
+  "id": "ObRVUNJ93DnmT1V6jqQk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra karosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L7_2",
+  "id": "4sJWJgqIoWEWwC40W9He",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra karosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L7_3",
+  "id": "HiuA7BzUTwBVnPri7Xyx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra karosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_frag_L7_4",
+  "id": "pgtMdKn9tEYCvO0rFhSu",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra karosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L5_1",
+  "id": "U3C6oo9eqpX6mkvZq4R3",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] RAkul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L5_2",
+  "id": "R2mbvlUOe1euq0hen8Mz",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] RAkul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L5_3",
+  "id": "MjLITFKi0nhhQ1yC6g7m",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] RAkul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L5_4",
+  "id": "tAJkS4NeKE0KqpbmLRTz",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] RAkul... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L6_1",
+  "id": "9jfS1cRqXgMPsKLsMb8U",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] RAkosh... RAkosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L6_2",
+  "id": "OEw6gR5jFyrEUNuCUShP",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] RAkosh... RAkosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L6_3",
+  "id": "V8vPEISxJPBPAWMO1dTq",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] RAkosh... RAkosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L6_4",
+  "id": "QlThLquxY4gHug4s6hqq",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] RAkosh... RAkosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L7_1",
+  "id": "wIWpedY7ZsRteVg7v3eP",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] RAkumi... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L7_2",
+  "id": "ZbsbXWIiIETSVMWG9a0K",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] RAkumi... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L7_3",
+  "id": "0mt6e6wkJgiiczO4CcKx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] RAkumi... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_help_L7_4",
+  "id": "Ulj6NxAN7vyxwzMyr5jk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] RAkumi... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L5_1",
+  "id": "7p0KmBuqBsJ8KYkH0n5e",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NEshra... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L5_2",
+  "id": "15K87AQ9Z1SgodLErBQw",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NEshra... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L5_3",
+  "id": "mPI6xzLHUZav7o2nHxZ3",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NEshra... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L5_4",
+  "id": "k74ePqnv9QQDp2FrkBGo",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NEshra... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L6_1",
+  "id": "8zLi7EziGqf9KnIv3xSZ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NElor... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L6_2",
+  "id": "T388CMFgSkeMyKaWpImI",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NElor... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L6_3",
+  "id": "y8mHXI8Q6Yyh2au7MYG3",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NElor... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L6_4",
+  "id": "Hk1FxG4APwr8nu4H1KXt",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NElor... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L7_1",
+  "id": "CRwB5n4XoPlbN0YeZy7c",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NEshek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L7_2",
+  "id": "N5n0c8vQ4QROoxaF2kS5",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NEshek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L7_3",
+  "id": "MkJcsFv8vfeBvFqX95rx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NEshek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_lost_L7_4",
+  "id": "TDEYspw1ceJfz8pc84XR",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NEshek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L5_1",
+  "id": "MYmAC6KFdJWFEvYc3nWk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] MAvrosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L5_2",
+  "id": "abyBBh22jK3At9AKJT7B",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] MAvrosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L5_3",
+  "id": "ga2hkXjte0hftwD6E3wD",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] MAvrosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L5_4",
+  "id": "1tyEXnB0Cd4eiK4FEJ6u",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] MAvrosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L6_1",
+  "id": "jVO0HAOfhpUV3Lu8Xo1b",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] MAvra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L6_2",
+  "id": "4340Js55u5JsfAgvHNxr",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] MAvra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L6_3",
+  "id": "dT5fJNBLPxY1OA0S4czt",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] MAvra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L6_4",
+  "id": "LGDBpsM3jBC9NerFQPp0",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] MAvra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L7_1",
+  "id": "SjWbyX5qJimMyuCjukml",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] MAvrenu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L7_2",
+  "id": "jtyuFbkCUqFKCM0GGJmh",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] MAvrenu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L7_3",
+  "id": "0htPMKcq21erOvwgQN5l",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] MAvrenu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_man_down_L7_4",
+  "id": "CrkWIfpTyfZ1dbtfma9P",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] MAvrenu... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L5_1",
+  "id": "AkliXZMuXhKEsPPBBodH",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SOvra... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L5_2",
+  "id": "vyEQ2fVD5ZGOLExWi8Mz",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SOvra... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L5_3",
+  "id": "hdRkg1Mj3H4GFfxkyNNp",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SOvra... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L5_4",
+  "id": "E6gEXV0SEsyEh6J6H6qr",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SOvra... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L6_1",
+  "id": "z7ipSlHqiBcxx4mxyUZc",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SOvosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L6_2",
+  "id": "eR4kQ0QFVCgLIpxowgEG",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SOvosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L6_3",
+  "id": "o8cHQ30kYEyvTCb5f07y",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SOvosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L6_4",
+  "id": "M9OrOJ05tZMDRkZApEx2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SOvosh... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L7_1",
+  "id": "peX1UeTUPUwZgFEMV2tA",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SOvaren... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L7_2",
+  "id": "EU1d981I9vD84fj4iURN",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SOvaren... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L7_3",
+  "id": "Mus4A7cXJm56IDNzV6qp",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SOvaren... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_move_up_L7_4",
+  "id": "cPFzBNGRPhNPYGDO3FF2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SOvaren... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L5_1",
+  "id": "xaSLsdiObQAs6q66Jw1q",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NErako... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L5_2",
+  "id": "NF2TVQPHNU6BeauvzIc2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NErako... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L5_3",
+  "id": "0fgFBMP9JFXrlb0Miw4e",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NErako... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L5_4",
+  "id": "GLhkIwWVUR9ca2yns1Ab",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] NErako... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L6_1",
+  "id": "PcgY4mj3FQtDU2B9QOLI",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NErash... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L6_2",
+  "id": "WuWvuzSFooswQ7cmtIii",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NErash... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L6_3",
+  "id": "oT4iRYHwteWU0rVbnWbq",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NErash... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L6_4",
+  "id": "4uv9VydExiTI8dWMijPG",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] NErash... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L7_1",
+  "id": "TWtzkgoAaNO3ZkywYtDk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NErakel... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L7_2",
+  "id": "nqssWiEfxlWS8XwtYTog",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NErakel... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L7_3",
+  "id": "DZcs67kYCbMXn4pBGevx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NErakel... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_reload_L7_4",
+  "id": "2nIV2TsvAFDOtOkVOaad",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] NErakel... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L5_1",
+  "id": "FFp7vsrjBWrfCEgRABsG",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SHAvek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L5_2",
+  "id": "Vnisi9obhjf3MnOBvoNC",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SHAvek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L5_3",
+  "id": "DXcWkusAKG8dgJsu5I9j",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SHAvek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L5_4",
+  "id": "71aWR4CERUE1fMznDgTX",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] SHAvek... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L6_1",
+  "id": "Sqw9oIxox4qM7LVeWblQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SHAvra... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L6_2",
+  "id": "G0ji9JWmYFZqeVqe8Pty",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SHAvra... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L6_3",
+  "id": "GjggxFYTFxVrEhEPOl5t",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SHAvra... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L6_4",
+  "id": "9VJ1b3M89070uhus3vTb",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] SHAvra... lek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L7_1",
+  "id": "MAGiJK1LdmNl3Emph01Z",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SHAvorim... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L7_2",
+  "id": "JDhfSqwn24ZdHKl8r9pr",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SHAvorim... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L7_3",
+  "id": "G1xDW2Z3AmgJx37tVEek",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SHAvorim... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_search_L7_4",
+  "id": "1nIDuOPTUKbtXBaOeJZ2",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] SHAvorim... ka.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L5_1",
+  "id": "iQxGUkjAn1pVb3wIALwC",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik moro... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L5_2",
+  "id": "FrDyrGWBpvoZAJN9OUhk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik moro... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L5_3",
+  "id": "KmP5mE0ZyPFZbL6jzypx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik moro... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L5_4",
+  "id": "oc9udK7qzDCPufOhSbUg",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shouting a warning, panicked] ZHEvik moro... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L6_1",
+  "id": "IcMu8vqz0NcyQLNWsnDg",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik moru, moru... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L6_2",
+  "id": "pqIcx01La385xltwy6r9",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik moru, moru... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L6_3",
+  "id": "Q1k5w8QRCrrFkHKoxgkT",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik moru, moru... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L6_4",
+  "id": "vnSydj1omN0HKr7GqwA4",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[hurried, yelled warning] ZHEvik moru, moru... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L7_1",
+  "id": "ArNVgGusJ44wSfgUwNKO",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra morak... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L7_2",
+  "id": "jDY6SDVkWmhWPAIpkirH",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra morak... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L7_3",
+  "id": "6UZ1ZJl84cvZIPshF3jx",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra morak... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_smoke_L7_4",
+  "id": "d3jr0WobiYV7pNM8g9G8",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[shrill, alarmed warning] ZHEvra morak... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L5_1",
+  "id": "jIz5GGyR5wpnoNmB50uk",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] VEkosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L5_2",
+  "id": "CIxtMLgIiM2EpUfvk7eO",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] VEkosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L5_3",
+  "id": "pz5v2viuL7QzocXO2F2t",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] VEkosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L5_4",
+  "id": "TeXt8zrVJlsDDVyQQxTn",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] VEkosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L6_1",
+  "id": "YERIBQ92Fg6ZdDVfSVm6",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] VEkra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L6_2",
+  "id": "SeQJnPJzHich0oO7QT9V",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] VEkra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L6_3",
+  "id": "bdZyJSl6rIiRNom2zyYm",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] VEkra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L6_4",
+  "id": "P3h9I4WtOle4ptqj3gj8",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] VEkra... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L7_1",
+  "id": "wcY6PPibFxPLhLUPTn8H",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] VEkal... VEkal... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L7_2",
+  "id": "Uz4MuQPdIAEc4Rk9SCKA",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] VEkal... VEkal... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L7_3",
+  "id": "z7hFoLPkrCXlOb2Bkdcv",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] VEkal... VEkal... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_spot_L7_4",
+  "id": "iOsx8qgvN7PBhVcjwBfQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] VEkal... VEkal... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L5_1",
+  "id": "efKS1fSfigw9mFyAHxJ7",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] KRAvosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L5_2",
+  "id": "UMnS9GEmvJNXLgDgxmTS",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] KRAvosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L5_3",
+  "id": "NBZOa5zS5cKqTBOGcq5H",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] KRAvosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L5_4",
+  "id": "rkGPAg05cXAYFzwnq7RH",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[nervous, hurried whisper-shout] KRAvosh... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L6_1",
+  "id": "yT19S76mel37oYUhvlWU",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] KRAvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L6_2",
+  "id": "h7yEJXZiBULsIxA0M3Nl",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] KRAvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L6_3",
+  "id": "devJjdlhwitFkXjB59Le",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] KRAvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L6_4",
+  "id": "aJaPJiwTKHPtGnOO7qpm",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[rough, angry shout] KRAvek... lek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L7_1",
+  "id": "aBJdG2xICd5z4pEgBmTQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] KRAval... KRAval... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L7_2",
+  "id": "AYa910KMezGp6AaeuNmz",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] KRAval... KRAval... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L7_3",
+  "id": "k1qgOfgBxsC8Hr85lgfy",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] KRAval... KRAval... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_s_suppress_L7_4",
+  "id": "TSSNScOP19kUoQOtEQYQ",
+  "session": "",
+  "voice": "Q. Patrick (Scavengers)",
+  "prompt": "[panting, out of breath] KRAval... KRAval... ka!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L5_1",
+  "id": "rx5ROzKWJw3E1NkqQm5e",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] LOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L5_2",
+  "id": "paapyMYuh1a8Dn1gWpbk",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] LOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L5_3",
+  "id": "XTtdKun847JWRTfSJpv4",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] LOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L5_4",
+  "id": "PFqkPborU1kDThTLEDYk",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] LOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L6_1",
+  "id": "e81Y8nChwinQoFdB3J6O",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] LOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L6_2",
+  "id": "iA0sXywUtMNEBqRQXct2",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] LOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L6_3",
+  "id": "rGVa9rnDUU6PRetqqOsH",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] LOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L6_4",
+  "id": "2MM66jAzQG1cd9ZJMfZ7",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] LOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L7_1",
+  "id": "s5zUruMwzsrdwrB6aKOB",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] LOrenta... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L7_2",
+  "id": "G5c8c29kqTP1RjwmyiaS",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] LOrenta... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L7_3",
+  "id": "Wc8SBTVhuXOMzMJPqeKt",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] LOrenta... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_all_clear_L7_4",
+  "id": "BIJqG6yn3UDRs1qiMhfX",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] LOrenta... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L5_1",
+  "id": "d0JXRjmHN1xqCXchsBXE",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L5_2",
+  "id": "Khh55AqtZJUlnDHzyBe6",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L5_3",
+  "id": "OYs28UwufjzFFD91RlwJ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L5_4",
+  "id": "GWu6Pw2lNQQdJcCSbwEx",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L6_1",
+  "id": "bUBFv0q85w1RcA3jFlzq",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L6_2",
+  "id": "sw37C8t3gYSHcjoOQuM3",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L6_3",
+  "id": "Pos1rz8YztwNbzJ8KBkh",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L6_4",
+  "id": "NQvUCwA4holJH8BoJA4P",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L7_1",
+  "id": "RojrYZmHFKb0XyNN5YuI",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L7_2",
+  "id": "QzkRjGFU6Hk4f0Ew0MPz",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L7_3",
+  "id": "2YE4xXVyfDKTjgrtGvGX",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_final_L7_4",
+  "id": "Q852F8mBaSJ3I5WkNUsp",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L5_1",
+  "id": "PynwNPPIo1A3Rnhd3Di3",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L5_2",
+  "id": "Wc63P80Ho5ZCinJCeL47",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L5_3",
+  "id": "hgZPLcKzSjX6PvCR1tSq",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L5_4",
+  "id": "p3hHbBlISYhkkrNKKPnc",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L6_1",
+  "id": "uhSpRtkpO2Sv2xD4NpUM",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] GHOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L6_2",
+  "id": "HJEh42H9Xq35FjV8j52I",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] GHOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L6_3",
+  "id": "Llg75Zivha1vsknf3KNk",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] GHOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L6_4",
+  "id": "o3QsXb4bCdhvYmyxFsyw",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[flat, emotionless, close] GHOrvi... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L7_1",
+  "id": "aFKXenwt3WTF5qFDA3ZI",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L7_2",
+  "id": "8c3QoOF18eazlzC1JjBH",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L7_3",
+  "id": "RrVvkCqavnlIzCAPAGYD",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_execute_taunt_L7_4",
+  "id": "UwqV21ke4OUr9HjqXPLH",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L5_1",
+  "id": "RxPQR9TMjuxIekXGZ133",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] DArash... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L5_2",
+  "id": "AWH4XfiMioxMFHrYLe0Q",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] DArash... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L5_3",
+  "id": "VrTZarNPFZus5enemz0T",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] DArash... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L5_4",
+  "id": "5g7ci5XhucTElgJDJfN6",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] DArash... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L6_1",
+  "id": "NJU7jr1Xy6vZTYd6ZBCo",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] DArvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L6_2",
+  "id": "Rhn4RQuc2VyyzjW1K9c8",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] DArvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L6_3",
+  "id": "QEU8tRfxBi1hedWeUxCf",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] DArvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L6_4",
+  "id": "L2YTNQAWAdfu0lYDLSaU",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] DArvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L7_1",
+  "id": "Z0aAN5roXNTcuMCCN6kJ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] DArokum... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L7_2",
+  "id": "bHE07fEUSPWO7pulbohN",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] DArokum... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L7_3",
+  "id": "YHIHjrjxOFhKkurrZJuh",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] DArokum... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_fall_back_L7_4",
+  "id": "0hCTSBSYe23TWn9rqYLb",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] DArokum... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L5_1",
+  "id": "eQXeXavncMfzA8vop07o",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L5_2",
+  "id": "haqNohy9cYGXoXV5Zubl",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L5_3",
+  "id": "DiPaMkg4A0Qve4cK2bwa",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L5_4",
+  "id": "QxGwgfW79zoQ5qO2upv8",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L6_1",
+  "id": "p2PujhqiG8ODJ4GyzPEG",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra sen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L6_2",
+  "id": "xqmVAbda7scdynDqYYaU",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra sen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L6_3",
+  "id": "uPA45ujjqu7QRSMPbZiD",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra sen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L6_4",
+  "id": "XYdqxdCMQn2AgBRuAb4W",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra sen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L7_1",
+  "id": "q9vmmNnzesz3MRRRUPPi",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L7_2",
+  "id": "ur2L42cf8EhseBw931Mo",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L7_3",
+  "id": "iyeTIYDobgKTuNfzZj2A",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_left_L7_4",
+  "id": "C86wVTOSrViPKKxZNUnS",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh sen... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L5_1",
+  "id": "I6NdLRuQ3X3AzOUYfYsT",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L5_2",
+  "id": "1l7JlMCV4rRT76YEWoef",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L5_3",
+  "id": "4VoNfGB8z7DJisinciRN",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L5_4",
+  "id": "4YyJjsi2Ad8fYf2ncIcs",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] TAvek dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L6_1",
+  "id": "7SKMJdkMuvJLpPOLTBm7",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra dor... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L6_2",
+  "id": "0ikf344cUopFLbvmjqvi",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra dor... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L6_3",
+  "id": "xvvgVUd5nd20LbpJRLPh",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra dor... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L6_4",
+  "id": "r6ZEEGe4xblDfQy1Y9tD",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] TAvra dor... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L7_1",
+  "id": "68P2PKHbQNAB6BT8iMFZ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L7_2",
+  "id": "pSyn4BIjb7ps6FmxDZpl",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L7_3",
+  "id": "iLtcgYhPCAbLRAGUVBS2",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flank_right_L7_4",
+  "id": "1s9X0niSqAMRC8aNba07",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] TAvosh dor... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L5_1",
+  "id": "qC7BYgt1DqMiVnJ57E3k",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik sheno... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L5_2",
+  "id": "sibQ8Uzz7DL0gbmtOVlA",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik sheno... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L5_3",
+  "id": "5y3kzMVgbLu2GPGidPV8",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik sheno... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L5_4",
+  "id": "47PBWvWfRh1Ggr5jYivs",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik sheno... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L6_1",
+  "id": "iDk6zLpcMKlWTbjUg2yv",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik shen, shen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L6_2",
+  "id": "Hv75rDHxmGTp76D1wKng",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik shen, shen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L6_3",
+  "id": "VKwaiK1D4zMftHaYBVMH",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik shen, shen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L6_4",
+  "id": "WcOwg34NJCF4xw5TcZf6",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik shen, shen... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L7_1",
+  "id": "il0PI1ZkQ3Ff15DDvW9P",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra shekul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L7_2",
+  "id": "KmvDUQhYLR4FrTMRAeUZ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra shekul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L7_3",
+  "id": "YGn8bQ0kvD24fuw8miOs",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra shekul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_flash_L7_4",
+  "id": "W3E2YjFv1KeDXf8lgUCg",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra shekul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L5_1",
+  "id": "x4BBNBhVwtrqBPkBErgg",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik karu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L5_2",
+  "id": "G5hA6QxbkIcbJnCIKy50",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik karu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L5_3",
+  "id": "ADWAVuh8YS9I6O8APqUN",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik karu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L5_4",
+  "id": "ZeRowqz2ENi1suGIsIXb",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik karu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L6_1",
+  "id": "QfOTzdHNL4JUgaLoKFnv",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik karo, karo... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L6_2",
+  "id": "ZDiRRIMiuY1IWgAroDz0",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik karo, karo... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L6_3",
+  "id": "kSihHGJBhHPzPWH80dbw",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik karo, karo... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L6_4",
+  "id": "8VwLAuzbO8wXrLJTTaOr",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik karo, karo... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L7_1",
+  "id": "IXi5gApVIpCaNvYE2IOF",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra karosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L7_2",
+  "id": "G4MhcpF4xhhU4TI4Dscg",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra karosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L7_3",
+  "id": "SNBxoec4H6CZImlSISmf",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra karosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_frag_L7_4",
+  "id": "geAEbROjQgMGjWFMlIo3",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra karosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L5_1",
+  "id": "XgwKriEvFQ1qYxMvN2eV",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] RAkul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L5_2",
+  "id": "pLa4OeGMjFsrh39IbAhu",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] RAkul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L5_3",
+  "id": "BxAZUYzi6qLG6aR2BcPa",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] RAkul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L5_4",
+  "id": "T3685KyZmTaoGTJvnNyc",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] RAkul... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L6_1",
+  "id": "KxNGzF8FEhbxBi5xVE2g",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] RAkosh... RAkosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L6_2",
+  "id": "hqa89vYHXepxBX6lqDBU",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] RAkosh... RAkosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L6_3",
+  "id": "lkghP6mF6E4KgXedQEZG",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] RAkosh... RAkosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L6_4",
+  "id": "ydXDH3ObeRbGiZgNgg6e",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] RAkosh... RAkosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L7_1",
+  "id": "pZpS3BjniehDDQ12ZLvv",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] RAkumi... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L7_2",
+  "id": "7DGt4JB3FdQ1Z4jsuVWC",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] RAkumi... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L7_3",
+  "id": "hnLbMUE2ZaKpGQqBQuVe",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] RAkumi... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_help_L7_4",
+  "id": "acgwS7ccKDir5TgHsbSH",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] RAkumi... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L5_1",
+  "id": "d0ltxpqSFKQq9k9jp6Xi",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NEshra... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L5_2",
+  "id": "TCerxiTBPMC2YvpjrotO",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NEshra... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L5_3",
+  "id": "aSdvXMmCkKtar1KV6aT7",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NEshra... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L5_4",
+  "id": "Hik2i1ot3oBAgIIt370h",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NEshra... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L6_1",
+  "id": "VyQ7vUZVSIWVAHXJ1xlK",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NElor... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L6_2",
+  "id": "aVWgn88jn9rJwdd5IhYT",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NElor... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L6_3",
+  "id": "4ERwNrDCEuQrsVRZibej",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NElor... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L6_4",
+  "id": "NxTwtJgmtS7MWe55drRO",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NElor... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L7_1",
+  "id": "xEVR1G6C5GTLUKJoa1bo",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NEshek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L7_2",
+  "id": "rfjsnhW9D7IdR4RxH1dX",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NEshek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L7_3",
+  "id": "gn2gQogaMlAnu26AvG18",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NEshek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_lost_L7_4",
+  "id": "6Bv0qdQbMsPb3aG6JnrG",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NEshek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L5_1",
+  "id": "GbWpDdYG22VqA7UNa8Sx",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] MAvrosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L5_2",
+  "id": "mIPhiR1WWHxB9eKMgldO",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] MAvrosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L5_3",
+  "id": "k0vyCfdtEOXqh2rwyAa2",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] MAvrosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L5_4",
+  "id": "9u6mPqeypKRth9XTduns",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] MAvrosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L6_1",
+  "id": "I6FshenDi2oE9JaN2we3",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] MAvra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L6_2",
+  "id": "H7L4E5sTY7wWfT3bC5wr",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] MAvra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L6_3",
+  "id": "xNaX8p5NBw4VZrMOV6Bo",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] MAvra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L6_4",
+  "id": "OMz2qzX1FKxd7VLicMdZ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] MAvra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L7_1",
+  "id": "iZmONvEkCX7gQnTsbHgh",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] MAvrenu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L7_2",
+  "id": "UASJUUg3gpemLSCwQ8jT",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] MAvrenu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L7_3",
+  "id": "RrBYTdUDAVkpvbaz2Kv8",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] MAvrenu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_man_down_L7_4",
+  "id": "jQfU6r8dwRxbhp8WsH2B",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] MAvrenu... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L5_1",
+  "id": "cBIzfP9LZvTK7hJCd7Bw",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SOvra... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L5_2",
+  "id": "nOLjOxQsS3TxsbCvv5oB",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SOvra... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L5_3",
+  "id": "LTZnonttDXFxfzI3MlBu",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SOvra... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L5_4",
+  "id": "7PbVIMCR8Uhus7g3njhy",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SOvra... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L6_1",
+  "id": "Ii0XapWplUyjLu6zruMS",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SOvosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L6_2",
+  "id": "dfW3VrIWKUkj9Uyjp2RS",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SOvosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L6_3",
+  "id": "PobbuDX7yWiSIDxmSfSV",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SOvosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L6_4",
+  "id": "OGqf4OufrkA6Ggiy4vDq",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SOvosh... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L7_1",
+  "id": "eTktBNekcgKvvIZs2oNZ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SOvaren... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L7_2",
+  "id": "eMDXDKl7YeaQMLFPwiVy",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SOvaren... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L7_3",
+  "id": "I1Za6yK01G8ci6C6kF87",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SOvaren... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_move_up_L7_4",
+  "id": "2TdaikAGR3eaQgmAORye",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SOvaren... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L5_1",
+  "id": "YlNS8y0nmu0zjK6PkWY8",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NErako... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L5_2",
+  "id": "AU7uqudICuoozbpFAdun",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NErako... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L5_3",
+  "id": "yyKeG5liEl0T1o62GT5i",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NErako... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L5_4",
+  "id": "bNtHo57GpC5NaE5cJxUo",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] NErako... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L6_1",
+  "id": "VERLLlWuH16JcNSbbGV5",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NErash... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L6_2",
+  "id": "XnV7wfiJyb9qSxCEYJXJ",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NErash... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L6_3",
+  "id": "nDXNzAmkGqUyEN9YolZU",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NErash... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L6_4",
+  "id": "JQnMozv3dPeaZJNCHaKc",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] NErash... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L7_1",
+  "id": "Yud3Wwqbi76WUWt975Mx",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NErakel... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L7_2",
+  "id": "ma5Ls7VsfO6K8CuRzjB6",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NErakel... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L7_3",
+  "id": "6wVs1rtw0cyPLtjyRbPu",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NErakel... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_reload_L7_4",
+  "id": "4IEGmokhfjZt0sUuknau",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] NErakel... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L5_1",
+  "id": "LLsOgZbxu5tw2kEbsioq",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SHAvek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L5_2",
+  "id": "iVpXtiOaERXWMsUNa70t",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SHAvek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L5_3",
+  "id": "2bfBPX5mkeN5ioQVA7jk",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SHAvek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L5_4",
+  "id": "V8d2ZGmi8VPGROZr1sN0",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] SHAvek... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L6_1",
+  "id": "MKsINgWKnWpDifziYVe3",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SHAvra... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L6_2",
+  "id": "htAt2d4DFk6kbxV1T9u9",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SHAvra... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L6_3",
+  "id": "BHXAS47CsFOxnZnA1CYS",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SHAvra... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L6_4",
+  "id": "wPHVQaTjdJccr3R4a9vz",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] SHAvra... ren.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L7_1",
+  "id": "oJvyeLuzlIYXlZaQ77zm",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SHAvorim... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L7_2",
+  "id": "MeJKLjRYWJgsQDIm7HOs",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SHAvorim... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L7_3",
+  "id": "2tmM9dV7TS20tnf3rmxV",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SHAvorim... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_search_L7_4",
+  "id": "LglfkIwCqRukJXht8Duy",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] SHAvorim... ta.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L5_1",
+  "id": "4nGW9Y5GCsYUikez8XuV",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik moro... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L5_2",
+  "id": "NzXhDbHxpbfFo7puX84p",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik moro... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L5_3",
+  "id": "GbNGzogSh7pB69E1Ib5r",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik moro... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L5_4",
+  "id": "VCDU3xjmAgftu5qRF0cH",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting a warning] ZHEvik moro... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L6_1",
+  "id": "Lu2eZohhHUitLzAHDgR5",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik moru, moru... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L6_2",
+  "id": "j4DzBDBEkUKmzMfFGapm",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik moru, moru... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L6_3",
+  "id": "jbnRJ46pndVTq5mROWcX",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik moru, moru... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L6_4",
+  "id": "ClfjWb6WjDDB6wAZzk5R",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[alarmed, urgent warning] ZHEvik moru, moru... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L7_1",
+  "id": "hqBpQi5rTnkirRa8bvgk",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra morak... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L7_2",
+  "id": "KEf7H9NZOcYTqw5u1s1C",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra morak... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L7_3",
+  "id": "MT1IOxal9RZHubiUK4nc",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra morak... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_smoke_L7_4",
+  "id": "1gHplf7PfbJo3cAyClXk",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[loud, clipped warning] ZHEvra morak... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L5_1",
+  "id": "sOk1mT2a7ZbViZ1NzE6G",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] VEkosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L5_2",
+  "id": "IMyory7wGX3vzKXz8lRl",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] VEkosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L5_3",
+  "id": "qv1G9zSJSuSxlt3lBqHg",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] VEkosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L5_4",
+  "id": "52t1hZlFyPmDLDSwD8p4",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] VEkosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L6_1",
+  "id": "kIlnIXddkvDUKo8JQ86V",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] VEkra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L6_2",
+  "id": "sbn9xJ5sru9N6LuoG62m",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] VEkra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L6_3",
+  "id": "5yWN70IFmRpoAeqDn0Fh",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] VEkra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L6_4",
+  "id": "5SUAON6XxpHwkX0rWOPT",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] VEkra... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L7_1",
+  "id": "zvueREW2uRPq66VxVR9j",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] VEkal... VEkal... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L7_2",
+  "id": "gXpNA56ZSuynDanQAhF7",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] VEkal... VEkal... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L7_3",
+  "id": "J03XEzBzKDVqtZSG4l0P",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] VEkal... VEkal... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_spot_L7_4",
+  "id": "biUGstQJmyFMoBrWHF4j",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] VEkal... VEkal... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L5_1",
+  "id": "MRUX5W8DAfsqQTd6rj0n",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] KRAvosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L5_2",
+  "id": "wqz8XE9ucwhoeTKlHHan",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] KRAvosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L5_3",
+  "id": "7hPzizKc7sSfBUNvX5B6",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] KRAvosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L5_4",
+  "id": "zFIWfi3wRgyrIzHYINyh",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[calm, professional radio call] KRAvosh... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L6_1",
+  "id": "YUXBICZ6esi84YuU6USy",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] KRAvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L6_2",
+  "id": "Yu7gYG0NkR5Qrih3Rp8w",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] KRAvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L6_3",
+  "id": "x0EMIPNZdFISMz2tv3hW",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] KRAvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L6_4",
+  "id": "8bXLa8IK9wyYKv1vK2qq",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[shouting over gunfire, radio call] KRAvek... ren!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L7_1",
+  "id": "H9Yx1faCxvKDjPbCl3Q3",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] KRAval... KRAval... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L7_2",
+  "id": "SbevoLw7hZf59had8fDv",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] KRAval... KRAval... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L7_3",
+  "id": "rslNl3wFxxSgackHENnx",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] KRAval... KRAval... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_w_suppress_L7_4",
+  "id": "yPy2kNmn4nkAIuoIMuC4",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[tense, breathless radio call] KRAval... KRAval... ta!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L5_1",
+  "id": "7ggKUFJpW4fOlUwZm6KR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] LOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L5_2",
+  "id": "lj0NQAbEQ0O10cY6HDRY",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] LOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L5_3",
+  "id": "rSaGoU1ObhXi8b6oH182",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] LOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L5_4",
+  "id": "yknUZqkmR3SzuPzGhm0s",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] LOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L6_1",
+  "id": "AyIyTwNTxMDRmbMKo9a0",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] LOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L6_2",
+  "id": "Q4fTAhKi07dWo1nAGdgT",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] LOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L6_3",
+  "id": "1mHVGozFr2QFtoDBsGfn",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] LOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L6_4",
+  "id": "XtpdcGJjyStthLgcBCcN",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] LOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L7_1",
+  "id": "EI6SzaS69PLagjMqP1lo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] LOrenta... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L7_2",
+  "id": "3wj4Er6n8f6nAZM309So",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] LOrenta... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L7_3",
+  "id": "0QwAzpNU95EbeueQHNVm",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] LOrenta... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_all_clear_L7_4",
+  "id": "0wES7P9R7BvvhmDdt63Q",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] LOrenta... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L5_1",
+  "id": "2ZUHMospb1S1LnuKtI5C",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L5_2",
+  "id": "oc0qqoBWkCd7K98WebmU",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L5_3",
+  "id": "y3qfbBPfrcgmTbe5lsxH",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L5_4",
+  "id": "ToCfnBXcdY4GT4MMZM4P",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] ULvesh moro... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L6_1",
+  "id": "tAnQ5HUxXrQdLD2Hu6fp",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L6_2",
+  "id": "lC7I960aCatBNxIzN1iE",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L6_3",
+  "id": "HzyuyeKIkS0W15Iyev8W",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L6_4",
+  "id": "ML0wilF308dGYqQLVsfw",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] ULvesh mak... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L7_1",
+  "id": "pytd5YXNDNdqYypgCZR0",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L7_2",
+  "id": "Z8shPXfh1TQwr32c2l2Y",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L7_3",
+  "id": "79qXOyDYTkHJddX25rf9",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_final_L7_4",
+  "id": "A2P4DWwXjSfOOLKdt9qs",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] ULvesh morak... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L5_1",
+  "id": "by44D5zD2BVxCS6gozzb",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L5_2",
+  "id": "oBCw7Bz2Av3RyQtaV4mL",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L5_3",
+  "id": "txc1TkbPdD1ZQxhN6bao",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L5_4",
+  "id": "1RdvElwiH4cMSNvZwdRo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[slow, cold, quietly amused] GHOrash... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L6_1",
+  "id": "zsTYe7Edi8wSBXT42n5w",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] GHOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L6_2",
+  "id": "cIq0DOomxFsiiHnN97wL",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] GHOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L6_3",
+  "id": "U9HBjvS7C4GajFJynzy3",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] GHOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L6_4",
+  "id": "vPbmrdQwzBpwaMhOWkFe",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[flat, emotionless, close] GHOrvi... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L7_1",
+  "id": "cqerFJg3XvDbq7iwSPdR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L7_2",
+  "id": "gf5ZWjIg3HVXRAt1EbZ9",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L7_3",
+  "id": "0VeVvAmtIFNsOh6E9i1J",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_execute_taunt_L7_4",
+  "id": "VKpfIji9JBTiq2rhDNcM",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cruel, mocking, unhurried] GHOrunek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L5_1",
+  "id": "iTikSJx0oVbNUGP8Ftd4",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] DArash... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L5_2",
+  "id": "0qHym7UxdKCoRwFk2Z5s",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] DArash... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L5_3",
+  "id": "T0ZIw83JLxgLCPdjSMao",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] DArash... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L5_4",
+  "id": "PNgSXS5ZrNDxQfL61zSZ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] DArash... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L6_1",
+  "id": "46HzyokgZYuRDHd7ATBc",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] DArvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L6_2",
+  "id": "EPVqUWnQaYfDAWg7uVPo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] DArvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L6_3",
+  "id": "K120CebhJmrJqaLxvlwO",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] DArvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L6_4",
+  "id": "Yn7gEOugxAYlkXp7unwn",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] DArvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L7_1",
+  "id": "obmmiIlHRNT2CGjjrBps",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] DArokum... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L7_2",
+  "id": "qxIOCX1yJFrNzUHKjjq3",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] DArokum... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L7_3",
+  "id": "l4yaq15ckt0YicKSX8Yh",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] DArokum... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_fall_back_L7_4",
+  "id": "r90RFsLB4ZPGaU1vI4zh",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] DArokum... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L5_1",
+  "id": "JRQe6yZiqLVUgsPx6sAm",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L5_2",
+  "id": "lvNFUPTmNFZYUWriSU3z",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L5_3",
+  "id": "wlGgqWHaDSzp97N9DHcO",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L5_4",
+  "id": "OHTPRUA69bZlgeMzG66G",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L6_1",
+  "id": "sbYEyiF9OSgcc49m5xmK",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra sen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L6_2",
+  "id": "bcr7nJUpq0EoTw6aZ9UH",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra sen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L6_3",
+  "id": "5UMYZxf9J508svHYXZMP",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra sen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L6_4",
+  "id": "VBkvRJbeB0Lp2FHoiIP0",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra sen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L7_1",
+  "id": "EdeNkJqolMTRF69visJ2",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L7_2",
+  "id": "lrzzf7VJ2Zc4L9Em57Xd",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L7_3",
+  "id": "upKEW1gkADYNtuOSUquq",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_left_L7_4",
+  "id": "78INcXilMXjU7xFUzfwD",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh sen... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L5_1",
+  "id": "71jY287WLwkJUo8AoaMm",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L5_2",
+  "id": "0UMdcUF0nrId434OjO5E",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L5_3",
+  "id": "XNu8qTn5UWjHTVDdn7uA",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L5_4",
+  "id": "U1aZoAbZ0G17N7JAltii",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] TAvek dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L6_1",
+  "id": "aMr6lFH2GFjqQbqE6xwE",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra dor... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L6_2",
+  "id": "ixC1UnSW36Wz8Ap4bHJT",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra dor... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L6_3",
+  "id": "6Zv8UKQOnCh724iWLWxl",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra dor... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L6_4",
+  "id": "kgibP8IGMEmMGxous0hR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] TAvra dor... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L7_1",
+  "id": "jGqHCf5ZIte8WcCoUzoc",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L7_2",
+  "id": "a39ChB8tVz323QVMQcIs",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L7_3",
+  "id": "ZK92NHLtVLffcJ4uKN11",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flank_right_L7_4",
+  "id": "BtJY3OIh6F8IahzuA292",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] TAvosh dor... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L5_1",
+  "id": "wUvwpWXuG7UOa6l0zJ1P",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik sheno... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L5_2",
+  "id": "rIj8QQVdtCwajWzRoeXA",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik sheno... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L5_3",
+  "id": "ygR5pyDACrtZNMZyimzL",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik sheno... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L5_4",
+  "id": "h4QEQmSARX8Ilp9YSq0D",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik sheno... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L6_1",
+  "id": "UXHmfqUwnPzlkhLEB8yH",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik shen, shen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L6_2",
+  "id": "g4yOe3bEcyHcUT0FiYvc",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik shen, shen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L6_3",
+  "id": "3PVVbHzkNCwQ2lvm7c6p",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik shen, shen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L6_4",
+  "id": "66vp2gGYgmXZz5ffwUHA",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik shen, shen... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L7_1",
+  "id": "xXG1M2005ZND0f53RqjR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra shekul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L7_2",
+  "id": "aBhSQigEO5r1FYEvHLyd",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra shekul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L7_3",
+  "id": "uIwxyjOYJ9zOQdl9kC5Y",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra shekul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_flash_L7_4",
+  "id": "m2obl6F1NJVIEcLop8gb",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra shekul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L5_1",
+  "id": "Ld8So3pZ4Gv0QmNzJw5Q",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik karu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L5_2",
+  "id": "Pk8Xiuwnvlu80530mTwQ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik karu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L5_3",
+  "id": "e01PGl10Ob68uAhoYLZI",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik karu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L5_4",
+  "id": "roSbwQmo48gFEeLFq1Vu",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik karu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L6_1",
+  "id": "GgiaIZeezlkarQxYadML",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik karo, karo... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L6_2",
+  "id": "ZrvRvg3f6xo7GxDjVMRe",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik karo, karo... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L6_3",
+  "id": "7z2huVcV6GtOaWnil0VQ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik karo, karo... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L6_4",
+  "id": "PrfRxjDJSINA65S86Vcn",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik karo, karo... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L7_1",
+  "id": "zRTasFdNJPw2QEVTdbTa",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra karosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L7_2",
+  "id": "gr4YYtu9L0pm14xLuoJI",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra karosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L7_3",
+  "id": "Yed8118bEMc2JHCYC4dO",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra karosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_frag_L7_4",
+  "id": "YDIjq0maPahP95l3M84t",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra karosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L5_1",
+  "id": "aqPc57OjLET6FFLS8WPW",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] RAkul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L5_2",
+  "id": "seL1PeyRuLq1LZgQBVew",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] RAkul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L5_3",
+  "id": "xw2VZvXhrZy6aK8tai3M",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] RAkul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L5_4",
+  "id": "d0UOSXVVVxqMkKwKspXB",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] RAkul... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L6_1",
+  "id": "H0C3TZykktLbY7YeQrFx",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] RAkosh... RAkosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L6_2",
+  "id": "va6xIFQ8jBspw2XMyGZK",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] RAkosh... RAkosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L6_3",
+  "id": "pkA5NF0kLcLMlIQIKn9X",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] RAkosh... RAkosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L6_4",
+  "id": "XX1esGov2bmYSL6o4O9S",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] RAkosh... RAkosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L7_1",
+  "id": "pzs27OMz18fa3gCcLwRn",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] RAkumi... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L7_2",
+  "id": "HwsKwcVmdcT2qyTTWuWm",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] RAkumi... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L7_3",
+  "id": "Zip1LU3WqG6ZzFY1HMNX",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] RAkumi... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_help_L7_4",
+  "id": "RSncTctVE6YDM7UNJ4tw",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] RAkumi... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L5_1",
+  "id": "IMdr9X9t0KevtPcM7jHl",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NEshra... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L5_2",
+  "id": "uscVuYkU6UUwEqD6M9f9",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NEshra... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L5_3",
+  "id": "yapIsqB9oitVpUB0OXnu",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NEshra... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L5_4",
+  "id": "W2r5iLDNEHSSQssCgJL0",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NEshra... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L6_1",
+  "id": "kBWs56mkZC4FpTYWk0A4",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NElor... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L6_2",
+  "id": "RwKxc0WQWBDNV4VToptr",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NElor... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L6_3",
+  "id": "ezrG4i195jPBYMLypFgv",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NElor... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L6_4",
+  "id": "BCs1QoIqUjgLqetgd2uR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NElor... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L7_1",
+  "id": "GNvwdOSOdXFYnYAM5MBb",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NEshek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L7_2",
+  "id": "cFd6M8fwOxR1k5as8rlc",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NEshek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L7_3",
+  "id": "f41BPZQNlfSWobUE8qjN",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NEshek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_lost_L7_4",
+  "id": "v0RlUd6kUUR4ktF88pH8",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NEshek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L5_1",
+  "id": "OzNo1MNFPUDWMevG6JfN",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] MAvrosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L5_2",
+  "id": "PCkmWZ5En0NsekBJ10TC",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] MAvrosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L5_3",
+  "id": "TXy68pukAr5m2riGkz52",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] MAvrosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L5_4",
+  "id": "tnb2iVmKRBaVLSu6PCVL",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] MAvrosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L6_1",
+  "id": "8557ozm8a7e7vomqMVwp",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] MAvra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L6_2",
+  "id": "0a0Ecb3FuYxg1jCrs1j7",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] MAvra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L6_3",
+  "id": "I4oqbbjJ4iy2LTUJ5arW",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] MAvra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L6_4",
+  "id": "o6UfWrF9jowTkT1g6W0A",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] MAvra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L7_1",
+  "id": "WOpUY64jy9Gp9IG3hPod",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] MAvrenu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L7_2",
+  "id": "TUSDNnXEMY2jfKC6CWXC",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] MAvrenu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L7_3",
+  "id": "MsXtKEt0t0ClHBtPWbus",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] MAvrenu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_man_down_L7_4",
+  "id": "10aUBheiBZ2sKTN9CrRl",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] MAvrenu... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L5_1",
+  "id": "dD8tiQkIv82A0jwCiySi",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SOvra... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L5_2",
+  "id": "gDy0JQ6hcM3m0V5t8LFY",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SOvra... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L5_3",
+  "id": "kUCIsxYPUoZg80ClTJs0",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SOvra... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L5_4",
+  "id": "arak4DMoZacVFMnbF6iR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SOvra... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L6_1",
+  "id": "7Mr3IJz66ZuY8d5T75AL",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SOvosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L6_2",
+  "id": "3OOzBq7JWX8OSKtex07E",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SOvosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L6_3",
+  "id": "JxgA2yo5S079ZwDZMwT4",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SOvosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L6_4",
+  "id": "oGdgXs6lUkm01kyY8nzm",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SOvosh... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L7_1",
+  "id": "Qfx3JYg0vv1Kp0g07dSo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SOvaren... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L7_2",
+  "id": "dm151cuBd51YNl8dnbD1",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SOvaren... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L7_3",
+  "id": "s8HKatDoBEAQanqnbtKZ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SOvaren... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_move_up_L7_4",
+  "id": "GNA1FOACuiJPaQ51gjBU",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SOvaren... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L5_1",
+  "id": "emBndZTpnCgESN7mFcnl",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NErako... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L5_2",
+  "id": "ktdOnQFeT4tBznTHyaMA",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NErako... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L5_3",
+  "id": "rJzHc7yTs8TqrfN3shRa",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NErako... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L5_4",
+  "id": "e75q5E4d9duAu6V294Ft",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] NErako... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L6_1",
+  "id": "KGzIJOn2A6NNDc5ibbp5",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NErash... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L6_2",
+  "id": "KSKDeTDquyJvYJt2MTiI",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NErash... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L6_3",
+  "id": "QaiAWhxLqw7ysyniR4Zl",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NErash... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L6_4",
+  "id": "G9XDEEnSm6xxsaDa2pM3",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] NErash... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L7_1",
+  "id": "N0dJcF4NMICYwdw7M7WH",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NErakel... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L7_2",
+  "id": "EdW6Hs2kzoWAF3dm1SeP",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NErakel... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L7_3",
+  "id": "kGqyIKDoLERpZOzJHmzS",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NErakel... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_reload_L7_4",
+  "id": "GTqb1B4f4EW7EIgsooMO",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] NErakel... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L5_1",
+  "id": "dXsPadScmrkOJDL58BtD",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SHAvek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L5_2",
+  "id": "23X3Rs9Uvwv9FpVWnFIX",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SHAvek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L5_3",
+  "id": "R0nyWFthcmE2adYbbNSj",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SHAvek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L5_4",
+  "id": "CEoJH1UxVKeD1Wl8mKBr",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] SHAvek... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L6_1",
+  "id": "bk9zCtU0WYJWk1XvApui",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SHAvra... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L6_2",
+  "id": "638ahVCjjpSgAfToxIAH",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SHAvra... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L6_3",
+  "id": "RHwNbO33Gpdy8LDQiODe",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SHAvra... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L6_4",
+  "id": "nUa1TEQQwIkYk4GYZWgX",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] SHAvra... vek.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L7_1",
+  "id": "9cExmbvhZaDoyV87i000",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SHAvorim... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L7_2",
+  "id": "6EH3UpedaEtaothZWZh4",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SHAvorim... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L7_3",
+  "id": "evdy5NGDEHNXKsFTzj6b",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SHAvorim... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_search_L7_4",
+  "id": "WYjWHPTkTbMK9K9vFF74",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] SHAvorim... tho.",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L5_1",
+  "id": "b2zseOUov8pbMBHE3zMU",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik moro... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L5_2",
+  "id": "plcQ1BcKo5fFQYWazWwU",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik moro... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L5_3",
+  "id": "kMm6LAaRu5PQJJis3M9F",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik moro... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L5_4",
+  "id": "iSZNRaveSAyp8RTWNHkO",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, firm warning shout] ZHEvik moro... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L6_1",
+  "id": "Yswo8AV2tM7GoGxYbqks",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik moru, moru... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L6_2",
+  "id": "aIcojraKrc1U3BbNJcsy",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik moru, moru... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L6_3",
+  "id": "i8OCMbdMQ3rsoVBX5W5T",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik moru, moru... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L6_4",
+  "id": "SqTfkGKUGOfNVc0I3LdH",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[commanding warning bark] ZHEvik moru, moru... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L7_1",
+  "id": "gae7R3mPagwPEpR8vMyj",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra morak... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L7_2",
+  "id": "LmAwf8h8PAaVa1wtAfsK",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra morak... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L7_3",
+  "id": "H9xDgXkgoPlmHCxyn6M4",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra morak... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_smoke_L7_4",
+  "id": "nVJKZuOnK8UhgA45DdB7",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[deep, loud warning] ZHEvra morak... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L5_1",
+  "id": "UW0uJFiZvRhoDambJ6Fi",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] VEkosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L5_2",
+  "id": "67PNx7BFAZDMCWMqQffa",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] VEkosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L5_3",
+  "id": "bIjnLoddd2BCVswUfWED",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] VEkosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L5_4",
+  "id": "51N2k5mjeUDWZc86h482",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] VEkosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L6_1",
+  "id": "jQXfdFTqlrvzQPXtYQpi",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] VEkra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L6_2",
+  "id": "lpsa493VPZZQxEzyCfno",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] VEkra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L6_3",
+  "id": "ka0KY0MrwK7JAqGHiUE5",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] VEkra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L6_4",
+  "id": "KuvNRNG0leeSuVAdtSz7",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] VEkra... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L7_1",
+  "id": "A1Mmwvz9iKlVcnM8ESns",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] VEkal... VEkal... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L7_2",
+  "id": "H8mI2pOWzGQSNmvTHbp9",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] VEkal... VEkal... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L7_3",
+  "id": "xI8mYY5kVLR9UT9gDXdg",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] VEkal... VEkal... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_spot_L7_4",
+  "id": "ubWCNOtyE4iWekP8oiPZ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] VEkal... VEkal... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L5_1",
+  "id": "0K3vc2uSAbDDMvQvBBfo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] KRAvosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L5_2",
+  "id": "8tsdZ2f7pcYe3m3w5hm2",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] KRAvosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L5_3",
+  "id": "i2t4pqh8Ts0uiBzAi2Kz",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] KRAvosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L5_4",
+  "id": "l9QWbOZUB2WS4TtUiXdD",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[cold, authoritative command] KRAvosh... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L6_1",
+  "id": "9WRBhvCSYNM7X9JpisSV",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] KRAvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L6_2",
+  "id": "y9o0N7FXvsunN6j8xxFJ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] KRAvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L6_3",
+  "id": "IZbU3ncqDwXjUd9nS55t",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] KRAvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L6_4",
+  "id": "Vd0oe7GkVdKH7Fi9BAz0",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[gruff, barking order] KRAvek... vek!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L7_1",
+  "id": "KfSMTxZDup9GYGAsG8am",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] KRAval... KRAval... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L7_2",
+  "id": "TF2kH9LX7KXNygEQykxf",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] KRAval... KRAval... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L7_3",
+  "id": "xvA2nFzbhEmEK4wBxjA7",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] KRAval... KRAval... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "bark_x_suppress_L7_4",
+  "id": "BJERWJMDTj1As2uZOapZ",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[low, gravelly and certain] KRAval... KRAval... tho!",
+  "credits": 0
+ },
+ {
+  "cue": "radio_ack_1_1",
+  "id": "JdlAC4ZBdjeO12Ggl9UT",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[quiet radio acknowledgement] LOren... SHAvor ta.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_ack_1_2",
+  "id": "7hMIRJJ3CCuyf1x4jBfd",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[quiet radio acknowledgement] LOren... SHAvor ta.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_ack_2_1",
+  "id": "IxL4l6yp7tSZ5UeraXHM",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[reluctant, quiet radio reply] Ta... ta. SHAvri ren.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_ack_2_2",
+  "id": "QQ38zKWUVWHqY9Ykfj1i",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[reluctant, quiet radio reply] Ta... ta. SHAvri ren.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_ack_3_1",
+  "id": "6Y6ZJ9XOIRaxwZaDJZEn",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[short, tense radio acknowledgement] SHAvor... DOvesh ta.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_ack_3_2",
+  "id": "E1sg2mLaIH23D9F08gBj",
+  "session": "",
+  "voice": "Akh (Wardens)",
+  "prompt": "[short, tense radio acknowledgement] SHAvor... DOvesh ta.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_alpha_1",
+  "id": "lagaA9bk1YIZie325RUo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Alpha... Alpha, VOrek tho? ... Alpha, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_alpha_2",
+  "id": "DsPTsl9NIaDpthdGYmoK",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Alpha... Alpha, VOrek tho? ... Alpha, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_bravo_1",
+  "id": "NWYlXj5qpTy8UEGQoZAp",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Bravo... Bravo, VOrek tho? ... Bravo, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_bravo_2",
+  "id": "LJFYYTr8Btq5fyMM6Bjz",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Bravo... Bravo, VOrek tho? ... Bravo, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_charlie_1",
+  "id": "k1o6hZWaCpg3k7ZV7tXY",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Charlie... Charlie, VOrek tho? ... Charlie, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_charlie_2",
+  "id": "eAWoiyfCFynzgXkeWSg5",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Charlie... Charlie, VOrek tho? ... Charlie, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_delta_1",
+  "id": "B09BhkIGlWowgvbFGPMR",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Delta... Delta, VOrek tho? ... Delta, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_delta_2",
+  "id": "H6fQeo2HUwayuwXic3L1",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Delta... Delta, VOrek tho? ... Delta, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_echo_1",
+  "id": "j042voD2NE4YCRHg67L3",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Echo... Echo, VOrek tho? ... Echo, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_echo_2",
+  "id": "7NO4oymOH6l2gcbzvnEo",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Echo... Echo, VOrek tho? ... Echo, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_foxtrot_1",
+  "id": "c2nV3EeRdcZzpRIKgCMc",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Foxtrot... Foxtrot, VOrek tho? ... Foxtrot, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_foxtrot_2",
+  "id": "5QbnfYUNAzHupw6l7LJ3",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Foxtrot... Foxtrot, VOrek tho? ... Foxtrot, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_golf_1",
+  "id": "WuoyUPGbbvxIyEoHncbE",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Golf... Golf, VOrek tho? ... Golf, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_golf_2",
+  "id": "aTvzU9egbWRIfAWoC2YF",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Golf... Golf, VOrek tho? ... Golf, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_hotel_1",
+  "id": "rTbRfqON6tIo5m610Ewe",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Hotel... Hotel, VOrek tho? ... Hotel, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_hotel_2",
+  "id": "jlelXfUQYQ2yIyl2pPeY",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Hotel... Hotel, VOrek tho? ... Hotel, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_india_1",
+  "id": "3mjE0BjHOpj9suPw4LFg",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] India... India, VOrek tho? ... India, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_india_2",
+  "id": "1733chNbpRgSUuCm4V71",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] India... India, VOrek tho? ... India, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_juliet_1",
+  "id": "DzxKd34eckgFgP1Kv1xh",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Juliet... Juliet, VOrek tho? ... Juliet, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_juliet_2",
+  "id": "HYFTIanAEsBsPq4Bklbm",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Juliet... Juliet, VOrek tho? ... Juliet, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_kilo_1",
+  "id": "sLK8sv8COMk9lbqxWZUa",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Kilo... Kilo, VOrek tho? ... Kilo, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_kilo_2",
+  "id": "UlPLiQI4icqVpZHasn2y",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Kilo... Kilo, VOrek tho? ... Kilo, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_lima_1",
+  "id": "ep6DtSIwr9jn319qfule",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Lima... Lima, VOrek tho? ... Lima, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_lima_2",
+  "id": "dLiKYd31LZSsBnxpJonB",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Lima... Lima, VOrek tho? ... Lima, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_mike_1",
+  "id": "YQLmpCqatSr7WG1uA2Y4",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Mike... Mike, VOrek tho? ... Mike, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_mike_2",
+  "id": "uoMkKORnQHgrSinKntxs",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] Mike... Mike, VOrek tho? ... Mike, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_november_1",
+  "id": "3oYKvM1MGuY1sMlxKw22",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] November... November, VOrek tho? ... November, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_call_november_2",
+  "id": "zWAP2xmJr5iVV25HM1rB",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[weary radio operator, calling into silence] November... November, VOrek tho? ... November, KEsh vorek?",
+  "credits": 0
+ },
+ {
+  "cue": "radio_order_1_1",
+  "id": "j1cmb7aJdKRXvDxUxzxs",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[tired, flat command over the radio] NEshu... SHAvor ren. TAvren, SHAvor tho.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_order_1_2",
+  "id": "dgL34Pn36gyAGudDkYc3",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[tired, flat command over the radio] NEshu... SHAvor ren. TAvren, SHAvor tho.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_order_2_1",
+  "id": "nq5WFyDTlIR40cilz3l8",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[grim, low radio order] NElak... nelak tho. SHAvri ren, DOvesh!",
+  "credits": 0
+ },
+ {
+  "cue": "radio_order_2_2",
+  "id": "bn39yF4FCOuxdxpkarQn",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[grim, low radio order] NElak... nelak tho. SHAvri ren, DOvesh!",
+  "credits": 0
+ },
+ {
+  "cue": "radio_order_3_1",
+  "id": "q8wEYTj9clcMwkbvuE5w",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[terse, cold radio command] VOrek nul... SHAvor, SHAvor ta.",
+  "credits": 0
+ },
+ {
+  "cue": "radio_order_3_2",
+  "id": "tw848S7CG2x9UZAWLZ5c",
+  "session": "",
+  "voice": "Rich (specials)",
+  "prompt": "[terse, cold radio command] VOrek nul... SHAvor, SHAvor ta.",
+  "credits": 0
  }
 ]

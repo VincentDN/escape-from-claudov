@@ -39,8 +39,8 @@ test('banks follow the voice group and every kind of the catalogue has a recorde
   const kinds = runInNewContext(src('45b-efc-barks.js') + '\nObject.keys(EFC_BARKS)', { efcOn() {}, efcProvide() {} });
   for (const g of 'wsx') for (const k of kinds) {
     const n = files.filter((f) => f.startsWith(`bark_${g}_${k}-`)).length;
-    assert.equal(n, 4, `bark_${g}_${k}: 4 takes`);
-    for (let i = 1; i <= 4; i++) assert.ok(meta.s[`bark_${g}_${k}-${i}`], `meta for bark_${g}_${k}-${i}`);
+    assert.equal(n, 16, `bark_${g}_${k}: 16 takes (x4 batch, 6 Dec 2026)`);
+    for (let i = 1; i <= 16; i++) assert.ok(meta.s[`bark_${g}_${k}-${i}`], `meta for bark_${g}_${k}-${i}`);
   }
 });
 

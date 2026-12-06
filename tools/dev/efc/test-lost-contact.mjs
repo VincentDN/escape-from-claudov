@@ -40,6 +40,22 @@ try {
   assert.ok(r.ui.includes(`We lost contact with squad ${r.call}! Investigate.`), r.ui);
   assert.equal(r.color, 'rgb(157, 255, 138)', 'radio green, not the white bark captions');
   assert.equal(r.radio.length, 1);
+  // x4 batch: the distant intercept plays the squad's own callsign take, then order and ack; without them, the old fallback banks
+  const plan = await page.evaluate(() => {
+    const fake = (n) => [{ d: 1, o: 0, n }], keep = new Map(SFX.bank);
+    for (const b of ['radio_call_echo', 'radio_call_alpha', 'radio_order', 'radio_ack', 'bark_x_lost', 'bark_w_search']) SFX.bank.set(b, fake(b));
+    const far = efcRadioPlan({ call: 'Echo', post: 4 }), numbered = efcRadioPlan({ call: 'Alpha 2', post: 14 });
+    SFX.bank.delete('radio_order');
+    const back = efcRadioPlan({ call: 'Echo', post: 4 });
+    SFX.bank.clear(); for (const [k, v] of keep) SFX.bank.set(k, v);
+    return { far, numbered, back, gains: EFC_RADIO_GAIN };
+  });
+  assert.equal(plan.far.far, true);
+  assert.deepEqual(plan.far.steps.map((s) => s[0]), ['radio_call_echo', 'radio_order', 'radio_ack']);
+  assert.ok(plan.far.steps[0][2] >= 1, 'a dead pause of static after the call ' + JSON.stringify(plan.far));
+  assert.equal(plan.numbered.steps[0][0], 'radio_call_alpha', 'Alpha 2 uses the Alpha take');
+  assert.deepEqual([plan.back.far, plan.back.steps.map((s) => s[0])], [false, ['bark_x_lost', 'bark_w_search']]);
+  assert.ok(plan.gains.far < 0.9 && plan.gains.fallback < 0.9, 'quieter than the 0.9 the first intercept used');
   assert.deepEqual(errors, []);
   console.log('lost contact ok', JSON.stringify({ call: r.call, after: +(r.sentT - r.callT).toFixed(2), walkers: r.walkers }));
 } finally { await browser.close(); }

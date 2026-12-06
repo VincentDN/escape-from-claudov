@@ -19,13 +19,15 @@ try {
       return b.min.y < top - 0.01 || b.min.y > top + 0.05 || b.min.x < C.x0 - 0.15 || b.max.x > C.x1 + 0.15 || b.max.z > C.z0 + C.n * C.len;
     }).map((g) => g.wkey);
     return {
-      map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off) && !EFC_ROOMS.wardens.includes(e)).length, room: EFC_ROOMS.wardens.filter((e) => e.alive && efcRoomsIn(e)).length,
+      map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off) && !EFC_ROOMS.wardens.includes(e)).length, room: EFC_ROOMS.wardens.filter((e) => e.alive && efcRoomsIn(e)).length, shield: EFC_ROOMS.wardens.filter((e) => e.alive && e.efcShwMade && e.weapon.id === 'revolver').length, mk: EFC_ROOMS.wardens.filter((e) => e.alive && e.efcMarksman).map((e) => ({ y: +e.pos.y.toFixed(1), in: efcRoomsIn(e) })), deep: EFC_ROOMS.combat.z0,
       banner: document.getElementById('msg').textContent + '|' + document.getElementById('msg').className, guns: EFC_RANGE.guns.filter((g) => g.kind === 'weapon').length, extras: EFC_RANGE.guns.filter((g) => g.kind !== 'weapon').map((g) => g.kind + ':' + g.wkey), weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
       yaw: Math.round((PL.efcRangeYaw = PL.yaw) * 100) / 100, weapon: EFC.inv && EFC.inv.slots.primary && EFC.inv.slots.primary.id, pos: [PL.ent.pos.x, PL.ent.pos.z].map((v) => Math.round(v * 10) / 10),
     };
   });
   console.log(JSON.stringify(boot));
-  assert.equal(boot.map, 'range'); assert.equal(boot.state, 'playing'); assert.equal(boot.hostiles, 0); assert.ok(boot.room >= 3, 'Wardens in the combat room: ' + boot.room);
+  assert.equal(boot.map, 'range'); assert.equal(boot.state, 'playing'); assert.equal(boot.hostiles, 0); assert.ok(boot.room >= 5, 'Wardens in the combat room: ' + boot.room);
+  assert.equal(boot.shield, 1, 'one Shield Warden with his revolver'); assert.equal(boot.mk.length, 1, 'one Marksman'); assert.ok(boot.mk[0].y > 2 && boot.mk[0].in, 'the Marksman on his raised perch in the room: ' + JSON.stringify(boot.mk));
+  assert.ok(Math.abs((-3.5 - boot.deep) / 18 - 1.4) < 0.01, 'the combat room is 40 % deeper');
   assert.equal(boot.guns, boot.weapons); assert.ok(boot.guns >= 10);
   assert.deepEqual(boot.off, [], 'every weapon rests on the cabinet top');
   assert.equal(boot.savedMap, 'claudov', 'the saved map is the player\'s own');

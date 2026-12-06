@@ -163,7 +163,7 @@ const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
 const EFC_RANGE_INSERT = { x: EFC_RANGE_SPAWN.x, z: EFC_RANGE_SPAWN.z, yaw: -Math.PI / 2, line: [-1, 0] }; // facing +x (the engine faces -sin, -cos of the yaw): the table
 MAP_DEFS.range = {
   type: 'mid',
-  bounds: { x0: -16, x1: 16, z0: -24, z1: 48 },
+  bounds: { x0: -16, x1: 16, z0: -31, z1: 48 },
   textures: ['plaster', 'plaster2', 'stone', 'brick', 'cobble', 'pavers', 'asphalt', 'wood', 'concrete', 'rock', 'boards', 'slate', 'crate', 'canvas', 'rust', 'rollshutter', 'steel', 'paintwood', 'timber', 'cardboard'],
   surfaces: PORT_SURFACES,
   kit: () => portKit(),
@@ -178,7 +178,7 @@ MAP_DEFS.range = {
   after() { MAPL.root.add(efcRangeWallTexts()); efcSteelBuild(MAPL.root); }, // the projected and painted Yantis texts (66-efc-range-script.js)
   unload() { efcRangeGunsClear(); efcSteelClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
   spawns: [[EFC_RANGE_SPAWN.x, EFC_RANGE_SPAWN.z]],
-  poi: [[-11, 0, -7, 'L'], [-4, 0, -8, 'M'], [-11, 0, -18, 'L'], [-6, 0, -17, 'M', 1], [-2, 0, -12, 'E'], [-10, 0, -12, 'L', 1]], // the combat room
+  poi: [[-11, 0, -7, 'L'], [-4, 0, -8, 'M'], [-11, 0, -18, 'L'], [-6, 0, -17, 'M', 1], [-2, 0, -12, 'E'], [-10, 0, -12, 'L', 1], [-7, 0, -23.5, 'M'], [-3, 0, -26, 'E', 1]], // the combat room
   dom: [[0, 2], [0, 10], [0, 17]],
   mecha: [],
   lane: (x) => (x < -2 ? 'L' : x > 2 ? 'E' : 'M'),
@@ -190,7 +190,7 @@ MAP_DEFS.range = {
   zones: [['Firing line', -EFC_RANGE_W, EFC_RANGE_W, EFC_RANGE_LINE - 2, EFC_RANGE_LINE + 1], ['Downrange', -EFC_RANGE_W, EFC_RANGE_W, EFC_RANGE_LINE + 1, 47], ['Weapon table', -EFC_RANGE_W, EFC_RANGE_W, -4, EFC_RANGE_LINE - 2]],
   skyPhoto: { key: 'kloofendal_48d', rot: 0.35, gain: 1.4 },
   atmo: EFC_RANGE_ATMO,
-  efc: { inserts: [EFC_RANGE_INSERT], extracts: [], containers: [], guards: [{ x: -7.5, z: -14, r: 6, n: 4, elite: false }] }, // the combat room's post
+  efc: { inserts: [EFC_RANGE_INSERT], extracts: [], containers: [], guards: [{ x: -7.5, z: -17, r: 8, n: 6, elite: false }] }, // the combat room's post
 };
 
 /* ---------- Weapons on the table ---------- */
@@ -375,7 +375,7 @@ async function efcRangeStart() {
   await mapEnsure('range');
   window.MATCH_COUNTDOWN = 0;
   EFC.cfg.raidMinutes = 24 * 60; // no raid clock worth the name
-  EFC_RANGE.prev.wardenMin = EFC.cfg.wardenMin; EFC.cfg.wardenMin = 4; // four Wardens in the combat room
+  EFC_RANGE.prev.wardenMin = EFC.cfg.wardenMin; EFC.cfg.wardenMin = 6; // six Wardens in the combat room: four plain, one Shield Warden, one Marksman (66-efc-range-rooms.js)
   EFC_RANGE.active = true;
   LOCK.fallback = LOCK.fallback || !!window.EFC_TEST;
   startMatch();
@@ -401,7 +401,7 @@ function efcRangeLeave() {
 /* Raid start on the range: every bot but the combat room's Wardens leaves play and the free kit is used, so the stored loadout never goes in (as the art lab) */
 efcOn('raid:placed', () => {
   if (!EFC_RANGE.active) return;
-  EFC_ROOMS.wardens = efcRoomsWardens(); // the combat room keeps the Wardens of its post (66-efc-range-rooms.js)
+  EFC_ROOMS.wardens = efcRoomsWardens(); EFC_ROOMS.mk = null; // the combat room keeps the Wardens of its post (66-efc-range-rooms.js)
   for (const e of entities) {
     if (e.isPlayer || e.isRemote || EFC_ROOMS.wardens.includes(e)) continue;
     e.efcOff = true; e.off = true; e.alive = false; e.respawnT = Infinity; e.target = null;
@@ -418,7 +418,8 @@ efcOn('raid:begin', () => {
 });
 efcOn('match:left', () => { if (EFC_RANGE.active) efcRangeLeave(); });
 /* Nothing hurts the player on the range: the combat room's rounds, their own grenades, a fall */
-efcOn('damage', (dmg, victim) => (EFC_RANGE.active && victim === PL.ent ? 0 : undefined));
+// first in the chain, so the downed rule (23a-efc-downed.js) never sees a lethal round here (the range Marksman's rifle hits for 100+)
+(EFC.hooks.damage || (EFC.hooks.damage = [])).unshift((dmg, victim) => (EFC_RANGE.active && victim === PL.ent ? 0 : undefined));
 efcOn('raid:over', () => { if (EFC_RANGE.active) setTimeout(efcRangeLeave, 50); });
 
 /* Main menu entry, under Hideout and Settings */

@@ -64,7 +64,7 @@ efcOn('scav:assign', () => { // runs after 40-efc-wardens.js (and the Marksman p
   for (const b of efcShwPick(posts, n)) { efcShwMake(b); if (b.alive) efcShwArm(b); }
   efcShwSend(true);
 });
-efcProvide('shield:make', (b) => efcShwMake(b)); // the range or a test can arm any host bot
+efcProvide('shield:make', (b) => { efcShwMake(b); if (b.alive && efcRaidMode()) efcShwArm(b); return b; }); // the range or a test can arm any host bot
 /* A new life: full shield, the revolver in hand (spawnEntity built the arms from e.weapon before this) */
 efcOn('scav:spawned', (b) => { if (b.efcShwMade && efcRaidMode()) efcShwArm(b); });
 function efcShwArm(b) {

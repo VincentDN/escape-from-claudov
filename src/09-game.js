@@ -728,6 +728,7 @@ function matchTick(dt, bg) {
   if (EFC_BENCH_BOOT) efcBenchmarkPlayer();
   const fin = MATCH.state === 'finish';
   if (fin) dt *= finTick(); // annonce du résultat : le jeu continue derrière, en ralenti (09l-fin.js)
+  else if (efcHas('time:scale')) dt *= efcCall('time:scale', dt); // ralenti du menu développeur, décidé par l'hôte (src/efc/78-efc-slowmo.js)
   cdTick(); const hold = playHold(); // décompte du départ, migration de l'hôte : le chrono ne tourne pas, ni les points ni le score (09y-decompte.js)
   MATCH.time += dt; if (!fin && !hold && !efcDevActive('timer')) MATCH.timeLeft -= dt;
   const t = MATCH.time;

@@ -30,6 +30,15 @@ try {
   await simRun(page, 0.5);
   assert.ok(Math.abs(await rate(1) - 1) < 1e-6, 'second press restores full speed');
   assert.equal(await page.evaluate(() => $('efcSlowmo').hidden), true);
+  // the toggle survives the reload into the shooting range (owner, 6 Dec: it did not work there)
+  await page.evaluate(() => { location.hash = '#range'; });
+  await page.waitForFunction(() => typeof EFC_RANGE !== 'undefined' && EFC_RANGE.active && MATCH.state === 'playing', null, { timeout: 300000, polling: 300 });
+  assert.equal(await page.evaluate(() => EFC_SLOWMO.allowed && $('efcDevSlowmo').checked), true, 'toggle kept across the range reload');
+  await caps();
+  await simRun(page, 0.5);
+  const range = await rate(1);
+  assert.ok(Math.abs(range - 0.4) < 1e-6, 'range runs at 40 % speed, got ' + range);
+  await caps();
   assert.deepEqual(errors, []);
-  console.log('slow-mo: gated by the developer menu, 40 % world speed, overlay, lower new sounds, back to full speed');
+  console.log('slow-mo: gated by the developer menu, 40 % world speed, overlay, lower new sounds, back to full speed, also on the shooting range');
 } finally { await browser.close(); }

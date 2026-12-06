@@ -58,8 +58,10 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
   efcSlowmoAsk(!EFC_SLOWMO.on);
 }, true);
+/* Kept for the tab's session: the shooting range and leaving a match reload the page (owner, 6 Dec: "does not work on the range") */
 function efcSlowmoAllow(on) {
   EFC_SLOWMO.allowed = !!on;
+  try { sessionStorage.setItem('efcDevSlowmo', on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
   if (!on && EFC_SLOWMO.on && efcRaidLive()) efcSlowmoAsk(false);
 }
 
@@ -175,6 +177,8 @@ function efcSlowmoView() {
 
 /* ---------- Developer menu ---------- */
 efcOn('ui:init', () => {
+  try { EFC_SLOWMO.allowed = sessionStorage.getItem('efcDevSlowmo') === '1'; } catch (e) { /* storage unavailable */ }
   const input = $('efcDevSlowmo'); if (!input) return;
+  input.checked = EFC_SLOWMO.allowed;
   input.addEventListener('change', () => efcSlowmoAllow(input.checked));
 });

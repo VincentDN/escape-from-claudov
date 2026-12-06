@@ -62,6 +62,7 @@ run node tools/dev/efc/test-bench.mjs
 run node tools/dev/efc/test-artlab.mjs
 run node tools/dev/efc/test-sks.mjs
 run node tools/dev/efc/test-warden-pace.mjs
+run node tools/dev/efc/test-warden-outfits.mjs
 run node tools/dev/efc/test-lean.mjs
 run node tools/dev/efc/test-music.mjs
 run node tools/dev/efc/test-map.mjs

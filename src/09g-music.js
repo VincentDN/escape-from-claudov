@@ -12,6 +12,8 @@ const MUS = { el: null, url: '', vol: 0, dead: false, off: false };
 const MUS_FADE_IN = 1.2, MUS_FADE_OUT = 3.5; // vitesses de fondu (par seconde)
 
 function efcMenuTrack() {
+  // Escape From Claudov : piste par défaut = l'hymne A à la première visite, puis les autres chansons approuvées à tour de rôle (56-efc-bench-radio.js)
+  if (Settings.menuTrack === 'radio-yantis-a' && typeof efcBradioVisitTrack === 'function') return efcBradioVisitTrack();
   return Object.hasOwn(EFC_MENU_TRACKS, Settings.menuTrack) ? Settings.menuTrack : 'radio-yantis-a';
 }
 

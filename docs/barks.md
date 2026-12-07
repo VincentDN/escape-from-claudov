@@ -143,3 +143,58 @@ Owner, 6 Dec 2026: "4x the amount of radio babble voice lines we have, go to Ele
 | `all_clear` | LOrash... ta. / LOrvi... ren. / LOrenta... ta. | LOrash... ka. / LOrvi... lek. / LOrenta... ka. | LOrash... tho. / LOrvi... vek. / LOrenta... tho. |
 | `execute_taunt` | GHOrash... ta. / GHOrvi... ren. / GHOrunek... ta. | GHOrash... ka. / GHOrvi... lek. / GHOrunek... ka. | GHOrash... tho. / GHOrvi... vek. / GHOrunek... tho. |
 | `execute_final` | ULvesh moro... ta. / ULvesh mak... ren. / ULvesh morak... ta. | ULvesh moro... ka. / ULvesh mak... lek. / ULvesh morak... ka. | ULvesh moro... tho. / ULvesh mak... vek. / ULvesh morak... tho. |
+
+## C36 pain voices, plates and squad reactions (7 Dec 2026)
+
+Owner, 7 Dec 2026: "soldiers should have distinct barks, yelps and urgh sounds when they go down, or when their plates are hit. Other soldiers should react to a soldier going down." Code: `src/efc/45g-efc-pain.js`; test `tools/dev/efc/test-pain.mjs`.
+
+### Imperial, the Empire's language
+
+The Empire's soldiers (Wardens and specials) speak **Imperial** in the C36 lines; Scavengers keep the bark language above. Yantesian is the anthem's language (take A of the Yantis anthem is the reference for how Yantesian sounds), so Imperial is built to sound unlike it:
+
+- clipped and cold: short closed words that end on a hard stop, `-k`, `-t`, `-st`, `-sk`; no open vowel endings;
+- tight front vowels `e` and `i`, few `a`, `o` or `u`;
+- hard initial clusters `st`, `sk`, `tr`, `vr`, `kr`; none of the soft `zh`, `sh`, `dz`, `gh` or `kh` sounds;
+- stress on the last syllable, so lines bark out flat and fast.
+
+| Imperial | English |
+| --- | --- |
+| skarn | plate, plates |
+| trekt | hit, struck |
+| vekt | took (it) |
+| ek stet | I'm good |
+| trisk | hit, wounded |
+| halsk | medic, help |
+| pekt | damn (the curse) |
+| vrest | is down |
+
+The older Warden barks (`vekar ta` and the rest) stay as they are for now; redoing them in Imperial is a possible follow-up.
+
+### Lines
+
+| Cue | Caption | Imperial (Wardens, specials) | Scavengers |
+| --- | --- | --- | --- |
+| `plate_ok` | Plates! They hit plates! I'm good! / Took it on the plate! / I'm fine, I'm fine! | Skarn! Skarn trekt! Ek stet! / Skarn vekt... ek stet! / Stet, stet! Ek stet! | KAvesh! KAvesh... DOren ka! / KAvra... DOren lek! / DOren, DOren... ka! |
+| `wounded` | I'm hit! Medic! / I'm hit! | Ek trisk! Halsk, halsk! / Trisk... ek trisk! | SHIrak! RAkul, RAkul ka! / SHIrak... SHIrak lek! |
+| `buddy_down` | Fuck, {callsign} is down! / {callsign}'s hit! | Pekt! {Callsign} vrest! | MAvrosh! {Callsign}... mavren ka! |
+
+Banks (pack `barks`, radio chain like the other barks): `bark_<g>_plate_ok` (12 takes), `bark_<g>_wounded` (8), `bark_<g>_buddy_down_<callsign>` (2 per callsign, all 14). With no callsign take the squadmate says `man_down`. Lines are spoken by the main voice of each group (Akh, Q. Patrick, Rich).
+
+### Pain vocals (wordless)
+
+Banks `pain_<g>_<kind>_v<n>` in pack `pain` (positional, no radio chain), 4 takes each. Every soldier keeps one of four voices per group (n from his name):
+
+| Group | v0 | v1 | v2 | v3 |
+| --- | --- | --- | --- | --- |
+| Wardens (w) | Akh | Jacob | Ronny | Marek |
+| Scavengers (s) | Q. Patrick | Connery | Gaspar | Bunty |
+| Specials (x) | Rich | Grav | Joe | Rannox |
+
+Kinds: `hit` (sharp yelp), `plate` (winded, breath knocked out), `down` (cry while falling, cut after 1.3 s), `death` (cut short). Headshots stay silent. They replace the generic C21 cries (B1 to B6) for hostile soldiers through the filter `wound:vocal` in `56-efc-wounds.js`; with the pack not built the C21 cries stay.
+
+### Plates and reactions
+
+- Plate hits per outfit (`SKINS[id].plates`, `81-efc-warden-outfits.js`): Assault 4, SMG 3, Sentry 3, Harbour Guard 4; elite posts one more; a Scavenger has one 2-hit plate one time in three; the Marksman and Shield Warden none. Only body hits land on a plate (head, arms and legs never); a plate hit passes 22 % of the damage, sparks, rings (`c36_plate`, `c36_plate_break` when it breaks; the engine's steel impact until those exist) and emits `bot:plateHit`.
+- `plate_ok` once a life after a plate hit the soldier survives (55 %, 0.9 s later); `wounded` once a life when a flesh hit leaves under half health (60 %, 0.8 s later).
+- A death: the nearest post mate (Wardens) or the nearest Scavenger within 30 m looks at the body, says `buddy_down` with the fallen soldier's callsign (each soldier gets one at raid start), and only then (1.2 s later) responds to the shooter. One line per death.
+- Takes: ElevenLabs flow PwXX5GpsRlXB4Is34v12, eleven_v4, 336 takes. Raw takes on the owner's PC (Downloads-Temp/claudov-c36); generation IDs per row in the project files (c36-pain/gens.txt).

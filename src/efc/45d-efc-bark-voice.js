@@ -9,8 +9,15 @@ const EFC_BARKV = { busy: new Map(), log: null };
 function efcBarkVoiceGroup(voice) { return voice === 's' ? 's' : voice === 'x' ? 'x' : voice === 'h' ? 'h' : 'w'; }
 /* Group h (Shield Warden, pack barks_shield) has only its own cues; for the rest it speaks as the specials (x) */
 function efcBarkVoiceBank(bark) {
-  const g = efcBarkVoiceGroup(bark.voice), own = `bark_${g}_${bark.kind}`;
-  return g === 'h' && !(typeof sfxHas === 'function' && sfxHas(own)) ? `bark_x_${bark.kind}` : own;
+  const has = (k) => typeof sfxHas === 'function' && sfxHas(k);
+  let g = efcBarkVoiceGroup(bark.voice);
+  if (g === 'h' && !has(`bark_h_${bark.kind}`)) g = 'x';
+  /* C36 buddy_down: one bank per callsign (bark_<g>_buddy_down_echo); man_down when the callsign has none */
+  if (bark.kind === 'buddy_down') {
+    const c = typeof bark.call === 'string' ? bark.call.split(' ')[0].toLowerCase() : '', own = `bark_${g}_buddy_down_${c}`;
+    return c && has(own) ? own : `bark_${g}_man_down`;
+  }
+  return `bark_${g}_${bark.kind}`;
 }
 /* Same take on every machine: a small hash of the speaker and the bark time */
 function efcBarkVoiceTake(bark, n) {

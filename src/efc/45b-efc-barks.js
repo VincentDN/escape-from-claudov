@@ -17,6 +17,10 @@ const EFC_BARKS = {
   all_clear: { lead: 0.6, cooldown: 8, priority: 1, range: 45, captions: ['All clear.', 'Nothing here.'] },
   // C16-11 execution of a downed player (owner's lines first, then three in the same tone); never dropped (priority 4)
   execute_taunt: { lead: 0.6, cooldown: 0, priority: 4, range: 45, captions: ['Got you, you bastard.', 'There you are, you rat.', 'Not crawling far, are you?', 'Look who\u2019s on the floor now.'] },
+  // C36 (45g-efc-pain.js): spoken by the hit soldier or the nearest squadmate; {c} is the fallen soldier's callsign
+  plate_ok: { lead: 0, cooldown: 6, priority: 3, range: 45, captions: ['Plates! They hit plates! I\u2019m good!', 'Took it on the plate!', 'I\u2019m fine, I\u2019m fine!'] },
+  wounded: { lead: 0, cooldown: 8, priority: 3, range: 45, captions: ['I\u2019m hit! Medic!', 'I\u2019m hit!'] },
+  buddy_down: { lead: 1.2, cooldown: 4, priority: 3, range: 45, captions: ['Fuck, {c} is down!', '{c}\u2019s hit!'] },
   execute_final: { lead: 1.5, cooldown: 0, priority: 4, range: 45, captions: ['You had a good run, meatbag.', 'End of the line, meatbag.', 'Nothing personal, friend.', 'Lights out, hero.'] },
 };
 const EFC_BARK_BOT_COOLDOWN = 4;
@@ -51,9 +55,11 @@ function efcBark(bot, kind, data = {}) {
        (last && now - last.at < EFC_BARK_BOT_COOLDOWN && rule.priority <= last.priority))) return null;
 
   const rng = data.rng ?? Math.random;
-  const line = rule.captions[Math.floor(rng() * rule.captions.length)];
+  const call = typeof data.call === 'string' ? data.call : null;
+  const line = rule.captions[Math.floor(rng() * rule.captions.length)].replace('{c}', call || 'he');
   const voice = bot.efcBarkVoice ?? (bot.squad === 's' ? 's' : bot.efcElite ? 'x' : 'w'); // elite Warden posts speak as specials (C16-7)
   const bark = { id: bot.id, kind, line, voice, pos: bot.pos.toArray(), at: now };
+  if (call) bark.call = call;
   efcBarkSpeakers.set(bot, { at: now, priority: rule.priority });
   efcBarkKinds.set(kind, now);
   efcEmit('bark', bark);
@@ -64,13 +70,13 @@ function efcBark(bot, kind, data = {}) {
 const efcBarkActions = new Map();
 let efcBarkBursts = new WeakMap();
 
-function efcBarkAction(bot, kind, action, valid = () => true, slot = kind) {
+function efcBarkAction(bot, kind, action, valid = () => true, slot = kind, data = null) {
   let actions = efcBarkActions.get(bot);
   if (actions?.has(slot)) return false;
   if (!efcBarkEligible(bot) || !efcBarkAudible(bot, EFC_BARKS[kind].range)) return action();
   if (!actions) efcBarkActions.set(bot, actions = new Map());
-  const bark = efcBark(bot, kind, { actionWarning: kind === 'reload' });
-  actions.set(slot, { kind, action, valid, life: bot.spawnAt, at: bark ? bark.at + EFC_BARKS[kind].lead : null });
+  const bark = efcBark(bot, kind, Object.assign({ actionWarning: kind === 'reload' }, data));
+  actions.set(slot, { kind, action, valid, data, life: bot.spawnAt, at: bark ? bark.at + EFC_BARKS[kind].lead : null });
   return false;
 }
 
@@ -83,7 +89,7 @@ function efcBarkActionTick() {
         continue;
       }
       if (pending.at === null && efcBarkAudible(bot, EFC_BARKS[pending.kind].range)) {
-        const bark = efcBark(bot, pending.kind);
+        const bark = efcBark(bot, pending.kind, pending.data || {});
         if (bark) pending.at = bark.at + EFC_BARKS[pending.kind].lead;
         continue;
       }

@@ -82,6 +82,9 @@ test('audibility uses the nearest active human and includes the range boundary',
   assert.equal(bark(warden, 'frag'), null);
 });
 
+/* C36 (45g-efc-pain.js): reactions to a hit or a death, not warnings before an action, so they carry no 0.6 s lead */
+const C36_REACTIONS = new Set(['plate_ok', 'wounded', 'buddy_down']);
+
 test('seeded choice and the event payload are deterministic', () => {
   const sequence = (seed) => () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -90,8 +93,8 @@ test('seeded choice and the event payload are deterministic', () => {
   const sample = () => {
     const { bark, events, context, warden, scavenger, catalogue } = fixture();
     const rng = sequence(1);
-    assert.equal(Object.keys(catalogue).length, 17); // 15 combat cues and the two execution cues (C16-11)
-    assert.ok(Object.values(catalogue).every((rule) => rule.lead >= 0.6));
+    assert.equal(Object.keys(catalogue).length, 20); // 15 combat cues, the two execution cues (C16-11), three C36 reaction lines
+    assert.ok(Object.entries(catalogue).every(([kind, rule]) => C36_REACTIONS.has(kind) || rule.lead >= 0.6));
     context.MATCH.time = 2;
     assert.ok(bark(warden, 'spot', { rng }));
     assert.ok(bark(scavenger, 'frag', { rng }));
@@ -106,6 +109,7 @@ test('seeded choice and the event payload are deterministic', () => {
 test('each action waits for the emitted cue and the full catalogue lead', () => {
   const { catalogue } = fixture();
   for (const [kind, rule] of Object.entries(catalogue)) {
+    if (C36_REACTIONS.has(kind)) continue;
     const { context, warden, events, hooks } = fixture();
     const tick = () => hooks.get('tick').forEach((listener) => listener());
     const actions = [];

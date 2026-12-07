@@ -129,6 +129,29 @@ function efcBradioTune() {
   efcBradioVoice(ctx, G.noiseBus, { pitch: 140, pan: 0, level: 0.25, start: t + 0.55, stop: t + 1.6 })(t + 0.56); // another station passing by
 }
 
+/* ---------- Which song (owner, 7 Dec 2026) ----------
+   A new player's first visit always plays the Yantis anthem take A, from Press any key through the menu into the range. On each later
+   visit the radio plays the next of the other approved songs in turn (anthem B and C, the lament's two takes, then A again). The pick
+   holds for the whole tab session, so coming back from the range (a page reload) keeps the same song. Only while the Options radio
+   track is left on its default (the anthem A): a track the player chose there is kept. */
+const EFC_BRADIO_CYCLE = ['radio-yantis-b', 'radio-yantis-c', 'radio-lailo-a', 'radio-lailo-b', 'radio-yantis-a'];
+let efcBradioVisit = '';
+function efcBradioVisitTrack() {
+  if (efcBradioVisit) return efcBradioVisit;
+  let id = '';
+  try {
+    id = sessionStorage.getItem('efcRadioSong') || '';
+    if (!id) {
+      const n = Math.max(0, parseInt(localStorage.getItem('efcRadioVisits') || '0', 10) || 0);
+      const ok = EFC_BRADIO_CYCLE.filter((x) => efcMusicUrl(x));
+      id = n === 0 || !ok.length ? 'radio-yantis-a' : ok[(n - 1) % ok.length];
+      localStorage.setItem('efcRadioVisits', String(n + 1)); sessionStorage.setItem('efcRadioSong', id);
+    }
+  } catch (e) { id = 'radio-yantis-a'; } // storage unavailable: always the anthem A
+  if (!efcMusicUrl(id)) id = 'radio-yantis-a';
+  return (efcBradioVisit = id);
+}
+
 /* ---------- Where the radio is (owner, 6 Dec: the song keeps playing between levels, with a radio effect and location shifting) ----------
    bench    the radio on the workbench, panned to where it sits in each menu camera shot;
    carried  a raid or the range loading: the set is picked up, a narrower band, swaying from side to side;

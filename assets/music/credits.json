@@ -222,15 +222,6 @@
    "preuve": "Partisan Project assets/audio/warehouse/manifest.json (\"source\": \"Freesound, CC0 only\"), fetched by its tools/audio/fetch-shooter-sounds.mjs with the Freesound filter license:\"Creative Commons 0\"; the Freesound page itself was not re-read from this container (freesound.org is blocked here)",
    "attribution": "Radio Buzz / Squelch 1 by magnuswaker (freesound.org/s/522164), CC0",
    "fetched": "2026-12-05"
-  },
-  "efc-camp-walla": {
-   "nom": "Camp walla (Yantesian soldiers)",
-   "auteur": "Escape From Claudov (lines ours, voices generated with ElevenLabs v3)",
-   "licence": "our own content",
-   "url": "",
-   "preuve": "Made for the project on 6 Dec 2026: our own Yantesian lines, generated in the owner's ElevenLabs account (flow ZTWEk1X6HgLOFIsB0Eos), library voices Jacob L., Ronny Ratze, Jet Glidewell and Philip.",
-   "attribution": "",
-   "fetched": "2026-12-06"
   }
  },
  "sons": [
@@ -443,13 +434,6 @@
    "source": "fs-522164",
    "fichier": "partisan-project assets/audio/warehouse/radio-squelch/radio-squelch-4.mp3",
    "detail": "shooting-range hideout bed (Partisan warehouse set): radio call layer, mono 22.05 kHz Ogg Vorbis q1, band-limited at play time"
-  },
-  {
-   "id": "camp-walla",
-   "pack": "music",
-   "source": "efc-camp-walla",
-   "fichier": "claudov-camp-walla-joined.mp3",
-   "detail": "menu bench camp walla: 11 takes trimmed, -19 LUFS each, packed back to back (tools/sfx/camp_walla.py), mono 24 kHz Ogg Vorbis q2"
   }
  ]
 }

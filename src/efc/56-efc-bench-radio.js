@@ -1,11 +1,11 @@
 /* Workbench radio sound for the menus, ported from the Partisan opener (partisan-project shared/bench-audio.js, owner, 6 Dec 2026):
    the menu theme plays out of the old radio on the bench (small speaker band, a little driven, panned to the radio) over a crackle bed,
    with a tuning sweep (static, a heterodyne whistle, a snatch of another station) each time the theme starts in the menus, and behind it
-   a far, synthesised partisan camp: muttering voices, a campfire, wind and the odd clank of metal, generated live with Web Audio.
-   Over that, gruff Yantesian soldiers talk and laugh round the fire (ElevenLabs takes, assets/music/camp-walla.ogg, owner 6 Dec 2026).
+   a far campfire, wind and the odd clank of metal, generated live with Web Audio. No voices: the camp walla (synthesised muttering and
+   the ElevenLabs soldier takes) was removed on 7 Dec 2026 (owner: "remove the background walla from the intro workbench").
    The theme element (MUS.el, src/09g-music.js, looped by 46-efc-music.js) is routed into the radio once the audio context exists; its
    volume stays Music x Volume. The bed and camp follow the same setting and fade out when a raid loads. */
-const EFC_BRADIO = { g: null, wired: null, playing: false, started: false, level: 0, space: '', carryStart: 0, carryEnd: 0 };
+const EFC_BRADIO = { g: null, wired: null, playing: false, started: false, level: 0, space: '', carryStart: 0, carryEnd: 0, handover: '', handoverT: 0 };
 const efcBradioRand = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- Building blocks ---------- */
@@ -45,7 +45,7 @@ function efcBradioFire(ctx) {
   return b;
 }
 /* Muttering: a sawtooth at speaking pitch through two formant band-passes; each syllable moves to a random vowel along a falling
-   phrase contour. Heard far off (low-passed, reverberant, quiet) it reads as people talking, never as words. */
+   phrase contour. Used only for the snatch of another station in the tuning sweep (the camp's muttering went on 7 Dec 2026). */
 const EFC_BRADIO_VOWELS = [[730, 1090], [570, 840], [300, 870], [270, 2290], [530, 1840], [660, 1720], [440, 1020]]; // F1, F2 (Hz)
 function efcBradioVoice(ctx, out, o) {
   const osc = ctx.createOscillator(); osc.type = 'sawtooth'; osc.frequency.value = o.pitch;
@@ -100,53 +100,19 @@ function efcBradioBuild(ctx) {
   // Camp: behind the listener and off to the sides, far away and reverberant
   const camp = efcBradioGain(ctx, 0.9), distance = efcBradioFilter(ctx, 'lowpass', 1300);
   camp.connect(distance); distance.connect(G.amb); distance.connect(efcBradioReverb(ctx)).connect(efcBradioGain(ctx, 0.5)).connect(G.amb);
-  const voices = [{ pitch: 112, pan: -0.7, level: 0.05 }, { pitch: 128, pan: -0.25, level: 0.04 }, { pitch: 98, pan: 0.55, level: 0.045 }, { pitch: 185, pan: 0.8, level: 0.025 }]
-    .map((v) => efcBradioVoice(ctx, camp, v));
   const fire = efcBradioGain(ctx, 0.5), firePan = ctx.createStereoPanner(); firePan.pan.value = -0.5;
   efcBradioLoop(ctx, efcBradioFire(ctx), fire); fire.connect(efcBradioFilter(ctx, 'lowpass', 2600)).connect(firePan).connect(camp);
   const wind = efcBradioGain(ctx, 0.35), windTone = efcBradioFilter(ctx, 'lowpass', 420);
   efcBradioLoop(ctx, efcBradioNoise(ctx, 6, true), wind); wind.connect(windTone).connect(camp);
-  // Walla: gruff Yantesian soldiers round the camp (ElevenLabs takes, assets/music/camp-walla.ogg), nearer and clearer than the murmur,
-  // about 7 dB under the radio at the default mix: clearly heard, not on top of the song
-  G.walla = efcBradioGain(ctx, 1.6); const wallaTone = efcBradioFilter(ctx, 'lowpass', 3200);
-  G.walla.connect(wallaTone); wallaTone.connect(G.amb); wallaTone.connect(efcBradioReverb(ctx, 1.8)).connect(efcBradioGain(ctx, 0.35)).connect(G.amb);
-  efcWallaLoad(ctx);
   // Scheduler 1.5 s ahead, so background-tab timer throttling does not gap it; idle while the camp is silent
   let nextClank = ctx.currentTime + efcBradioRand(4, 10);
   setInterval(() => {
     if (EFC_BRADIO.level < 0.01) return;
     const until = ctx.currentTime + 1.5;
-    for (const v of voices) v(until);
     while (nextClank < until) { efcBradioClank(ctx, camp, nextClank); nextClank += efcBradioRand(7, 22); }
-    efcWallaSchedule(ctx, G, until);
     windTone.frequency.setTargetAtTime(efcBradioRand(250, 650), ctx.currentTime, 1.5); // gusts
   }, 250);
   return G;
-}
-/* Camp walla: one take at a time from the packed file, sometimes overlapping the next speaker, each from its own spot round the fire */
-const EFC_WALLA_SEGS = [[0.0,14.556,0],[14.806,15.524,0],[30.58,11.448,1],[42.278,11.164,1],[53.692,14.526,2],[68.468,15.7,2],[84.418,9.004,3],[93.673,8.684,3],[102.606,10.696,1],[113.552,13.944,1],[127.747,10.549,0]]; // [start s, length s, voice] from tools/sfx/camp_walla.py
-const EFC_WALLA = { buf: null, loading: false, next: 0, recent: [], pans: [-0.6, 0.55, -0.2, 0.8] };
-function efcWallaLoad(ctx) {
-  const url = typeof efcMusicUrl === 'function' ? efcMusicUrl('camp-walla') : '';
-  if (!url || EFC_WALLA.loading) return;
-  EFC_WALLA.loading = true;
-  fetch(url).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((buf) => { EFC_WALLA.buf = buf; EFC_WALLA.next = ctx.currentTime + efcBradioRand(1.5, 3.5); }).catch(() => {});
-}
-function efcWallaSchedule(ctx, G, until) {
-  if (!EFC_WALLA.buf) return;
-  if (EFC_WALLA.next < ctx.currentTime - 2) EFC_WALLA.next = ctx.currentTime + 0.5; // back from a raid or a hidden tab
-  while (EFC_WALLA.next < until) {
-    let i = 0;
-    for (let k = 0; k < 8; k++) { i = Math.floor(Math.random() * EFC_WALLA_SEGS.length); if (!EFC_WALLA.recent.includes(i)) break; }
-    EFC_WALLA.recent.push(i); if (EFC_WALLA.recent.length > 4) EFC_WALLA.recent.shift();
-    const [off, len, voice] = EFC_WALLA_SEGS[i], t = EFC_WALLA.next;
-    const src = ctx.createBufferSource(), g = efcBradioGain(ctx, efcBradioRand(0.6, 0.95)), pan = ctx.createStereoPanner();
-    src.buffer = EFC_WALLA.buf; src.playbackRate.value = efcBradioRand(0.96, 1.02);
-    pan.pan.value = Math.max(-1, Math.min(1, EFC_WALLA.pans[voice] + efcBradioRand(-0.15, 0.15)));
-    src.connect(g).connect(pan).connect(G.walla); src.start(t, off, len);
-    // the next speaker cuts in before this one finishes about a third of the time, otherwise a short lull
-    EFC_WALLA.next = t + len / src.playbackRate.value * (Math.random() < 0.35 ? efcBradioRand(0.5, 0.8) : 1) + efcBradioRand(0.4, 3.5);
-  }
 }
 /* Static and a heterodyne whistle sliding into place, then the station fades in over it */
 function efcBradioTune() {
@@ -171,21 +137,27 @@ function efcBradioTune() {
 const EFC_BRADIO_PAN = { main: 0.35, hideout: 0.12, deploy: -0.15, raid: -0.15, solo: -0.15, multi: -0.15, arsenal: 0.2, skins: 0.2, classes: 0.2 };
 const EFC_BRADIO_CARRY = 12;
 function efcBradioSpace() {
+  if (EFC_BRADIO.handover === 'wait') return 'carried'; // the range radio is tuning in to the same song (66-efc-range-radio.js)
   if (MATCH.state === 'menu') return UI.flow || UI.busy || (typeof EFC_RANGE !== 'undefined' && EFC_RANGE.opening) ? 'carried' : 'bench';
   return 'distant';
 }
-/* The menu theme keeps playing (src/09g-music.js asks this): in the menus and their loading screens, then for a while into the match */
+/* The menu theme keeps playing (src/09g-music.js asks this): in the menus and their loading screens, then for a while into the match.
+   It only ever plays through the radio (owner, 7 Dec 2026: no shift after Press any key): until the audio context runs, the theme waits,
+   so it never starts dry on the title screen and then jumps into the radio band at the first press. */
 function efcMenuMusicWant() {
   if (typeof MUS === 'undefined' || MUS.off || document.hidden) return false;
-  if (MATCH.state === 'menu') return true;
+  if (typeof AU !== 'undefined' && (!AU.ctx || AU.ctx.state !== 'running')) return false;
+  if (MATCH.state === 'menu' || EFC_BRADIO.handover === 'wait') return true;
   return performance.now() < EFC_BRADIO.carryEnd;
 }
 /* Which space the radio is in; on entering the match, how long the song is carried (runs every frame, audio or not) */
 function efcBradioTrack() {
+  if (EFC_BRADIO.handover === 'wait' && performance.now() > EFC_BRADIO.handoverT + 8000) EFC_BRADIO.handover = 'done'; // never tuned in: let go
   const sp = efcBradioSpace();
   if (sp === EFC_BRADIO.space) return sp;
   if (sp === 'distant') {
-    const secs = typeof EFC_RANGE !== 'undefined' && EFC_RANGE.active ? 3 : EFC_BRADIO_CARRY;
+    // the range: a short crossfade into its own radio, which has picked the song up at the same point (efcBradioHandover)
+    const secs = typeof EFC_RANGE !== 'undefined' && EFC_RANGE.active ? 0.8 : EFC_BRADIO_CARRY;
     EFC_BRADIO.carryStart = performance.now(); EFC_BRADIO.carryEnd = EFC_BRADIO.carryStart + secs * 1000;
   }
   return (EFC_BRADIO.space = sp);
@@ -200,6 +172,17 @@ function efcBradioPlace() {
   }
   G.hp.frequency.setTargetAtTime(hp, t, 0.4); G.lp.frequency.setTargetAtTime(lp, t, 0.4); G.far.frequency.setTargetAtTime(far, t, 0.5);
   G.pan.pan.setTargetAtTime(pan, t, sp === 'carried' ? 0.15 : 0.6); G.space.gain.setTargetAtTime(gain, t, 0.5); G.wet.gain.setTargetAtTime(wet, t, 0.6);
+}
+
+/* The shooting range's radio takes the song over where it is (owner, 7 Dec 2026: no shift from the menu into the range).
+   Returns the track and the point in it, or null when no menu song is playing; the bench keeps carrying it until efcBradioHandover('done'). */
+function efcBradioHandover(state) {
+  const B = EFC_BRADIO;
+  if (state) { if (B.handover === 'wait') B.handover = state; return null; }
+  const L = typeof MUS !== 'undefined' ? MUS.el : null, a = L && !L.dead && L.playing ? L.els[L.cur] : null;
+  if (!a || a.paused || MUS.vol < 0.02 || typeof efcMenuTrack !== 'function') return null;
+  B.handover = 'wait'; B.handoverT = performance.now();
+  return { id: efcMenuTrack(), at: () => (L.playing && !a.paused ? a.currentTime : -1) };
 }
 
 /* ---------- Driving it from the game loop ---------- */

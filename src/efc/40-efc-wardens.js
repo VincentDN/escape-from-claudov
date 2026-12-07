@@ -236,6 +236,20 @@ function efcWardenAlert(b, foe, now, barkReady = false) {
     botLookAt(o, o.lastKnown, now, 1.5); o.decideT = Math.min(o.decideT, rand(0.2, 0.5));
   }
 }
+/* botSense seam: how fast a raid hostile's awareness of a seen enemy builds, as a share of the engine's (owner, 7 Dec 2026: the AI found
+   the player too fast). The Marksman runs his own sight (82-efc-marksman.js). */
+function efcAiSee(b, e) { return b.squad === 'w' || b.squad === 's' ? EFC.cfg.aiSee * (efcAiQuiet(b, e) ? EFC.cfg.aiQuietSee : 1) : 1; }
+/* Quiet phase (owner, 7 Dec 2026: "give them generous room to sneak around before fighting begins"): until a human fires his first shot
+   of the raid, a calm hostile (not warned, not in a fight, no contact for 10 s) sees him at EFC.cfg.aiQuietSee of the rate above and hears
+   his steps at EFC.cfg.aiQuietHear of the engine's range. A shot ends it for that human; a radio call or a hit ends it for that hostile. */
+function efcAiQuiet(b, e) {
+  if (!efcIsHumanEnt(e) || (b.squad !== 'w' && b.squad !== 's')) return false;
+  const now = MATCH.time;
+  if (!efcAiHumanQuiet(e)) return false;
+  return !b.visible && (b.tactic === 'roam' || !b.tactic) && now >= (b.warnT || 0) && now - (b.lastSeenT ?? -99) > 10 && now - (b.lastHitT ?? -99) > 10;
+}
+function efcAiHumanQuiet(e) { const G = e && e.efcGrace; return !!G && !(e.lastShotT > G.shot); }
+function efcAiHear(b, e) { return efcAiQuiet(b, e) ? EFC.cfg.aiQuietHear : 1; }
 /* botSense seam: extra reaction time (s) of a Warden that had not noticed anything when it first sees an enemy far away */
 function efcWardenReact(b, foe, now) {
   if (b.efcPost === undefined || b.efcPost < 0 || now - b.lastSeenT < 6 || now < b.warnT) return 0;
@@ -260,6 +274,12 @@ efcOn('tick', () => { for (const e of entities) if (efcIsHumanEnt(e)) efcGraceCh
 
 /* ---------- Damage, death, loot ---------- */
 efcOn('damage', (dmg, victim, attacker, weapon, head) => (efcRaidMode() && victim && victim.efcElite && !head ? dmg * EFC.cfg.wardenEliteCut : undefined));
+/* Hostile bots hit humans a little softer in raids (EFC.cfg.aiDmg; headshots unchanged). The vitals filter (23) asks for it before armour,
+   so the downed rule (23a) decides on the damage that will land. */
+function efcAiDmg(dmg, v, a, head) {
+  return efcRaidMode() && a && !head && !a.isPlayer && !(a.isRemote && !a.remoteBot) && (a.squad === 'w' || a.squad === 's') && efcIsHumanEnt(v) ? dmg * EFC.cfg.aiDmg : dmg;
+}
+efcProvide('damage:aiCut', efcAiDmg);
 /* Elite Warden? A guest knows the host's Wardens by their bot id: its own copy of the assignment is the same (same rule, same inserts) */
 function efcWardenIsElite(a) {
   if (a.efcElite) return true;
@@ -268,12 +288,16 @@ function efcWardenIsElite(a) {
 }
 /* One-shot rule: a single non-headshot hit (every pellet of the same shot) of a regular Warden leaves a human that was at full health
    with at least EFC.cfg.oneShotLeft health. Headshots and elite Wardens are unchanged. */
-efcOn('damage', (dmg, v, a, weapon, head) => {
+function efcOneShotCap(dmg, v, a, weapon, head) {
   if (!efcRaidMode() || !a || head || a.squad !== 'w' || !efcIsHumanEnt(v) || efcWardenIsElite(a)) return undefined;
   const S = v.efcShot, same = S && S.a === a && S.t === MATCH.time;
   if (!same) { if (v.health < 100) { v.efcShot = null; return undefined; } v.efcShot = { a, t: MATCH.time }; }
   return Math.max(0, Math.min(dmg, v.health - EFC.cfg.oneShotLeft));
-});
+}
+efcOn('damage', efcOneShotCap);
+// the downed rule (23a, earlier in the 'damage' chain) asks first, so a hit the rule caps never downs (a .50 or L96 body hit used to;
+// owner, 7 Dec 2026). Same shot asked twice gives the same cap.
+efcProvide('damage:oneShot', efcOneShotCap);
 efcOn('died', (v, a) => {
   if (!efcRaidMode() || !v || v.isPlayer || v.isRemote || v.squad !== 'w') return;
   v.efcPatrol = null; v.efcWaitAt = 0;

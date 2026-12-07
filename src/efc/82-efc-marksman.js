@@ -7,12 +7,14 @@
 EFC.cfg.mkMinWardens = 3;   // raids with fewer Wardens get no Marksman (Khamsin fields 3)
 EFC.cfg.mkRoofH = 3.5;      // m above the terrain for a nav node to count as roof (the 3 m crane platform and its railing stay out)
 EFC.cfg.mkRange = 120;      // m he engages at
+EFC.cfg.mkQuietRange = 0.5; // share of mkRange, and
+EFC.cfg.mkQuietNotice = 2;  // times the notice time, against a human who has not fired yet this raid (owner, 7 Dec 2026)
 EFC.cfg.mkFov = 1.25;       // rad, half-angle of his field of view around where he looks
-EFC.cfg.mkAim = 1.4;        // s of glint before his first shot of an engagement (never less than the bark lead)
-EFC.cfg.mkBolt = 1.7;       // s between shots
+EFC.cfg.mkAim = 2.0;        // s of glint before his first shot of an engagement (never less than the bark lead; 1.4 until 7 Dec 2026)
+EFC.cfg.mkBolt = 2.4;       // s between shots (1.7 until 7 Dec 2026)
 EFC.cfg.mkLose = 2.5;       // s out of sight before he gives up an aim
 EFC.cfg.mkShots = 2;        // shots before he relocates
-EFC.cfg.mkHit = [0.35, 0.7, 0.85]; // chance that his 1st, 2nd, 3rd+ shot of an engagement is on target (a miss passes close: near-miss cue)
+EFC.cfg.mkHit = [0, 0.45, 0.65]; // (7 Dec 2026, was 0.35, 0.7, 0.85: the first shot is always a warning) chance that his 1st, 2nd, 3rd+ shot of an engagement is on target (a miss passes close: near-miss cue)
 EFC.cfg.mkSkin = 'tempest'; // the cloaked outfit (06gc-tenues-defi.js)
 EFC.cfg.mkWeapon = 'l96';
 
@@ -148,7 +150,7 @@ function efcMkThreat(b, M) {
   for (const e of entities) {
     if (!efcIsHuman(e) || !e.alive || e.off || e.out || e.efcDowned || efcCall('dev:ignorePlayer', e)) continue;
     if (typeof efcWardenGrace === 'function' && efcWardenGrace(e)) continue;
-    const d = e.pos.distanceTo(b.pos); if (d > C.mkRange) continue;
+    const d = e.pos.distanceTo(b.pos); if (d > C.mkRange * (e !== M.target && efcAiHumanQuiet(e) ? C.mkQuietRange : 1)) continue; // quiet phase (40-efc-wardens.js)
     const dir = Math.atan2(-(e.pos.x - b.pos.x), -(e.pos.z - b.pos.z));
     if (e !== M.target && Math.abs(angDiff(look, dir)) > C.mkFov) continue;
     if (!lineClear(eye, entChest(e, at))) continue;
@@ -157,7 +159,7 @@ function efcMkThreat(b, M) {
   return best;
 }
 /* Seconds of continuous sight before he settles on someone: quicker up close and on a runner */
-function efcMkNotice(b, e) { const d = e.pos.distanceTo(b.pos); return 0.35 + d / 90 - (e.sprinting ? 0.25 : 0); }
+function efcMkNotice(b, e) { const d = e.pos.distanceTo(b.pos); return (0.35 + d / 90 - (e.sprinting ? 0.25 : 0)) * (efcAiHumanQuiet(e) ? EFC.cfg.mkQuietNotice : 1); }
 function efcMkLog(k, b, extra) { if (EFC_MK.log) EFC_MK.log.push(Object.assign({ k, t: MATCH.time, glint: b.efcMkGlint }, extra || {})); }
 
 /* The telegraph: a 'marksman' bark (priority 4: never dropped, on the radio bus), then at least its lead before any shot */

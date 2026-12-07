@@ -5,7 +5,7 @@
    (the radio crackle, the voice and the coloured tooltip are in 50-efc-ui-radio.js). Telegraphing rule: the call comes first, and
    only EFC.cfg.lostLead seconds later one or two Wardens of the nearest post with idle members walk out to the wiped post (a patrol leg
    there and back, efcPatrol), on alert. One call per wipe; a post that gets a living member again can be wiped and called again. */
-for (const [k, v] of Object.entries({ lostWait: 4, lostCalm: 3, lostLead: 3 })) if (EFC.cfg[k] === undefined) EFC.cfg[k] = v;
+for (const [k, v] of Object.entries({ lostWait: 12, lostCalm: 6, lostLead: 3 })) if (EFC.cfg[k] === undefined) EFC.cfg[k] = v;
 const EFC_CALLSIGNS = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', 'India', 'Juliet', 'Kilo', 'Lima', 'Mike', 'November'];
 const EFC_LOST = { next: 0, calmSince: 0, pending: [], log: null };
 

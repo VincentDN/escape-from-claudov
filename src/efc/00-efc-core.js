@@ -16,6 +16,9 @@ const EFC = {
     // raid start: no Warden starts within wardenStartR of an insert in use or in sight of it; for bubbleTime s Warden goals stay
     // out of bubbleR around used inserts; insertion grace (Wardens cannot detect a human) for graceTime s or until it fires or moves graceMove m
     wardenStartR: 50, bubbleR: 45, bubbleTime: 90, graceTime: 8, graceMove: 10,
+    aiSee: 0.7, // raid Wardens and Scavengers build sight awareness at this share of the engine's rate (owner, 7 Dec 2026: too fast)
+    aiQuietSee: 0.4, aiQuietHear: 0.5, // until a human fires his first shot: sight rate and footstep range against him (efcAiQuiet)
+    aiDmg: 0.8, // raid: share of a hostile bot's non-headshot damage a human takes, before armour (owner, 7 Dec 2026: died too fast)
     oneShotLeft: 5, // a single non-headshot hit of a regular Warden leaves a full-health human at least this much health
     searchTime: { crate: 2, locker: 2.5, bag: 1.5, body: 2, drop: 0.3 }, interactR: 2.2,
     bagBase: 8, // kg carried without a backpack

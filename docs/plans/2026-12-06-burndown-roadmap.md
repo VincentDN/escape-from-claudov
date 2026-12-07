@@ -60,6 +60,7 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Progression | BD-18a to BD-18d, in order |
 | Weapon modding | BD-19a to BD-19h, see the lanes in its section |
 | Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
+| Range | BD-21 (after BD-20), BD-16 |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
 
@@ -297,12 +298,39 @@ C30 and transmog slots. Own save key `efc_look_v1`. Owner answers are in the pla
 | BD-20e | C31-7 appearance screen, C31-12 transmog slots, C31-8 first person (our own arms only) | C31-8 is in the viewmodel lane: not with BD-03, BD-05, BD-19f. C31-7 adds its hideout button next to C30's. |
 | BD-20f | C31-9 online check, C31-10 ship | Two-client test: run alone. |
 
+### BD-21 Range rebels on the radio platform, "Show controls" popup (C32) · M · after BD-20
+
+Owner, 7 Dec 2026. **Needs the militia models** (BD-20, C31-1 to C31-5 at least): the rebels wear militia looks, not Warden outfits.
+What: on the shooting range's raised platform with the radio (`66-efc-range-radio.js`, crate at x -6.4..-5.7, z 18.5..19.1), three
+rebel militiamen stand around in relaxed poses:
+- one **leans back against the wall, smoking** (cigarette in hand, a small ember glow and a thin smoke wisp from the C25 smoke, raised to
+  the mouth every 8 to 15 s);
+- one **leans forward on the railing, arms crossed** on it;
+- the third is the agent's choice in the same spirit (for example sitting on an ammo crate by the radio, rifle across his knees).
+Rules:
+1. Poses are data (a pose table with bone angles, like `operator/poses.json` in Partisan, or the engine's pose format in `06ab-anim.js`),
+   with a slow idle breath and weight shift; no walking, no weapons fired, not hostile, not targetable (shots pass through, or hit with
+   no effect; never killable).
+2. **Heads do not track the player.** Only when the player comes within about 2.5 m does that rebel turn his head (and eyes, if the rig
+   has them) to look at him, eased over 0.4 s, clamped to a natural neck range; he looks away again when the player leaves.
+3. Approaching the **arms-crossed rebel** (within 2 m, facing him) shows a small dialogue-style prompt in the bodycam OSD style:
+   "[F] Show controls". Pressing it opens a **simple popup listing every control**, built from the live key binds (`08a-binds.js`
+   `BIND_DEFS` and `Settings.binds`, so rebound keys show correctly) plus the fixed keys (hold R mag check, B fire selector, Alt
+   free-look, X Time Dilation once C30 lands, Caps Lock dev slow-mo only with dev mode). Grouped: Move, Combat, Weapon, Inventory,
+   Other. Closes with Escape, F or a click; keyboard operable; pauses nothing (the range keeps running).
+4. Range only; nothing in raids. No new audio (owner rule: keep audio quiet), except an optional soft UI click on open.
+Files: `src/efc/66-efc-range-rebels.js` (placement, poses, look-at), `50-efc-ui-controls.js` (prompt and popup). Range only, so it runs
+beside any lane except BD-20 itself.
+Test: `tools/dev/efc/test-range-rebels.mjs`: three rebels on the platform, heads still at 6 m and turned at 2 m, prompt only near the
+arms-crossed rebel, popup lists every bind (rebind one key and check it updates), Escape closes. Screenshot of the platform and the
+popup at 1280 by 720 in `outbound/wip-images/`.
+
 ## 3. Suggested burndown order
 
 Wave 1 (five threads, plus the BD-20a sheet): BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-17. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
+Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown
 

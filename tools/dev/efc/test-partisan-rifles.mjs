@@ -16,7 +16,7 @@ try {
       const triangles = level => Object.values(level).reduce((sum, mesh) => sum + (mesh?.index.count || 0) / 3, 0);
       return {
         id, armed: arms.slots[0]?.def.id === id,
-        body: gun.group.children.some(node => node.isMesh),
+        body: (() => { let mesh = false; gun.group.traverse(node => { if (node.isMesh && node.parent !== gun.mag) mesh = true; }); return mesh; })(),
         magazine: gun.mag.children.some(node => node.isMesh),
         world: world.group.children.length,
         lod: triangles(geo.lo) > 0 && triangles(geo.lo) < triangles(geo.hi),

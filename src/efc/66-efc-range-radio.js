@@ -124,7 +124,7 @@ function efcRadioPlay() {
   let p; try { p = EFCR.el.play(); } catch (e) { p = null; }
   if (p && p.then) p.then(() => { EFCR.blocked = false; }, (e) => { if (e && e.name === 'NotAllowedError') EFCR.blocked = true; });
 }
-/* The page reloads into the range, so the first play can be refused until the player clicks or presses a key */
+/* A typed #range URL reloads the page into the range, so the first play can be refused until the player clicks or presses a key */
 function efcRadioUnblock() { if (EFCR.blocked && EFC_RANGE.active) { efcRadioGraph(); efcRadioPlay(); } }
 addEventListener('pointerdown', efcRadioUnblock, true);
 addEventListener('keydown', efcRadioUnblock, true);
@@ -139,7 +139,9 @@ function efcRadioSwitch() {
   return true;
 }
 function efcRadioStart() {
-  EFCR.on = true; EFCR.track = ''; EFCR.played = []; EFCR.drift = rand(EFC_RADIO.drift[0], EFC_RADIO.drift[1]);
+  EFCR.on = true; EFCR.track = ''; EFCR.played = []; EFCR.gap = 0; EFCR.drift = rand(EFC_RADIO.drift[0], EFC_RADIO.drift[1]);
+  const N = EFCR.nodes; // a later visit in the same tab: the graph is still there, silenced when the range was left
+  if (N) { N.out.gain.cancelScheduledValues(AU.ctx.currentTime); N.out.gain.value = EFC_RADIO.gain; }
   const from = typeof efcBradioHandover === 'function' ? efcBradioHandover() : null; // the menu song, if one is playing
   if (from && efcMusicUrl(from.id)) efcRadioTune(from.id, from); else { if (from) efcBradioHandover('done'); efcRadioTune(efcRadioPick()); }
 }
@@ -157,5 +159,15 @@ function efcRadioTick(dt) {
 }
 efcOn('tick', (dt) => efcRadioTick(dt));
 efcOn('raid:begin', () => { if (EFC_RANGE.active) efcMusicEnd(true); }); // after 46-efc-music.js began its beds: none on the range
-efcOn('match:left', () => { if (EFCR.el) EFCR.el.pause(); });
+efcOn('match:left', () => { if (EFCR.el && !EFC_RANGE.active) EFCR.el.pause(); }); // the range itself is left through efcRadioLeave
+/* Leaving the range in place (owner, 7 Dec 2026: no reload, the song goes on): the set falls silent, its static included, and the song it
+   was playing goes back to the menu's bench radio at the same point (efcBradioTakeBack), the reverse of efcBradioHandover */
+function efcRadioLeave() {
+  const el = EFCR.el, N = EFCR.nodes;
+  const song = el && EFCR.on && EFCR.track && !el.paused && !el.ended ? { id: EFCR.track, at: el.currentTime } : null;
+  if (el) el.pause();
+  if (N) { const t = AU.ctx.currentTime; N.out.gain.cancelScheduledValues(t); N.out.gain.setValueAtTime(N.out.gain.value, t); N.out.gain.linearRampToValueAtTime(0, t + 0.15); }
+  EFCR.gap = 0;
+  if (song && typeof efcBradioTakeBack === 'function') efcBradioTakeBack(song.id, song.at);
+}
 efcProvide('range:radio', () => ({ on: EFCR.on, track: EFCR.track, played: EFCR.played.slice(), graph: !!EFCR.nodes, blocked: EFCR.blocked }));

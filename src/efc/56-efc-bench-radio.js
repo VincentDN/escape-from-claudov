@@ -5,7 +5,7 @@
    the ElevenLabs soldier takes) was removed on 7 Dec 2026 (owner: "remove the background walla from the intro workbench").
    The theme element (MUS.el, src/09g-music.js, looped by 46-efc-music.js) is routed into the radio once the audio context exists; its
    volume stays Music x Volume. The bed and camp follow the same setting and fade out when a raid loads. */
-const EFC_BRADIO = { g: null, wired: null, playing: false, started: false, level: 0, space: '', carryStart: 0, carryEnd: 0, handover: '', handoverT: 0 };
+const EFC_BRADIO = { g: null, wired: null, playing: false, started: false, level: 0, space: '', carryStart: 0, carryEnd: 0, handover: '', handoverT: 0, takeBack: false };
 const efcBradioRand = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- Building blocks ---------- */
@@ -132,7 +132,7 @@ function efcBradioTune() {
 /* ---------- Which song (owner, 7 Dec 2026) ----------
    A new player's first visit always plays the Yantis anthem take A, from Press any key through the menu into the range. On each later
    visit the radio plays the next of the other approved songs in turn (anthem B and C, the lament's two takes, then A again). The pick
-   holds for the whole tab session, so coming back from the range (a page reload) keeps the same song. Only while the Options radio
+   holds for the whole tab session (a page reload keeps the same song; coming back from the range carries its song, efcBradioTakeBack). Only while the Options radio
    track is left on its default (the anthem A): a track the player chose there is kept. */
 const EFC_BRADIO_CYCLE = ['radio-yantis-b', 'radio-yantis-c', 'radio-lailo-a', 'radio-lailo-b', 'radio-yantis-a'];
 let efcBradioVisit = '';
@@ -208,6 +208,26 @@ function efcBradioHandover(state) {
   return { id: efcMenuTrack(), at: () => (L.playing && !a.paused ? a.currentTime : -1) };
 }
 
+/* Back from the shooting range, in place (owner, 7 Dec 2026: no tab reload, the song goes on): the menu theme takes the range radio's song
+   over at the point it had reached, with no tuning sweep. If the range radio had moved on to another song, that song becomes the tab's
+   menu song while the Options radio track is on its default; with a track chosen in Options the menu goes on with it where it was. */
+function efcBradioTakeBack(id, at) {
+  if (typeof MUS === 'undefined' || !id || !(at >= 0)) return false;
+  if (id !== efcMenuTrack()) {
+    if (Settings.menuTrack !== 'radio-yantis-a' || !efcMusicUrl(id)) return false;
+    efcBradioVisit = id;
+    try { sessionStorage.setItem('efcRadioSong', id); } catch (e) { /* storage unavailable */ }
+    efcMenuTrackChange();
+  }
+  if (!MUS.el && MUS.url) MUS.el = efcLoopNew(MUS.url, null);
+  const L = MUS.el; if (!L || L.dead) return false;
+  efcLoopPause(L); L.cur = 0;
+  const a = L.els[0], seek = () => { try { a.currentTime = at; } catch (e) { /* not seekable: from the top */ } };
+  if (a.readyState >= 1) seek(); else a.addEventListener('loadedmetadata', seek, { once: true });
+  EFC_BRADIO.takeBack = true; EFC_BRADIO.handover = 'done';
+  return true;
+}
+
 /* ---------- Driving it from the game loop ---------- */
 function efcBradioTick(dt) {
   efcBradioTrack();
@@ -223,7 +243,8 @@ function efcBradioTick(dt) {
   // the tuning sweep each time the theme starts in the menus
   const playing = !!(L && L.playing && MATCH.state === 'menu');
   // not on the first start: the press that leaves the title screen only switches the radio on (owner, 6 Dec 2026)
-  if (playing && !EFC_BRADIO.playing) { if (EFC_BRADIO.started) efcBradioTune(); EFC_BRADIO.started = true; }
+  // nor back from the range: the song comes straight back from its radio (efcBradioTakeBack)
+  if (playing && !EFC_BRADIO.playing) { if (EFC_BRADIO.started && !EFC_BRADIO.takeBack) efcBradioTune(); EFC_BRADIO.started = true; EFC_BRADIO.takeBack = false; }
   EFC_BRADIO.playing = playing;
   // bed and camp: Music x Volume in the menus (not while a raid loads), faded out otherwise
   const want = MATCH.state === 'menu' && !UI.flow && !document.hidden && !(typeof MUS !== 'undefined' && MUS.off) ? 1 : 0;

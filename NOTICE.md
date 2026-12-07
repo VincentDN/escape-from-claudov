@@ -101,3 +101,20 @@ The PP-19-01 gun model, first-person arms and clips (`src/efc/18c-efc-pp19.js`, 
 as CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: textures converted to WebP, clips resampled, the gun's meshes
 frozen at the idle pose for our own viewmodel. The arms in the file look like a game rip, so it is committed only sealed
 (`assets/fppack-sealed.enc`) and opened when the site is built (owner's decision, 7 December 2026). Not under the MIT License.
+
+## Low-poly test rifles (range new-guns table)
+
+The gun meshes in `assets/guns/` (used by `src/efc/18d-efc-glbguns.js`) come from Sketchfab, each marked by its own file metadata as
+**CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Not under the MIT License. Credits:
+
+- `vz58.glb`: "Low-Poly vz.58" by TastyTony, https://sketchfab.com/3d-models/low-poly-vz58-ae3ef83660ea4616aedb179f5a774038
+- `vz58b.glb`: "low-poly Sa vz.58" by D.U., https://sketchfab.com/3d-models/low-poly-sa-vz58-6c93b39c293b4930833df7635ca01c99
+- `ia2.glb`: "Low Poly IMBEL IA2 (2010)" by BixFeo, https://sketchfab.com/3d-models/low-poly-imbel-ia2-2010-3ada7d5bf09145148e2589355e78cfb1
+- `m4a1.glb`: "Low Poly Colt M4A1" by puresaltt, https://sketchfab.com/3d-models/low-poly-colt-m4a1-de142447b4d047bbb0311c2974520f1e
+- `g3.glb`: "Low-Poly Modernized G3" by notcplkerry, https://sketchfab.com/3d-models/low-poly-modernized-g3-e2eb7378fd7a41c5bdeace2764bd1a8b
+- `bren.glb`: "Low-Poly CZ 805 Bren" by TastyTony, https://sketchfab.com/3d-models/low-poly-cz-805-bren-ffc93e9963ab4566b8908f57209f98a1
+- `badger.glb`: "low-poly Q Honey Badger" by D_U, https://sketchfab.com/3d-models/low-poly-q-honey-badger-72e54e4bdf894b87bfa7297761902296
+
+Changes (7 December 2026): files shrunk (gltf-transform prune, weld, quantize); in the game the meshes are baked at rest into our gun
+frame, recoloured in our own palette, loose rounds and spare magazines left out, and the G3's sight and magnifier kept apart for a later
+attachment. No animation or arms from the files are used.

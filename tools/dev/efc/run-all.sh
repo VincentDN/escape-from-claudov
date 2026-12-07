@@ -73,6 +73,7 @@ run node tools/dev/efc/test-weaponmods.mjs
 run node tools/dev/efc/test-partisan-rifles.mjs
 run node tools/dev/efc/test-rpk-custom.mjs
 run node tools/dev/efc/test-glbguns.mjs
+run node tools/dev/efc/test-muzzle-tracers.mjs
 run node tools/dev/efc/test-stg44.mjs
 run node tools/dev/efc/test-preview-close.mjs
 run node tools/dev/efc/test-simoun-sun.mjs

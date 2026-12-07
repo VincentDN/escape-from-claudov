@@ -25,7 +25,7 @@ try {
     Settings.efcShotFx = true; Settings.efcFlashV4R = true;
     return { on, impact, gone, off };
   });
-  assert.ok(run.on.smoke >= 5 && run.on.streaks >= 20 && run.on.tracers >= 1, JSON.stringify(run.on));
+  assert.ok(run.on.smoke >= 5 && run.on.streaks >= 20, JSON.stringify(run.on)); // C38: the per-shot trail gave way to real tracers (test-tracers.mjs)
   assert.ok(run.impact >= 11, 'metal impact throws streaks');
   assert.equal(run.gone, 0, 'streaks die within a second');
   assert.equal(run.off.streaks, 0); assert.ok(run.off.sparks > 0, 'setting off: the engine sparks are back');

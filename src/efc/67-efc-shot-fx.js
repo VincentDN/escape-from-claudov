@@ -118,10 +118,11 @@ function efcStreakUpdate(dt) {
 }
 
 /* The player's shot: called from playerShotFx (src/08-player.js); true means the engine skips its own smoke and sparks */
-function efcShotFx(d, f, muzzle, ads) {
-  if (muzzle && typeof efcFlashWorld === 'function') efcFlashWorld(muzzle.clone().addScaledVector(f, 0.08), f, d); // C25-4 light pulse and side jets
+function efcShotFx(d, f0, muzzle, ads) {
+  const f = typeof efcMuzzleDir === 'function' ? efcMuzzleDir(f0) : f0; // C38: smoke and embers push along the barrel (67b-efc-muzzle.js)
+  if (muzzle && typeof efcFlashWorld === 'function') efcFlashWorld(muzzle.clone().addScaledVector(f, 0.04), f, d); // C25-4 light pulse and side jets
   if (!efcShotFxOn() || !muzzle) return false;
-  const m = muzzle.clone().addScaledVector(f, 0.08), quiet = !!d.silent, aim = ads > 0.5;
+  const m = muzzle.clone().addScaledVector(f, 0.04), quiet = !!d.silent, aim = ads > 0.5;
   const K = EFC_SHOTFX.smoke, E = EFC_SHOTFX.spark;
   const puffs = quiet ? 2 : K.n + (d.loud ? 1 : 0), a0 = K.a * (quiet ? 0.45 : 1) * (aim ? 0.45 : 1) * EFC_SHOTFX.smokeK;
   for (let i = 0; i < puffs; i++) {
@@ -134,7 +135,7 @@ function efcShotFx(d, f, muzzle, ads) {
     const sd = new THREE.Vector3(-f.z, 0, f.x).normalize().multiplyScalar((Math.random() < 0.5 ? -1 : 1) * E.side);
     efcStreakFan(m, f.x + sd.x, f.y, f.z + sd.z, Math.round(rand(E.n[0], E.n[1])), E.spread, E.speed[0], E.speed[1]);
   }
-  if (!quiet) { const T = EFC_SHOTFX.tracer; efcStreak(m.x, m.y, m.z, f.x * T.speed, f.y * T.speed, f.z * T.speed, T.life, T.width, T.len, true); } // the shot's own bright trail
+  if (!quiet && Settings.efcTracers === false) { const T = EFC_SHOTFX.tracer; efcStreak(m.x, m.y, m.z, f.x * T.speed, f.y * T.speed, f.z * T.speed, T.life, T.width, T.len, true); } // the shot's own bright trail (C38: only with tracers off; 67c-efc-tracers.js)
   return true;
 }
 

@@ -965,7 +965,7 @@ function netApply(id, P) {
     const hit = !e.weapon.silent || efcRaidMode() ? rayWorld(muzzle.x, muzzle.y, muzzle.z, dir.x, dir.y, dir.z, 120) : null;
     if (!e.weapon.silent) {
       const end = muzzle.clone().addScaledVector(dir, hit ? hit.t : 80);
-      FX.tracers.add(muzzle, end); kcEvent('ray', { a: muzzle.clone(), b: end.clone(), tr: true, flesh: false, head: false, dir: dir.clone() });
+      if (typeof efcTracerNetRound !== 'function' || efcTracerNetRound(e, f)) FX.tracers.add(muzzle, end, undefined, e); // C38: every Nth round, coloured by side kcEvent('ray', { a: muzzle.clone(), b: end.clone(), tr: true, flesh: false, head: false, dir: dir.clone() });
     }
     if (efcRaidMode()) efcNearMiss(e, muzzle, dir, hit ? hit.t : 120, null); // raid: near-miss cues for my player (src/efc/80-efc-near-miss.js)
     e.recoil = 0.05;

@@ -232,6 +232,25 @@ Files: new `src/efc/18e-efc-sight-cal.js` (generated table), `src/efc/67b-efc-mu
 
 ## 7. Owner decisions
 
+Decided by the owner on 7 December 2026 ("yes" to the three recommendations, then "approved do BD27 now"):
+**D1 = A** (shots follow the sight line in aim), **D2** = every 4th round, red-orange for us and green for the Wardens,
+**D3** = 400 m/s visual speed.
+
+## 8. Build status
+
+- S3 muzzle mapping: `src/efc/67b-efc-muzzle.js`; seams in `src/07c-controller.js` (`ctlShoot`), `src/08-player.js` (`playerShotFx`),
+  `src/efc/67-efc-shot-fx.js`. Effects now within 0.01 px of the drawn tip at 1080p on 10 guns (were 23 to 138 px off).
+- S4 tracers: `src/efc/67c-efc-tracers.js` patches the engine's `Tracers` class, so every caller uses them; seams in `src/07-bots.js`
+  (`fireRay` passes the shooter) and `src/09c-net.js` (remote shots). Settings, Video: "Bullet tracers". The C25 per-shot white trail
+  only comes back with tracers off.
+- S1 calibration: `tools/dev/efc/sight-calibrate.mjs` (depth renders, ring apertures and notches) writes `src/efc/18e-efc-sight-cal-data.js`;
+  `src/efc/18f-efc-sight-cal.js` applies it (seams in `src/06-weapons.js`: `vmEquip`, and the aim rotation in `updateViewmodel`).
+  Guns the tool cannot measure keep their hand numbers; it prints them.
+- S2: `efcAimDir` (18f), one seam in `ctlShoot`.
+- Test: `tools/dev/efc/test-muzzle-tracers.mjs` (in run-all).
+
+### Earlier list of choices
+
 - **D1 Shot direction in aim**: A, shots follow the sight line (recommended), or B, sights pinned to the centre.
 - **D2 Tracer rate and colours**: every 4th round, red-orange for us, green for the Wardens (recommended), or every round, or one colour.
 - **D3 Tracer speed**: 400 m/s visual (recommended, readable) or real speed (700 to 900 m/s, barely seen).

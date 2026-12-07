@@ -9,7 +9,7 @@
      with screws between them, a lattice of filleted triangles below; a tan rail riser on its rear half with a slot window, and the
      black gas tube cover showing above its front half;
    - compact tan tube red dot on a tall bracket: big side turret and small top turret with slotted caps, a rear brightness knob;
-   - translucent waffle 40-round magazine with the double stack of rounds showing, a clear baseplate; slotted muzzle brake.
+   - tan waffle 40-round magazine, its pockets a darker smoky tan with the rounds faintly showing, a tan baseplate; slotted muzzle brake.
    Look target for weapon modding (W1-W12, BD-19) and the FPS weapon rework (BD-24). The plain RPK is not changed by this file.
    Range only (lootW 0): it lies on the shooting range table with every other gun. */
 const EFC_RPKC = {
@@ -40,8 +40,8 @@ function efcRpkcMaterials() {
     knob: mk(0x5d5a44, 0.5, 0.3, 'paint'), // accent: olive-bronze turret caps and knobs
     brass: mk(0xb58f3e, 0.32, 0.95, 'smooth'),
     tip: mk(0x8a4b2a, 0.42, 0.75, 'smooth'), // copper bullet tips
-    clear: new THREE.MeshStandardMaterial({ color: 0x98a2a8, roughness: 0.2, metalness: 0.0, transparent: true, opacity: 0.3, depthWrite: false }),
-    clearRib: new THREE.MeshStandardMaterial({ color: 0xaab3b8, roughness: 0.16, metalness: 0.0, transparent: true, opacity: 0.45, depthWrite: false }),
+    clear: new THREE.MeshStandardMaterial({ color: 0x8a7552, roughness: 0.4, metalness: 0.0, transparent: true, opacity: 0.82, depthWrite: false }), // tan smoke polymer (owner 7 Dec: more opaque, tan like the grip)
+    clearRib: mk(0x76623f, 0.6, 0.04, 'paint'), // the waffle ribs and baseplate: the grip's tan, solid
   });
   return EFC_RPKC_MATS;
 }

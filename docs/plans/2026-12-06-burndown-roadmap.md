@@ -43,12 +43,17 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
     stop new work. Commit and push often (at least after every step), so a thread cut off by the limit or a full context loses
     nothing; before it stops, write the next step into `SOL-PROGRESS.md`.
 
+11. **Reference images that cannot go in this public repo** (third-party photos, renders, stock, frames from other games): never commit
+    them. Put them in the private project files and, when the session can reach the owner's PC, also deliver them to
+    `D:\SynologyDrive\Dropbox\KCC 25-26\KCC PROJECT 25-26\PARTISAN PROJECT\1. PROJECT\Roadmap Images Unsorted` (owner, 7 Dec 2026).
+    The card or doc names the files and says where they are; it never links them as repo paths. Our own screenshots still follow rule 8.
+
 **Running cards in parallel.** Cards in the same lane touch the same files; run at most one per lane at a time.
 
 | Lane | Cards |
 | --- | --- |
 | Viewmodel (`06f-hands.js`, `68`, `69`, `74`, `76`) | BD-03, BD-04, BD-05, BD-19f, BD-20e |
-| Menu UI (`build.py`, `50-efc-ui-menu.js`, `57-efc-title.js`) | BD-00 |
+| Menu UI (`build.py`, `50-efc-ui-menu.js`, `57-efc-title.js`) | BD-00, BD-26 |
 | Enemies (`07*.js`, `40*`, `45b`/`45d`/`45g`, `81`, `82*`, `83*`, new `84*`/`85*`) | BD-25, BD-06, BD-07, BD-08, BD-09 |
 | Tests | BD-02 (alone on the machine: two-client tests break under CPU load) |
 | Map and HUD (`64`, new map module) | BD-10 |
@@ -132,6 +137,34 @@ player armour (`23-efc-vitals.js`) is a flat damage cut.
 Files: `45b-efc-barks.js`, `45d-efc-bark-voice.js`, new `45g-efc-pain.js` (vocals, plates, reactions), `81-efc-warden-outfits.js`
 (plates flag only), the `barks` pack, `docs/barks.md`. Lane: Enemies (not with BD-06 to BD-09 at once); the plate part touches damage,
 so run the suite. Before BD-07 Heavy Warden if possible (the Heavy is the obvious plate wearer).
+
+### BD-26 "This Is Yantis" intro animatic (C37) · M · P2 (owner, 6 Dec 2026, via Sheepdog; ranked 7 Dec)
+
+Owner's note (Sheepdog, 6 Dec): "Slow pan past a church and beautiful mountains. *This is YANTIS...* Helicopter overhead. Depicting
+slow pans of occupiers executing civilians, loading them on a truck (hands behind back). *THEY HAVE TAKEN IT FROM YOU. THEY HAVE
+TAKEN YOUR LAND.*" A short in-engine animatic (about 45 to 75 s) that sets up the war before the player's first raid.
+Mood reference: the Khor Virap photos of BD-23 (`range-hideout/view-reference/`, project files and the owner's Roadmap Images Unsorted
+folder; the portrait one, a stone church tower against a huge snow wall, is the opening frame). Same mountain as the hideout's view:
+the central range of Yantis, so the player later recognises it from the balcony.
+Shots, all slow (camera on splines, 8 to 15 s each, cuts on black or slow dissolves):
+1. A long, slow pan past a **stone church on a rocky spur** with the snow-capped mountain behind, birds, wind; title card in the
+   brush script, floating in the world like the range's painted walls (`66-efc-range-script.js`): **THIS IS YANTIS...**
+2. A **helicopter** (or a flight of them) passes low overhead; the camera tilts to follow; rotor wash and sound swell.
+3. Slow pans over a village square: **occupiers** marching **civilians**, hands behind their backs, onto a **truck**; an execution
+   is shown **without gore**: the shot is framed wide or cuts away on the gunshot (the tone of the 6 Dec execution horror, not a
+   spectacle). Title cards: **THEY HAVE TAKEN IT FROM YOU**, then **THEY HAVE TAKEN YOUR LAND**.
+4. Fade to the title screen (`57-efc-title.js`).
+Rules: own content only (no real monastery recreated: an original church in the same spirit; occupier look = the Warden outfits;
+civilians = new simple outfits from the soldier rig, no faces in close-up); plays once on first launch and from a menu entry
+"Intro", skippable with any key after 1 s; respects muted audio settings; a Video setting turns it off; text in English with the
+Yantis script decode effect where it fits. Sound: wind, birds, distant bells, the helicopter, truck engine, muffled orders in the
+invented bark language; a low drone or the lament from `yantis-songs-2` under the title cards (owner to pick).
+Build: `src/efc/58-efc-intro-animatic.js` (shot list as data: camera keys, actors, timings, captions), a small set location
+outside the raid maps, actors posed with the existing soldier rig (hands-behind-back pose as data). Test: a headless run that steps
+the timeline and writes a contact sheet (one frame per shot) to `outbound/wip-images/`; no audio playback.
+Related, not in this card: the owner's 3 Dec "RPG ambush, this is Yantis" playable tutorial (Sheepdog, `inbound/discord/sheepdog.md`
+in vdn-internal) uses the same title lines in the world; card it after this one.
+Lane: Menu UI (title hand-off) plus a new set; not with BD-00.
 
 ### BD-01 Withdrawn: weapon packs deprecated
 
@@ -479,7 +512,8 @@ What the keyframe shows, to match:
 snow-capped mountain**, the central mountain range of Yantis. Somewhere there is a **balcony** (a ledge or gallery off the cave, with a
 rail or sandbag lip) where the player can **step out and look over the surroundings**. Mood and composition reference: two photos of
 Khor Virap in front of a snow-capped peak (third-party photos, one a stock image, so kept only in the private project files,
-`range-hideout/view-reference/`, never in this repo). Take from them, not the landmark itself:
+`range-hideout/view-reference/` and the owner's Roadmap Images Unsorted folder, never in this repo; the third, a portrait shot of the
+church against the snow wall, is shared with BD-26). Take from them, not the landmark itself:
 - a lone, near-symmetrical **snow cone** filling much of the sky, its lower slopes blue with haze, standing over a wide flat valley;
 - a **deep, saturated blue sky**, crisp air, a few wisps of cloud on the peak;
 - the foreground as **terraced rock and stone walls** on a spur, with green grass and a few trees, so the hideout feels perched;
@@ -515,7 +549,7 @@ Ranked last; no lane until step 2.
 
 Wave 1 (five threads, plus the BD-20a sheet): BD-24 (P0: contract test, render tool, AK-47 pilot), BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-25 (P1), BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
-Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
+Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c, BD-26.
 Then: the BD-24 batches, BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown

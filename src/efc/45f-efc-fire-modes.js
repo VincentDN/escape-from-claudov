@@ -13,7 +13,7 @@ const EFC_FIRE_MODES = {
   famas: ['semi', 'burst', 'auto'], // FAMAS F1: semi or auto on the trigger guard, plus the 3-round burst selector behind the magazine
   stg44: ['semi', 'auto'], // push-through selector, E (semi) and D (auto)
   sks: ['semi'],
-  ak74m: ['auto', 'semi'], ak15k: ['auto', 'semi'], rpk: ['auto', 'semi'],
+  ak74m: ['auto', 'semi'], ak15k: ['auto', 'semi'], rpk: ['auto', 'semi'], rpkc: ['auto', 'semi'],
   g3: ['semi', 'auto'], // G3A3: S, E, F
   m16: ['semi', 'auto'], // M16A1: SAFE, SEMI, AUTO (burst came with the A2)
   spear: ['semi', 'auto'], spearretro: ['semi', 'auto'],

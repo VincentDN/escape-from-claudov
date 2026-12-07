@@ -1,7 +1,7 @@
 /* The range's new-guns table (owner, 7 Dec 2026: "an extra table, we'll use this table for newly added gun testing"): one steel cabinet
    against the right-hand wall, behind the spawn (turn round from the main table), with a yellow and black hazard edge so it reads as the
-   test bench. It holds every weapon marked efcTest (18c-efc-pp19.js: the PP-19-01 pack and native variants), muzzles to the wall, and
-   nothing else; the main table leaves them out (efcRangeWeaponKeys). Looking at one and pressing F takes it, as on the main table.
+   test bench. It holds every weapon marked efcTest, muzzles to the wall, and nothing else (empty since the PP-19-01 test ended on 7 Dec:
+   the native variant became a regular gun, 18c-efc-pp19.js); the main table leaves them out (efcRangeWeaponKeys). Looking at one and pressing F takes it, as on the main table.
    A new test gun only needs efcTest: true on its WEAPONS entry. */
 const EFC_TESTGUNS = { x0: -4.9, x1: -5.9, z0: 1.4, len: 3, step: 0.72 }; // front face (towards the range), back face, first slot end
 
@@ -38,5 +38,5 @@ function efcTestGunsBuild(grp) {
     } catch (e) { console.error('[efc] range: could not lay out test gun', wkey, e); }
   });
 }
-/* a test gun whose file decodes after the range is built: lay the table again (the gun was the stand-in model) */
+/* a gun whose file decodes after the range is built (the PP-19-01): lay the tables again (it was the stand-in model) */
 efcOn('pp19:ready', () => { if (typeof EFC_RANGE !== 'undefined' && EFC_RANGE.active && EFC_RANGE.group) efcRangeGunsBuild(); });

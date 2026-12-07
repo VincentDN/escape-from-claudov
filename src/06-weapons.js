@@ -541,7 +541,7 @@ function updateViewmodel(dt, S) {
   // et la nouvelle devient l'écart d'un ressort amorti (VM_ANIM.annul) lancé avec une part de la vitesse qu'avait l'arme :
   // elle garde un peu de son élan, puis rejoint sa nouvelle pose, sans saut d'une image à l'autre
   const efcClose = typeof efcVmReloadClose === 'function' ? efcVmReloadClose(dt, m.kind) : null; // reloads pulled in close (74-efc-reload-close.js)
-  if (efcClose && !(typeof efcPp19PackOwnsPose === 'function' && efcPp19PackOwnsPose())) { x += efcClose[0]; y += efcClose[1]; z += efcClose[2]; rx += efcClose[3]; ry += efcClose[4]; rz += efcClose[5]; }
+  if (efcClose) { x += efcClose[0]; y += efcClose[1]; z += efcClose[2]; rx += efcClose[3]; ry += efcClose[4]; rz += efcClose[5]; }
   const cur = VM.action ? VM.action + ':' + VM.actionDur : '', G0 = VM.lastGo;
   let gNow = null;
   if (VM.action) {
@@ -552,7 +552,6 @@ function updateViewmodel(dt, S) {
       const k = VM.action === 'inspect' ? (VM.actK = damp(VM.actK, VM.actFade ? 0 : 1, 16, dt)) : 1;
       if (VM.action === 'inspect' && VM.actFade && VM.actK < 0.02) VM.actionT = VM.actionDur;
       gNow = go.map((v) => v * k);
-      if (typeof efcPp19PackOwnsPose === 'function' && efcPp19PackOwnsPose()) gNow.fill(0); // the PP-19 pack's clip moves the gun (src/efc/84-efc-pp19-pack.js)
       x += gNow[0]; y += gNow[1]; z += gNow[2]; rx += gNow[3]; ry += gNow[4]; rz += gNow[5];
     }
     else if (VM.action === 'reload') {
@@ -624,7 +623,6 @@ function updateViewmodel(dt, S) {
   VM.holder.visible = !hideArms && VM.lower < 0.97 && VM.sling < 0.9;
   // les deux mains lâchent l'arme dès qu'elle part vers l'épaule : elle file seule sur sa bretelle, ce qui laisse la place à l'appareil
   setArmVisible(VM.arms.L, VM.sling < 0.4); setArmVisible(VM.arms.R, VM.sling < 0.5);
-  if (typeof efcPp19PackUpdate === 'function') efcPp19PackUpdate(m, def, dt); // PP-19-01 pack arms and clips (src/efc/84-efc-pp19-pack.js)
 
   // flash
   VM.flashT -= dt; VM.flash.visible = VM.flashT > 0 && !hideArms;

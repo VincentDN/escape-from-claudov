@@ -1,14 +1,11 @@
-/* PP-19-01 test guns (owner, 7 Dec 2026: "add this PP 19 now, two variants - one with the original animations and hands imported, one
-   where you use our native animation system, and import only the gun model"). One third-party GLB (Sketchfab "Animated PP-19-01" by
-   JUST, CC BY 4.0 per its own metadata; the hands look like a game rip, so the file is only committed sealed: owner chose that route
-   on 7 Dec) gives two weapons that lie on the range's test table (66-efc-range-testguns.js) and nowhere else (no loot):
-     pp19b  'PP-19-01 (native)': the gun mesh only, frozen at its idle pose and turned into our gun frame (barrel -z), with grips,
-            magazine, muzzle and sight line measured from the mesh, so our procedural arms, reloads and recoil drive it;
-     pp19a  'PP-19-01 (pack)': the same gun underneath, but in first person the GLB's own arms, gun and clips play over it
-            (84-efc-pp19-pack.js).
+/* PP-19-01 (owner, 7 Dec 2026). Added as two test variants on the range's new-guns table; the owner approved the native one the same
+   day ("PP19 native is approved, it ships to beta. pack arms deprecates"), so it is now a regular gun: on the main range table and in
+   loot. Only the gun model comes from a third-party GLB (Sketchfab "Animated PP-19-01" by JUST, CC BY 4.0 per its own metadata); its
+   arms, hands and clips were stripped from the file. The gun's meshes are frozen at the file's idle pose and turned into our gun frame
+   (barrel -z), with grips, magazine, muzzle and sight line measured from the mesh, so our procedural arms, reloads and recoil drive it.
    File: assets/fppack/pp19.glb, sealed in assets/fppack-sealed.enc (tools/dev/anim/sealed-fppack.sh), published by build.py and listed
-   in <meta name="efc-fppack">. Without it (no key, local builds) neither weapon exists. Until the GLB is decoded the model is the MP5. */
-const EFC_PP19 = { state: 'none', gltf: null, parts: null, url: '', keys: ['pp19a', 'pp19b'] };
+   in <meta name="efc-fppack">. Without it (no key, local builds) the gun does not exist. Until the GLB is decoded the model is the MP5. */
+const EFC_PP19 = { state: 'none', gltf: null, parts: null, url: '', keys: ['pp19'] };
 // our gun frame from the GLB's: the gun's centre plane x, the receiver height and the receiver front go to the origin, turned 180°
 // about y (the GLB's barrel points +z). Anchors below are in our frame, measured on the idle pose (7 Dec: tools/dev/efc/test-pp19.mjs).
 const EFC_PP19_FRAME = { o: [-0.0646, 1.4, 0.3] };
@@ -16,7 +13,7 @@ const EFC_PP19_ANCHOR = {
   gripR: [0, -0.06, 0.135], gripL: [0, 0.03, -0.17], mag: [0, 0.041, -0.054], tip: [0, 0.0485, -0.322], eject: [0.022, 0.07, 0.02],
   butt: [0, 0.01, 0.4], sightY: 0.0975, rear: -0.06, relief: 0.31, // AK-style: the eye sits behind the top cover, not over it
 };
-const EFC_PP19_SKIP = /^MI_|^(casing|jacket|primer)$/; // the arms, and the loose round the reload clip shows
+const EFC_PP19_SKIP = /^MI_|^(casing|jacket|primer)$/; // arms (none left in the shipped file), and the loose round of the old reload clip
 
 function efcPp19Url() {
   try { const m = document.querySelector('meta[name="efc-fppack"]'); return ((m && m.content && JSON.parse(m.content)) || {}).pp19 || ''; } catch (e) { return ''; }
@@ -92,15 +89,13 @@ function efcPp19Load() {
 EFC_PP19.url = efcPp19Url();
 if (EFC_PP19.url) {
   const base = WEAPONS.mp5;
-  for (const [id, label] of [['pp19a', 'PP-19-01 (pack arms)'], ['pp19b', 'PP-19-01 (native)']]) {
-    const def = {
-      ...base, id, key: id, model: id, name: label, unlock: undefined, mass: 2.9, mag: 30, reserve: 150, rpm: 700, efcTest: true, lootW: 0,
-      dmg: base.dmg.map((v) => Math.round(v * 0.95)), desc: 'Test gun on the range\'s new-guns table: 9 mm PP-19-01 from a third-party file.',
-    };
-    def.base = def; def.att = []; def.camo = null; def.slots = [];
-    WEAPONS[id] = def;
-    if (typeof WEAPON_ID_BY_NAME !== 'undefined') WEAPON_ID_BY_NAME[def.name] = id;
-    defineGun(id, 'smg', efcPp19Build);
-  }
+  const id = 'pp19', def = {
+    ...base, id, key: id, model: id, name: 'PP-19-01', unlock: undefined, mass: 2.9, mag: 30, reserve: 150, rpm: 700,
+    dmg: base.dmg.map((v) => Math.round(v * 0.95)), desc: 'Russian 9 mm submachine gun on the AK pattern: thirty rounds, folding stock, AK irons.',
+  };
+  def.base = def; def.att = []; def.camo = null; def.slots = [];
+  WEAPONS[id] = def;
+  if (typeof WEAPON_ID_BY_NAME !== 'undefined') WEAPON_ID_BY_NAME[def.name] = id;
+  defineGun(id, 'smg', efcPp19Build);
   efcPp19Load();
 }

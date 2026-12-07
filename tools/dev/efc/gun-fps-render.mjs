@@ -18,6 +18,9 @@ const save = (name, url) => { const f = path.join(outDir, name); fs.writeFileSyn
 try {
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
   await startSolo(page);
+  // guns from files (18c-efc-pp19.js, 18d-efc-glbguns.js) load after the page: wait until each has baked or failed
+  await page.waitForFunction(() => (typeof EFC_GLBGUN === 'undefined' || Object.keys(EFC_GLBGUNS).every((id) => !EFC_GLBGUN.urls[EFC_GLBGUNS[id].file] || ['ready', 'failed'].includes(EFC_GLBGUN.state[id])))
+    && (typeof EFC_PP19 === 'undefined' || EFC_PP19.state !== 'loading'), null, { timeout: 120000, polling: 300 });
   for (const id of ids) {
     if (!only) for (const ads of [0, 1]) {
       const url = await page.evaluate(([id, ads]) => {

@@ -136,3 +136,23 @@ reference (padded knuckles, separate fingers, textured cuff and sleeve), see [`s
   0.1 s dip before the tilt-in.
 - Overlap: the gun starts rolling back while the hand is still leaving, so there is no dead frame between phases.
 - Camera: static during reloads, no shake or roll.
+
+
+## Images for review
+
+The pictures are kept in the private project files, not in this public repository (the clip is a third-party video; frames are
+reference only and never ship). Folder: project files `fps-weapon-rework/ravenfield/`. Each weapon has an animated GIF of its reload
+window (12 fps, 640 px) and a labelled phase strip (`-phases.jpg`, clip time and phase on each frame, matching the tables above).
+
+| Weapon | GIF | Phase strip |
+|---|---|---|
+| RK-44 (AK) | `rk44-ak.gif` | `rk44-ak-phases.jpg` |
+| Quicksilver SMG | `quicksilver-smg.gif` | `quicksilver-smg-phases.jpg` |
+| Patriot AR | `patriot-ar.gif` | `patriot-ar-phases.jpg` |
+| Bolt sniper | `bolt-sniper.gif` | `bolt-sniper-phases.jpg` |
+| M1 Garrett | `m1-garrett.gif` | `m1-garrett-phases.jpg` |
+| 76 Eagle shotgun | `eagle76-shotgun.gif` | `eagle76-shotgun-phases.jpg` |
+| S-IND7 pistol | `sind7-pistol.gif` | `sind7-pistol-phases.jpg` |
+| .357 Condor revolver | `condor357-revolver.gif` | `condor357-revolver-phases.jpg` |
+| Thumper break-open | `thumper-breakopen.gif` | `thumper-breakopen-phases.jpg` |
+| Slam-R recoilless | `slamr-recoilless.gif` | `slamr-recoilless-phases.jpg` |

@@ -115,3 +115,20 @@ median −32.7; bed −35 to −45. About **14 dB from rustle to a typical actio
 - Repeated actions (shells, belt links): 3–5 variants at ±1 dB on a steady tempo.
 - At most one signature tonal ring per weapon, for its key moment (clip ping, bolt ring).
 - Gunshots are not covered by this reference; the C21 and C21-G gunfire work stays the base until a gunshot reference is chosen.
+
+
+## Images for review
+
+Kept in the private project files, not in this public repository (third-party footage; reference only, never ships). Folder:
+project files `fps-weapon-rework/sandstorm/`. Each weapon has a silent GIF of the reload (12 fps, 640 px; M870 and M240B cut to
+their first 5.5 s) and a labelled phase strip (`-phases.jpg`) whose captions give the clip time, the sound event and its level from
+the tables above, so a reviewer can match what the hand does to what you hear. `spectrograms/` holds the spectrogram per weapon
+(`spec_ak74_mid_side.jpg` shows the stereo split).
+
+| Weapon | GIF | Phase strip | Spectrogram |
+|---|---|---|---|
+| AK-74 | `ak74.gif` | `ak74-phases.jpg` | `spectrograms/spec_ak74.jpg`, `spec_ak74_mid_side.jpg` |
+| M4A1 | `m4a1.gif` | `m4a1-phases.jpg` | `spectrograms/spec_m4a1.jpg` |
+| M1 Garand | `m1-garand.gif` | `m1-garand-phases.jpg` | `spectrograms/spec_garand.jpg` |
+| M870 | `m870.gif` | `m870-phases.jpg` | `spectrograms/spec_m870.jpg` |
+| M240B | `m240b.gif` | `m240b-phases.jpg` | `spectrograms/spec_m240b.jpg` |

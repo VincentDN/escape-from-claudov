@@ -344,6 +344,41 @@ player's view: [`docs/weapons/2026-12-07-fps-quality-render-reference.jpg`](../w
 Tool: `tools/dev/efc/gun-fps-render.mjs <gun ids>` (headless, no audio), output to `outbound/wip-images/`. Build the tool in step 4,
 before the pilot; every batch card attaches these renders, and the owner approves a gun on them.
 
+**Widened 7 Dec 2026 (owner): a full FPS weapon rework in three tracks, models, hands and animation, sound.** References, analysed
+frame by frame and with ffmpeg (no playback), in `docs/research/fps-weapon-rework/`:
+[Ravenfield reloads](../research/fps-weapon-rework/ravenfield-reloads.md) (target for **gloved hands and reload animation**; gun detail
+a step below the AK-15K and RPK) and [Sandstorm reload sound](../research/fps-weapon-rework/sandstorm-sound.md) (target for **sound**;
+its modern segments also show the glove detail we want).
+
+**Track A, models:** steps 1 to 6 above.
+
+**Track B, hands and animation** (from the Ravenfield analysis):
+- B1 **Gloved hands**: replace the procedural IK arms' hands (`06f-hands.js`) with modelled low-poly gloves: separate fingers and
+  thumb, padded knuckles, a cuff and the sleeve (detail level of the Sandstorm modern gloves, faceted like the AK-15K); a small set of
+  **grip poses** as data (pistol grip, handguard wrap, flat magazine grip, fist on a bolt knob, thumb press, palm-heel slap, overhand
+  slide rack, fingertip flick, thumb along a lever). Tinted by the C31 looks.
+- B2 **Reload choreography as data** per family, keyed to the anchors: tilt-in that **presents the worked part to the camera**
+  (roll or pitch 30–90°), hold, off-hand travel, insert with a reactive push, seat (push or slap), bolt or release, return with a
+  0.1–0.2 s settle; overlap so there is no dead frame; trigger hand never leaves the grip; camera still. Timings from the analysis
+  (rifles 2.0–2.7 s, pistols 1.4–2.0 s, empty adds 0.4–1.2 s, shells about 0.55 s each). Keep the engine's reload lengths unless a
+  card changes them on purpose.
+- B3 **Contact:** a moved part (magazine, bolt, slide, shell, clip) is parented to the hand while held; no floating hands, no parts
+  moving on their own. Moving parts come from Track A step 3.
+- B4 Each family's reload is checked on the FPS quality render plus a 10 fps phase sheet next to the analysis table.
+
+**Track C, sound** (from the Sandstorm analysis):
+- C1 **Animation events drive sound**: every B2 contact emits an event (`release`, `magOut`, `hookIn`, `lock`, `boltBack`,
+  `boltHome`, `slap`, `shellIn`...) and the sound fires on it, 0 to 10 ms after the visual contact.
+- C2 **Layered one-shots**: each action is 2 to 4 layers (click, metal body, low thump only on finishing actions, optional scrape),
+  3 to 5 variants each, plus a quiet cloth layer during hand travel (with BD-14's rustle).
+- C3 **Mix rules**: handling mono, centred and dry over the wide world bed; the level ladder release −22 < lock −18 < slam −12
+  (5 ms RMS); one signature tonal ring per weapon at most; checked with `tools/sfx/loudness_check.py` and a new event-timing test.
+- C4 Sources: our own recordings, CC0 (Freesound tool) or ElevenLabs takes made for us, never audio from the references. Gunshots
+  are not covered by this reference and stay on the C21 work.
+
+Order: Track A steps 1, 2 and the render tool first (P0); then B1 and C1 together with the AK-47 pilot (model, hands, reload and
+sound in one owner review); then the family batches carry all three tracks.
+
 Files: `87-efc-gunkit.js`, `87b-efc-gun-<family>.js` per batch, the contract test, `docs/weapons/`. Lane: weapon models (not with
 BD-19a/b, which change the weapon list, nor BD-04, the Bren sight).
 

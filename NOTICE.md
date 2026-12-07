@@ -113,7 +113,6 @@ The gun meshes in `assets/guns/` (used by `src/efc/18d-efc-glbguns.js`) come fro
 - `m4a1.glb`: "Low Poly Colt M4A1" by puresaltt, https://sketchfab.com/3d-models/low-poly-colt-m4a1-de142447b4d047bbb0311c2974520f1e
 - `g3.glb`: "Low-Poly Modernized G3" by notcplkerry, https://sketchfab.com/3d-models/low-poly-modernized-g3-e2eb7378fd7a41c5bdeace2764bd1a8b
 - `bren.glb`: "Low-Poly CZ 805 Bren" by TastyTony, https://sketchfab.com/3d-models/low-poly-cz-805-bren-ffc93e9963ab4566b8908f57209f98a1
-- `badger.glb`: "low-poly Q Honey Badger" by D_U, https://sketchfab.com/3d-models/low-poly-q-honey-badger-72e54e4bdf894b87bfa7297761902296
 
 Changes (7 December 2026): files shrunk (gltf-transform prune, weld, quantize); in the game the meshes are baked at rest into our gun
 frame, recoloured in our own palette, loose rounds and spare magazines left out, and the G3's sight and magnifier kept apart for a later

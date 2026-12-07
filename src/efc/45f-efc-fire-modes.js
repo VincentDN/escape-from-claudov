@@ -15,7 +15,7 @@ const EFC_FIRE_MODES = {
   sks: ['semi'],
   ak74m: ['auto', 'semi'], ak15k: ['auto', 'semi'], rpk: ['auto', 'semi'], rpkc: ['auto', 'semi'],
   // low-poly test rifles (18d-efc-glbguns.js)
-  vz58a: ['semi', 'auto'], vz58b: ['semi', 'auto'], ia2: ['semi', 'auto'], m4a1lp: ['semi', 'auto'], g3m: ['semi', 'auto'], bren805: ['semi', 'auto'], qhb: ['semi', 'auto'],
+  vz58a: ['semi', 'auto'], vz58b: ['semi', 'auto'], ia2: ['semi', 'auto'], m4a1lp: ['semi', 'auto'], g3m: ['semi', 'auto'], bren805: ['semi', 'auto'],
   g3: ['semi', 'auto'], // G3A3: S, E, F
   m16: ['semi', 'auto'], // M16A1: SAFE, SEMI, AUTO (burst came with the A2)
   spear: ['semi', 'auto'], spearretro: ['semi', 'auto'],
@@ -24,6 +24,7 @@ const EFC_FIRE_MODES = {
   chauchat: ['semi', 'auto'], // C (coup par coup) and M (mitrailleuse)
   // submachine guns
   mp5: ['semi', 'auto'], mp7: ['semi', 'auto'], ump45: ['semi', 'auto'], vector: ['semi', 'auto'],
+  pp19: ['auto', 'semi'], // PP-19-01 Vityaz: AK-pattern lever (safe, auto, semi); only present when its sealed file is opened
   ppsh41: ['auto', 'semi'], // selector in front of the trigger
   // precision rifles
   l96: ['bolt'], svd: ['semi'], m82: ['semi'],

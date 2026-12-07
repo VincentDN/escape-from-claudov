@@ -376,6 +376,17 @@ its modern segments also show the glove detail we want).
 - C4 Sources: our own recordings, CC0 (Freesound tool) or ElevenLabs takes made for us, never audio from the references. Gunshots
   are not covered by this reference and stay on the C21 work.
 
+**Colour reference** (owner, 7 Dec 2026): [IMBEL IA2 low-poly on Sketchfab](https://sketchfab.com/3d-models/imbel-a2-ia2-low-poly-7fbb31a276a9430395f159c6927fef90)
+(someone else's model, so the owner's screenshot of it stays in the private project files, `fps-weapon-rework/colour-reference/`, never
+in this repo). What to take from it, not the model itself: **subtle two-tone finishes**, dark (black or gunmetal) metal against tan or
+olive drab polymer, worn a little at the edges; **knobs, dials, levers and screws accented** in a subtly different colour (a lighter
+steel, a darker oxide, a muted brass), so the moving parts from step 3 read without looking painted. The gun kit's two-tone materials
+(step 2) and every batch sheet are checked against it.
+
+**Rough idea, "weird guns"** (owner, 7 Dec 2026, not yet scheduled): fewer M4s and AKs, more unusual service rifles that fit the
+militia setting, for example the Brazilian IMBEL IA2 and the Czech vz. 58 (looks like a Kalashnikov, is not one). When the batches
+reach the roster, propose a short list of these for the owner first; each is our own native build on the anchor contract.
+
 Order: Track A steps 1, 2 and the render tool first (P0); then B1 and C1 together with the AK-47 pilot (model, hands, reload and
 sound in one owner review); then the family batches carry all three tracks.
 

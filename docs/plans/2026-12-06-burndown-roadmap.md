@@ -302,7 +302,8 @@ C30 and transmog slots. Own save key `efc_look_v1`. Owner answers are in the pla
 ### BD-24 Opus weapons redesign: every gun at AK-15K quality, native (C35) · L · mid priority
 
 Owner, 7 Dec 2026: "Opus works much better when using its own native weapon builds"; target look: the **AK-15K** now in the game, a
-clean low-poly bake. Goal: proper detail (bolt carrier, charging handle, selector, rivets and screws, CNC-machined grips, rails),
+clean low-poly bake, and the **RPK** ("a good mix of low-poly and stylised", owner, 7 Dec). Both are Partisan geometry
+(`partisan.json` keys `ak15k` and `rpk`, built by `efcPartisanBuild`). Goal: proper detail (bolt carrier, charging handle, selector, rivets and screws, CNC-machined grips, rails),
 and attachments to match, **without breaking the viewmodel animation**.
 
 **Why native works (from the code).** The engine never plays clips on a gun. `defineGun` builders (`src/06j-modeles.js`,
@@ -313,20 +314,20 @@ springs, sway, poses and attachments are all procedural and read only those anch
 free. The AK-15K proves it: Partisan geometry baked into a compact mesh per part slot (`assets/raid-models/partisan.json`), plugged
 into the contract by `efcPartisanBuild` (`18-efc-partisan-rifles.js`), borrowing the AK-47's animation family. The external packs
 failed because they brought their own skeletons, arms and clips that fought this system (sight line, framing, idle twitch, sleeves).
-Note: the AK-15K mesh is Partisan-derived and the split plan moves Partisan content to the fork, so the redesign makes our own guns.
+Note: the AK-15K and RPK meshes are Partisan-derived and the split plan moves Partisan content to the fork, so the redesign makes our own guns.
 
 **Plan.**
 1. **Contract first.** `docs/weapons/contract.md`: every `info` field, its units and who reads it. `tools/dev/efc/test-gun-contract.mjs`
    checks every gun: anchors set and inside the bounds, the magazine separable, the sight line clear, every compatible attachment
    mounts. This is the safety net: a new body that passes it cannot break the animation.
-2. **Detail kit** `src/efc/87-efc-gunkit.js`: helpers Opus builds guns with, tuned to the AK-15K look (flat-shaded facets, chamfered
+2. **Detail kit** `src/efc/87-efc-gunkit.js`: helpers Opus builds guns with, tuned to the AK-15K and RPK look (flat-shaded facets, chamfered
    and bevelled extrusions from 2D profiles, lightening cuts, Picatinny and M-LOK generators, screws and rivets, stippled or CNC
    pocketed grip panels, two-tone metal and polymer materials), merged per material for draw calls. Budget: about 3,000 to 6,000
    triangles per gun in first person, a low version for soldiers and the ground (`efcExtLow`).
 3. **Moving parts as separate meshes**, named in `info`: bolt carrier and charging handle (cycle a few millimetres per shot, lock
    back on an empty magazine, released by the existing reload key frames), selector (turns with the B fire-mode change), trigger, mag
    catch, dust cover. Added as optional anchors, so old guns keep working.
-4. **Pilot:** rebuild the AK-47 at AK-15K quality with the kit, same anchors. Side-by-side sheet (old, new, AK-15K; hip, aimed,
+4. **Pilot:** rebuild the AK-47 at AK-15K quality with the kit, same anchors. Side-by-side sheet (old, new, AK-15K, RPK; hip, aimed,
    reload) for the owner. Gate: owner says yes to the pilot look.
 5. **Roll out by family**, one card per batch (AK family, M4 family, SMGs, pistols, shotguns, marksman and sniper, the StG 44 and the
    Second World War guns), each with the contract test and a sheet. Then **attachments** with the same kit (optics, CNC grips,

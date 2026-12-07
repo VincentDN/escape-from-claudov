@@ -43,7 +43,7 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 | 9 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
 | 10 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
 | 11 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
-| 12 | **C35 Opus weapons redesign**: every gun rebuilt natively at the quality of the AK-15K (bolt, charging handle, selector, CNC grips, rails), then the attachments, on the same anchors so the animation keeps working. | Owner, 7 Dec. Card BD-24: contract test, detail kit, AK-47 pilot for the owner, then batches by family. |
+| 12 | **C35 Opus weapons redesign**: every gun rebuilt natively at the quality of the AK-15K and RPK (bolt, charging handle, selector, CNC grips, rails), then the attachments, on the same anchors so the animation keeps working. | Owner, 7 Dec. Card BD-24: contract test, detail kit, AK-47 pilot for the owner, then batches by family. |
 | 13 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
 | 14 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
 | 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |

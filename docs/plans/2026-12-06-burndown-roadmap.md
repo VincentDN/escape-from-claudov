@@ -65,7 +65,7 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Progression | BD-18a to BD-18d, in order |
 | Weapon modding | BD-19a to BD-19h, see the lanes in its section |
 | Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
-| Weapon models | BD-24 and its batches, BD-04 |
+| Weapon models | BD-24 and its batches, BD-27, BD-04 |
 | Range | BD-21 (after BD-20), BD-23, BD-16: one at a time |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
@@ -137,6 +137,15 @@ player armour (`23-efc-vitals.js`) is a flat damage cut.
 Files: `45b-efc-barks.js`, `45d-efc-bark-voice.js`, new `45g-efc-pain.js` (vocals, plates, reactions), `81-efc-warden-outfits.js`
 (plates flag only), the `barks` pack, `docs/barks.md`. Lane: Enemies (not with BD-06 to BD-09 at once); the plate part touches damage,
 so run the suite. Before BD-07 Heavy Warden if possible (the Heavy is the obvious plate wearer).
+
+### BD-27 Sights that hit where they point, effects on the barrel tip, visible tracers (C38) · L · P1 (owner, 7 Dec 2026)
+
+Owner, 7 Dec: iron sights don't line up with where the shot lands and the flash and sparks don't start at the barrel tip, on many
+guns; "add nicely visible tracers to bullets". Full plan with measurements: [2026-12-07-sights-muzzle-tracers.md](2026-12-07-sights-muzzle-tracers.md).
+Steps: S3 one muzzle mapping (viewmodel tip to world) for every effect; S1 sight calibration tool measured from ID renders, table
+`EFC_SIGHT_CAL`, 1 px at 1080p; S4 pooled tracers every 4th round, coloured by side, 400 m/s visual; S2 shots along the sight line in
+aim; S5 third-person muzzle audit. Owner decisions D1 to D3 in the plan. Lane: Weapon models / viewmodel (after or beside BD-24's
+batches; touches `07c-controller.js`, `06-weapons.js`, `67-efc-shot-fx.js`).
 
 ### BD-26 "This Is Yantis" intro animatic (C37) · M · P2 (owner, 6 Dec 2026, via Sheepdog; ranked 7 Dec)
 
@@ -548,7 +557,7 @@ Ranked last; no lane until step 2.
 ## 3. Suggested burndown order
 
 Wave 1 (five threads, plus the BD-20a sheet): BD-24 (P0: contract test, render tool, AK-47 pilot), BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
-Wave 2: BD-25 (P1), BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
+Wave 2: BD-25 (P1), BD-27 (P1), BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c, BD-26.
 Then: the BD-24 batches, BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 

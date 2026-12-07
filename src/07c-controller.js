@@ -235,8 +235,9 @@ function ctlShoot(ent, now) {
   let origin, f, muzzle;
   if (ent.isPlayer) {
     origin = camera.position.clone(); f = camFwd(new V3());
+    if (typeof efcAimDir === 'function') efcAimDir(f, ads); // C38: in aim the shot follows the drawn front sight (18f-efc-sight-cal.js)
     const right = new V3().crossVectors(f, UP).normalize();
-    muzzle = origin.clone().addScaledVector(f, 0.7).addScaledVector(right, 0.12 * (1 - ads)).add(new V3(0, -0.09 * (1 - ads), 0));
+    muzzle = (typeof efcPlayerMuzzle === 'function' && efcPlayerMuzzle(new V3())) || origin.clone().addScaledVector(f, 0.7).addScaledVector(right, 0.12 * (1 - ads)).add(new V3(0, -0.09 * (1 - ads), 0)); // C38: the drawn barrel tip (67b-efc-muzzle.js)
   } else {
     origin = entEye(ent, new V3());
     const cp = Math.cos(ent.pitch); f = new V3(-Math.sin(ent.yaw) * cp, Math.sin(ent.pitch), -Math.cos(ent.yaw) * cp);
@@ -246,7 +247,7 @@ function ctlShoot(ent, now) {
   let hitAny = false;
   for (let i = 0; i < pellets; i++) {
     const dir = coneDir(f, d.pellets ? lerp(d.spread[0], d.spread[1], ads) : spread);
-    const r = fireRay(ent, origin, dir, d, muzzle, !d.silent && (ent.isPlayer ? pellets === 1 && Math.random() < 0.25 : i === 0 && Math.random() < 0.6), ent.dmgMul || 1);
+    const r = fireRay(ent, origin, dir, d, muzzle, typeof efcTracerRound === 'function' ? i === 0 && efcTracerRound(ent, d) : !d.silent && (ent.isPlayer ? pellets === 1 && Math.random() < 0.25 : i === 0 && Math.random() < 0.6), ent.dmgMul || 1); // C38: every Nth round (67c-efc-tracers.js)
     if (r) hitAny = true;
   }
   // recul : le joueur a le sien (recoilShot, 07ca-recul.js : plus marqué, avec un retour de la visée quand il lâche) ; les bots gardent l'ancien, motif propre aux

@@ -342,7 +342,7 @@ function fireRay(shooter, origin, dir, def, muzzle, tracer, dmgMul = 1) {
   if (HANGS.length) hangShot(origin, dir, endT, def.dmg[0] * dmgMul, shooter); // seau du puits : poussé au passage, la balle continue
   if (TOILES.length) toilesShot(origin, dir, endT); // linge, drapeaux : poussés au passage (02me-toiles.js)
   const end = origin.clone().addScaledVector(dir, endT);
-  if (tracer && muzzle) FX.tracers.add(muzzle, end);
+  if (tracer && muzzle) FX.tracers.add(muzzle, end, undefined, shooter); // C38: shooter picks the tracer colour (67c-efc-tracers.js)
   kcEvent('ray', { a: (muzzle || origin).clone(), b: end.clone(), tr: !!muzzle && Math.random() < 0.7, flesh: !!eh, head: !!eh && eh.part === 'head', dir: dir.clone() });
   if (mz) {
     mechaDamage(mz.me, lerp(def.dmg[0], def.dmg[1], clamp((endT - def.range[0]) / (def.range[1] - def.range[0]), 0, 1)) * dmgMul * MECHA_HEAT.bullet, shooter);

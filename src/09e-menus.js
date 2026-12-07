@@ -325,6 +325,7 @@ const OPT_TABS = [
     ['check', 'efcLens', 'Bodycam lens in raids (wide lens, dark corners)', () => efcLensSync()],
     ['check', 'efcFlashV4R', 'V4R muzzle flash in raids (small, brief, light-led)'],
     ['check', 'efcShotFx', 'Dense smoke and spark streaks in raids'],
+    ['check', 'efcTracers', 'Bullet tracers (every 4th round, red-orange for us, green for the Wardens)'],
     ['range', 'efcLensK', 'Bodycam lens strength', 0, 1, 0.05, (v) => Math.round(v * 100) + PCT, () => efcLensSync()],
     ['check', 'efcLensMask', 'Bodycam lens mask (round lens, black corners)', () => efcLensSync()],
     ['check', 'efcLensBlur', 'Bodycam motion blur when turning'],

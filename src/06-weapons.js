@@ -343,6 +343,7 @@ function initViewmodel() {
 function vmEquip(def) {
   gunSoundPrepare(def.sound);
   if (!VM.models[def.key]) VM.models[def.key] = vmGunModel(def.key);
+  if (typeof efcSightCalApply === 'function') efcSightCalApply(VM.models[def.key], def.key); // C38: measured sight line, once per model (18f-efc-sight-cal.js)
   if (VM.cur) { vmResetHandling(VM.cur); VM.holder.remove(VM.cur.group); }
   VM.cur = VM.models[def.key]; VM.curDef = def;
   VM.holder.add(VM.cur.group);
@@ -487,6 +488,7 @@ function updateViewmodel(dt, S) {
   let rx = R.rx + VM.swayY * SL.pitch * lookA + Math.sin(VM.bobT * 2) * SB.pitch * bobS + hip[3] * (1 - a) + rxIdle;
   let ry = R.ry + VM.swayX * SL.yaw * lookA + Math.cos(VM.bobT) * SB.yaw * bobS + hip[4] * (1 - a);
   let rz = R.rz + Math.cos(VM.bobT) * SB.roll * bobS + VM.swayX * SL.roll + hip[5] * (1 - a);
+  if (m.efcCal) { rx += m.efcCal.rx * a; ry += m.efcCal.ry * a; } // C38: the measured sight line points down the view in aim (18f-efc-sight-cal.js)
   // balancement de marche commun, repris par les bras de grenade et les appareils tenus en main
   VM.bobO.set(bx * 0.012 * bobS + VM.swayX * 0.06, by * 0.013 * bobS - VM.land + Math.sin(VM.breath * 1.6) * 0.0018, 0);
   VM.bobR.set(VM.swayY * 0.35 + Math.sin(VM.bobT * 2) * 0.008 * bobS, VM.swayX * 0.5 + Math.cos(VM.bobT) * 0.01 * bobS, Math.cos(VM.bobT) * 0.015 * bobS + VM.swayX * 0.3);

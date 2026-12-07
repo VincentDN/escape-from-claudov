@@ -15,7 +15,7 @@ const EFC_FIRE_MODES = {
   sks: ['semi'],
   ak74m: ['auto', 'semi'], ak15k: ['auto', 'semi'], rpk: ['auto', 'semi'], rpkc: ['auto', 'semi'],
   // low-poly test rifles (18d-efc-glbguns.js)
-  vz58a: ['semi', 'auto'], vz58b: ['semi', 'auto'], ia2: ['semi', 'auto'], m4a1lp: ['semi', 'auto'], g3m: ['semi', 'auto'], bren805: ['semi', 'auto'],
+  vz58a: ['semi', 'auto'], vz58b: ['semi', 'auto'], ia2: ['semi', 'auto'], m4a1lp: ['semi', 'auto'], g3m: ['semi', 'auto'], bren805: ['semi', 'auto'], qhb: ['semi', 'auto'],
   g3: ['semi', 'auto'], // G3A3: S, E, F
   m16: ['semi', 'auto'], // M16A1: SAFE, SEMI, AUTO (burst came with the A2)
   spear: ['semi', 'auto'], spearretro: ['semi', 'auto'],

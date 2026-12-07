@@ -1,5 +1,5 @@
 /* Low-poly test rifles from third-party GLB files (owner, 7 Dec 2026: "bring these in with native anims"): vz. 58 (two files), IMBEL
-   IA2, M4A1, modernised G3 and CZ 805 BREN (the Q Honey Badger is deprecated), all CC BY 4.0 (authors in NOTICE.md and EFC_GLBGUN_CREDITS below).
+   IA2, M4A1, modernised G3, CZ 805 BREN and Q Honey Badger, all CC BY 4.0 (authors in NOTICE.md and EFC_GLBGUN_CREDITS below).
    Only the gun mesh comes from each file: it is baked once into static geometry in our gun frame (barrel -z, right hand on the grip
    at the M4's grip point), with grips, magazine, muzzle, ejection port and sight line measured from the mesh (7 Dec,
    tools/dev/efc/test-glbguns.mjs draws them), so our procedural arms, reloads and recoil drive it. Loose rounds and spare magazines
@@ -78,9 +78,8 @@ const EFC_GLBGUNS = {
       [/\|Material\.010$/, 'steel']],
     role: 'black',
   },
-  qhb: { // DEPRECATED (owner, 7 Dec 2026: "deprecate badger", too heavy at about 19k triangles): file removed, assets/guns/badger.glb in
-    // git history (commit 6397f8f); delete the deprecated flag and restore the file to bring it back
-    deprecated: true, file: 'badger', name: 'Honey Badger', base: 'm4', rot: 90, s: 0.1, mass: 3.0, rpm: 750, mag: 30, dmg: 0.92,
+  qhb: {
+    file: 'badger', name: 'Honey Badger', base: 'm4', rot: 90, s: 0.1, mass: 3.0, rpm: 750, mag: 30, dmg: 0.92,
     A: { gripR: [0, -0.045, 0.15], gripL: [0, 0.0, -0.12], mag: [0, -0.03, 0.035], tip: [0, 0.022, -0.371], eject: [0.02, 0.03, 0.06], butt: [0, 0.0, 0.435] },
     sight: { rear: [0.15, 0.077], front: [-0.262, 0.077] },
     magRe: /^ar15_30rnd_mag_empty/, hide: /^(300blk|ar15_30rnd_mag_\(300blk\))/,
@@ -245,7 +244,7 @@ function efcGlbGunLoad(id) {
 
 EFC_GLBGUN.urls = efcGlbGunUrls();
 for (const [id, D] of Object.entries(EFC_GLBGUNS)) {
-  if (D.deprecated || !EFC_GLBGUN.urls[D.file] || !WEAPONS[D.base]) continue;
+  if (!EFC_GLBGUN.urls[D.file] || !WEAPONS[D.base]) continue;
   const base = WEAPONS[D.base];
   const def = {
     ...base, id, key: id, model: id, name: D.name, unlock: undefined, mass: D.mass, mag: D.mag, reserve: D.mag * 5, rpm: D.rpm, efcTest: true, lootW: 0,

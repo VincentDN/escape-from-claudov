@@ -18,9 +18,9 @@ const { browser, page, errors } = await openGame({ hash: '#range', noMap: true, 
 const ok = (s) => console.log('ok   ' + s);
 try {
   await page.waitForFunction(() => typeof EFC_RANGE !== 'undefined' && EFC_RANGE.active && MATCH.state === 'playing'
-    && Object.keys(EFC_GLBGUNS).every((id) => EFC_GLBGUNS[id].deprecated || ['ready', 'failed'].includes(EFC_GLBGUN.state[id])), null, { timeout: 400000, polling: 500 });
+    && Object.keys(EFC_GLBGUNS).every((id) => ['ready', 'failed'].includes(EFC_GLBGUN.state[id])), null, { timeout: 400000, polling: 500 });
   await page.evaluate(() => { window.requestAnimationFrame = () => 0; Settings.efcLens = false; for (let k = 0; k < 30; k++) matchTick(1 / 30, false); });
-  const ids = await page.evaluate(() => Object.keys(EFC_GLBGUNS).filter((id) => !EFC_GLBGUNS[id].deprecated));
+  const ids = await page.evaluate(() => Object.keys(EFC_GLBGUNS));
   console.log(JSON.stringify(await page.evaluate(() => EFC_GLBGUN.state)), errors.join('\n'));
   const lay = await page.evaluate(() => {
     const top = EFC_RANGE.cab.h, C = EFC_TESTGUNS;
@@ -28,7 +28,7 @@ try {
       const b = new THREE.Box3().setFromObject(g.obj.children[0].children[0], true);
       return { wkey: g.wkey, on: b.min.y > top - 0.01 && b.min.y < top + 0.05 && b.min.x > C.x1 - 0.15 && b.max.x < C.x0 + 0.15 };
     });
-    const ids = Object.keys(EFC_GLBGUNS).filter((id) => !EFC_GLBGUNS[id].deprecated);
+    const ids = Object.keys(EFC_GLBGUNS);
     return { state: ids.map((id) => EFC_GLBGUN.state[id]), test, main: efcRangeWeaponKeys().filter((k) => WEAPONS[k].efcTest), loot: ids.map((id) => efcCall('item:def', 'w_' + id)?.noLoot),
       tris: Object.fromEntries(ids.map((id) => [id, EFC_GLBGUN.parts[id].body.concat(EFC_GLBGUN.parts[id].mag).reduce((a, p) => a + p.geo.attributes.position.count / 3, 0)])),
       optic: (() => { const o = efcGlbGunAttachment('g3optic'); let n = 0; o && o.traverse((m) => { if (m.isMesh) n += m.geometry.attributes.position.count / 3; }); return n; })() };
@@ -36,7 +36,7 @@ try {
   console.log(JSON.stringify(lay));
   assert.ok(lay.state.every((s) => s === 'ready'), 'every file baked');
   for (const id of ids) assert.ok(lay.test.find((t) => t.wkey === id && t.on), id + ' rests on the test table');
-  assert.deepEqual(lay.main, [], 'the main table leaves test guns out'); assert.ok(!lay.test.find((t) => t.wkey === 'qhb'), 'the deprecated Honey Badger is gone'); assert.ok(lay.loot.every((x) => x === true), 'never loot');
+  assert.deepEqual(lay.main, [], 'the main table leaves test guns out'); assert.ok(lay.loot.every((x) => x === true), 'never loot');
   assert.ok(lay.optic > 500, 'the G3 optic is kept apart');
   ok('every low-poly rifle lies on the new-guns table, not on the main table, never loot; G3 optic split off');
 

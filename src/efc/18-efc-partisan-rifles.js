@@ -76,18 +76,46 @@ function efcPartisanGeometry(model) {
   EFC_PARTISAN_GEOMETRY.set(model, set);
   return set;
 }
+/* A model whose own rear and front sights are not level (AK-15K: the front post tip sits 5 mm under the rear aperture centre) is
+   tipped about its rear sight until they are, so the post sits in the middle of the aperture on the aim line. Mount points
+   follow the tilt, so attachments, hands and the muzzle stay on the body. */
+function efcPartisanTilt(model) {
+  const own = efcPartisanSightFix(model).own;
+  if (!own?.front) return null;
+  const [fz, fy] = own.front;
+  return { a: Math.atan2(own.y - fy, own.rear - fz), y: own.y, z: own.rear };
+}
+function efcPartisanTiltPoint(tilt, p) {
+  if (!tilt || !p) return p;
+  const dy = p[1] - tilt.y, dz = p[2] - tilt.z, c = Math.cos(tilt.a), s = Math.sin(tilt.a);
+  return [p[0], tilt.y + dy * c - dz * s, tilt.z + dy * s + dz * c];
+}
 function efcPartisanBuild(model, context, template = 'stg44') {
   const { g, info, M, spec, A } = context;
   const { meshes, magAt, min, max } = efcPartisanGeometry(model);
   const { mount } = model, length = max[2] - min[2];
-  const sight = mount.optic || [0, max[1] * 0.75, -length * 0.18];
-  const muzzle = mount.muzzle || [0, max[1] * 0.42, min[2]];
-  const hand = mount.foregrip || [0, max[1] * 0.16, min[2] + length * 0.3];
-  const side = mount.side || [min[0], sight[1] * 0.75, hand[2]];
+  const tilt = efcPartisanTilt(model), T = p => efcPartisanTiltPoint(tilt, p);
+  const sight = T(mount.optic || [0, max[1] * 0.75, -length * 0.18]);
+  const muzzle0 = mount.muzzle || [0, max[1] * 0.42, min[2]];
+  const tip = T([muzzle0[0], muzzle0[1], min[2]]);
+  const muzzle = T(muzzle0);
+  const hand = T(mount.foregrip || [0, max[1] * 0.16, min[2] + length * 0.3]);
+  const side = T(mount.side || [min[0], sight[1] * 0.75, hand[2]]);
   info.efcPartisanMount = mount;
   const replaced = new Set(Object.values(A).map(key => ATT[key]?.extPart?.slot));
-  for (const part of meshes) if (part.slot !== 'magazine' && !replaced.has(part.slot)) {
-    g.add(new THREE.Mesh(part.geometry, spec.camo ? M.metal : part.material));
+  const stripOptic = efcPartisanSightFix(model).stripOptic;
+  let body = g;
+  if (tilt) {
+    const pivot = new THREE.Group();
+    pivot.position.set(0, tilt.y, tilt.z);
+    pivot.rotation.x = tilt.a;
+    body = new THREE.Group();
+    body.position.set(0, -tilt.y, -tilt.z);
+    pivot.add(body);
+    g.add(pivot);
+  }
+  for (const part of meshes) if (part.slot !== 'magazine' && !replaced.has(part.slot) && !(stripOptic && part.slot === 'optic')) {
+    body.add(new THREE.Mesh(part.geometry, spec.camo ? M.metal : part.material));
   }
   info.buildMag = (parent, extension) => {
     for (const part of meshes) if (part.slot === 'magazine') {
@@ -96,17 +124,17 @@ function efcPartisanBuild(model, context, template = 'stg44') {
       parent.add(mesh);
     }
   };
-  info.magHome.set(...magAt);
+  info.magHome.set(...T(magAt));
   info.magGrip = new V3(0, -0.065, 0);
-  info.gripR.set(...(model.grip || [0, min[1] * 0.55, max[2] - length * 0.35]));
+  info.gripR.set(...T(model.grip || [0, min[1] * 0.55, max[2] - length * 0.35]));
   info.gripL.set(...hand);
-  info.muzzle.position.set(0, muzzle[1], min[2]);
+  info.muzzle.position.set(0, tip[1], tip[2]);
   info.eject.position.set(max[0], sight[1] * 0.75, sight[2] + 0.05);
   info.butt = [0, sight[1] * 0.66, max[2]];
   efcPartisanViewGrip(info, template);
   efcPartisanIrons(context, model, muzzle, max, meshes);
   info.mount.optic = { y: sight[1], z: sight[2], len: 0.13, D: 0.22 };
-  info.mount.muzzle = { y: muzzle[1], z: min[2], r: 0.011 };
+  info.mount.muzzle = { y: tip[1], z: tip[2], r: 0.011 };
   info.mount.under = { y: hand[1], z: hand[2], len: 0.09 };
   info.mount.side = { x: side[0], y: side[1], z: side[2] };
 }
@@ -118,11 +146,23 @@ function efcPartisanViewGrip(info, template) {
   info.efcHip = new V3().subVectors(referenceGrip, info.gripR).applyQuaternion(hipRotation);
 }
 
-/* Sights (BUG-1205-4, owner 5 Dec 2026): a rifle whose model carries its own optic (AK-74M, SPEAR) aims through it and gets no
+/* Sights (BUG-1205-4, owner 5 Dec 2026): a rifle whose model carries a working optic of its own (SPEAR) aims through it and gets no
    extra irons. Otherwise irons sit low on the receiver, just above the optic rail height, instead of above the model's
    tallest point (a top magazine, a carry handle or a stock drew rings floating on tall posts). */
-/* Models whose geometry already has usable iron sights: sight-line height in model metres */
-const EFC_PARTISAN_OWN_IRONS = { 'm16a1': 0.112 };
+/* Per-model sight fixes (owner, 7 Dec 2026). own: the model's own irons are the sights, so no ring is added; y is the sight line
+   (centre of the rear aperture, or top of the notch shoulders: the AK post tip sits level with them), rear the z of the rear sight (the eye sits behind it), front [z, y] of the
+   front post tip (the model is tipped to bring it onto the line, see efcPartisanTilt).
+   stripOptic: the model's built-in scope is not a working optic; its meshes are dropped and the gun gets AK-style irons: a low
+   notch on the rail and a front post, no ring. */
+const EFC_PARTISAN_SIGHTS = {
+  'm16a1': { own: { y: 0.112 } },
+  'ak-15k': { own: { y: 0.1332, rear: 0.145, front: [-0.294, 0.1279] } },
+  'rpk (7.62×39)': { own: { y: 0.149, rear: 0.063, front: [-0.506, 0.1454] } },
+  'ak-74m zenitco': { stripOptic: true, notch: true },
+};
+function efcPartisanSightFix(model) {
+  return EFC_PARTISAN_SIGHTS[model.name.toLowerCase()] || {};
+}
 function efcPartisanBuiltInOptic(meshes) {
   const box = new THREE.Box3(), part = new THREE.Box3();
   let found = false;
@@ -130,11 +170,12 @@ function efcPartisanBuiltInOptic(meshes) {
   return found ? box : null;
 }
 function efcPartisanIrons({ g, M, info, A }, model, muzzle, max, meshes) {
+  const fix = efcPartisanSightFix(model);
   const rear = Math.min(max[2] - 0.12, info.gripR.z - 0.045);
   const front = Math.min(muzzle[2] + 0.095, rear - 0.18);
   const center = model.name.toLowerCase().includes('bren') ? -0.066 : muzzle[0]; // the Bren's sights sit left of its top magazine
   const eyeRelief = info.kind === 'smg' ? 0.135 : 0.19;
-  const own = !A.optic && meshes ? efcPartisanBuiltInOptic(meshes) : null;
+  const own = !A.optic && meshes && !fix.stripOptic ? efcPartisanBuiltInOptic(meshes) : null;
   if (own) { // aim through the model's own optic: the window sits in the upper part of its housing
     info.sightX = (own.min.x + own.max.x) / 2;
     info.sightY = own.min.y + (own.max.y - own.min.y) * 0.62;
@@ -142,10 +183,17 @@ function efcPartisanIrons({ g, M, info, A }, model, muzzle, max, meshes) {
     info.efcIron = { own: true, y: info.sightY };
     return;
   }
-  const mo = model.mount, own2 = EFC_PARTISAN_OWN_IRONS[model.name.toLowerCase()];
+  if (fix.own && fix.own.rear != null && !A.optic) { // the model's own irons, no extra ring
+    info.sightX = center;
+    info.sightY = fix.own.y;
+    info.adsZ = fix.own.rear + eyeRelief;
+    info.efcIron = { own: true, y: info.sightY };
+    return;
+  }
+  const mo = model.mount, own2 = fix.own?.y;
   let rail = mo.optic?.[1] ?? max[1] - 0.035;
   if (mo.buis) rail = Math.min(rail, mo.buis[1] + 0.008);
-  const line = own2 != null ? own2 : Math.min(max[1] + 0.016, rail + 0.022);
+  const line = own2 != null ? own2 : fix.notch && mo.buis ? mo.buis[1] + 0.012 : Math.min(max[1] + 0.016, rail + 0.022);
   info.sightX = A.optic ? 0 : center;
   info.sightY = line;
   info.adsZ = rear + eyeRelief;
@@ -155,8 +203,14 @@ function efcPartisanIrons({ g, M, info, A }, model, muzzle, max, meshes) {
   irons.position.x = center;
   g.add(irons);
   const c = { g: irons, M, info };
-  const rim = ironRing(c, rear, IRON.hole[info.kind] || IRON.hole.rifle);
-  ironFoot(c, M.sight, rear, Math.min(rail, rim - 0.008), rim, 0.014);
+  if (fix.notch) { // AK-style rear notch on the rail: two shoulders, the gap 5 % of the screen wide, tops on the sight line
+    const base = mo.buis[1], nw = ironW(c, rear, 0.05), sw = 0.009;
+    bx(irons, M.sight, 0, base + 0.002, rear, nw + sw * 2, 0.004, 0.012);
+    for (const sx of [-1, 1]) bx(irons, M.sight, sx * (nw / 2 + sw / 2), (base + line) / 2, rear, sw, line - base, 0.006);
+  } else {
+    const rim = ironRing(c, rear, IRON.hole[info.kind] || IRON.hole.rifle);
+    ironFoot(c, M.sight, rear, Math.min(rail, rim - 0.008), rim, 0.014);
+  }
   const bladeBase = Math.min(muzzle[1] + 0.018, line - 0.014);
   bx(irons, M.sight, 0, (line + bladeBase) / 2, front, ironW(c, front, IRON.post), line - bladeBase, 0.008);
 }

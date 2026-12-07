@@ -2,6 +2,10 @@
 
 User-visible changes on `beta`, newest first.
 
+## 7 December 2026 (beta)
+
+- **Clean AK iron sights.** The AK-15K and the RPK no longer have a second, round ring sight stuck on top of their own sights: you now aim through the gun's own rear aperture (AK-15K) or rear notch (RPK), with the front post tip on the aim point. The AK-74M Zenitco (the long AK) loses its built-in scope, which never worked; it now has a low AK-style rear notch on its rail and a front post. Mounting a red dot or other optic works as before.
+
 ## 6 December 2026 (beta)
 
 - **English only.** The loading screen no longer flashes "Chargement de three.js": the page now ships with its texts already in English, and the French language option is gone (a saved French setting falls back to English). The stale AK-47 clip option left over from the weapon packs is removed too.

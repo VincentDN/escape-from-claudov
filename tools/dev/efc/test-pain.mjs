@@ -3,6 +3,7 @@
 // buddy_down naming the fallen soldier's callsign within 1.5 s and the squadmate looks at the body; the bark carries the callsign
 // (guests get the same bark through the relay); a mag dump does not stack lines.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { openGame, startSolo } from './harness.mjs';
 
 const { browser, page, errors } = await openGame({ w: 480, h: 270 });
@@ -63,6 +64,7 @@ try {
     out.buddy = bd.map((b) => ({ call: b.call, line: b.line, by: b.id === mate.id, dt: +(b.t - t0).toFixed(2) }));
     out.manDown = barks.filter((b) => b.k === 'man_down' && b.t >= t0).length;
     out.look = { x: +mate.lookAtX.toFixed(1), want: deadX, until: mate.lookAtT > t0 };
+    out.pack = !!SFX_PACKS.pain && !!SFX_PACKS.barks;
     out.log = EFC_PAIN.log.slice(0, 3); out.barks = barks.slice(0, 6);
     return out;
   });
@@ -92,6 +94,16 @@ try {
   assert.ok(r.buddy[0].line.includes(r.calls[0]), 'caption names him');
   assert.equal(r.manDown, 0, 'no second reaction line');
   assert.equal(r.lookEarly, r.look.want, 'looks at the body first'); assert.ok(r.look.until, 'the mate looks at the body');
+  assert.ok(r.pack, 'packs pain and barks are built');
+  // the banks the code asks for exist in the packs (assets/sfx/<pack>/meta.json)
+  const meta = (p) => Object.keys(JSON.parse(readFileSync(`assets/sfx/${p}/meta.json`, 'utf8')).s);
+  const pain = meta('pain'), barks = meta('barks'), n = (keys, bank) => keys.filter((k) => k.startsWith(bank + '-')).length;
+  for (const g of ['w', 's', 'x']) {
+    for (const k of ['hit', 'plate', 'down', 'death']) for (let v = 0; v < 4; v++) assert.equal(n(pain, `pain_${g}_${k}_v${v}`), 4, `pain_${g}_${k}_v${v}`);
+    assert.equal(n(barks, `bark_${g}_plate_ok`), 12); assert.equal(n(barks, `bark_${g}_wounded`), 8);
+    for (const c of ['alpha', 'echo', 'november']) assert.equal(n(barks, `bark_${g}_buddy_down_${c}`), 2);
+  }
+  assert.equal(n(pain, 'c36_plate'), 4); assert.equal(n(pain, 'c36_plate_break'), 4);
   assert.deepEqual(errors, []);
   console.log('test-pain: OK');
 } finally {

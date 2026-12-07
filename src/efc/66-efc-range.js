@@ -3,7 +3,8 @@
    layout follows the range of the V4R bodycam demo (docs/plans/2026-12-05-shooting-range.md); the geometry is our own. It is the
    animation test level: look at a weapon and press F to take it (long guns go to the primary slot, pistols to the sidearm), ammunition
    never runs out, nobody else is there. The range is a raid on map 'range' with no Wardens, Scavengers, extracts or containers and the
-   free kit, like the art lab (47-efc-artlab.js), so the stored loadout is never at risk. The menu entry starts it in place; leaving the match reloads the main menu (no title screen).
+   free kit, like the art lab (47-efc-artlab.js), so the stored loadout is never at risk. The menu entry starts it in place, and leaving the match goes back to the main menu in place too (owner, 7 Dec 2026: no tab reload;
+   efcRangeLeave takes the range down and the radio song carries on in the menu).
    Without the #range hash this file only adds the main menu entry. */
 const EFC_RANGE = {
   active: false, guns: [], group: null, hover: null, prev: null, freeKit: null, prompt: null, hint: null, ray: null, t: 0,
@@ -351,7 +352,7 @@ function efcRangeNoRaidBanner() {
 
 /* ---------- HUD: the take prompt under the crosshair and a hint in the corner ---------- */
 function efcRangeHud() {
-  const css = document.createElement('style');
+  const css = EFC_RANGE.css = document.createElement('style');
   css.textContent = '.efc-range-p{position:fixed;left:50%;top:calc(50% + 44px);transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:6px 12px;'
     + 'background:rgba(10,12,12,.62);color:#e8ebe6;font:600 15px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;z-index:40;pointer-events:none}'
     + '.efc-range-p.show{display:flex}.efc-range-p b{display:inline-grid;place-items:center;min-width:22px;height:22px;border:1px solid #e8ebe6;border-radius:3px;font-size:13px}'
@@ -394,11 +395,18 @@ function efcRangeRestore() {
   Settings.map = EFC_RANGE.prev.map; Settings.mode = EFC_RANGE.prev.mode;
   try { saveSettings(); } catch (e) { /* storage unavailable */ }
 }
+/* Leaving the range (toMenu emits 'match:left'): everything the range added comes down in place, no page reload (owner, 7 Dec 2026). The
+   map itself stays loaded, as after any match, until the next raid loads its own (its unload clears the steel and the wall texts). */
 function efcRangeLeave() {
-  EFC_RANGE.active = false;
-  try { sessionStorage.setItem('efcSkipTitle', '1'); } catch (e) { /* storage unavailable */ } // back at the menu, not the title screen (57-efc-title.js)
+  if (!EFC_RANGE.active) return;
+  efcRadioLeave(); // the radio falls silent and hands its song back to the menu's bench radio (66-efc-range-radio.js)
+  EFC_RANGE.active = false; EFC_RANGE.last = 0;
+  efcRdbgLeave(); // the animation debug panel goes, the game's own values come back (66-efc-range-debug.js)
+  efcRangeHoverSet(null);
+  efcRangeGunsClear();
+  for (const k of ['prompt', 'hint', 'css']) { if (EFC_RANGE[k]) EFC_RANGE[k].remove(); EFC_RANGE[k] = null; }
+  const i = MAPS.findIndex((m) => m.id === 'range'); if (i >= 0) MAPS.splice(i, 1); // out of the map pickers again
   history.replaceState(null, '', location.pathname + location.search);
-  location.reload();
 }
 /* Raid start on the range: every bot but the combat room's Wardens leaves play and the free kit is used, so the stored loadout never goes in (as the art lab) */
 efcOn('raid:placed', () => {
@@ -422,7 +430,7 @@ efcOn('match:left', () => { if (EFC_RANGE.active) efcRangeLeave(); });
 /* Nothing hurts the player on the range: the combat room's rounds, their own grenades, a fall */
 // first in the chain, so the downed rule (23a-efc-downed.js) never sees a lethal round here (the range Marksman's rifle hits for 100+)
 (EFC.hooks.damage || (EFC.hooks.damage = [])).unshift((dmg, victim) => (EFC_RANGE.active && victim === PL.ent ? 0 : undefined));
-efcOn('raid:over', () => { if (EFC_RANGE.active) setTimeout(efcRangeLeave, 50); });
+efcOn('raid:over', () => { if (EFC_RANGE.active) setTimeout(() => efcCall('raid:leave'), 50); }); // straight back to the menu (efcRangeLeave on 'match:left')
 
 /* Main menu entry, under Hideout and Settings */
 function efcRangeMenuEntry() {

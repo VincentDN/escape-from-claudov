@@ -4,7 +4,7 @@
    with effects (real shots: flash, smoke, tracers, sound, impacts; the magazine stays full). Below, the live values that shape the
    held weapon's motion, as sliders with a value box: the barrel sway (look lag, walk bob, idle breathing; 76-efc-vm-sway.js), its recoil and feel, the hip pose of its family, the sprint and low-ready poses (69-efc-vm-poses.js) and the
    V4R recoil springs (68-efc-recoil-v4r.js). Edits apply at once, are kept in localStorage (key efc_range_tune_v1) and re-applied
-   whenever the range opens; Copy JSON puts every value on the clipboard, Reset puts the game's own values back. Only on #range. */
+   whenever the range opens (and taken off again when it is left: efcRdbgLeave); Copy JSON puts every value on the clipboard, Reset puts the game's own values back. Only on #range. */
 const EFC_RDBG = {
   panel: null, chip: null, open: false, loop: false, gait: 'run', aim: false, recoil: '', leg: 0, legT: 0, fireT: 0,
   base: null, saved: null, def: null, fields: [], body: null, status: null,
@@ -85,14 +85,31 @@ function efcRdbgApplySaved() {
     if (parts[0] === 'w') { if (parts[1] === id) efcRdbgSet('w', parts[2].split('.').map((p) => (/^\d+$/.test(p) ? +p : p)), v); } else efcRdbgSet(parts[0], parts[1].split('.').map((p) => (/^\d+$/.test(p) ? +p : p)), v);
   }
 }
-function efcRdbgReset() {
-  const B = EFC_RDBG.base, R = efcRdbgRoots();
+/* The game's own values back on the live objects: the shared ones, and those of one weapon def (or of every weapon edited, all = true) */
+function efcRdbgPutBase(def, all) {
+  const B = EFC_RDBG.base, R = efcRdbgRoots(); if (!B) return;
   const put = (dst, src) => { if (!dst || !src) return; for (const k in src) { if (src[k] && typeof src[k] === 'object') put(dst[k], src[k]); else dst[k] = src[k]; } };
   put(R.hip, B.hip); put(R.sprint, B.sprint); put(R.poses, B.poses); put(R.springs, B.springs); put(R.sway, B.sway);
-  const d = curW() && curW().def, wb = d && B.w[d.id];
-  if (wb) { Object.assign(d.recoil, wb.recoil); d.adsTime = wb.adsTime; d.adsFov = wb.adsFov; if (wb.feel && d.feel) Object.assign(d.feel, wb.feel); }
+  const defs = all ? Object.values(WEAPONS).filter((d) => d && B.w[d.id]) : def ? [def] : [];
+  for (const d of defs) {
+    const wb = B.w[d.id]; if (!wb) continue;
+    Object.assign(d.recoil, wb.recoil); d.adsTime = wb.adsTime; d.adsFov = wb.adsFov; if (wb.feel && d.feel) Object.assign(d.feel, wb.feel);
+  }
+}
+function efcRdbgReset() {
+  efcRdbgPutBase(curW() && curW().def);
   EFC_RDBG.saved = {}; efcRdbgSave();
   efcRdbgBuild();
+}
+/* Leaving the range in place (no reload since 7 Dec 2026): the previews stop, the panel and its chip go and the game's own values come back,
+   so the tuning stays a range-only thing; the saved edits stay in localStorage and the next visit applies them again */
+function efcRdbgLeave() {
+  const R = EFC_RDBG;
+  if (R.loop || R.aim || R.recoil) efcRdbgStopInput();
+  R.loop = false; R.aim = false; R.recoil = ''; R.open = false;
+  efcRdbgPutBase(null, true);
+  if (R.panel) R.panel.remove(); if (R.chip) R.chip.remove();
+  R.panel = null; R.chip = null; R.body = null; R.status = null; R.def = null; R.base = null; R.saved = null;
 }
 function efcRdbgJson() {
   const out = { weapon: curW() && curW().def.id, values: {} };

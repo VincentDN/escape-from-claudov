@@ -4,6 +4,7 @@ User-visible changes on `beta`, newest first.
 
 ## 7 December 2026 (beta)
 
+- **Leaving the shooting range no longer reloads the page.** Quitting the range now takes you straight back to the main menu in the same tab, and the radio song carries on from the point the range radio had reached instead of starting over. A typed `#range` link still opens the range as before.
 - **PP-19-01.** A new 9 mm submachine gun on the AK pattern (thirty rounds, folding stock, AK iron sights), in our own arms and reloads. It lies on the shooting range's main table and can turn up as loot in raids.
 - **New-guns table.** The shooting range has a second table against the right-hand wall behind the spawn, with a yellow and black edge, kept for guns being tested. It is empty for now.
 - **Clean AK iron sights.** The AK-15K and the RPK no longer have a second, round ring sight stuck on top of their own sights: you now aim through the gun's own rear aperture (AK-15K) or rear notch (RPK), with the front post tip on the aim point. The AK-74M Zenitco (the long AK) loses its built-in scope, which never worked; it now has a low AK-style rear notch on its rail and a front post. Mounting a red dot or other optic works as before.

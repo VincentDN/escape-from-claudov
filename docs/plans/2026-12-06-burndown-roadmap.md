@@ -475,6 +475,18 @@ What the keyframe shows, to match:
 - Right side: **militia rebels** standing, talking and sitting on crates (BD-21's rebels and more), ropes and cables on the wall,
   pinned notes and maps.
 - The HUD, lens and compass stay as they are.
+**View and balcony** (owner, 7 Dec 2026): the hideout is **hidden in the mountains** and has a **beautiful view of a big blue
+snow-capped mountain**, the central mountain range of Yantis. Somewhere there is a **balcony** (a ledge or gallery off the cave, with a
+rail or sandbag lip) where the player can **step out and look over the surroundings**. Mood and composition reference: two photos of
+Khor Virap in front of a snow-capped peak (third-party photos, one a stock image, so kept only in the private project files,
+`range-hideout/view-reference/`, never in this repo). Take from them, not the landmark itself:
+- a lone, near-symmetrical **snow cone** filling much of the sky, its lower slopes blue with haze, standing over a wide flat valley;
+- a **deep, saturated blue sky**, crisp air, a few wisps of cloud on the peak;
+- the foreground as **terraced rock and stone walls** on a spur, with green grass and a few trees, so the hideout feels perched;
+- the balcony framed so the mountain sits centred and large behind its rail (a postcard view), seen first when the player walks out.
+Build: original geometry only (no real monastery or real mountain recreated); the peak and range as a low-poly backdrop (skybox
+layer or distant mesh, no collision), the valley in haze; the balcony inside the range bounds and safe (no falling out). Add the
+balcony view to the step (1) sheet as a second shot.
 Rules: keep every range function (weapon pick-up, F12 panel, steel targets, combat and movement rooms, radio, reset) and their
 tests green; the layout may move, but `test-range*.mjs` must pass. Keep the frame budget (`#bench` on the range before and after,
 no more than 1 ms CPU and 150 draw calls added); lights are mostly baked or faked (emissive bulbs, a few real lights). Video

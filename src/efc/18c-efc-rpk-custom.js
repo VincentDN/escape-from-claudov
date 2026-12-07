@@ -17,9 +17,9 @@ const EFC_RPKC = {
   bore: 0.095, // barrel axis height at the muzzle
   hg: { zR: 0.034, zF: -0.3, yB: 0.057, yT: 0.11, hw: 0.023 }, // handguard: rear, front, bottom, top, half width
   riser: { zR: -0.012, zF: -0.124, yT: 0.1325 }, // tan rail riser on the handguard's rear half
-  rail: 0.135, // top of the riser's rail teeth
+  rail: 0.1365, // top of the riser's rail
   gas: { zR: -0.124, zF: -0.236, y: 0.121, r: 0.0115 }, // black gas tube cover above the handguard's front half
-  dot: { z: -0.064, lift: 0.0135, r: 0.0205, len: 0.064 }, // red dot: tube centre z, bracket height, tube radius and length
+  dot: { z: -0.0555, lift: 0.0138, r: 0.0157, len: 0.072 }, // red dot: tube centre z, bracket height, tube radius and length
   eye: 0.205, // eye position (adsZ) in aim
   brake: [-0.516, -0.568], // muzzle brake rear and front
   grip: [0.279, 0.004], // pistol grip centre (z, y): the right hand's anchor
@@ -88,13 +88,17 @@ function efcRpkcHandguard(u, K) {
 }
 
 /* Tan rail riser on the handguard's rear half: slot window, two screws, a short Picatinny run on top; the black gas tube cover in front */
-function efcRpkcRiser(u, K, M) {
+function efcRpkcRiser(u, K, M, glb) {
   const R = EFC_RPKC.riser, yB = EFC_RPKC.hg.yT - 0.002;
+  if (glb) return efcRpkcGasCover(u, M);
   prof(u, K.tanDark, [[R.zR, yB, 0.002], [R.zR, R.yT - 0.004, 0.003], [R.zR - 0.006, R.yT, 0.003], [R.zF + 0.01, R.yT, 0.003], [R.zF, R.yT - 0.01, 0.004], [R.zF, yB, 0.002]],
     0.03, 0, 0.0015, 0.003, [[[R.zR - 0.022, 0.117, 0.003], [R.zF + 0.024, 0.117, 0.003], [R.zF + 0.024, 0.1235, 0.003], [R.zR - 0.022, 0.1235, 0.003]]]);
   for (const z of [R.zR - 0.012, R.zF + 0.013]) for (const sx of [-1, 1]) cy(u, K.black, sx * 0.0152, 0.1203, z, 0.0026, 0.0012, 0, 0, Math.PI / 2);
   for (let z = R.zR - 0.008; z > R.zF + 0.006; z -= 0.01) bx(u, K.tanDark, 0, R.yT + 0.0012, z, 0.0212, 0.0026, 0.005);
-  // gas tube cover: a black tube with a chamfered front, resting on the handguard
+  efcRpkcGasCover(u, M);
+}
+/* Gas tube cover: a black tube with a chamfered front, resting on the handguard */
+function efcRpkcGasCover(u, M) {
   const G = EFC_RPKC.gas;
   cone(u, M.dark, 0, G.y, (G.zR + G.zF + 0.012) / 2, G.r, G.r, G.zR - G.zF - 0.012, 20);
   cone(u, M.dark, 0, G.y - 0.002, G.zF + 0.006, G.r * 0.62, G.r, 0.012, 20);
@@ -102,8 +106,21 @@ function efcRpkcRiser(u, K, M) {
 }
 
 /* Compact tan tube red dot on a tall bracket. Sets the sight line and the dot */
-function efcRpkcRedDot(c, u, K) {
+function efcRpkcRedDot(c, u, K, glb) {
   const { info, M } = c, D = EFC_RPKC.dot, yR = EFC_RPKC.rail, yc = yR + D.lift + D.r, zR = D.z + D.len / 2, zF = D.z - D.len / 2, r = D.r;
+  if (!glb) efcRpkcRedDotBody(u, K, yc);
+  // lens and dot (the body is the model file's, or the code-built one)
+  const circle = efcRpkcEllipse(0, 0, r - 0.0024, r - 0.0024, 24).map(([x, y]) => [x, y, 0]);
+  const zL = zF + 0.0065;
+  optGlass(u, M.lens, circle, 0, yc, zL); optGlass(u, M.lensR, circle, 0, yc, zL - 0.0004, true);
+  info.sightX = EFC_RPKC.x; info.sightY = yc; info.adsZ = EFC_RPKC.eye;
+  info.efcIron = { own: true, y: yc };
+  const zD = zL + 0.0005;
+  info.dot = optMarks(c, u, [[new THREE.CircleGeometry(ironW(c, zD, 0.0055) / 2, 20), 0, 0]], yc, zD);
+}
+/* The code-built red dot body (until the model file has loaded) */
+function efcRpkcRedDotBody(u, K, yc) {
+  const D = EFC_RPKC.dot, yR = EFC_RPKC.rail, zR = D.z + D.len / 2, zF = D.z - D.len / 2, r = D.r;
   // bracket: a wide clamp base on the rail rising in two shoulders that cradle the tube, a window between them; the clamp nut on the right
   prof(u, K.tanDark, [[D.z + 0.032, yR, 0.002], [D.z + 0.032, yR + 0.006, 0.003], [D.z + 0.024, yc - r * 0.55, 0.004], [D.z - 0.024, yc - r * 0.55, 0.004],
     [D.z - 0.032, yR + 0.006, 0.003], [D.z - 0.032, yR, 0.002]], 0.03, 0, 0.0015, 0.003,
@@ -128,13 +145,6 @@ function efcRpkcRedDot(c, u, K) {
   side(r + 0.004, yc, 0.0128, 0.008, 'x');
   side(0, yc + r + 0.0035, 0.0085, 0.007, 'y');
   cy(u, K.knob, r + 0.002, yc - r * 0.35, zR - 0.009, 0.0048, 0.006, 0, 0, Math.PI / 2);
-  const circle = efcRpkcEllipse(0, 0, r - 0.0024, r - 0.0024, 24).map(([x, y]) => [x, y, 0]);
-  const zL = zF + 0.0065;
-  optGlass(u, M.lens, circle, 0, yc, zL); optGlass(u, M.lensR, circle, 0, yc, zL - 0.0004, true);
-  info.sightX = EFC_RPKC.x; info.sightY = yc; info.adsZ = EFC_RPKC.eye;
-  info.efcIron = { own: true, y: yc };
-  const zD = zL + 0.0005;
-  info.dot = optMarks(c, u, [[new THREE.CircleGeometry(ironW(c, zD, 0.0055) / 2, 20), 0, 0]], yc, zD);
 }
 
 /* Side-folding stock (outlines read off the owner's concept side view) */
@@ -230,12 +240,12 @@ function efcRpkcBuild(model, c) {
   efcPartisanBuild(model, c, 'ak47');
   const { g, info, M } = c, u = new THREE.Group();
   u.position.x = EFC_RPKC.x; g.add(u);
-  efcRpkcHandguard(u, K);
-  efcRpkcRiser(u, K, M);
-  efcRpkcStock(u, K);
-  efcRpkcGrip(u, K);
+  const glb = EFC_RPKC_GLB.parts;
+  if (glb) for (const p of glb) u.add(new THREE.Mesh(p.geo, K[p.role] || K.tan)); // the Blender model: handguard, riser, stock, grip, optic
+  else { efcRpkcHandguard(u, K); efcRpkcStock(u, K); efcRpkcGrip(u, K); }
+  efcRpkcRiser(u, K, M, !!glb);
   efcRpkcBrake(u, K, M);
-  efcRpkcRedDot(c, u, K);
+  efcRpkcRedDot(c, u, K, !!glb);
   const magAt = model.mount.magazine;
   info.buildMag = (parent, extension) => efcRpkcMag(parent, extension, magAt);
   info.muzzle.position.set(EFC_RPKC.x, EFC_RPKC.bore, EFC_RPKC.brake[1] - 0.005);
@@ -246,6 +256,27 @@ function efcRpkcBuild(model, c) {
     R: [{ c: [EFC_RPKC.x, EFC_RPKC.grip[1], EFC_RPKC.grip[0]], h: [0.015, 0.05, 0.021], r: 0.01, rx: -0.3 }],
     L: [{ c: [EFC_RPKC.x, 0.0835, -0.18], h: [EFC_RPKC.hg.hw, 0.027, 0.07], r: 0.012 }],
   };
+}
+
+/* The furniture modelled in Blender (tools/blender/rpkc_build.py, from the concept's traced outlines and the Magnific ortho sheet):
+   assets/guns/rpkc.glb, one mesh per material role, already in the model frame about x = 0. Until it has loaded (or if it cannot),
+   the code-built parts above stand in. */
+const EFC_RPKC_GLB = { state: 'none', parts: null };
+function efcRpkcGlbLoad() {
+  const url = efcGlbGunUrls()[EFC_RPKC.id];
+  if (EFC_RPKC_GLB.state !== 'none' || !url || typeof THREE.GLTFLoader !== 'function') return;
+  EFC_RPKC_GLB.state = 'loading';
+  new THREE.GLTFLoader().load(url, (g) => {
+    const parts = [];
+    g.scene.updateMatrixWorld(true);
+    g.scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const geo = o.geometry.clone(); geo.applyMatrix4(o.matrixWorld); geo.computeBoundingSphere();
+      parts.push({ role: (o.material && o.material.name) || 'tan', geo });
+    });
+    EFC_RPKC_GLB.parts = parts; EFC_RPKC_GLB.state = 'ready';
+    efcGlbGunReady(EFC_RPKC.id);
+  }, undefined, (e) => { EFC_RPKC_GLB.state = 'failed'; console.warn('[efc] rpkc: ' + (e && e.message)); });
 }
 
 {
@@ -265,4 +296,5 @@ function efcRpkcBuild(model, c) {
   WEAPONS[id] = def;
   WEAPON_ID_BY_NAME[def.name] = id;
   defineGun(id, base.fam || 'rifle', (context) => efcRpkcBuild(model, context));
+  efcRpkcGlbLoad();
 }

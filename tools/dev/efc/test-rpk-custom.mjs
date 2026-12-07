@@ -5,6 +5,10 @@ import { openGame } from './harness.mjs';
 
 const { browser, page, errors } = await openGame({ noMap: true });
 try {
+  // the Blender furniture file (assets/guns/rpkc.glb) loads and replaces the code-built parts
+  await page.waitForFunction(() => EFC_RPKC_GLB.state !== 'none' && EFC_RPKC_GLB.state !== 'loading', null, { timeout: 60000, polling: 200 });
+  const glb = await page.evaluate(() => ({ state: EFC_RPKC_GLB.state, roles: EFC_RPKC_GLB.parts.map((p) => p.role).sort().join(',') }));
+  assert.equal(glb.state, 'ready'); assert.ok(glb.roles.includes('tan') && glb.roles.includes('tanOptic'), glb.roles);
   const r = await page.evaluate(() => {
     const id = 'rpkc', gun = buildGunModel(id), world = buildWorldGun(id), arms = makeArms([id]), geo = worldGunGeometry(id);
     const tris = (level) => Object.values(level).reduce((sum, mesh) => sum + (mesh?.index.count || 0) / 3, 0);
@@ -30,5 +34,5 @@ try {
   assert.equal(r.modes, 'auto,semi');
   assert.equal(r.plainName, 'RPK (7.62×39)');
   assert.deepEqual(errors, []);
-  console.log('rpk custom ok');
+  console.log('rpk custom ok', glb.roles);
 } finally { await browser.close(); }

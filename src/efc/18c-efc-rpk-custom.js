@@ -229,11 +229,17 @@ function efcRpkcMag(parent, extension, magAt) {
     cy(rd, K.brass, 0, 0, 0.004, 0.0055, 0.03);
     cone(rd, K.tip, 0, 0, -0.0165, 0.0016, 0.0042, 0.011, 10);
   }
-  // baseplate: clear, wider than the body, a front lip and a small tan inlay on the right face
+  // floorplate (owner 7 Dec: "a magpul style thicker element and a different edge"): a thick solid shell round the bottom of the
+  // body, its top edge a shoulder that climbs towards the rear with a small step, a squared front lip, a recessed panel with a
+  // dimple on each face
   const [bz, by] = at(th1, 0), bp = new THREE.Group(); bp.position.set(0, by, bz); bp.rotation.x = -th1; g.add(bp);
-  rb(bp, K.clearRib, 0, -0.004, 0.001, 0.031, 0.011, hw(1) * 2 + 0.008, 0.004);
-  rb(bp, K.clearRib, 0, 0.0005, -hw(1) - 0.0035, 0.031, 0.012, 0.006, 0.0025);
-  rb(bp, K.tan, 0.0153, -0.004, 0.008, 0.001, 0.006, 0.02, 0.0005);
+  const D = hw(1), zr = D + 0.0035, zf = -D - 0.0045;
+  prof(bp, K.clearRib, [[zf, -0.009, 0.003], [zr, -0.009, 0.004], [zr, 0.03, 0.002], [zr - 0.003, 0.0315, 0.001], [zr - 0.003, 0.037, 0.002],
+    [zf + 0.006, 0.0215, 0.003], [zf, 0.0195, 0.002]], 0.0318, 0, 0.0018, 0.0035);
+  for (const sx of [-1, 1]) {
+    rb(bp, K.tanDark, sx * 0.0156, 0.004, 0.004, 0.0012, 0.017, 0.036, 0.0015); // recessed panel
+    cy(bp, K.tan, sx * 0.0161, -0.001, -0.009, 0.0014, 0.0008, 0, 0, Math.PI / 2); // dimple
+  }
 }
 
 function efcRpkcBuild(model, c) {
@@ -246,6 +252,9 @@ function efcRpkcBuild(model, c) {
   else { efcRpkcHandguard(u, K); efcRpkcStock(u, K); efcRpkcGrip(u, K); }
   efcRpkcRiser(u, K, M, !!glb);
   efcRpkcBrake(u, K, M);
+  // bolt carrier in a lighter grey (owner 7 Dec): a thin plate on the receiver's right wall, the carrier's outline with its raked rear
+  // end (the receiver mesh has the carrier flush in its wall, so recolouring by box bled into the body)
+  prof(u, efcPartisanMaterial(EFC_RPKC.bolt), [[0.046, 0.1057, 0.001], [0.138, 0.1057, 0.002], [0.116, 0.1223, 0.002], [0.046, 0.1223, 0.001]], 0.0008, 0.0191, 0.0002, 0.001);
   efcRpkcRedDot(c, u, K, !!glb);
   const magAt = model.mount.magazine;
   info.buildMag = (parent, extension) => efcRpkcMag(parent, extension, magAt);
@@ -286,7 +295,7 @@ function efcRpkcGlbLoad() {
     bounds: [[src.bounds[0][0], -0.155, EFC_RPKC.brake[1]], [src.bounds[1][0], src.bounds[1][1], 0.546]],
     mount: { ...src.mount, foregrip: [X, 0.091, -0.18], muzzle: [X, EFC_RPKC.bore, EFC_RPKC.brake[1]], optic: [X, EFC_RPKC.rail, EFC_RPKC.dot.z] } };
   // the furniture is ours; the receiver's white part (a placeholder colour) in the gun's black; no extra irons (the red dot is the sight)
-  EFC_PARTISAN_SIGHTS[EFC_RPKC.name.toLowerCase()] = { own: { y: EFC_RPKC.rail + EFC_RPKC.dot.lift + EFC_RPKC.dot.r }, drop: ['stock', 'grip', 'handguard', 'muzzle', 'foregrip'], recolor: { 9: 0x1b1b1b, 13: EFC_RPKC.bolt }, recolorBox: [{ mesh: 4, min: [-0.005, 0.107, 0.035], max: [0.06, 0.127, 0.165], color: EFC_RPKC.bolt }] };
+  EFC_PARTISAN_SIGHTS[EFC_RPKC.name.toLowerCase()] = { own: { y: EFC_RPKC.rail + EFC_RPKC.dot.lift + EFC_RPKC.dot.r }, drop: ['stock', 'grip', 'handguard', 'muzzle', 'foregrip'], recolor: { 9: 0x1b1b1b, 13: EFC_RPKC.bolt } };
   const base = WEAPONS.rpk, id = EFC_RPKC.id;
   EFC_PARTISAN_WEAPON_MODELS.set(id, model);
   const def = {

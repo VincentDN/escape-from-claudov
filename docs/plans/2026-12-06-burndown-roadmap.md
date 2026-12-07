@@ -327,13 +327,23 @@ Note: the AK-15K and RPK meshes are Partisan-derived and the split plan moves Pa
 3. **Moving parts as separate meshes**, named in `info`: bolt carrier and charging handle (cycle a few millimetres per shot, lock
    back on an empty magazine, released by the existing reload key frames), selector (turns with the B fire-mode change), trigger, mag
    catch, dust cover. Added as optional anchors, so old guns keep working.
-4. **Pilot:** rebuild the AK-47 at AK-15K quality with the kit, same anchors. Side-by-side sheet (old, new, AK-15K, RPK; hip, aimed,
+4. **Pilot:** build the FPS quality render tool (below), then rebuild the AK-47 at AK-15K quality with the kit, same anchors. Side-by-side sheet (old, new, AK-15K, RPK; hip, aimed,
    reload) for the owner. Gate: owner says yes to the pilot look.
 5. **Roll out by family**, one card per batch (AK family, M4 family, SMGs, pistols, shotguns, marksman and sniper, the StG 44 and the
    Second World War guns), each with the contract test and a sheet. Then **attachments** with the same kit (optics, CNC grips,
    suppressors, lights), feeding weapon modding (BD-19).
 6. Each rebuilt gun replaces the old body directly (the anchors match); a Video setting "Classic gun models" keeps the old ones
    during the roll-out.
+**Required FPS quality render** (owner, 7 Dec 2026). Every rebuilt gun, and the pilot, is judged on one fixed render from the
+player's view: [`docs/weapons/2026-12-07-fps-quality-render-reference.jpg`](../weapons/2026-12-07-fps-quality-render-reference.jpg)
+(the owner's screenshot: rifle at the hip, the view tilted up so more of the gun shows). Render only, not gameplay:
+- head (camera) pitched up slightly, about 25 to 35 degrees as in the reference, so the top, side and receiver read;
+- **flat background**: one plain neutral colour behind the gun, no sky, range or map; arms and gun lit the same for every gun;
+- **normal FPS view**: the game's standard field of view and hip pose, with the bodycam lens, grain, blur, HUD and compass off;
+- 1920 by 1080, same pose and light every time, hip and aimed shots, old and new side by side.
+Tool: `tools/dev/efc/gun-fps-render.mjs <gun ids>` (headless, no audio), output to `outbound/wip-images/`. Build the tool in step 4,
+before the pilot; every batch card attaches these renders, and the owner approves a gun on them.
+
 Files: `87-efc-gunkit.js`, `87b-efc-gun-<family>.js` per batch, the contract test, `docs/weapons/`. Lane: weapon models (not with
 BD-19a/b, which change the weapon list, nor BD-04, the Bren sight).
 

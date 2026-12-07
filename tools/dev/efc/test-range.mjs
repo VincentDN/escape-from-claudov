@@ -14,13 +14,13 @@ try {
   const boot = await page.evaluate(() => {
     for (let k = 0; k < 60; k++) matchTick(1 / 30, false);
     const keys = efcRangeWeaponKeys(), top = EFC_RANGE.cab.h, C = EFC_RANGE.cab;
-    const off = EFC_RANGE.guns.filter((g) => g.kind === 'weapon').filter((g) => {
+    const off = EFC_RANGE.guns.filter((g) => g.kind === 'weapon' && !g.test).filter((g) => {
       const b = new THREE.Box3().setFromObject(g.obj.children[0].children[0], true);
       return b.min.y < top - 0.01 || b.min.y > top + 0.05 || b.min.x < C.x0 - 0.15 || b.max.x > C.x1 + 0.15 || b.max.z > C.z0 + C.n * C.len;
     }).map((g) => g.wkey);
     return {
       map: MAPL.id, state: MATCH.state, hostiles: entities.filter((e) => !e.isPlayer && (e.alive || !e.off) && !EFC_ROOMS.wardens.includes(e)).length, room: EFC_ROOMS.wardens.filter((e) => e.alive && efcRoomsIn(e)).length, shield: EFC_ROOMS.wardens.filter((e) => e.alive && e.efcShwMade && e.weapon.id === 'revolver').length, mk: EFC_ROOMS.wardens.filter((e) => e.alive && e.efcMarksman).map((e) => ({ y: +e.pos.y.toFixed(1), in: efcRoomsIn(e) })), deep: EFC_ROOMS.combat.z0,
-      banner: document.getElementById('msg').textContent + '|' + document.getElementById('msg').className, guns: EFC_RANGE.guns.filter((g) => g.kind === 'weapon').length, extras: EFC_RANGE.guns.filter((g) => g.kind !== 'weapon').map((g) => g.kind + ':' + g.wkey), weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
+      banner: document.getElementById('msg').textContent + '|' + document.getElementById('msg').className, guns: EFC_RANGE.guns.filter((g) => g.kind === 'weapon' && !g.test).length, extras: EFC_RANGE.guns.filter((g) => g.kind !== 'weapon').map((g) => g.kind + ':' + g.wkey), weapons: keys.length, off, savedMap: JSON.parse(localStorage.getItem('dc_settings')).map,
       yaw: Math.round((PL.efcRangeYaw = PL.yaw) * 100) / 100, weapon: EFC.inv && EFC.inv.slots.primary && EFC.inv.slots.primary.id, pos: [PL.ent.pos.x, PL.ent.pos.z].map((v) => Math.round(v * 10) / 10),
     };
   });
@@ -38,7 +38,7 @@ try {
   // look at each weapon in turn from in front of the table, press F, it is in hand
   const takes = await page.evaluate(async () => {
     const out = [];
-    for (const gun of EFC_RANGE.guns.filter((g) => g.kind === 'weapon')) {
+    for (const gun of EFC_RANGE.guns.filter((g) => g.kind === 'weapon' && !g.test)) {
       const c = new THREE.Box3().setFromObject(gun.hit, true).getCenter(new THREE.Vector3());
       PL.ent.pos.set(EFC_RANGE.cab.x0 - 0.9, 0, c.z); PL.ent.vel.set(0, 0, 0);
       const eye = new THREE.Vector3(PL.ent.pos.x, 1.62, c.z);

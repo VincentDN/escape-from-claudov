@@ -62,6 +62,7 @@ function efcWeaponItems() {
       weapon: { wkey, fam: EFC_AMMO_BY_CAT[cat], slot: EFC_SHORT_CATS.has(cat) ? 'sidearm' : 'primary', short: EFC_SHORT_CATS.has(cat), cat },
     };
     if (EFC_FREE_ONLY[wkey]) Object.assign(d, EFC_FREE_ONLY[wkey], { noLoot: true });
+    if (W.efcTest) d.noLoot = true; // test guns lie on the range's new-guns table only (18c-efc-pp19.js)
     out.push(d);
   }
   return out;

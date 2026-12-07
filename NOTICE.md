@@ -93,3 +93,11 @@ The raid StG 44 model is a reduced derivative of the Partisan Project Neuro-Bash
 - `gp25.glb` — DU1701 · https://sketchfab.com/3d-models/8dbdec74bad944a9b7eca73b2a6269fa
 - `g3-bipod.glb` — GoldbergR · https://sketchfab.com/3d-models/b525a696d09d48a484db53c2002d02fb
 
+
+## PP-19-01 test guns (range new-guns table)
+
+The PP-19-01 gun model, first-person arms and clips (`src/efc/18c-efc-pp19.js`, `src/efc/84-efc-pp19-pack.js`) come from
+"Animated PP-19-01" by JUST (https://sketchfab.com/3d-models/animated-pp-19-01-15c8e4a315da4683976ad67b35f7e965), marked by its file
+as CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: textures converted to WebP, clips resampled, the gun's meshes
+frozen at the idle pose for our own viewmodel. The arms in the file look like a game rip, so it is committed only sealed
+(`assets/fppack-sealed.enc`) and opened when the site is built (owner's decision, 7 December 2026). Not under the MIT License.

@@ -20,7 +20,7 @@ const EFC_RANGE_CAT = ['pistol', 'smg', 'ar', 'shotgun', 'sniper']; // table ord
 function efcRangeWeaponKeys() {
   if (typeof WEAPONS === 'undefined') return [];
   const rank = (k) => { const i = EFC_RANGE_CAT.indexOf(WEAPONS[k].cat); return i < 0 ? 2 : i; };
-  return Object.keys(WEAPONS).filter((k) => efcCall('item:def', 'w_' + k)).sort((a, b) => rank(a) - rank(b) || WEAPONS[a].name.localeCompare(WEAPONS[b].name));
+  return Object.keys(WEAPONS).filter((k) => efcCall('item:def', 'w_' + k) && !WEAPONS[k].efcTest).sort((a, b) => rank(a) - rank(b) || WEAPONS[a].name.localeCompare(WEAPONS[b].name));
 }
 /* Slots along the table: pistols two deep (front and back row, 0.62 m apart along the table), long guns one per 0.72 m, laid at an angle.
    Returns { slots: [{ wkey, x, z, pistol }], len } where len is the table length the slots need. */
@@ -145,6 +145,7 @@ function efcRangeLevel() {
   EFC_STEEL.plates = [];
   efcRangeShell();
   efcRangeCabinets();
+  efcTestTableLevel(); // the new-guns table on the right-hand wall (66-efc-range-testguns.js)
   efcRangeBooths();
   efcRangeTargets();
   efcRangePlatform();
@@ -261,6 +262,7 @@ function efcRangeGunsBuild() {
   for (const x of efcRangeExtras()) {
     try { const it = efcRangeExtraPlace(x); grp.add(it.obj); it.hit.userData.gun = it; EFC_RANGE.guns.push(it); } catch (e) { console.error('[efc] range: could not lay out', x[1], e); }
   }
+  efcTestGunsBuild(grp); // 66-efc-range-testguns.js
   try { const it = efcRadioBuild(); grp.add(it.obj); it.hit.userData.gun = it; EFC_RANGE.guns.push(it); } catch (e) { console.error('[efc] range: no radio', e); } // 66-efc-range-radio.js
   scene.add(grp); EFC_RANGE.group = grp;
 }

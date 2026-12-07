@@ -3,6 +3,7 @@
 Input: the joined take file from the ElevenLabs sandbox (11 takes, 2 s silence between them, offsets below; flow ZTWEk1X6HgLOFIsB0Eos).
 Each take is cut out, trimmed of silence, high-passed, set to -19 LUFS and packed back to back (0.25 s gap) into
 assets/music/camp-walla.ogg (mono 24 kHz Ogg Vorbis). Prints the segment table for EFC_WALLA_SEGS in src/efc/56-efc-bench-radio.js.
+Not used since 7 Dec 2026: the owner asked for the walla to be removed from the menu bench, and the file came out of assets/music.
 Usage: python3 tools/sfx/camp_walla.py <claudov-camp-walla-joined.mp3>"""
 import json, re, subprocess, sys, tempfile, os
 import numpy as np

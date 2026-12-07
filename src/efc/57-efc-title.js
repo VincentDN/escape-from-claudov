@@ -15,6 +15,9 @@ function efcTitleShow() {
   for (const el of efcTitleParts()) el.inert = true;
   if (document.activeElement && $('scr-main').contains(document.activeElement)) document.activeElement.blur();
   setTimeout(() => $('menuBg').classList.add('efc-lit'), 9000); // the scene never loaded: lift the black anyway
+  // the audio context now, so the menu song plays through the bench radio from its first note where the browser allows sound before a
+  // press; elsewhere it waits for the press and starts there, already on the radio (56-efc-bench-radio.js: never dry, then shifted)
+  try { initAudio(); } catch (e) { /* no Web Audio: the press tries again */ }
   requestAnimationFrame(efcTitlePadPoll);
 }
 /* how: 'key', 'pointer' or 'pad'. Keyboard and gamepad put the focus on the first line; a click leaves it to the pointer. */

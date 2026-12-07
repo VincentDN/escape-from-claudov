@@ -3,7 +3,8 @@
    the lament "Lai-lo Yantis" sung by a woman (radio-lailo-*.ogg). It shifts between the two songs: a random anthem take, then a random
    lament take, and so on; the first song is picked at random when the range opens. The sound is spatialised at the set and dressed
    as old broadcast radio: a narrow 300 Hz to 3.4 kHz band, a nasal mid bump, valve saturation, a bed of static with crackles, and now and then the signal drifts and
-   the static swells. F on the set switches it off and on. The raid music beds are kept off on the range so the two never overlap. */
+   the static swells. F on the set switches it off and on. The raid music beds are kept off on the range so the two never overlap.
+   Opened from the main menu, it picks up the menu song where the bench radio had it, so the song goes on without a jump (owner, 7 Dec 2026). */
 const EFC_RADIO = {
   songs: [['radio-yantis-a', 'radio-yantis-b', 'radio-yantis-c'], ['radio-lailo-a', 'radio-lailo-b']], // the anthem, the lament: alternated
   get tracks() { return this.songs.flat(); },
@@ -90,7 +91,7 @@ function efcRadioPick() {
   const fresh = songs[next].filter((id) => id !== EFCR.track), pool = fresh.length ? fresh : songs[next];
   return pool[Math.floor(Math.random() * pool.length)];
 }
-function efcRadioTune(id) {
+function efcRadioTune(id, from) {
   if (!id) return;
   EFCR.track = id; EFCR.played.push(id);
   if (!EFCR.el) {
@@ -99,7 +100,24 @@ function efcRadioTune(id) {
   }
   EFCR.el.src = efcMusicUrl(id);
   efcRadioGraph();
-  efcRadioPlay();
+  if (from) efcRadioPickUp(from); else efcRadioPlay();
+}
+/* Hand-over from the bench radio: seek to where the menu song is once this file can seek, play, and when it sounds, fade in over the
+   bench's last 0.8 s (efcBradioHandover). No sound in time (blocked, slow file): the bench lets go and the radio plays as usual. */
+function efcRadioPickUp(from) {
+  const el = EFCR.el, N = EFCR.nodes, done = (how) => { if (typeof efcBradioHandover === 'function') efcBradioHandover(how); };
+  if (N) { N.out.gain.cancelScheduledValues(AU.ctx.currentTime); N.out.gain.value = 0; }
+  el.addEventListener('loadedmetadata', () => {
+    const at = from.at();
+    if (at > 0 && at < el.duration - 1) { try { el.currentTime = at; } catch (e) { /* not seekable: from the top */ } }
+    efcRadioPlay();
+  }, { once: true });
+  el.addEventListener('playing', () => {
+    const n = EFCR.nodes;
+    if (n && EFCR.on) { const t = AU.ctx.currentTime; n.out.gain.cancelScheduledValues(t); n.out.gain.setValueAtTime(0, t); n.out.gain.linearRampToValueAtTime(EFC_RADIO.gain, t + 0.8); }
+    done('done');
+  }, { once: true });
+  setTimeout(() => { if (EFCR.nodes && EFCR.on && EFCR.nodes.out.gain.value < 0.01) EFCR.nodes.out.gain.value = EFC_RADIO.gain; done('done'); }, 6000);
 }
 function efcRadioPlay() {
   if (!EFCR.el || !EFCR.on) return;
@@ -122,7 +140,8 @@ function efcRadioSwitch() {
 }
 function efcRadioStart() {
   EFCR.on = true; EFCR.track = ''; EFCR.played = []; EFCR.drift = rand(EFC_RADIO.drift[0], EFC_RADIO.drift[1]);
-  efcRadioTune(efcRadioPick());
+  const from = typeof efcBradioHandover === 'function' ? efcBradioHandover() : null; // the menu song, if one is playing
+  if (from && efcMusicUrl(from.id)) efcRadioTune(from.id, from); else { if (from) efcBradioHandover('done'); efcRadioTune(efcRadioPick()); }
 }
 /* Each logic step on the range: the next song after the gap, the signal drifting now and then */
 function efcRadioTick(dt) {

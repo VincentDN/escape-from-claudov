@@ -49,7 +49,7 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | --- | --- |
 | Viewmodel (`06f-hands.js`, `68`, `69`, `74`, `76`) | BD-03, BD-04, BD-05, BD-19f, BD-20e |
 | Menu UI (`build.py`, `50-efc-ui-menu.js`, `57-efc-title.js`) | BD-00 |
-| Enemies (`07*.js`, `40*`, `82*`, `83*`, new `84*`/`85*`) | BD-06, BD-07, BD-08, BD-09 |
+| Enemies (`07*.js`, `40*`, `45b`/`45d`/`45g`, `81`, `82*`, `83*`, new `84*`/`85*`) | BD-25, BD-06, BD-07, BD-08, BD-09 |
 | Tests | BD-02 (alone on the machine: two-client tests break under CPU load) |
 | Map and HUD (`64`, new map module) | BD-10 |
 | Look (`62`, `73`, new grade module) | BD-11 |
@@ -94,6 +94,44 @@ again after closing, again for a new build hash, reopens from the menu, ticks pe
 1280 by 720. Screenshot of the popup at 1280 by 720 in `outbound/wip-images/`.
 Done when: the beta site shows the popup after the next Pages deploy (check `/beta/` with a fetch of `index.html` for
 `EFC_BETA_NOTES`, no audio), and `main` has no trace of it.
+
+### BD-25 Soldier pain voices, plate hits and squad reactions (C36) · M · **P1** (owner, 7 Dec 2026)
+
+Owner, 7 Dec 2026: "soldiers should have distinct barks, yelps and urgh sounds when they go down, or when their plates are hit.
+Other soldiers should react to a soldier going down: 'Fuck, Echo is down!', 'Plates! They hit plates! I'm good!'"
+Today a hit bot only flinches (`09-game.js`, `victim.model.flinch`), dies silently, and the only reaction is the generic `man_down`
+bark (`45b-efc-barks.js`). Hostiles have no plates: only the Shield Warden has an armour share (`83-efc-shield-warden.js`), and
+player armour (`23-efc-vitals.js`) is a flat damage cut.
+
+1. **Plates for hostiles (host-decided, replicated).** A `plates` flag per Warden outfit and Scavenger tier (`81-efc-warden-outfits.js`
+   look data: chest rig or vest = plates), with plate health. A torso hit on a plated soldier is cut and lands on the plate: a hard
+   ceramic or steel **plate hit** sound (new, distinct from flesh), a small spark or dust puff, a stagger shorter than a flesh hit,
+   and an event `bot:plateHit`. Plates break after N hits; then hits are flesh. Head, arms and legs never hit plates.
+2. **Pain vocals, wordless** (new voice kinds in `EFC_BARKS`, lead 0, never queued behind words, short cooldown per speaker):
+   `pain_hit` (sharp yelp on a flesh hit), `pain_plate` (winded "urgh", breath knocked out), `pain_down` (the fall: a loud cry or a choked
+   grunt), `pain_death` (cut short, or silence on a headshot). Distinct per voice group and per speaker (each bot keeps one voice), 16
+   takes per bank like the x4 barks. Positional, not radio-processed when heard in person (the radio chain only on the radio).
+3. **Lines** (spoken, so they follow the bark rules: in our invented bark language, English caption, 0.6 s lead where they warn):
+   - the hit soldier after a plate hit: `plate_ok` "Plates! They hit plates! I'm good!", "Took it on the plate!", "I'm fine, I'm fine!";
+   - a squadmate who sees or hears a soldier go down: `buddy_down` naming him by **callsign** ("Fuck, Echo is down!", "Echo's hit!"):
+     each soldier gets a callsign from `EFC_CALLSIGNS` (`40b-efc-lost-contact.js` gives posts callsigns; add a per-soldier one), and
+     the line is built as a lead take plus the callsign take, or one take per callsign if the join sounds wrong;
+   - a wounded soldier calling out: `wounded` ("I'm hit!", "Medic!"), which can feed the C5 fall-back and help logic.
+   The existing `man_down` stays as the fallback when no callsign fits.
+4. **Squad reaction, not just a line:** after `buddy_down` the nearest squadmate looks toward the body, one may go to cover or
+   suppress the shooter's last known position (uses `suppress` and the C5 tactics when BD-08 lands; until then only the look and the
+   bark). Never more than one reaction line per down; host owns the clock like every bark.
+5. **Takes:** ElevenLabs (unlimited credits approved for C21 audio, owner 5 Dec), the bulk route and `tools/sfx/c16_barks_x4.py`
+   from the x4 batch; pain vocals as non-verbal prompts per voice. Plate-hit sounds: our own, CC0 (Freesound tool) or ElevenLabs SFX.
+   New takes go on the `#c21` listening page in their own rows. No playback on the owner's PC: check levels with
+   `tools/sfx/loudness_check.py`; the owner listens himself.
+6. **Tests:** a harness test (`tools/dev/efc/harness.mjs`) that a plate hit emits `bot:plateHit`, cuts damage and plays `pain_plate`
+   then sometimes `plate_ok`; that a kill near a squadmate gives one `buddy_down` with the right callsign within 1.5 s; that a guest
+   hears the same lines (replicated); cooldowns hold under a mag dump.
+
+Files: `45b-efc-barks.js`, `45d-efc-bark-voice.js`, new `45g-efc-pain.js` (vocals, plates, reactions), `81-efc-warden-outfits.js`
+(plates flag only), the `barks` pack, `docs/barks.md`. Lane: Enemies (not with BD-06 to BD-09 at once); the plate part touches damage,
+so run the suite. Before BD-07 Heavy Warden if possible (the Heavy is the obvious plate wearer).
 
 ### BD-01 Withdrawn: weapon packs deprecated
 
@@ -464,7 +502,7 @@ Ranked last; no lane until step 2.
 ## 3. Suggested burndown order
 
 Wave 1 (five threads, plus the BD-20a sheet): BD-24 (P0: contract test, render tool, AK-47 pilot), BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
-Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
+Wave 2: BD-25 (P1), BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
 Then: the BD-24 batches, BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 

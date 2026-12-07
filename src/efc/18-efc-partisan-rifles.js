@@ -122,13 +122,14 @@ function efcPartisanBuild(model, context, template = 'stg44') {
   const tilt = efcPartisanTilt(model), T = p => efcPartisanTiltPoint(tilt, p);
   const sight = T(mount.optic || [0, max[1] * 0.75, -length * 0.18]);
   const muzzle0 = mount.muzzle || [0, max[1] * 0.42, min[2]];
-  const tip = T([muzzle0[0], muzzle0[1], min[2]]);
+  const fix = efcPartisanSightFix(model), drop = new Set(fix.drop || []);
+  // with its muzzle device dropped (AK-74M brake) the muzzle (flash, smoke, tracers, attachments) sits at the bare barrel end
+  const tip = T([muzzle0[0], muzzle0[1], drop.has('muzzle') ? muzzle0[2] : min[2]]);
   const muzzle = T(muzzle0);
-  const hand = T(efcPartisanSightFix(model).hand || mount.foregrip || [0, max[1] * 0.16, min[2] + length * 0.3]);
+  const hand = T(fix.hand || mount.foregrip || [0, max[1] * 0.16, min[2] + length * 0.3]);
   const side = T(mount.side || [min[0], sight[1] * 0.75, hand[2]]);
   info.efcPartisanMount = mount;
   const replaced = new Set(Object.values(A).map(key => ATT[key]?.extPart?.slot));
-  const fix = efcPartisanSightFix(model), drop = new Set(fix.drop || []);
   let body = g;
   if (tilt) {
     const pivot = new THREE.Group();
@@ -187,7 +188,7 @@ function efcPartisanViewGrip(info, template) {
    (centre of the rear aperture, or top of the notch shoulders: the AK post tip sits level with them), rear the z of the rear sight (the eye sits behind it), front [z, y] of the
    front post tip (the model is tipped to bring it onto the line, see efcPartisanTilt).
    drop: mesh slots left off the model (the RPK's bipod, slot 'foregrip'; the AK-74M's dead scope, its dovetail side mount with top rail, its vertical grip; its own
-   AK irons were under the rail).
+   AK irons were under the rail; its muzzle brake, owner 7 Dec 2026).
    recolor: mesh index to colour (the AK-15K's light grey rear sight in the gun's black); recolorBox: the same for the
    triangles of one mesh inside a box (the AK-74M's rear sight block). grip: hand shapes (gripDef) for the
    pistol grip (R) and the handguard (L), so the support hand wraps the handguard instead of resting open under it.
@@ -203,9 +204,9 @@ const EFC_PARTISAN_SIGHTS = {
     own: { y: 0.149, rear: 0.063, front: [-0.506, 0.1454] }, drop: ['foregrip'], hand: [-0.0098, 0.074, -0.075] },
   'ak-74m zenitco': {
     recolorBox: [{ mesh: 1, min: [-0.03, 0.095, -0.06], max: [0.02, 0.13, 0.035], color: 0x1b1b1b }], // light grey rear sight block
-    drop: ['optic', 'rail', 'foregrip'], own: { y: 0.1144, rear: 0.019, front: [-0.375, 0.112] }, // its AK irons were under the rail
+    drop: ['optic', 'rail', 'foregrip', 'muzzle'], own: { y: 0.1144, rear: 0.019, front: [-0.375, 0.112] }, // its AK irons were under the rail
     grip: { R: { c: [-0.0044, -0.045, 0.232], h: [0.012, 0.045, 0.016], r: 0.01, rx: -0.36 },
-      L: { c: [-0.0045, 0.0705, -0.1], h: [0.0095, 0.0245, 0.06], r: 0.01 } },
+      L: { c: [-0.0045, 0.0705, -0.1], h: [0.0195, 0.026, 0.06], r: 0.012 } }, // the handguard's real width (x -0.024..0.015): narrower, the thumb missed it and stood up
   },
 };
 function efcPartisanSightFix(model) {

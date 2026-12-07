@@ -60,6 +60,7 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Progression | BD-18a to BD-18d, in order |
 | Weapon modding | BD-19a to BD-19h, see the lanes in its section |
 | Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
+| Weapon models | BD-24 and its batches, BD-04 |
 | Range | BD-21 (after BD-20), BD-23, BD-16: one at a time |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
@@ -298,6 +299,43 @@ C30 and transmog slots. Own save key `efc_look_v1`. Owner answers are in the pla
 | BD-20e | C31-7 appearance screen, C31-12 transmog slots, C31-8 first person (our own arms only) | C31-8 is in the viewmodel lane: not with BD-03, BD-05, BD-19f. C31-7 adds its hideout button next to C30's. |
 | BD-20f | C31-9 online check, C31-10 ship | Two-client test: run alone. |
 
+### BD-24 Opus weapons redesign: every gun at AK-15K quality, native (C35) · L · mid priority
+
+Owner, 7 Dec 2026: "Opus works much better when using its own native weapon builds"; target look: the **AK-15K** now in the game, a
+clean low-poly bake. Goal: proper detail (bolt carrier, charging handle, selector, rivets and screws, CNC-machined grips, rails),
+and attachments to match, **without breaking the viewmodel animation**.
+
+**Why native works (from the code).** The engine never plays clips on a gun. `defineGun` builders (`src/06j-modeles.js`,
+`06l-modeles-fusils.js`, our `72-efc-stg44-native.js`) put static meshes in a group and fill one `info` object: hand anchors
+(`gripR`, `gripL`, `magGrip`), magazine home and axis (`magHome`, `buildMag`), `muzzle`, `eject`, `butt`, sight line (`sightY`,
+`adsZ`), attachment mounts (`mount.optic/muzzle/under/side`) and the bolt cycle (`bolt`). Hands, reloads (`06d-reload.js`), recoil
+springs, sway, poses and attachments are all procedural and read only those anchors. Any mesh that fills the contract animates for
+free. The AK-15K proves it: Partisan geometry baked into a compact mesh per part slot (`assets/raid-models/partisan.json`), plugged
+into the contract by `efcPartisanBuild` (`18-efc-partisan-rifles.js`), borrowing the AK-47's animation family. The external packs
+failed because they brought their own skeletons, arms and clips that fought this system (sight line, framing, idle twitch, sleeves).
+Note: the AK-15K mesh is Partisan-derived and the split plan moves Partisan content to the fork, so the redesign makes our own guns.
+
+**Plan.**
+1. **Contract first.** `docs/weapons/contract.md`: every `info` field, its units and who reads it. `tools/dev/efc/test-gun-contract.mjs`
+   checks every gun: anchors set and inside the bounds, the magazine separable, the sight line clear, every compatible attachment
+   mounts. This is the safety net: a new body that passes it cannot break the animation.
+2. **Detail kit** `src/efc/87-efc-gunkit.js`: helpers Opus builds guns with, tuned to the AK-15K look (flat-shaded facets, chamfered
+   and bevelled extrusions from 2D profiles, lightening cuts, Picatinny and M-LOK generators, screws and rivets, stippled or CNC
+   pocketed grip panels, two-tone metal and polymer materials), merged per material for draw calls. Budget: about 3,000 to 6,000
+   triangles per gun in first person, a low version for soldiers and the ground (`efcExtLow`).
+3. **Moving parts as separate meshes**, named in `info`: bolt carrier and charging handle (cycle a few millimetres per shot, lock
+   back on an empty magazine, released by the existing reload key frames), selector (turns with the B fire-mode change), trigger, mag
+   catch, dust cover. Added as optional anchors, so old guns keep working.
+4. **Pilot:** rebuild the AK-47 at AK-15K quality with the kit, same anchors. Side-by-side sheet (old, new, AK-15K; hip, aimed,
+   reload) for the owner. Gate: owner says yes to the pilot look.
+5. **Roll out by family**, one card per batch (AK family, M4 family, SMGs, pistols, shotguns, marksman and sniper, the StG 44 and the
+   Second World War guns), each with the contract test and a sheet. Then **attachments** with the same kit (optics, CNC grips,
+   suppressors, lights), feeding weapon modding (BD-19).
+6. Each rebuilt gun replaces the old body directly (the anchors match); a Video setting "Classic gun models" keeps the old ones
+   during the roll-out.
+Files: `87-efc-gunkit.js`, `87b-efc-gun-<family>.js` per batch, the contract test, `docs/weapons/`. Lane: weapon models (not with
+BD-19a/b, which change the weapon list, nor BD-04, the Bren sight).
+
 ### BD-21 Range rebels on the radio platform, "Show controls" popup (C32) · M · after BD-20
 
 Owner, 7 Dec 2026. **Needs the militia models** (BD-20, C31-1 to C31-5 at least): the rebels wear militia looks, not Warden outfits.
@@ -371,7 +409,7 @@ Ranked last; no lane until step 2.
 Wave 1 (five threads, plus the BD-20a sheet): BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
+Then: BD-24 (pilot, then batches), BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown
 

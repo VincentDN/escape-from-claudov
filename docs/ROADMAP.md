@@ -43,26 +43,27 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 | 9 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
 | 10 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
 | 11 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
-| 12 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
-| 13 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
-| 14 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
-| 15 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
-| 16 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
-| 17 | **C30 operator progression**: XP from raids, levels, a perk board; slow-mo becomes the Time Dilation perk (20 % at rank 1, deeper with upgrades). | [Plan](plans/2026-12-06-operator-progression.md), C30-1 to C30-8, about 4 sessions. Owner questions in the plan. |
-| 18 | **Weapon modding W1 to W12**: every raid gun takes parts, parts drop as loot (gunsmith toolboxes), Partisan-style 3D bench as our own code, optics that aim true, field mods. | [Plan](plans/2026-12-06-weapon-modding.md), about 8 to 10 sessions. Owner decisions M1 to M6. Replaces the platform part of C2 and C3. |
-| 19 | **C31 militia player looks and cosmetics**: players as militia (no helmet or chest rig; balaclava, bandana or shemagh), Wardens stay army; a simple free cosmetic screen in the hideout, purely visual. | [Plan](plans/2026-12-06-militia-looks.md), C31-0 to C31-12 (visual gear and transmog added 6 Dec), about 6 to 8 sessions. C31-0 look-dev sheet is a gate for the owner. Owner questions in the plan. |
-| 20 | **C32 range rebels**: three militia rebels in relaxed poses on the range's radio platform (one smoking against the wall, one arms crossed on the railing); they look at you only up close; the arms-crossed one offers "Show controls", a popup of every control from the live key binds. | Owner, 7 Dec. Card BD-21. **Needs the militia models (C31).** |
-| 21 | **C34 rebel hideout**: the whole shooting range becomes a militia hideout inside a mountain cave (rock walls, steel frame, camo nets over a daylight opening, bulbs and lanterns, sandbags, weapon rack, rebels). | Owner, 7 Dec, with a [keyframe](range-hideout/2026-12-07-keyframe-range-from-spawn.jpg). Card BD-23. Rebels need C31 and C32; the cave can start earlier. |
-| 22 | **C33 omnimovement, second attempt** (low priority): recreate Call of Duty style body movement in first and third person in three.js, starting from the paused C18 work. | Owner, 7 Dec. Card BD-22. **Waits on the owner's reference footage** (first and third person). |
+| 12 | **C35 Opus weapons redesign**: every gun rebuilt natively at the quality of the AK-15K (bolt, charging handle, selector, CNC grips, rails), then the attachments, on the same anchors so the animation keeps working. | Owner, 7 Dec. Card BD-24: contract test, detail kit, AK-47 pilot for the owner, then batches by family. |
+| 13 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
+| 14 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
+| 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |
+| 16 | **C28-4** last shooting-range card; **C17-2 to C17-4** first-person legs. | |
+| 17 | **C6 rival raider squads**, then **C8 raid balance** from scripted raids. | After C5. |
+| 18 | **C30 operator progression**: XP from raids, levels, a perk board; slow-mo becomes the Time Dilation perk (20 % at rank 1, deeper with upgrades). | [Plan](plans/2026-12-06-operator-progression.md), C30-1 to C30-8, about 4 sessions. Owner questions in the plan. |
+| 19 | **Weapon modding W1 to W12**: every raid gun takes parts, parts drop as loot (gunsmith toolboxes), Partisan-style 3D bench as our own code, optics that aim true, field mods. | [Plan](plans/2026-12-06-weapon-modding.md), about 8 to 10 sessions. Owner decisions M1 to M6. Replaces the platform part of C2 and C3. |
+| 20 | **C31 militia player looks and cosmetics**: players as militia (no helmet or chest rig; balaclava, bandana or shemagh), Wardens stay army; a simple free cosmetic screen in the hideout, purely visual. | [Plan](plans/2026-12-06-militia-looks.md), C31-0 to C31-12 (visual gear and transmog added 6 Dec), about 6 to 8 sessions. C31-0 look-dev sheet is a gate for the owner. Owner questions in the plan. |
+| 21 | **C32 range rebels**: three militia rebels in relaxed poses on the range's radio platform (one smoking against the wall, one arms crossed on the railing); they look at you only up close; the arms-crossed one offers "Show controls", a popup of every control from the live key binds. | Owner, 7 Dec. Card BD-21. **Needs the militia models (C31).** |
+| 22 | **C34 rebel hideout**: the whole shooting range becomes a militia hideout inside a mountain cave (rock walls, steel frame, camo nets over a daylight opening, bulbs and lanterns, sandbags, weapon rack, rebels). | Owner, 7 Dec, with a [keyframe](range-hideout/2026-12-07-keyframe-range-from-spawn.jpg). Card BD-23. Rebels need C31 and C32; the cave can start earlier. |
+| 23 | **C33 omnimovement, second attempt** (low priority): recreate Call of Duty style body movement in first and third person in three.js, starting from the paused C18 work. | Owner, 7 Dec. Card BD-22. **Waits on the owner's reference footage** (first and third person). |
 
 **Burndown:** every row above is a ready-to-run card in
 [`plans/2026-12-06-burndown-roadmap.md`](plans/2026-12-06-burndown-roadmap.md) (BD-00 to BD-20, with lanes, waves and the
 one-line prompt). The progression, modding and militia rows can run in parallel with the combat rows; the waves mix them.
 
 **Parked with Partisan** (do not start): C2, C3 and C14 Partisan and Second World War weapons, and the Partisan split from
-step S3 on ([plan](plans/2026-12-05-partisan-split.md)). **Paused** since the realism pivot: C9 and C18 omnimovement (second attempt: row 22).
+step S3 on ([plan](plans/2026-12-05-partisan-split.md)). **Paused** since the realism pivot: C9 and C18 omnimovement (second attempt: row 23).
 
-**Waiting on the owner:** Call of Duty movement footage for omnimovement (row 22); `#bench` on the laptop; slow prone and mantle (D2, D3, C24); K8 stash names
+**Waiting on the owner:** Call of Duty movement footage for omnimovement (row 23); `#bench` on the laptop; slow prone and mantle (D2, D3, C24); K8 stash names
 (one line or two); C12 dirty-lens reference image; look feedback on the Shield Warden; a listening pass on the barks.
 
 ## Done and merged on `main`

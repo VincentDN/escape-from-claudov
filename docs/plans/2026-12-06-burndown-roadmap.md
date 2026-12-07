@@ -60,7 +60,7 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Progression | BD-18a to BD-18d, in order |
 | Weapon modding | BD-19a to BD-19h, see the lanes in its section |
 | Outfits (soldier build wrappers, `SKINS`) | BD-20b to BD-20d, in order; not with other outfit work |
-| Range | BD-21 (after BD-20), BD-16 |
+| Range | BD-21 (after BD-20), BD-23, BD-16: one at a time |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
 
@@ -325,6 +325,33 @@ Test: `tools/dev/efc/test-range-rebels.mjs`: three rebels on the platform, heads
 arms-crossed rebel, popup lists every bind (rebind one key and check it updates), Escape closes. Screenshot of the platform and the
 popup at 1280 by 720 in `outbound/wip-images/`.
 
+### BD-23 Rebel hideout: the shooting range becomes a militia hideout in the mountains (C34) · L · above BD-22
+
+Owner, 7 Dec 2026, with a keyframe of the look he wants, seen from the range spawn:
+[`docs/range-hideout/2026-12-07-keyframe-range-from-spawn.jpg`](../range-hideout/2026-12-07-keyframe-range-from-spawn.jpg)
+(an AI paint-over of our own range screenshot; a mood target, not an asset: build everything ourselves, procedural or modelled).
+What the keyframe shows, to match:
+- The whole range sits **inside a mountain cave**: faceted low-poly rock walls and ceiling with stalactites, a bright opening at the
+  far end letting in daylight through hanging **camo nets** (light shafts, green dapple).
+- A **rough steel frame** (I-beam posts and lintels) braces the cave and frames the firing lanes; strings of **bare bulbs** sag
+  between the beams, two **floodlights** on a post, **oil lanterns** and wall lamps give warm pools of light against the cool daylight.
+- The floor is packed dirt with **duct grates and loose planks**, scattered rocks; **sandbag walls and tyre stacks** form the firing
+  line; paper targets hang on a line downrange.
+- Left side: a **weapon rack and workbench** with crates, ammo cans, tarps and an open canvas lean-to; the range's weapon tables
+  become this rack (still "look at a weapon, press F").
+- Right side: **militia rebels** standing, talking and sitting on crates (BD-21's rebels and more), ropes and cables on the wall,
+  pinned notes and maps.
+- The HUD, lens and compass stay as they are.
+Rules: keep every range function (weapon pick-up, F12 panel, steel targets, combat and movement rooms, radio, reset) and their
+tests green; the layout may move, but `test-range*.mjs` must pass. Keep the frame budget (`#bench` on the range before and after,
+no more than 1 ms CPU and 150 draw calls added); lights are mostly baked or faked (emissive bulbs, a few real lights). Video
+setting fallback for low quality. Original content only.
+Steps: (1) a blockout pass of the cave shell, opening and steel frame with a screenshot from the keyframe's spawn view side by side
+with the keyframe; (2) dressing and lights; (3) rebels and props from BD-20/BD-21 once they exist (until then, leave marked spots).
+Files: `src/efc/66-efc-range-cave.js` (shell, frame, lights), `66-efc-range-dressing.js` (props); range layout in `66-efc-range.js`.
+Test: `test-range.mjs`, `test-range-steel.mjs`, `test-range-rebels.mjs` green; a side-by-side sheet with the keyframe in
+`outbound/wip-images/`. Rebels need BD-20 (militia models) and BD-21; the cave and dressing do not, so steps 1 and 2 can start earlier.
+
 ### BD-22 Omnimovement, second attempt (C33) · L · **low priority, owner gate first**
 
 Owner, 7 Dec 2026: "we are taking another stab at omnimovement". Omnimovement was paused on 3 Dec for the realism pivot (C9, C18;
@@ -344,7 +371,7 @@ Ranked last; no lane until step 2.
 Wave 1 (five threads, plus the BD-20a sheet): BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
+Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown
 

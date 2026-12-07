@@ -17,7 +17,7 @@ try {
     return {
       armed: arms.slots[0]?.def.id === id, world: world.group.children.length > 0,
       lod: tris(geo.lo) > 0 && tris(geo.lo) < tris(geo.hi), hiTris: tris(geo.hi),
-      dot: !!gun.dot, sight: gun.sightY > 0.17 && gun.efcIron?.own && gun.adsZ > 0.15,
+      dot: !!gun.dot, sight: gun.sightY > 0.16 && gun.efcIron?.own && gun.adsZ > 0.15,
       muzzleAhead: gun.muzzle.position.z < -0.56, clear, brass,
       item: efcCall('item:def', 'w_' + id)?.w > 0, onRange: slots.includes(id) && slots.includes('rpk'),
       noLoot: WEAPONS[id].lootW === 0, remote: netWeaponDef({ g: id }).id === id,

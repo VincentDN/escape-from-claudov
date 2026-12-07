@@ -99,16 +99,19 @@ def frustum(bm, rings, close_ends=False):
 
 
 def portal_ring(x, grow, jit=0.0):
-    z0, z1, y0, y1 = PORTAL['z0'] - grow, PORTAL['z1'] + grow, PORTAL['y0'] - grow * 0.6, PORTAL['y1'] + grow
+    """one ring of the balcony tunnel, walls and ceiling pushed outwards by grow plus rock noise; the floor stays flat on the platform level"""
+    y0 = PORTAL['y0']; z0, z1, y1 = PORTAL['z0'] - grow, PORTAL['z1'] + grow, PORTAL['y1'] + grow
     pts = []
-    for (za, ya), (zb, yb) in [((z0, y0), (z0, y1)), ((z0, y1), (z1, y1)), ((z1, y1), (z1, y0)), ((z1, y0), (z0, y0))]:
-        for k in range(4):
-            t = k / 4; z = za + (zb - za) * t; y = ya + (yb - ya) * t
+    for (za, ya), (zb, yb), n in [((z0, y0), (z0, y1), 4), ((z0, y1), (z1, y1), 5), ((z1, y1), (z1, y0), 4), ((z1, y0), (z0, y0), 3)]:
+        for k in range(n):
+            t = k / n; z = za + (zb - za) * t; y = ya + (yb - ya) * t
             j = jit * (noise.noise(Vector((x * 0.7, y * 0.9, z * 0.9))) * 0.5 + 0.5)
-            cz, cy = (PORTAL['z0'] + PORTAL['z1']) / 2, (PORTAL['y0'] + PORTAL['y1']) / 2
-            dz, dy = z - cz, y - cy; L = math.hypot(dz, dy) or 1
-            if ya == y0 and yb == y0: j = 0  # the floor edge stays on the platform level
-            pts.append((x, y + dy / L * j, z + dz / L * j))
+            if ya == y0 and yb == y0: pts.append((x, y0, z)); continue  # the floor
+            nz = -1 if za == z0 and zb == z0 else (1 if za == z1 and zb == z1 else 0)
+            ny = 1 if ya == y1 and yb == y1 else 0
+            if k == 0 and ya == y1 and za == z0: nz, ny = -0.7, 0.7  # corners go out diagonally
+            if k == 0 and ya == y1 and za == z1: nz, ny = 0.7, 0.7
+            pts.append((x, y + ny * j + (0 if y <= y0 + 0.01 else 0), z + nz * j))
     return pts
 
 
@@ -183,7 +186,7 @@ for n in range(95):
 
 # ---------------- The balcony: a short rock tunnel off the shooting platform, a ledge on the cliff ----------------
 tb = new_bm('rock2')  # rock2: same material, kept out of the doorway boolean
-rings = [portal_ring(-6.2, 0.9, 0.2), portal_ring(-7.0, 0.35, 0.3), portal_ring(-8.2, 0.05, 0.25), portal_ring(PORTAL['x_cliff'] - 0.1, 0.25, 0.35), portal_ring(PORTAL['x_cliff'] - 0.5, 1.2, 0.6)]
+rings = [portal_ring(-6.45, 0.02, 0.1), portal_ring(-7.3, 0.08, 0.3), portal_ring(-8.4, 0.08, 0.3), portal_ring(PORTAL['x_cliff'] - 0.15, 0.12, 0.3), portal_ring(PORTAL['x_cliff'] - 0.6, 0.9, 0.5)]
 frustum(tb, rings)
 
 
@@ -314,6 +317,17 @@ def tyre(bm, x, y, z):
 for (x, z, n) in [(-5.6, 23.5, 4), (-4.9, 23.9, 3), (5.4, 27.0, 3), (4.7, 27.3, 2), (-5.8, 31.0, 5)]:
     for k in range(n): tyre(tyr, x + random.uniform(-0.04, 0.04), k * 0.22, z + random.uniform(-0.04, 0.04))
 
+# ---------------- The floor: packed dirt, lit like the rock (the game's own floor box is only a collider now) ----------------
+def floor_fn(i, j):
+    x = -W + 2 * W * j / 26; z = Z0 + (Z1 - Z0) * i / 98
+    return (x, 0.021, z)
+fl = grid_surface('floor', 99, 27, floor_fn, flip=True)
+def floor_col(f):
+    c = f.calc_center_median(); x, z = c.x, -c.y
+    n = fbm(Vector((x * 0.25, z * 0.25, 4.0)), 3); worn = max(0.0, 1 - abs(x) / 2.2) * 0.12  # a paler worn path down the middle
+    k = 0.82 + 0.22 * n + worn + random.uniform(-0.03, 0.03)
+    return (0.5 * k, 0.43 * k, 0.34 * k)
+colour_faces(fl, floor_col)
 # ---------------- Dressing: planks and grates on the dirt floor, crates on the left wall, nets, bulbs, light shafts ----------------
 for (x0, x1, z0, z1) in [(-2.8, -1.2, 6.5, 9.8), (0.6, 2.2, 10.5, 13.0), (-0.8, 0.6, 15.0, 17.6), (-3.4, -0.6, 24.0, 25.4), (1.8, 3.4, 30.0, 33.5)]:
     for k in range(int((x1 - x0) / 0.24)):
@@ -369,6 +383,13 @@ def tarp(x0, x1, y0, y1, z0, z1, along):
 tarp(6.47, 6.47, 1.15, 4.3, 1.6, 14.4, 'z')
 tarp(-6.49, -6.49, 1.4, 4.3, 21.8, 40.2, 'z')
 tarp(-5.6, 5.6, 0.9, 4.25, 45.97, 45.97, 'x')
+# the doorway: an I-beam frame on the cave side hides the cut edge of the vault; a plank walkway runs out to the rail
+for z in (PORTAL['z0'] - 0.1, PORTAL['z1'] + 0.1): ibeam(stl, (-6.55, PORTAL['y0'], z), (-6.55, PORTAL['y1'] + 0.2, z), h=0.24, w=0.16)
+ibeam(stl, (-6.55, PORTAL['y1'] + 0.08, PORTAL['z0'] - 0.25), (-6.55, PORTAL['y1'] + 0.08, PORTAL['z1'] + 0.25), h=0.24, w=0.16)
+for k in range(int((PORTAL['z1'] - PORTAL['z0'] - 0.2) / 0.26)):
+    za = PORTAL['z0'] + 0.1 + k * 0.26
+    slab(wd, PORTAL['x_end'] + 0.35, -6.4, 0.7, 0.735 + random.uniform(0, 0.008), za, za + 0.24, 0.01)
+for x in (-8.0, -10.6): slab(wd, x - 0.06, x + 0.06, 0.66, 0.7, PORTAL['z0'] + 0.05, PORTAL['z1'] - 0.05)  # joists under the planks
 # bulb strings between the frames, sagging, and short drops
 blb = new_bm('bulb'); wire = new_bm('steel')
 for x in (-3.0, 3.0):
@@ -489,7 +510,7 @@ for role in ('grass', 'stone', 'tree'):
     base = {'grass': (0.33, 0.45, 0.17), 'stone': (0.55, 0.47, 0.37), 'tree': (0.2, 0.33, 0.14)}[role]
     for bm in ROLES.get(role, []): colour_faces(bm, lambda f, b=base: rock_col(f, b, 0.25))
 for role, bms in ROLES.items():
-    if role in ('rock', 'rock2', 'grass', 'stone', 'tree', 'shaft') or role.startswith('bd_'): continue
+    if role in ('rock', 'rock2', 'floor', 'grass', 'stone', 'tree', 'shaft') or role.startswith('bd_'): continue
     for bm in bms: colour_faces(bm, lambda f: (1, 1, 1))
 
 coll = bpy.context.scene.collection
@@ -509,7 +530,7 @@ for role, bms in ROLES.items():
     o = bpy.data.objects.new(role, me); coll.objects.link(o); objs[role] = o
 
 # the balcony doorway through the vault and the cliff (exact booleans against one box)
-cut = cutter('cut', (PORTAL['x_end'] - 3, PORTAL['y0'] - 0.25, PORTAL['z0']), (-5.6, PORTAL['y1'], PORTAL['z1']))
+cut = cutter('cut', (PORTAL['x_end'] - 3, -1.5, PORTAL['z0']), (-6.0, PORTAL['y1'], PORTAL['z1']))  # down below the floor: no sill left in the doorway
 for role in ('rock',):
     o = objs[role]; m = o.modifiers.new('cut', 'BOOLEAN'); m.operation = 'DIFFERENCE'; m.object = cut; m.solver = 'EXACT'
     bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='cut')

@@ -36,15 +36,17 @@ function efcCaveColliders() {
   box('concrete', P.xCliff - 0.3, P.xCliff, 0, 3.6, P.z1 + 0.3, P.z1 + 1.0, inv);
   // the mountain over the range for the baked light (02e-light.js): roof and upper walls, the far opening left open
   const D = DECOR, [z0, z1] = EFC_RANGE_Z;
-  D.occ(-8.5, 8.5, 6.4, 9, z0 - 1, z1 - 2.5);
+  D.occ(-8.5, 8.5, 6.4, 9, z0 - 1, z1 - 2.5, 0.85); // not fully opaque: a little sky light seeps in, the floor never goes black
   D.occ(-8.5, -3.2, 6.4, 9, z1 - 2.5, z1 + 1.5); D.occ(4.4, 8.5, 6.4, 9, z1 - 2.5, z1 + 1.5);
   D.occ(W, 8.5, 4.6, 6.4, z0 - 1, z1 + 1.5); D.occ(-8.5, -W, 4.6, 6.4, z0 - 1, z1 + 1.5);
   D.occ(-W, W, 4.6, 6.4, z0 - 1, z0); D.occ(-W, -3.2, 4.6, 6.4, z1, z1 + 1.5); D.occ(4.4, W, 4.6, 6.4, z1, z1 + 1.5);
   // the bulb strings and the floodlights, baked (the few real point lights are in efcCaveAttach)
   const F = EFC_RANGE_CAVE.frames;
-  for (const x of [-3, 3]) for (let i = 0; i < F.length - 1; i++) for (let z = F[i] + 2.2; z < F[i + 1] - 0.5; z += 2.2) D.lamp(x, 3.85, z, [1.0, 0.72, 0.42], 0.9, 7, 0.3);
-  D.lamp(6.0, 3.3, 23.0, [1.0, 0.95, 0.85], 3.5, 16, 0.6);
-  D.lamp(-5.9, 1.4, 8.4, [1.0, 0.7, 0.38], 0.8, 4, 0); // lantern on the crates
+  for (const x of [-3, 3]) for (let i = 0; i < F.length - 1; i++) for (let z = F[i] + 2.2; z < F[i + 1] - 0.5; z += 2.2) D.lamp(x, 3.85, z, [1.0, 0.72, 0.42], 6, 10, 0.3);
+  D.lamp(6.0, 3.3, 23.0, [1.0, 0.95, 0.85], 14, 20, 0.6);
+  D.lamp(0, 3.6, 44.5, [0.85, 0.92, 1.0], 6, 12, 0); // daylight falling in through the far opening
+  D.lamp(-6.4, 2.6, 16.1, [0.85, 0.92, 1.0], 4, 7, 0); // daylight from the balcony doorway
+  D.lamp(-5.9, 1.4, 8.4, [1.0, 0.7, 0.38], 3, 6, 0); // lantern on the crates
 }
 
 /* ---------- Materials by role ---------- */
@@ -92,9 +94,9 @@ function efcCaveMats() {
   const glow = (c, i) => std({ color: c, emissive: c, emissiveIntensity: i, roughness: 0.5 });
   const bd = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
   return (EFC_RANGE_CAVE.mats = {
-    rock: vc(), rock2: vc(), grass: vc(), stone: vc(), tree: vc(),
+    rock: vc(), rock2: vc(), floor: vc({ roughness: 1 }), grass: vc(), stone: vc(), tree: vc(),
     steel: std({ color: 0x3b2a20, roughness: 0.62, metalness: 0.55 }), wood: std({ color: 0x6e5238 }), sand: std({ color: 0x8f7c58, roughness: 1, flatShading: true }),
-    tyre: std({ color: 0x151515, roughness: 0.85, flatShading: true }), crate: std({ color: 0x4b5532, roughness: 0.75 }), tarp: std({ color: 0x8b8573, roughness: 1, side: THREE.DoubleSide }), grate: std({ color: 0x5c3826, roughness: 0.6, metalness: 0.5 }),
+    tyre: std({ color: 0x151515, roughness: 0.85, flatShading: true }), crate: std({ color: 0x4b5532, roughness: 0.75 }), tarp: std({ color: 0x8b8573, roughness: 1, side: THREE.DoubleSide }), grate: std({ color: 0x4a4744, roughness: 0.55, metalness: 0.6 }),
     bulb: glow(0xffc070, 4), lamp: glow(0xfff0d2, 5),
     net: std({ color: 0x55633a, map: efcCaveNetTex(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1 }),
     shaft: new THREE.MeshBasicMaterial({ color: 0xfff0d0, vertexColors: true, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }),
@@ -134,7 +136,7 @@ function efcCaveAttach(root) {
       const m = new THREE.Mesh(o.geometry, mat); m.name = 'cave-' + role;
       o.matrixWorld.decompose(m.position, m.quaternion, m.scale);
       if (role.startsWith('bd_')) efcCaveBackdrop(m);
-      else { m.receiveShadow = role !== 'shaft' && role !== 'net'; m.castShadow = role === 'steel'; }
+      else { m.receiveShadow = role !== 'shaft' && role !== 'net'; if (role === 'floor') m.renderOrder = -0.5; m.castShadow = role === 'steel'; }
       grp.add(m);
     });
     // the mountain's shadow: plain slabs over the vault on the shadow-only layer (cheaper than the 10k-triangle shell in three cascades)

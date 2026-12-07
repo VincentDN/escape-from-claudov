@@ -81,7 +81,7 @@ function efcRangeShell() {
   box('concrete', -W - t, -W, 0, H, P.z1, z1 + t, inv);
   // the back wall (z0) is built by efcRoomsShell, with the doorways into the combat and movement rooms (66-efc-range-rooms.js)
   box('concrete', -W, W, 0, H, z1, z1 + t, inv);
-  box('rock', -W, W, 0, 0.02, z0, z1, { tint: EFC_RANGE_TINT.floor, m: 'dirt' }); // packed dirt
+  box('rock', -W, W, 0, 0.02, z0, z1, { skip: 'xXyYzZ', m: 'dirt' }); // packed dirt, drawn by the cave model (66-efc-range-cave.js)
   efcCaveColliders();
 }
 /* The weapon table: grey steel tool cabinets butted end to end, drawers on the front, as many as the weapons need */

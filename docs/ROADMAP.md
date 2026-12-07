@@ -32,18 +32,18 @@ or public PvP with anti-cheat or consoles become goals. This also unblocks the r
 
 | Order | What | Notes and needs |
 | --- | --- | --- |
-| 1 | **Beta "Update List" popup** (owner, 6 Dec): on the beta build only, a small popup after the title lists the latest changelog and a "Needs testing" checklist; once per new build, reopen from the menu. | Card BD-00. Uses `EFC_BETA_PAGES` from `build.py`; new `docs/beta-test.md`. |
-| 2 | **Flaky two-player Shield Warden test** (`test-shield-warden-net.mjs`), plus the older failures in `check_i18n`, `test-warden-pace` and `test-warden-outfits`. | Keep the suite green; never loosen a check to pass. |
-| 3 | **C25-3c support hand** stays on the handguard through aim, recoil, sprint and reload. | Before 4 and 5 (same viewmodel files). |
-| 4 | **Bren rear-sight leaf**: fold or hide the tall leaf while aiming so the sight line is clear. | Part of an unnamed body mesh. |
-| 5 | **C25-3 turn and stop inertia**: weapon over-rotation on turns and overshoot on stops, from the V4R numbers. | Tunable in the F12 range panel. |
-| 6 | **C4 Breacher Warden**: shotgun, pushes rooms, flashbang or grenade bark first. | Telegraph rule: bark 0.6 s before acting. |
-| 7 | **C4 Heavy Warden**: slow, armoured, LMG suppression with a suppress bark. | Uses the heavy outfit build. |
-| 8 | **C5 AI upgrade** for every hostile: flank, fall back, grenades, all telegraphed. | Cards first, then C5-1. Builds on the 6 Dec cover AI. |
-| 9 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
-| 10 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
-| 11 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
-| 12 | **C35 Opus weapons redesign**: every gun rebuilt natively at the quality of the AK-15K and RPK (bolt, charging handle, selector, CNC grips, rails), then the attachments, on the same anchors so the animation keeps working. | Owner, 7 Dec. Card BD-24: contract test, detail kit, AK-47 pilot for the owner, then batches by family. |
+| 1 | **P0 (owner, 7 Dec): C35 FPS weapon rework, models, hands and animation, sound**: every gun rebuilt natively, gloved hands animated to the Ravenfield reference, gunfire to the Insurgency Sandstorm reference; at the quality of the AK-15K and RPK (bolt, charging handle, selector, CNC grips, rails), then the attachments, on the same anchors so the animation keeps working. | Owner, 7 Dec. Card BD-24: contract test, detail kit, AK-47 pilot for the owner, then batches by family. |
+| 2 | **Beta "Update List" popup** (owner, 6 Dec): on the beta build only, a small popup after the title lists the latest changelog and a "Needs testing" checklist; once per new build, reopen from the menu. | Card BD-00. Uses `EFC_BETA_PAGES` from `build.py`; new `docs/beta-test.md`. |
+| 3 | **Flaky two-player Shield Warden test** (`test-shield-warden-net.mjs`), plus the older failures in `check_i18n`, `test-warden-pace` and `test-warden-outfits`. | Keep the suite green; never loosen a check to pass. |
+| 4 | **C25-3c support hand** stays on the handguard through aim, recoil, sprint and reload. | Before 4 and 5 (same viewmodel files). |
+| 5 | **Bren rear-sight leaf**: fold or hide the tall leaf while aiming so the sight line is clear. | Part of an unnamed body mesh. |
+| 6 | **C25-3 turn and stop inertia**: weapon over-rotation on turns and overshoot on stops, from the V4R numbers. | Tunable in the F12 range panel. |
+| 7 | **C4 Breacher Warden**: shotgun, pushes rooms, flashbang or grenade bark first. | Telegraph rule: bark 0.6 s before acting. |
+| 8 | **C4 Heavy Warden**: slow, armoured, LMG suppression with a suppress bark. | Uses the heavy outfit build. |
+| 9 | **C5 AI upgrade** for every hostile: flank, fall back, grenades, all telegraphed. | Cards first, then C5-1. Builds on the 6 Dec cover AI. |
+| 10 | **C27-5 player stagger and C27-6 tuning.** | Rest of C27. |
+| 11 | **C11 raid map and extract flares**: `M` opens a full-screen map with extracts and points of interest; green smoke over open extracts. | Bodycam OSD style. |
+| 12 | **C26 world art grade**: warm sand, cool shade, bright exposure, flatter textures, behind a Video setting. | From the bodycam brief's target screenshot. |
 | 13 | **C7 performance, part 2** (lens grain, title grade). | **Waits on the owner's `#bench` run on the laptop.** |
 | 14 | **C21 sound leftovers**: C21-8 source-side space, C21-9 gear rustle and wind (C21-1 real guns by distance is done, eafb115). | |
 | 15 | **three.js upgrade spike**, r147 to r187 (WebGPU renderer with WebGL 2 fallback), on `#range` only. | Unblocked by the three.js decision. |

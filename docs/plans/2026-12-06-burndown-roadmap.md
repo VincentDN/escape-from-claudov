@@ -299,7 +299,7 @@ C30 and transmog slots. Own save key `efc_look_v1`. Owner answers are in the pla
 | BD-20e | C31-7 appearance screen, C31-12 transmog slots, C31-8 first person (our own arms only) | C31-8 is in the viewmodel lane: not with BD-03, BD-05, BD-19f. C31-7 adds its hideout button next to C30's. |
 | BD-20f | C31-9 online check, C31-10 ship | Two-client test: run alone. |
 
-### BD-24 Opus weapons redesign: every gun at AK-15K quality, native (C35) · L · mid priority
+### BD-24 FPS weapon rework: models, hands and animation, sound (C35) · XL · **P0, top priority** (owner, 7 Dec)
 
 Owner, 7 Dec 2026: "Opus works much better when using its own native weapon builds"; target look: the **AK-15K** now in the game, a
 clean low-poly bake, and the **RPK** ("a good mix of low-poly and stylised", owner, 7 Dec). Both are Partisan geometry
@@ -417,10 +417,10 @@ Ranked last; no lane until step 2.
 
 ## 3. Suggested burndown order
 
-Wave 1 (five threads, plus the BD-20a sheet): BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
+Wave 1 (five threads, plus the BD-20a sheet): BD-24 (P0: contract test, render tool, AK-47 pilot), BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-24 (pilot, then batches), BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
+Then: the BD-24 batches, BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown
 

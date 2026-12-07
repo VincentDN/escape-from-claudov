@@ -325,12 +325,26 @@ Test: `tools/dev/efc/test-range-rebels.mjs`: three rebels on the platform, heads
 arms-crossed rebel, popup lists every bind (rebind one key and check it updates), Escape closes. Screenshot of the platform and the
 popup at 1280 by 720 in `outbound/wip-images/`.
 
+### BD-22 Omnimovement, second attempt (C33) · L · **low priority, owner gate first**
+
+Owner, 7 Dec 2026: "we are taking another stab at omnimovement". Omnimovement was paused on 3 Dec for the realism pivot (C9, C18;
+the old build is on branch `omnimovement-development-paused`, cards in [`2026-11-27-omnimovement-2.md`](2026-11-27-omnimovement-2.md)).
+1. **Gate (owner):** ask the owner for detailed Call of Duty reference footage showing how bodies move in **first and third person**
+   (dives in every direction, slides, prone turns, landings, how the arms and weapon follow the body). Burndown threads have no human
+   oversight, so a thread that reaches this card only writes the shot list it needs into `docs/plans/2026-12-07-omnimovement-3.md`
+   and moves on; nothing is built until the footage is in. Reference only: no frames, clips or assets from the footage are committed.
+2. Once the footage is in: measure it (timings, body angles, camera height and roll per phase), compare with the paused C18 build, and
+   write C33 cards in that file: reuse what held up from C18, keep the realism rules (bodycam camera, no arcade speed), every move
+   behind a Game setting.
+3. Build in three.js from those cards, host-replicated, first and third person matched.
+Ranked last; no lane until step 2.
+
 ## 3. Suggested burndown order
 
 Wave 1 (five threads, plus the BD-20a sheet): BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
 Wave 2: BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c.
-Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
+Then: BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 
 ## 4. Not in the burndown
 

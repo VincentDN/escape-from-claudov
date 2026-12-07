@@ -5,6 +5,7 @@ User-visible changes on `beta`, newest first.
 ## 7 December 2026 (beta)
 
 - **Clean AK iron sights.** The AK-15K and the RPK no longer have a second, round ring sight stuck on top of their own sights: you now aim through the gun's own rear aperture (AK-15K) or rear notch (RPK), with the front post tip on the aim point. The AK-74M Zenitco (the long AK) loses its built-in scope, which never worked; it now has a low AK-style rear notch on its rail and a front post. Mounting a red dot or other optic works as before.
+- **AK-15K and AK-74M clean-up.** The AK-15K's light grey rear sight is now black like the rest of the gun. The AK-74M Zenitco loses its vertical grip and its side-mount rail (with the scope gone, it now aims through its own AK rear notch and front post, which sat under that rail). On both guns your support hand now wraps around the handguard instead of resting open under it.
 
 ## 6 December 2026 (beta)
 

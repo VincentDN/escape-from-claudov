@@ -70,9 +70,9 @@ try {
   });
   console.log(JSON.stringify(r));
   assert.equal(r.calls[0] !== r.calls[1], true, 'two soldiers, two callsigns');
-  assert.equal(r.plates0, 4, 'an assault Warden carries a 4-hit plate');
+  assert.equal(r.plates0, 2, 'an assault Warden carries a 2-hit plate (outfit 4, capped by EFC_PAIN.maxHits since 7 Dec)');
   assert.equal(r.first.plates.length, 1, 'bot:plateHit');
-  assert.ok(r.first.health > 90 && r.first.health < 100, `the plate cuts the hit (health ${r.first.health})`);
+  assert.ok(r.first.health > 75 && r.first.health < 100, `the plate cuts the hit (health ${r.first.health})`);
   assert.equal(r.first.net, 1, 'one c36p plate message (spark and plate sound everywhere)');
   assert.equal(r.okLines, 1, 'plate_ok after the plate hit');
   assert.match(r.vPlate, /^pain_x?w?_plate_v[0-3]$/, 'winded grunt bank');
@@ -85,7 +85,7 @@ try {
   assert.equal(r.legs.plated, false, 'limb hits skip the plate'); assert.equal(r.legs.health, 80);
   assert.equal(r.head, false, 'head hits skip the plate');
   assert.equal(r.broke, 1, 'the plate breaks once');
-  assert.equal(r.platesTotal, 4, 'four plate hits, then flesh');
+  assert.equal(r.platesTotal, 2, 'two plate hits, then flesh');
   assert.equal(r.okAfterDump, 1, 'one plate_ok per life under a mag dump');
   assert.ok(r.dead, 'the Warden died');
   assert.equal(r.buddy.length, 1, 'one buddy_down');

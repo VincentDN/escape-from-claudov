@@ -154,8 +154,9 @@ function botLeapNow(b, a, p) {
    accroupi ou lentement ne s'entend pas. Renvoie la jauge. */
 function botEars(b, e, d, aw, dt, now, D) {
   const sp = Math.sqrt(e.vel.x * e.vel.x + e.vel.z * e.vel.z), R = e.slideT > 0 ? 12 : sp > 4.6 ? 11 : sp > 2.4 && !e.crouch ? 5 : 0;
-  if (R === 0 || d > R || Math.abs(e.pos.y - b.pos.y) > 3.5) return aw;
-  aw = Math.min(0.9, aw + 1.1 * (1 - d / R) * D.see * dt);
+  const Rq = R * (efcRaidMode() ? efcAiHear(b, e) : 1); // raid: a player who has not fired yet is heard closer (src/efc/40-efc-wardens.js)
+  if (Rq === 0 || d > Rq || Math.abs(e.pos.y - b.pos.y) > 3.5) return aw;
+  aw = Math.min(0.9, aw + 1.1 * (1 - d / Rq) * D.see * dt);
   if (aw > 0.45 && now - b.stepHeardT > 2) {
     b.stepHeardT = now; botLookAt(b, e.pos, now, 0.9); b.warnT = now + 8;
     if (b.tactic === 'roam' && Math.random() < 0.45) { b.lastKnown.copy(botGuess(b.pos, e.pos, 2, 0.2)); b.lastSeenT = now - 2.2; b.target = null; b.decideT = Math.min(b.decideT, 0.3); }

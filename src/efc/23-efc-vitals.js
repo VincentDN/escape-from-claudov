@@ -13,7 +13,8 @@ function efcArmorDamage(dmg, inv, head) {
 }
 efcOn('damage', (dmg, victim, attacker, weapon, head) => {
   if (!efcIsLocal(victim)) return undefined;
-  const out = efcArmorDamage(dmg, EFC.inv, head);
+  const cut = efcCall('damage:aiCut', dmg, victim, attacker, head); // raid hostiles hit softer (40-efc-wardens.js)
+  const out = efcArmorDamage(cut === undefined ? dmg : cut, EFC.inv, head);
   if (out > 0 && efcMedCur) efcMedCancel('Treatment interrupted');
   return out;
 });

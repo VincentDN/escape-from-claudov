@@ -27,7 +27,7 @@ try {
   await restart(); await simRun(page, 0.5, calm);
   const down = await page.evaluate(() => {
     EFC_DN.log = []; const me = PL.ent, bot = entities.find((e) => !e.isPlayer && e.alive);
-    me.health = 100; me.protT = 0;
+    me.health = 99; me.protT = 0;
     applyDamage(me, 150, bot, 'test', false, new V3(0, 0, -1));
     return { alive: me.alive, health: me.health, downed: !!me.efcDowned, by: me.efcDowned && me.efcDowned.by, bot: bot.name, ui: efcCall('downed:state') };
   });
@@ -60,8 +60,8 @@ try {
   // 4. further damage while downed kills
   await restart(); await simRun(page, 0.5, calm);
   const again = await page.evaluate(() => {
-    const me = PL.ent, bot = entities.find((e) => !e.isPlayer && e.alive); me.health = 100; me.protT = 0;
-    applyDamage(me, 120, bot, 'test', false, new V3(0, 0, -1)); const d = !!me.efcDowned;
+    const me = PL.ent, bot = entities.find((e) => !e.isPlayer && e.alive); me.health = 99; me.protT = 0; // (not full health: the one-shot rule)
+    applyDamage(me, 150, bot, 'test', false, new V3(0, 0, -1)); const d = !!me.efcDowned;
     applyDamage(me, 1, bot, 'test', false, new V3(0, 0, -1));
     return { d, alive: me.alive };
   });
@@ -71,7 +71,7 @@ try {
   await restart(); await simRun(page, 0.5, calm);
   const placed = await page.evaluate(() => {
     const me = PL.ent, bot = entities.find((e) => !e.isPlayer && e.alive && e.squad === 'w');
-    me.health = 100; me.protT = 0; me.yaw = 0;
+    me.health = 99; me.protT = 0; me.yaw = 0;
     for (let a = 0; a < 16; a++) {
       const yaw = a * Math.PI / 8, x = me.pos.x - Math.sin(yaw) * 10, z = me.pos.z - Math.cos(yaw) * 10, y = groundHeight(x, z, me.pos.y + 2);
       if (Math.abs(y - me.pos.y) > 0.6) continue;
@@ -118,7 +118,7 @@ try {
     await restart(); await simRun(page, 0.5, calm);
     const r = await page.evaluate(([how, calm]) => {
       const me = PL.ent, bot = entities.find((e) => !e.isPlayer && e.alive && e.squad === 'w'), step = new Function(calm);
-      me.health = 100; me.protT = 0;
+      me.health = 99; me.protT = 0;
       for (let a = 0; a < 16; a++) {
         const yaw = a * Math.PI / 8, x = me.pos.x - Math.sin(yaw) * 8, z = me.pos.z - Math.cos(yaw) * 8, y = groundHeight(x, z, me.pos.y + 2);
         if (Math.abs(y - me.pos.y) > 0.6 || !lineClear(new V3(x, y + 1.6, z), new V3(me.pos.x, me.pos.y + 0.22, me.pos.z))) continue;

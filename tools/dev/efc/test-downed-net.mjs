@@ -35,7 +35,7 @@ try {
   { const l = Math.hypot(h0.x, h0.z) || 1; await put(guest, h0.x - h0.x / l * 22, h0.z - h0.z / l * 22); } await step(0.6); // 22 m toward the map centre
   const wName = await placeWarden('me');
   assert.ok(wName, 'an open spot for the Warden');
-  await host.evaluate(() => { EFC_EXEC.log = []; EFC_DN.log = []; const me = PL.ent, bot = entities.find((e) => e.efcTest); me.health = 100; me.protT = 0; applyDamage(me, 150, bot, 'test', false, new V3(0, 0, -1)); });
+  await host.evaluate(() => { EFC_EXEC.log = []; EFC_DN.log = []; const me = PL.ent, bot = entities.find((e) => e.efcTest); me.health = 90; me.protT = 0; applyDamage(me, 150, bot, 'test', false, new V3(0, 0, -1)); });
   await step(1);
   assert.equal((await peer(guest)).downed, true, 'the guest sees the host downed');
   await step(1.4); // the taunt and the walk, well before the shot (at least 4 s after the taunt)
@@ -83,8 +83,8 @@ try {
   assert.ok(gp, 'the host sees the guest');
   const w2 = await placeWarden('peer');
   assert.ok(w2, 'an open spot near the guest');
-  await host.evaluate(() => { EFC_EXEC.log = []; });
-  await guest.evaluate(() => { window.efcBarkSeen = []; const me = PL.ent, w = [...NET.remotes.values()].find((e) => e.remoteBot || e.netBot); me.health = 100; me.protT = 0; applyDamage(me, 150, w || me, 'test', false, new V3(0, 0, -1)); });
+  await host.evaluate(() => { EFC_EXEC.log = []; Object.assign(EFC.cfg, { aiSee: 1, aiQuietSee: 1, aiQuietHear: 1, aiDmg: 1 }); }); // engine eyes: the placed Warden notices the guest it walks up to (the raid tuning of 7 Dec is not under test here)
+  await guest.evaluate(() => { window.efcBarkSeen = []; const me = PL.ent, w = [...NET.remotes.values()].find((e) => e.remoteBot || e.netBot); me.health = 90; me.protT = 0; applyDamage(me, 150, w || me, 'test', false, new V3(0, 0, -1)); });
   await guest.evaluate((n) => { window.efcSawPistol = false; window.efcGunLog = []; efcOn('tick', () => { const w = [...NET.remotes.values()].find((e) => e.name === n); const k = w ? w.weapon.key : 'none'; if (window.efcGunLog.at(-1)?.[0] !== k) window.efcGunLog.push([k, +MATCH.time.toFixed(2)]); if (k === 'm9') window.efcSawPistol = true; }); }, w2);
   for (let i = 0; i < 24; i++) { await step(0.5); if (!(await guest.evaluate(() => PL.ent.alive))) break; }
   const pistol = await guest.evaluate(() => window.efcSawPistol);

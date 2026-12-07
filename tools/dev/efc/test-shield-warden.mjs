@@ -97,7 +97,7 @@ try {
   for (const p of ['charge', 'windup', 'bash', 'recover']) assert.ok(r.phases.includes(p), 'phase ' + p + ': ' + r.phases.join(' '));
   assert.ok(r.barks.indexOf('shield_charge') >= 0 && r.barks.indexOf('shield_windup') > r.barks.indexOf('shield_charge'), r.barks.join(' '));
   assert.equal(r.voice, 'h');
-  assert.ok(r.playerHurt >= 15, 'the bash hurts: ' + r.playerHurt);
+  assert.ok(r.playerHurt >= 12, 'the bash hurts: ' + r.playerHurt); // 22, less raid hostile cut EFC.cfg.aiDmg and test armour
   assert.ok(r.knockZ < -0.6, 'shoved backwards: ' + r.knockZ);
   assert.ok(r.dazeFrames > 10, 'and dazed');
   assert.equal(r.broken.hp, 0); assert.ok(r.broken.shots >= 5, 'it takes heavy fire: ' + r.broken.shots);

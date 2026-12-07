@@ -37,7 +37,7 @@ try {
   assert.ok(!setup.inPost, 'not a post member');
   assert.ok(setup.spot, 'found a spot in his view');
 
-  await simRun(page, 14, `
+  await simRun(page, 20, `
     const m = entities.find((e) => e.efcMarksman), p = PL.ent;
     p.pos.set(${setup.spot.join(',')}); p.vel.set(0, 0, 0); p.health = 100; p.efcDowned = false;
     mkTrack.minRoofH = Math.min(mkTrack.minRoofH, m.pos.y - gy0(m.pos.x, m.pos.z));

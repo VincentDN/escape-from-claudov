@@ -11,7 +11,8 @@
    Wardens and specials speak Imperial, Scavengers the bark language (docs/barks.md). */
 for (const [k, v] of Object.entries({ platesOn: true })) if (EFC.cfg[k] === undefined) EFC.cfg[k] = v;
 const EFC_PAIN = {
-  cut: 0.22, // share of a body hit that passes a plate
+  cut: 0.45, // share of a body hit that passes a plate (0.22 until 7 Dec 2026: Wardens took twice the AK hits; owner found raids too hard)
+  maxHits: 2, // plate hits per life at most, before the elite bonus (outfits list 3 or 4)
   scavPlate: 0.35, // chance that a Scavenger wears one plate
   scavHits: 2, eliteBonus: 1,
   okChance: 0.55, okDelay: 0.9, // plate_ok after a plate hit the soldier survives
@@ -34,7 +35,7 @@ function efcPlateCount(b) {
   if (b.squad === 's') return Math.random() < EFC_PAIN.scavPlate ? EFC_PAIN.scavHits : 0;
   if (b.squad !== 'w') return 0;
   const n = (typeof SKINS !== 'undefined' && SKINS[b.skin] && SKINS[b.skin].plates) || 0;
-  return n > 0 ? n + (b.efcElite ? EFC_PAIN.eliteBonus : 0) : 0;
+  return n > 0 ? Math.min(n, EFC_PAIN.maxHits) + (b.efcElite ? EFC_PAIN.eliteBonus : 0) : 0;
 }
 function efcPlates(b) {
   if (!b.efcPlate || b.efcPlate.life !== b.spawnAt) b.efcPlate = { life: b.spawnAt, hits: efcPlateCount(b), said: false };

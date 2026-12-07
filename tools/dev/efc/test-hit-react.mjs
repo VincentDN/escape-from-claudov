@@ -16,6 +16,7 @@ try {
     out.found = !!b;
     // (1) non-fatal hit along +x
     b.health = 100; b.lastForce = { dir: new V3(1, 0, 0), mag: 3, lift: 0.5, part: 'body' };
+    b.efcPlate = { life: b.spawnAt, hits: 0, said: true }; // no C36 plate: this measures the stagger of a flesh hit
     const p0 = b.pos.clone(), dir = new V3(1, 0, 0);
     applyDamage(b, 30, PL.ent, 'test', false, dir);
     out.stg = b.efcStg ? { k: +b.efcStg.k.toFixed(2), lock: +b.efcStg.lock.toFixed(2), dur: +b.efcStg.dur.toFixed(2) } : null;

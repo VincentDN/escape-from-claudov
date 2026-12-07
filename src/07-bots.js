@@ -225,7 +225,7 @@ function botSense(b, now) {
       // le brouillard cache aussi aux bots (brume de Kervénec, tempête de Simoun) : sans effet tant qu'il laisse passer 80 % de la vue
       const fv = Math.exp(-Math.pow(scene.fog.density * d, 2));
       const g = clamp(1.35 - d / 55, 0.25, 1.35) * clamp(0.2 + fv, 0.2, 1);
-      aw = Math.min(1, aw + SEE.rate * f * g * sig * Math.min(1, seen) * D.see * sdt);
+      aw = Math.min(1, aw + SEE.rate * f * g * sig * Math.min(1, seen) * D.see * sdt * (efcRaidMode() ? efcAiSee(b, e) : 1)); // raid: calmer eyes (src/efc/40-efc-wardens.js)
     } else {
       aw = Math.max(0, aw - SEE.decay * sdt);
       if (!b.visible && now - b.lastSeenT > 1.5) aw = botEars(b, e, d, aw, sdt, now, D);

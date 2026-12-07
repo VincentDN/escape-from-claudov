@@ -23,6 +23,8 @@ function efcDowned(e) { return !!(e && e.efcDowned && e.alive); }
 efcOn('damage', (dmg, victim, attacker, weapon, head) => {
   if (!efcRaidMode() || !victim || victim !== PL.ent || !(dmg > 0)) return undefined;
   if (victim.efcDowned) return Math.max(dmg, victim.health + 1); // any further damage kills
+  const cap = efcCall('damage:oneShot', dmg, victim, attacker, weapon, head); // the one-shot rule first (40-efc-wardens.js)
+  if (cap !== undefined) dmg = cap;
   if (head || dmg < victim.health || !EFC.cfg.downedOn) return undefined; // headshots kill at once (one-shot rule)
   efcDownedStart(victim, attacker);
   return Math.max(0, victim.health - 1);

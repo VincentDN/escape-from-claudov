@@ -229,6 +229,7 @@ Files owned by C31: `src/efc/84-efc-militia-parts.js`, `84b-efc-militia-looks.js
   bandana; the hood as a stand-in shemagh) rendered as turnaround sheets with the pipeline of `character-sheets/render-sheets.mjs`
   (project files), next to an Assault Warden for scale.
 - Delivered to Vincent for paint-over or a yes, before any piece is modelled. No commit to `src/`.
+- Look reference (owner, 7 Dec): third-party insurgent concept, not in the repo; see the BD-20 card in `2026-12-06-burndown-roadmap.md`.
 
 ### C31-1 Rigless militia base
 - Size: medium, about 300 lines.

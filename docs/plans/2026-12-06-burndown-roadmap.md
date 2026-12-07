@@ -370,6 +370,13 @@ no helmet, no chest rig, belt kit and shoulder bag, balaclava, bandana or shemag
 cosmetic system: a few slots picked in one hideout screen with a live preview, purely visual, with optional level unlocks from
 C30 and transmog slots. Own save key `efc_look_v1`. Owner answers are in the plan (6 Dec).
 
+**Look reference (owner, 7 Dec 2026):** a third-party insurgent concept sheet (Antistasi key art, front and back turnaround), kept out
+of this public repo. File `2026-12-07_C31-rebel-cosmetics-ref_Antistasi-key-art-BTS-6.jpg`, in the project files (`militia-looks/`)
+and in `Roadmap Images Unsorted` on the owner's PC. The look to take from it: bearded fighter, bare head with a patterned headband,
+hooded jacket over a hoodie, cargo trousers with knee pads, boots and gloves; a colour armband on the upper arm and a matching band
+on one shin as the faction marker; a sleeve patch; a light strap-on chest and belt rig with a back pouch (fits C31-11 visual gear),
+thigh holster. Use it for silhouette, layering and the armband idea in the BD-20a sheet; our own patch, colours and names, nothing copied.
+
 | Thread | Cards | Notes |
 | --- | --- | --- |
 | BD-20a | C31-0 look-dev sheet | **Gate:** three mock-up turnarounds for the owner. No `src/` work. Nothing below starts until the owner says yes or paints over. |

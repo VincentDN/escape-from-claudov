@@ -41,7 +41,7 @@ const EFC_C21_GUNS = [
   ['pistol50', 'Desert Eagle (S&W 642, pitched down)'],
 ];
 const EFC_C21_VFAR = [['rifle', 'Rifles'], ['sniper', 'Sniper rifles'], ['shotgun', 'Shotguns']];
-const EFC_C21_PACKS = ['realism_fire', 'realism_body', 'realism_space', 'barks']; // C21-11 scenes need the IRs too (63-efc-c21-scenes.js)
+const EFC_C21_PACKS = ['realism_fire', 'realism_body', 'realism_space', 'barks', 'pain']; // C21-11 scenes need the IRs too (63-efc-c21-scenes.js)
 let efcC21Src = null;
 
 function efcC21Status(msg) {
@@ -65,7 +65,7 @@ function efcC21Play(bank, i) {
   efcC21Status(`playing ${id} take ${i + 1}, ${takes[i].d.toFixed(2)} s`);
 }
 /* Bank ids: the gun rows name engine banks (g_...), the bark rows theirs (bark_...), the ElevenLabs rows their cue (a1 -> c21_a1) */
-function efcC21Id(bank) { return bank.startsWith('g_') || bank.startsWith('bark_') ? bank : 'c21_' + bank; }
+function efcC21Id(bank) { return /^(g_|bark_|pain_|c36_)/.test(bank) ? bank : 'c21_' + bank; } // C36 pain voices and plate sounds keep their ids
 function efcC21Btns(bank, prefix = '') {
   const takes = (typeof SFX !== 'undefined' && SFX.bank.get(efcC21Id(bank))) || [];
   return takes.length ? takes.map((t, i) => `<button data-a="${bank}:${i}">${prefix}${i + 1} (${t.d.toFixed(1)} s)</button>`).join('')

@@ -1071,6 +1071,13 @@
    "licence": "ElevenLabs generated-output terms",
    "url": "https://elevenlabs.io/app/flows/ODK1TW1az90q6Drj44i7",
    "preuve": "Owner asked for special charge and wind-up voice lines for the Shield Warden and approved new ElevenLabs takes on 6 December 2026. Generation IDs, voice and prompts in docs/audio/c29/manifest.json"
+  },
+  "elevenlabs-c36": {
+   "nom": "C36 soldier pain voices, plate hits and reaction lines",
+   "auteur": "ElevenLabs for Escape From Claudov",
+   "licence": "ElevenLabs generated-output terms",
+   "url": "https://elevenlabs.io/app/flows/PwXX5GpsRlXB4Is34v12",
+   "preuve": "Generated 7 December 2026 (owner request, card BD-25), flow https://elevenlabs.io/app/flows/PwXX5GpsRlXB4Is34v12"
   }
  },
  "sons": [
@@ -17397,6 +17404,2414 @@
    "source": "elevenlabs-c16",
    "fichier": "tw848S7CG2x9UZAWLZ5c",
    "detail": "[terse, cold radio command] VOrek nul... SHAvor, SHAvor ta."
+  },
+  {
+   "id": "pain_w_hit_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "A48lWshPQiS6ex3ygSki",
+   "detail": "pain_w_hit_v0"
+  },
+  {
+   "id": "pain_w_hit_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "WsZHqGNP3segZ1Ii6Eon",
+   "detail": "pain_w_hit_v0"
+  },
+  {
+   "id": "pain_w_hit_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ANGpbKzhnNT0XdeCh7oa",
+   "detail": "pain_w_hit_v0"
+  },
+  {
+   "id": "pain_w_hit_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "wanjBlEqqzVXjZnKVOYz",
+   "detail": "pain_w_hit_v0"
+  },
+  {
+   "id": "pain_w_hit_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "EafMi0WiI5cdsNBZxjIU",
+   "detail": "pain_w_hit_v1"
+  },
+  {
+   "id": "pain_w_hit_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "AL0sxRKZS4gyPIck0z3t",
+   "detail": "pain_w_hit_v1"
+  },
+  {
+   "id": "pain_w_hit_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "212wNH0SpwzH4oTQ5MA7",
+   "detail": "pain_w_hit_v1"
+  },
+  {
+   "id": "pain_w_hit_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "FIVoY3h3dBDbVwF9vpgo",
+   "detail": "pain_w_hit_v1"
+  },
+  {
+   "id": "pain_w_hit_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Khs0zD06BYlwLFk46XYc",
+   "detail": "pain_w_hit_v2"
+  },
+  {
+   "id": "pain_w_hit_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "PAFjDrMJz5vrwTkLUqKW",
+   "detail": "pain_w_hit_v2"
+  },
+  {
+   "id": "pain_w_hit_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "O4WbCohGb8uJ2qBr3sOZ",
+   "detail": "pain_w_hit_v2"
+  },
+  {
+   "id": "pain_w_hit_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ZgE3dWdNkNAhcCaOkqke",
+   "detail": "pain_w_hit_v2"
+  },
+  {
+   "id": "pain_w_hit_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "d0KpZq1Gn0LCOnHmODQH",
+   "detail": "pain_w_hit_v3"
+  },
+  {
+   "id": "pain_w_hit_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kVuaf4hmbsRlO8KDAvpW",
+   "detail": "pain_w_hit_v3"
+  },
+  {
+   "id": "pain_w_hit_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "gtGPWxW5M5YLGXbsqwWb",
+   "detail": "pain_w_hit_v3"
+  },
+  {
+   "id": "pain_w_hit_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "cRTsMRx7p4h2mjEO6lHL",
+   "detail": "pain_w_hit_v3"
+  },
+  {
+   "id": "pain_w_plate_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ZWPCMmlBUelJndWEsVJJ",
+   "detail": "pain_w_plate_v0"
+  },
+  {
+   "id": "pain_w_plate_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ZJJG4sHooI2hNbbBT8Sv",
+   "detail": "pain_w_plate_v0"
+  },
+  {
+   "id": "pain_w_plate_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ykq5fRWDEWibjU81tcC8",
+   "detail": "pain_w_plate_v0"
+  },
+  {
+   "id": "pain_w_plate_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "IhlQNZpRfTSjHZeGA9Mr",
+   "detail": "pain_w_plate_v0"
+  },
+  {
+   "id": "pain_w_plate_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Rxn5hfXcvdCVJfxnauFo",
+   "detail": "pain_w_plate_v1"
+  },
+  {
+   "id": "pain_w_plate_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "cOS0knIvkCjayVOXeRr1",
+   "detail": "pain_w_plate_v1"
+  },
+  {
+   "id": "pain_w_plate_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "9KNoXauQSb3O6xYbkaxa",
+   "detail": "pain_w_plate_v1"
+  },
+  {
+   "id": "pain_w_plate_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "KIKj8GnAS25yNwGlY0C4",
+   "detail": "pain_w_plate_v1"
+  },
+  {
+   "id": "pain_w_plate_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ogeq6SB0DFn82rbwOhjq",
+   "detail": "pain_w_plate_v2"
+  },
+  {
+   "id": "pain_w_plate_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Omo2bx4BOB3BWeLyxU2D",
+   "detail": "pain_w_plate_v2"
+  },
+  {
+   "id": "pain_w_plate_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "KjMN3FMEaiiKiLAYu3Ru",
+   "detail": "pain_w_plate_v2"
+  },
+  {
+   "id": "pain_w_plate_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "dQM6tb1PTp5h7rC7IZsR",
+   "detail": "pain_w_plate_v2"
+  },
+  {
+   "id": "pain_w_plate_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "aWywQmWyCx7hRcNtMevc",
+   "detail": "pain_w_plate_v3"
+  },
+  {
+   "id": "pain_w_plate_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GRMC4Q1JQ2RlAkfc60PJ",
+   "detail": "pain_w_plate_v3"
+  },
+  {
+   "id": "pain_w_plate_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "akOJJGbfpjQwQtf1eE1L",
+   "detail": "pain_w_plate_v3"
+  },
+  {
+   "id": "pain_w_plate_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "i4F2SC81x7Fwmfj2KNNk",
+   "detail": "pain_w_plate_v3"
+  },
+  {
+   "id": "pain_w_down_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "5mGa8t2nslo3TIZAUe1X",
+   "detail": "pain_w_down_v0"
+  },
+  {
+   "id": "pain_w_down_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "QFUIoXD4tQj4RE6V2Kcr",
+   "detail": "pain_w_down_v0"
+  },
+  {
+   "id": "pain_w_down_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "VpQeiAYUrh9ilTqMqUGT",
+   "detail": "pain_w_down_v0"
+  },
+  {
+   "id": "pain_w_down_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "9QBf0LxvTDJpSpMYaqc5",
+   "detail": "pain_w_down_v0"
+  },
+  {
+   "id": "pain_w_down_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "YDaYDMgoca0e8UCXgOxG",
+   "detail": "pain_w_down_v1"
+  },
+  {
+   "id": "pain_w_down_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "dLjxdi5yQhuUBdolPOyp",
+   "detail": "pain_w_down_v1"
+  },
+  {
+   "id": "pain_w_down_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kv0ms8Jrnx42j0YBKP6U",
+   "detail": "pain_w_down_v1"
+  },
+  {
+   "id": "pain_w_down_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "XGFjr4yE8xUP5JwjJqhm",
+   "detail": "pain_w_down_v1"
+  },
+  {
+   "id": "pain_w_down_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "2u3GAEYVK7iJnmiFIvNm",
+   "detail": "pain_w_down_v2"
+  },
+  {
+   "id": "pain_w_down_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "2IePueGVCVxLNYhwnAqQ",
+   "detail": "pain_w_down_v2"
+  },
+  {
+   "id": "pain_w_down_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "EfLJJ4ZvL14Y40CNfVX0",
+   "detail": "pain_w_down_v2"
+  },
+  {
+   "id": "pain_w_down_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "TpOS1VWAChiOWMMdxfUt",
+   "detail": "pain_w_down_v2"
+  },
+  {
+   "id": "pain_w_down_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "SZyYWlfwHpUxHR8fo9aq",
+   "detail": "pain_w_down_v3"
+  },
+  {
+   "id": "pain_w_down_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "h082m0JBDnj04TJZiiHj",
+   "detail": "pain_w_down_v3"
+  },
+  {
+   "id": "pain_w_down_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "dcDJAveFo1UovII0ATeN",
+   "detail": "pain_w_down_v3"
+  },
+  {
+   "id": "pain_w_down_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "KzQKU8DQoYGmuvX9agMe",
+   "detail": "pain_w_down_v3"
+  },
+  {
+   "id": "pain_w_death_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "JMqnpvHVeUTdIMXMRl8l",
+   "detail": "pain_w_death_v0"
+  },
+  {
+   "id": "pain_w_death_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "VlWaUqxmV7Ajbcv1nn16",
+   "detail": "pain_w_death_v0"
+  },
+  {
+   "id": "pain_w_death_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "pfcT1Ly33v86xdjmspH5",
+   "detail": "pain_w_death_v0"
+  },
+  {
+   "id": "pain_w_death_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "NJj4Og5lwJt57KLGtINT",
+   "detail": "pain_w_death_v0"
+  },
+  {
+   "id": "pain_w_death_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Q2HqIM5KmnyjkienYrq3",
+   "detail": "pain_w_death_v1"
+  },
+  {
+   "id": "pain_w_death_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "UsA1RAqx9LHH0XwuOyL6",
+   "detail": "pain_w_death_v1"
+  },
+  {
+   "id": "pain_w_death_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ijNy2xnsbm8hmq8CzXlN",
+   "detail": "pain_w_death_v1"
+  },
+  {
+   "id": "pain_w_death_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "CI4ir6EIkdVuZMyUqtq0",
+   "detail": "pain_w_death_v1"
+  },
+  {
+   "id": "pain_w_death_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "W6a80CkqK5JaJUZcFcb7",
+   "detail": "pain_w_death_v2"
+  },
+  {
+   "id": "pain_w_death_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "aqQOrrCwSP1W6reTzF5Z",
+   "detail": "pain_w_death_v2"
+  },
+  {
+   "id": "pain_w_death_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "b6V9KBCCuieOaCdLDvXi",
+   "detail": "pain_w_death_v2"
+  },
+  {
+   "id": "pain_w_death_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "x49SnqSpxWc4sxfIM47T",
+   "detail": "pain_w_death_v2"
+  },
+  {
+   "id": "pain_w_death_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "BVjUb9PUPi5z6VnM92ub",
+   "detail": "pain_w_death_v3"
+  },
+  {
+   "id": "pain_w_death_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "pNcZ83x9U5OqxMnX8KeB",
+   "detail": "pain_w_death_v3"
+  },
+  {
+   "id": "pain_w_death_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "a6TV7rMSDpthzXb3oBNl",
+   "detail": "pain_w_death_v3"
+  },
+  {
+   "id": "pain_w_death_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GEo4vXRMJJAEBacQnXCX",
+   "detail": "pain_w_death_v3"
+  },
+  {
+   "id": "pain_s_hit_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "v7cDpIMvGskTq0TSpIi8",
+   "detail": "pain_s_hit_v0"
+  },
+  {
+   "id": "pain_s_hit_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Cm1qMnYdUegLM9T6XSBr",
+   "detail": "pain_s_hit_v0"
+  },
+  {
+   "id": "pain_s_hit_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "O01h4ZVW0895HJrH4UBP",
+   "detail": "pain_s_hit_v0"
+  },
+  {
+   "id": "pain_s_hit_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "9bzVyxRqLjTzrXH2jqnN",
+   "detail": "pain_s_hit_v0"
+  },
+  {
+   "id": "pain_s_hit_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "bE41Qoz5t2ixu7CB6dCQ",
+   "detail": "pain_s_hit_v1"
+  },
+  {
+   "id": "pain_s_hit_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Wkgv2KT5FBtKZczTn9GY",
+   "detail": "pain_s_hit_v1"
+  },
+  {
+   "id": "pain_s_hit_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "NGPSZ1YUglcgdBErn4AK",
+   "detail": "pain_s_hit_v1"
+  },
+  {
+   "id": "pain_s_hit_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kwgWCzCxD2mmO6ES0Gvx",
+   "detail": "pain_s_hit_v1"
+  },
+  {
+   "id": "pain_s_hit_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Hu2zSRnkNsPG29C2ryRL",
+   "detail": "pain_s_hit_v2"
+  },
+  {
+   "id": "pain_s_hit_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GgC4QXhZAEwZSQ6XffDx",
+   "detail": "pain_s_hit_v2"
+  },
+  {
+   "id": "pain_s_hit_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "BzDysjkvHmVhbvVv1J4H",
+   "detail": "pain_s_hit_v2"
+  },
+  {
+   "id": "pain_s_hit_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "KvNT06wA6tVrMwiWgw8i",
+   "detail": "pain_s_hit_v2"
+  },
+  {
+   "id": "pain_s_hit_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kumMF9QmSEeI20v67RlC",
+   "detail": "pain_s_hit_v3"
+  },
+  {
+   "id": "pain_s_hit_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "S5Wwq3rrqgFQ4PRHdaMu",
+   "detail": "pain_s_hit_v3"
+  },
+  {
+   "id": "pain_s_hit_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "7ohQMjWJ6xYwyUm4WBBx",
+   "detail": "pain_s_hit_v3"
+  },
+  {
+   "id": "pain_s_hit_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "tqGKvScxtttyLxVU5vx2",
+   "detail": "pain_s_hit_v3"
+  },
+  {
+   "id": "pain_s_plate_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "RxAU9HtrGCQf30fInaQU",
+   "detail": "pain_s_plate_v0"
+  },
+  {
+   "id": "pain_s_plate_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "nam1SJKtqUX7vIOoHr7o",
+   "detail": "pain_s_plate_v0"
+  },
+  {
+   "id": "pain_s_plate_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "YambFVMy2DsgiDFwevQY",
+   "detail": "pain_s_plate_v0"
+  },
+  {
+   "id": "pain_s_plate_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "aHS88QrjJBXfuhcns09a",
+   "detail": "pain_s_plate_v0"
+  },
+  {
+   "id": "pain_s_plate_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "2CoRhVkMYVsLL0jIujs1",
+   "detail": "pain_s_plate_v1"
+  },
+  {
+   "id": "pain_s_plate_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "pETBQeT7R0mlQ0rwL4n9",
+   "detail": "pain_s_plate_v1"
+  },
+  {
+   "id": "pain_s_plate_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "VCkOQQfrFVTQ4M29eBPq",
+   "detail": "pain_s_plate_v1"
+  },
+  {
+   "id": "pain_s_plate_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "W5S36rvzRtoxhqpbPt88",
+   "detail": "pain_s_plate_v1"
+  },
+  {
+   "id": "pain_s_plate_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "P6LTTYKF239RjvQ84Uag",
+   "detail": "pain_s_plate_v2"
+  },
+  {
+   "id": "pain_s_plate_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "EwQaCgHOqyKEqDUefYbu",
+   "detail": "pain_s_plate_v2"
+  },
+  {
+   "id": "pain_s_plate_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "jf91ArsWpcRDjkWbvsX4",
+   "detail": "pain_s_plate_v2"
+  },
+  {
+   "id": "pain_s_plate_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "r65tewtKiQf6Xg76OTXQ",
+   "detail": "pain_s_plate_v2"
+  },
+  {
+   "id": "pain_s_plate_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "xatxAGCKFvicQtLvO2Ov",
+   "detail": "pain_s_plate_v3"
+  },
+  {
+   "id": "pain_s_plate_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "7YiUTdfwU4t9RgZvakOd",
+   "detail": "pain_s_plate_v3"
+  },
+  {
+   "id": "pain_s_plate_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "FrTfLzlAqcr3c8SBNEGZ",
+   "detail": "pain_s_plate_v3"
+  },
+  {
+   "id": "pain_s_plate_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "yvebzGFkvuIrNz3D3sCG",
+   "detail": "pain_s_plate_v3"
+  },
+  {
+   "id": "pain_s_down_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "dXWw2sKQnTiyT5I1ZALH",
+   "detail": "pain_s_down_v0"
+  },
+  {
+   "id": "pain_s_down_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "J2M1bJoCaGRlHfQ9uYqh",
+   "detail": "pain_s_down_v0"
+  },
+  {
+   "id": "pain_s_down_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "j1CBoKf9C25Li42qoA6z",
+   "detail": "pain_s_down_v0"
+  },
+  {
+   "id": "pain_s_down_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GZSyhGy451zRGJB3352H",
+   "detail": "pain_s_down_v0"
+  },
+  {
+   "id": "pain_s_down_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "YTvvCj4E7uJJQj11tLmz",
+   "detail": "pain_s_down_v1"
+  },
+  {
+   "id": "pain_s_down_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "elIYyF1LYlqZOBkYTrMK",
+   "detail": "pain_s_down_v1"
+  },
+  {
+   "id": "pain_s_down_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "z6uZ69TbaCyjgKnkZrWn",
+   "detail": "pain_s_down_v1"
+  },
+  {
+   "id": "pain_s_down_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "fLdtAFgCYf403CEA5C5K",
+   "detail": "pain_s_down_v1"
+  },
+  {
+   "id": "pain_s_down_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "anGTRrb1TxdF0NKivNxX",
+   "detail": "pain_s_down_v2"
+  },
+  {
+   "id": "pain_s_down_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "mAYDKzj6Ol2h3aWnCrMm",
+   "detail": "pain_s_down_v2"
+  },
+  {
+   "id": "pain_s_down_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "mbIWXBd6nhyMHjewgG2r",
+   "detail": "pain_s_down_v2"
+  },
+  {
+   "id": "pain_s_down_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "DwY28ll7MXVARKew13Xv",
+   "detail": "pain_s_down_v2"
+  },
+  {
+   "id": "pain_s_down_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "7mk8JiVpw16XM2TDahwg",
+   "detail": "pain_s_down_v3"
+  },
+  {
+   "id": "pain_s_down_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "BM8xorOnd8xWU1vBiBYC",
+   "detail": "pain_s_down_v3"
+  },
+  {
+   "id": "pain_s_down_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "EWs0xBf7IX9ehp64xJz4",
+   "detail": "pain_s_down_v3"
+  },
+  {
+   "id": "pain_s_down_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "WIgyD387aiOdxzPigVhw",
+   "detail": "pain_s_down_v3"
+  },
+  {
+   "id": "pain_s_death_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "eGkq3qH6E9pqskEPy4M2",
+   "detail": "pain_s_death_v0"
+  },
+  {
+   "id": "pain_s_death_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "qBFZuokL4CSsT0zL0Jqx",
+   "detail": "pain_s_death_v0"
+  },
+  {
+   "id": "pain_s_death_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "iBW7N5L8a2KTGe29Idtx",
+   "detail": "pain_s_death_v0"
+  },
+  {
+   "id": "pain_s_death_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "jmirrYOOhmWIwXvu7YR2",
+   "detail": "pain_s_death_v0"
+  },
+  {
+   "id": "pain_s_death_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "BjQsXv8KW7fqSZWoRXmk",
+   "detail": "pain_s_death_v1"
+  },
+  {
+   "id": "pain_s_death_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kxYVDhPQnPe5yvmcEDQ6",
+   "detail": "pain_s_death_v1"
+  },
+  {
+   "id": "pain_s_death_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "wh2OBp1ijtsDsjmSO8oC",
+   "detail": "pain_s_death_v1"
+  },
+  {
+   "id": "pain_s_death_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "QiOTs9lA2PdiqYir219i",
+   "detail": "pain_s_death_v1"
+  },
+  {
+   "id": "pain_s_death_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "HtBDrJV0rV73dPoHc8yH",
+   "detail": "pain_s_death_v2"
+  },
+  {
+   "id": "pain_s_death_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Iefl2jZJkb8jeFpoqq54",
+   "detail": "pain_s_death_v2"
+  },
+  {
+   "id": "pain_s_death_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "tksL4ZfZp3htR8wzMADx",
+   "detail": "pain_s_death_v2"
+  },
+  {
+   "id": "pain_s_death_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "k28W791Eht94RI8X2vh9",
+   "detail": "pain_s_death_v2"
+  },
+  {
+   "id": "pain_s_death_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "jwV3VZyZit3LIK7IZlyU",
+   "detail": "pain_s_death_v3"
+  },
+  {
+   "id": "pain_s_death_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Z3pfeENtAoSWYwGdkoC8",
+   "detail": "pain_s_death_v3"
+  },
+  {
+   "id": "pain_s_death_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "P02ZNMZ4HjC6fJG032mG",
+   "detail": "pain_s_death_v3"
+  },
+  {
+   "id": "pain_s_death_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "SeRPk46pUL6ZqiPldRaU",
+   "detail": "pain_s_death_v3"
+  },
+  {
+   "id": "pain_x_hit_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Y3sXo9f37Fkp6Di64xa2",
+   "detail": "pain_x_hit_v0"
+  },
+  {
+   "id": "pain_x_hit_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "5gmiMO4gZ8k9f7hOCbqm",
+   "detail": "pain_x_hit_v0"
+  },
+  {
+   "id": "pain_x_hit_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "oVWZ1Qftjmzfpa26FYU5",
+   "detail": "pain_x_hit_v0"
+  },
+  {
+   "id": "pain_x_hit_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "bygnr5etoyclctxwzsoO",
+   "detail": "pain_x_hit_v0"
+  },
+  {
+   "id": "pain_x_hit_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "YZ8GahMCen4AREpJARPY",
+   "detail": "pain_x_hit_v1"
+  },
+  {
+   "id": "pain_x_hit_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "zsXgUDDWCNS77gonAcOz",
+   "detail": "pain_x_hit_v1"
+  },
+  {
+   "id": "pain_x_hit_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Qgni8PVPieOyu0Hjhsw1",
+   "detail": "pain_x_hit_v1"
+  },
+  {
+   "id": "pain_x_hit_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "V8Z9KhR8XuJFi47hUTAt",
+   "detail": "pain_x_hit_v1"
+  },
+  {
+   "id": "pain_x_hit_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "wWXqjp0E2QnKRdKPl2bZ",
+   "detail": "pain_x_hit_v2"
+  },
+  {
+   "id": "pain_x_hit_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "R9ulP0Vu4Kv5QWuE3JuQ",
+   "detail": "pain_x_hit_v2"
+  },
+  {
+   "id": "pain_x_hit_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "o80tpjMSJbWmKU5n8RTq",
+   "detail": "pain_x_hit_v2"
+  },
+  {
+   "id": "pain_x_hit_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "tLT51U6ttYoKSsnlcsRb",
+   "detail": "pain_x_hit_v2"
+  },
+  {
+   "id": "pain_x_hit_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GPFqhg6HyUk0I0NKS8ZJ",
+   "detail": "pain_x_hit_v3"
+  },
+  {
+   "id": "pain_x_hit_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "vbA66aX4g9OKZ64rUdpW",
+   "detail": "pain_x_hit_v3"
+  },
+  {
+   "id": "pain_x_hit_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "zEy1EJbFddrjfG6Cdy6l",
+   "detail": "pain_x_hit_v3"
+  },
+  {
+   "id": "pain_x_hit_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "wNT0OFDGPZ1zlRmwoXCx",
+   "detail": "pain_x_hit_v3"
+  },
+  {
+   "id": "pain_x_plate_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "O8LTROyP83SiedDi4U1D",
+   "detail": "pain_x_plate_v0"
+  },
+  {
+   "id": "pain_x_plate_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "latgdnjUC7NHCEL2Phyk",
+   "detail": "pain_x_plate_v0"
+  },
+  {
+   "id": "pain_x_plate_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kgOrCYoG7xaBqquhIaVO",
+   "detail": "pain_x_plate_v0"
+  },
+  {
+   "id": "pain_x_plate_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "JgPF6EbNLo9M5Wle1VQ4",
+   "detail": "pain_x_plate_v0"
+  },
+  {
+   "id": "pain_x_plate_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "7oDbiuzWfXRXiWRSmLcb",
+   "detail": "pain_x_plate_v1"
+  },
+  {
+   "id": "pain_x_plate_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "SLzn9cIFNFvzGiiLtcYd",
+   "detail": "pain_x_plate_v1"
+  },
+  {
+   "id": "pain_x_plate_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "F62uehsKkaf3KWbj0RsM",
+   "detail": "pain_x_plate_v1"
+  },
+  {
+   "id": "pain_x_plate_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "kDPtv7GZXDrj2kYgPHd3",
+   "detail": "pain_x_plate_v1"
+  },
+  {
+   "id": "pain_x_plate_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "sjrfsBhgwYlKKfdZtoEU",
+   "detail": "pain_x_plate_v2"
+  },
+  {
+   "id": "pain_x_plate_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "4gct2FNKbvsw3K5elDO8",
+   "detail": "pain_x_plate_v2"
+  },
+  {
+   "id": "pain_x_plate_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "fZ0hvfZjjnyJ3njMbnKg",
+   "detail": "pain_x_plate_v2"
+  },
+  {
+   "id": "pain_x_plate_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "UPE17wEHjkxHJPrKowXa",
+   "detail": "pain_x_plate_v2"
+  },
+  {
+   "id": "pain_x_plate_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "EygC3QtR3betr2u7MbTp",
+   "detail": "pain_x_plate_v3"
+  },
+  {
+   "id": "pain_x_plate_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "wdXQRhxC4auOqRFQhaRj",
+   "detail": "pain_x_plate_v3"
+  },
+  {
+   "id": "pain_x_plate_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "xM29RbR3H2XcgoCmykpQ",
+   "detail": "pain_x_plate_v3"
+  },
+  {
+   "id": "pain_x_plate_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "juJ0zyNz7uMfWx667wxz",
+   "detail": "pain_x_plate_v3"
+  },
+  {
+   "id": "pain_x_down_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "77miif5tfOYQhH9lvSiu",
+   "detail": "pain_x_down_v0"
+  },
+  {
+   "id": "pain_x_down_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "QherauK0cSi6z3i2VPLd",
+   "detail": "pain_x_down_v0"
+  },
+  {
+   "id": "pain_x_down_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "crgMYS79Lgez2P4esgFB",
+   "detail": "pain_x_down_v0"
+  },
+  {
+   "id": "pain_x_down_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "MLJCozJZJvKfZezIFHtt",
+   "detail": "pain_x_down_v0"
+  },
+  {
+   "id": "pain_x_down_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "FU3IRLW4fjYOTwC1zOfr",
+   "detail": "pain_x_down_v1"
+  },
+  {
+   "id": "pain_x_down_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "UwP9cEJtwZa6bD8FZ74p",
+   "detail": "pain_x_down_v1"
+  },
+  {
+   "id": "pain_x_down_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "bF495bxIneS6qIKnSld9",
+   "detail": "pain_x_down_v1"
+  },
+  {
+   "id": "pain_x_down_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "2FAYrMsSsIv455yfWbRV",
+   "detail": "pain_x_down_v1"
+  },
+  {
+   "id": "pain_x_down_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "JQXZ20gcoATDtZ5a0O1h",
+   "detail": "pain_x_down_v2"
+  },
+  {
+   "id": "pain_x_down_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "KiquTlPTaCa2hBuVmj8f",
+   "detail": "pain_x_down_v2"
+  },
+  {
+   "id": "pain_x_down_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "QzGyqRQUqoHzhcx8XdBR",
+   "detail": "pain_x_down_v2"
+  },
+  {
+   "id": "pain_x_down_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "6zu3VS3rrtBaDiyuJyjI",
+   "detail": "pain_x_down_v2"
+  },
+  {
+   "id": "pain_x_down_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "bXADQvAKvu7KdaJBhhcv",
+   "detail": "pain_x_down_v3"
+  },
+  {
+   "id": "pain_x_down_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Se5xf3o4hp4OhavXKnKZ",
+   "detail": "pain_x_down_v3"
+  },
+  {
+   "id": "pain_x_down_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "wLDGiK6lsszYshbKslCY",
+   "detail": "pain_x_down_v3"
+  },
+  {
+   "id": "pain_x_down_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "ZuWpqxB747IcHcT6wq1Z",
+   "detail": "pain_x_down_v3"
+  },
+  {
+   "id": "pain_x_death_v0-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "xQBqajDNRXJgSu1vVvSw",
+   "detail": "pain_x_death_v0"
+  },
+  {
+   "id": "pain_x_death_v0-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "AEW7lNcRpFyAHTB57srl",
+   "detail": "pain_x_death_v0"
+  },
+  {
+   "id": "pain_x_death_v0-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "4wx0rNdWQ6yi1epj7jEK",
+   "detail": "pain_x_death_v0"
+  },
+  {
+   "id": "pain_x_death_v0-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "m8p3FAG1RDApivUDXBIf",
+   "detail": "pain_x_death_v0"
+  },
+  {
+   "id": "pain_x_death_v1-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "AemC9mF1K99BOPjkygGT",
+   "detail": "pain_x_death_v1"
+  },
+  {
+   "id": "pain_x_death_v1-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "OT0GnvfZinLcmDcnFLss",
+   "detail": "pain_x_death_v1"
+  },
+  {
+   "id": "pain_x_death_v1-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "MgxkIluOIPE08UHZjuye",
+   "detail": "pain_x_death_v1"
+  },
+  {
+   "id": "pain_x_death_v1-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GyJgoXIsrvV992SGOkWx",
+   "detail": "pain_x_death_v1"
+  },
+  {
+   "id": "pain_x_death_v2-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Wrv5d3o8WyQQeF7z9kpP",
+   "detail": "pain_x_death_v2"
+  },
+  {
+   "id": "pain_x_death_v2-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "NR0YX3ZAT9mhSkrLUico",
+   "detail": "pain_x_death_v2"
+  },
+  {
+   "id": "pain_x_death_v2-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "fvkACIa9MitNAwQwBuYp",
+   "detail": "pain_x_death_v2"
+  },
+  {
+   "id": "pain_x_death_v2-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "WjFwG8CGWXGFGG3i0M1j",
+   "detail": "pain_x_death_v2"
+  },
+  {
+   "id": "pain_x_death_v3-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Q1dUmvjCwIMTYWRS4LW7",
+   "detail": "pain_x_death_v3"
+  },
+  {
+   "id": "pain_x_death_v3-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "lLF9IXYh637GSIxfRxHO",
+   "detail": "pain_x_death_v3"
+  },
+  {
+   "id": "pain_x_death_v3-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "GNWFRPxOv5yoS51lZhmu",
+   "detail": "pain_x_death_v3"
+  },
+  {
+   "id": "pain_x_death_v3-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "KeTmLv81z04i02cqYjTR",
+   "detail": "pain_x_death_v3"
+  },
+  {
+   "id": "bark_w_plate_ok-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "S3ovuG8yVVEZJafGj6DV",
+   "detail": "line_w_plate_ok_L1"
+  },
+  {
+   "id": "bark_w_plate_ok-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "iZjUrkULHUM3KRh8yX2k",
+   "detail": "line_w_plate_ok_L1"
+  },
+  {
+   "id": "bark_w_plate_ok-3",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "qO58OVkQ32liNN607NOx",
+   "detail": "line_w_plate_ok_L1"
+  },
+  {
+   "id": "bark_w_plate_ok-4",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "4nyOpd7ocBPkhNa6efwL",
+   "detail": "line_w_plate_ok_L1"
+  },
+  {
+   "id": "bark_w_plate_ok-5",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "lpbccEv32qP8BccLnSr2",
+   "detail": "line_w_plate_ok_L2"
+  },
+  {
+   "id": "bark_w_plate_ok-6",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "3GvYFLOfyh2KOf1Erfva",
+   "detail": "line_w_plate_ok_L2"
+  },
+  {
+   "id": "bark_w_plate_ok-7",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "CyiYn5gFDAv0gV4zn8ni",
+   "detail": "line_w_plate_ok_L2"
+  },
+  {
+   "id": "bark_w_plate_ok-8",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "XH77rN3xw6e9POx6IQwN",
+   "detail": "line_w_plate_ok_L2"
+  },
+  {
+   "id": "bark_w_plate_ok-9",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "emezvKRxIRAujGQhR9Py",
+   "detail": "line_w_plate_ok_L3"
+  },
+  {
+   "id": "bark_w_plate_ok-10",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "XokjvhbJqFvhpbTF729I",
+   "detail": "line_w_plate_ok_L3"
+  },
+  {
+   "id": "bark_w_plate_ok-11",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "8MagMP7z7xvK0lL4hxn6",
+   "detail": "line_w_plate_ok_L3"
+  },
+  {
+   "id": "bark_w_plate_ok-12",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "W3cZrWis7M0D2S3nvHsJ",
+   "detail": "line_w_plate_ok_L3"
+  },
+  {
+   "id": "bark_x_plate_ok-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "MAVPGCzR8rmxk2AD1byA",
+   "detail": "line_x_plate_ok_L1"
+  },
+  {
+   "id": "bark_x_plate_ok-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "1ZO8czRETruyB17Pacp0",
+   "detail": "line_x_plate_ok_L1"
+  },
+  {
+   "id": "bark_x_plate_ok-3",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "so4SwwlJST2AjDmAy11P",
+   "detail": "line_x_plate_ok_L1"
+  },
+  {
+   "id": "bark_x_plate_ok-4",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "XrEQc0OpWuGHMKwxT5ww",
+   "detail": "line_x_plate_ok_L1"
+  },
+  {
+   "id": "bark_x_plate_ok-5",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "2VOdJ7uCBd0WY4DiK2mG",
+   "detail": "line_x_plate_ok_L2"
+  },
+  {
+   "id": "bark_x_plate_ok-6",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "LTs6vYah6u2H2kxRMdRX",
+   "detail": "line_x_plate_ok_L2"
+  },
+  {
+   "id": "bark_x_plate_ok-7",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "qSGKlELEPSuXDpcuzX90",
+   "detail": "line_x_plate_ok_L2"
+  },
+  {
+   "id": "bark_x_plate_ok-8",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "8aPhWbdeE8O2lEsNlQcn",
+   "detail": "line_x_plate_ok_L2"
+  },
+  {
+   "id": "bark_x_plate_ok-9",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "e6sUIVPRFoHFax32m2Fn",
+   "detail": "line_x_plate_ok_L3"
+  },
+  {
+   "id": "bark_x_plate_ok-10",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "7Qfa0sY3t6d6NsckplYa",
+   "detail": "line_x_plate_ok_L3"
+  },
+  {
+   "id": "bark_x_plate_ok-11",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "D91CcCpDvTLYZ0q7bY2T",
+   "detail": "line_x_plate_ok_L3"
+  },
+  {
+   "id": "bark_x_plate_ok-12",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "fpgtwe1e4l2Z9TnjbhNH",
+   "detail": "line_x_plate_ok_L3"
+  },
+  {
+   "id": "bark_s_plate_ok-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "XFH1DAU86aBzrLW2CjeG",
+   "detail": "line_s_plate_ok_L1"
+  },
+  {
+   "id": "bark_s_plate_ok-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "FRtNXQ87gnjZv6vx8M1C",
+   "detail": "line_s_plate_ok_L1"
+  },
+  {
+   "id": "bark_s_plate_ok-3",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "K5bo4KM68Ezoy3Pr18wQ",
+   "detail": "line_s_plate_ok_L1"
+  },
+  {
+   "id": "bark_s_plate_ok-4",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "gvJym3WlInKxSsanbLXu",
+   "detail": "line_s_plate_ok_L1"
+  },
+  {
+   "id": "bark_s_plate_ok-5",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "zUnKVSqpHsIk3TRuyiy5",
+   "detail": "line_s_plate_ok_L2"
+  },
+  {
+   "id": "bark_s_plate_ok-6",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Tdxq078Rs3XaTFfCgB4m",
+   "detail": "line_s_plate_ok_L2"
+  },
+  {
+   "id": "bark_s_plate_ok-7",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "CnLNyXZZwzkDZPYmZoH3",
+   "detail": "line_s_plate_ok_L2"
+  },
+  {
+   "id": "bark_s_plate_ok-8",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "21AjGr09tAIjwTeOQqhC",
+   "detail": "line_s_plate_ok_L2"
+  },
+  {
+   "id": "bark_s_plate_ok-9",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "vGDdV9wpuT4Lou8NPsum",
+   "detail": "line_s_plate_ok_L3"
+  },
+  {
+   "id": "bark_s_plate_ok-10",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "RwsacSj8eRytXihqQiRC",
+   "detail": "line_s_plate_ok_L3"
+  },
+  {
+   "id": "bark_s_plate_ok-11",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "9l4EwI9dUpXyxYxPXZRp",
+   "detail": "line_s_plate_ok_L3"
+  },
+  {
+   "id": "bark_s_plate_ok-12",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "FOb7lwirJxEyjU7WRTqv",
+   "detail": "line_s_plate_ok_L3"
+  },
+  {
+   "id": "bark_w_wounded-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "IxBag8MvbUghzVeTR8nh",
+   "detail": "line_w_wounded_L1"
+  },
+  {
+   "id": "bark_w_wounded-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Lycz16weiqi9dUcMV5rK",
+   "detail": "line_w_wounded_L1"
+  },
+  {
+   "id": "bark_w_wounded-3",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "lIwL9KtgeRJVMOQfnZpK",
+   "detail": "line_w_wounded_L1"
+  },
+  {
+   "id": "bark_w_wounded-4",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "hiYfwLkMgpbGS5iWEGfz",
+   "detail": "line_w_wounded_L1"
+  },
+  {
+   "id": "bark_w_wounded-5",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "a4zlDmApi9SZhsgwRp61",
+   "detail": "line_w_wounded_L2"
+  },
+  {
+   "id": "bark_w_wounded-6",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "HR0PXEjcSGkMEPzW17PF",
+   "detail": "line_w_wounded_L2"
+  },
+  {
+   "id": "bark_w_wounded-7",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "twjzabyPjrriptcE7WCE",
+   "detail": "line_w_wounded_L2"
+  },
+  {
+   "id": "bark_w_wounded-8",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "inAivbhuXuvEEwvxQlL7",
+   "detail": "line_w_wounded_L2"
+  },
+  {
+   "id": "bark_x_wounded-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "VzaTsjPEYjRzotHAek7t",
+   "detail": "line_x_wounded_L1"
+  },
+  {
+   "id": "bark_x_wounded-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "CTSDy2JxqSy4ppuuO8ik",
+   "detail": "line_x_wounded_L1"
+  },
+  {
+   "id": "bark_x_wounded-3",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "iXln50HApgSqg5kndVV3",
+   "detail": "line_x_wounded_L1"
+  },
+  {
+   "id": "bark_x_wounded-4",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "6j92paOWIpj4hgk3gm0t",
+   "detail": "line_x_wounded_L1"
+  },
+  {
+   "id": "bark_x_wounded-5",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "bHw9z1iisNmDBGHjzzhU",
+   "detail": "line_x_wounded_L2"
+  },
+  {
+   "id": "bark_x_wounded-6",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "AWg7HDdzucKzieYjibVu",
+   "detail": "line_x_wounded_L2"
+  },
+  {
+   "id": "bark_x_wounded-7",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "F1Vr0R0CS2aiHhe1SFCF",
+   "detail": "line_x_wounded_L2"
+  },
+  {
+   "id": "bark_x_wounded-8",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "RkFnu6uY7iVfdK0fw6SM",
+   "detail": "line_x_wounded_L2"
+  },
+  {
+   "id": "bark_s_wounded-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "zODwRoXo77BIMPOrl9aA",
+   "detail": "line_s_wounded_L1"
+  },
+  {
+   "id": "bark_s_wounded-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "hVeQFOKH3x8uEH9VYNgb",
+   "detail": "line_s_wounded_L1"
+  },
+  {
+   "id": "bark_s_wounded-3",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "0SxMsqoaI5wzPkch5DuK",
+   "detail": "line_s_wounded_L1"
+  },
+  {
+   "id": "bark_s_wounded-4",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "DwzgOM2MAYZt7IIBGMDs",
+   "detail": "line_s_wounded_L1"
+  },
+  {
+   "id": "bark_s_wounded-5",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "wZD9T4ThNVyihW9dFvy7",
+   "detail": "line_s_wounded_L2"
+  },
+  {
+   "id": "bark_s_wounded-6",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "BfXVKaFhC9Xpuvxekv6c",
+   "detail": "line_s_wounded_L2"
+  },
+  {
+   "id": "bark_s_wounded-7",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "UfaiT7Xsfffkb3M1uPim",
+   "detail": "line_s_wounded_L2"
+  },
+  {
+   "id": "bark_s_wounded-8",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "G1rGkR9yGyaK13gxaTmJ",
+   "detail": "line_s_wounded_L2"
+  },
+  {
+   "id": "bark_w_buddy_down_alpha-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "W0HGxcCNhMsJwKkHZLDk",
+   "detail": "line_w_buddy_down_alpha"
+  },
+  {
+   "id": "bark_w_buddy_down_alpha-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "lDsnoKUcc25QXKmUs1dU",
+   "detail": "line_w_buddy_down_alpha"
+  },
+  {
+   "id": "bark_w_buddy_down_bravo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Td4UuCFEcJzV5uUxlocP",
+   "detail": "line_w_buddy_down_bravo"
+  },
+  {
+   "id": "bark_w_buddy_down_bravo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "5SONxDIhlrY7SJmP64wI",
+   "detail": "line_w_buddy_down_bravo"
+  },
+  {
+   "id": "bark_w_buddy_down_charlie-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "eskWgEfTKq411sNAp0R2",
+   "detail": "line_w_buddy_down_charlie"
+  },
+  {
+   "id": "bark_w_buddy_down_charlie-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "vulS8S2j2iJJDyjJ5FtO",
+   "detail": "line_w_buddy_down_charlie"
+  },
+  {
+   "id": "bark_w_buddy_down_delta-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "rmM8qCfOzFuDCgXqmp8h",
+   "detail": "line_w_buddy_down_delta"
+  },
+  {
+   "id": "bark_w_buddy_down_delta-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "G6ojwjCl90AFYZxOLdrY",
+   "detail": "line_w_buddy_down_delta"
+  },
+  {
+   "id": "bark_w_buddy_down_echo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "LDiMh3wOT357bZP8v5y8",
+   "detail": "line_w_buddy_down_echo"
+  },
+  {
+   "id": "bark_w_buddy_down_echo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "UiTEEHqnAVDvpb5UQJLW",
+   "detail": "line_w_buddy_down_echo"
+  },
+  {
+   "id": "bark_w_buddy_down_foxtrot-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "XihbaMYPm7lsOWZkz5iX",
+   "detail": "line_w_buddy_down_foxtrot"
+  },
+  {
+   "id": "bark_w_buddy_down_foxtrot-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "C4JMcTNNUoekwBoyUYJI",
+   "detail": "line_w_buddy_down_foxtrot"
+  },
+  {
+   "id": "bark_w_buddy_down_golf-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "OG5fntr9sLyOOW6Blu4a",
+   "detail": "line_w_buddy_down_golf"
+  },
+  {
+   "id": "bark_w_buddy_down_golf-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "b83xocZyWmuA8FmKROB6",
+   "detail": "line_w_buddy_down_golf"
+  },
+  {
+   "id": "bark_w_buddy_down_hotel-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "gKrBnosiVsEfYrKeg0YS",
+   "detail": "line_w_buddy_down_hotel"
+  },
+  {
+   "id": "bark_w_buddy_down_hotel-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "JKGugKg9pTx8xTO6dOol",
+   "detail": "line_w_buddy_down_hotel"
+  },
+  {
+   "id": "bark_w_buddy_down_india-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "mNYvzi8dymqqUiayNm4H",
+   "detail": "line_w_buddy_down_india"
+  },
+  {
+   "id": "bark_w_buddy_down_india-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "cJookaVGzHCMhOQBxhid",
+   "detail": "line_w_buddy_down_india"
+  },
+  {
+   "id": "bark_w_buddy_down_juliet-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "1wo4FJv7tPOGA9p79NBl",
+   "detail": "line_w_buddy_down_juliet"
+  },
+  {
+   "id": "bark_w_buddy_down_juliet-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "pQNrwadrZ9DSK9yWrAJ2",
+   "detail": "line_w_buddy_down_juliet"
+  },
+  {
+   "id": "bark_w_buddy_down_kilo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "PVwZC5NKWr98pIryA5u1",
+   "detail": "line_w_buddy_down_kilo"
+  },
+  {
+   "id": "bark_w_buddy_down_kilo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "RNaTqVdA1v0wCGSvLRlB",
+   "detail": "line_w_buddy_down_kilo"
+  },
+  {
+   "id": "bark_w_buddy_down_lima-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Sf5l7EHInCGNBr1VwE1X",
+   "detail": "line_w_buddy_down_lima"
+  },
+  {
+   "id": "bark_w_buddy_down_lima-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "NybHerloSZVObEriSkVO",
+   "detail": "line_w_buddy_down_lima"
+  },
+  {
+   "id": "bark_w_buddy_down_mike-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "MH2Sga78MOZK7aZX5XkU",
+   "detail": "line_w_buddy_down_mike"
+  },
+  {
+   "id": "bark_w_buddy_down_mike-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "wroqnDQ2h6ifpFdKT1El",
+   "detail": "line_w_buddy_down_mike"
+  },
+  {
+   "id": "bark_w_buddy_down_november-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "axHRDsKkfCHtntZbkktg",
+   "detail": "line_w_buddy_down_november"
+  },
+  {
+   "id": "bark_w_buddy_down_november-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "iI2SnwbsmcQ0H6RFxvfp",
+   "detail": "line_w_buddy_down_november"
+  },
+  {
+   "id": "bark_x_buddy_down_alpha-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "kgRqdElerQCBZHd98bh4",
+   "detail": "line_x_buddy_down_alpha"
+  },
+  {
+   "id": "bark_x_buddy_down_alpha-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "XpX3ZAj0xYLUF2Redc7s",
+   "detail": "line_x_buddy_down_alpha"
+  },
+  {
+   "id": "bark_x_buddy_down_bravo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "l2zFUh5uXm6kMxGt3k6X",
+   "detail": "line_x_buddy_down_bravo"
+  },
+  {
+   "id": "bark_x_buddy_down_bravo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Dvqnm9WY4O2S7Yi4stfi",
+   "detail": "line_x_buddy_down_bravo"
+  },
+  {
+   "id": "bark_x_buddy_down_charlie-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "FvzdeDIoFGMLfgBtuu17",
+   "detail": "line_x_buddy_down_charlie"
+  },
+  {
+   "id": "bark_x_buddy_down_charlie-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "ch7SET0fjzIaBOj5iTpL",
+   "detail": "line_x_buddy_down_charlie"
+  },
+  {
+   "id": "bark_x_buddy_down_delta-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "kJXdfY3XzWq3pbCu0xlD",
+   "detail": "line_x_buddy_down_delta"
+  },
+  {
+   "id": "bark_x_buddy_down_delta-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "n1Sbt2uaxwM0IBydXJib",
+   "detail": "line_x_buddy_down_delta"
+  },
+  {
+   "id": "bark_x_buddy_down_echo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Swj8BX04VYGf7xL6SmFl",
+   "detail": "line_x_buddy_down_echo"
+  },
+  {
+   "id": "bark_x_buddy_down_echo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "iCqIRdNy27spSOCGeOd5",
+   "detail": "line_x_buddy_down_echo"
+  },
+  {
+   "id": "bark_x_buddy_down_foxtrot-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "6wreT3lmtCgRbaTJIwYP",
+   "detail": "line_x_buddy_down_foxtrot"
+  },
+  {
+   "id": "bark_x_buddy_down_foxtrot-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "33ec7uTaNxneO5R0kb5a",
+   "detail": "line_x_buddy_down_foxtrot"
+  },
+  {
+   "id": "bark_x_buddy_down_golf-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "TNBi3EYQE0tstw9nr3z8",
+   "detail": "line_x_buddy_down_golf"
+  },
+  {
+   "id": "bark_x_buddy_down_golf-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "zgdDzcGMNgdYzzLDR9pJ",
+   "detail": "line_x_buddy_down_golf"
+  },
+  {
+   "id": "bark_x_buddy_down_hotel-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "kOKzBnsANPsPrTRm2R34",
+   "detail": "line_x_buddy_down_hotel"
+  },
+  {
+   "id": "bark_x_buddy_down_hotel-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "kFZtMsHNemj3mY6zavJX",
+   "detail": "line_x_buddy_down_hotel"
+  },
+  {
+   "id": "bark_x_buddy_down_india-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "yByTAbTVWMC4sQ30Dnvg",
+   "detail": "line_x_buddy_down_india"
+  },
+  {
+   "id": "bark_x_buddy_down_india-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "io7HB0uHaQPxfi5h53pu",
+   "detail": "line_x_buddy_down_india"
+  },
+  {
+   "id": "bark_x_buddy_down_juliet-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Gpw1VE4IT8XpMJ1ui5Vv",
+   "detail": "line_x_buddy_down_juliet"
+  },
+  {
+   "id": "bark_x_buddy_down_juliet-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "1x7QnB5i5pIn20nV2PlK",
+   "detail": "line_x_buddy_down_juliet"
+  },
+  {
+   "id": "bark_x_buddy_down_kilo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Zn1pJiGNVkJu4TVHulXG",
+   "detail": "line_x_buddy_down_kilo"
+  },
+  {
+   "id": "bark_x_buddy_down_kilo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "ubE888vn9PkuHTNpALJ6",
+   "detail": "line_x_buddy_down_kilo"
+  },
+  {
+   "id": "bark_x_buddy_down_lima-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "GT3JmI2D0eOWnCpw3GuC",
+   "detail": "line_x_buddy_down_lima"
+  },
+  {
+   "id": "bark_x_buddy_down_lima-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "THzcDxff02b1fJqYZsoF",
+   "detail": "line_x_buddy_down_lima"
+  },
+  {
+   "id": "bark_x_buddy_down_mike-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "fiJpk03Vs6dAkc5QxJxE",
+   "detail": "line_x_buddy_down_mike"
+  },
+  {
+   "id": "bark_x_buddy_down_mike-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Gsx0jQpBsTu8WvsN1Q8D",
+   "detail": "line_x_buddy_down_mike"
+  },
+  {
+   "id": "bark_x_buddy_down_november-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "KY8RIIJvY16bHM7kYAsm",
+   "detail": "line_x_buddy_down_november"
+  },
+  {
+   "id": "bark_x_buddy_down_november-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "tXa2gs3M4iJXJoWBvarH",
+   "detail": "line_x_buddy_down_november"
+  },
+  {
+   "id": "bark_s_buddy_down_alpha-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "3x2dPWaFPqG7CUq0UMPj",
+   "detail": "line_s_buddy_down_alpha"
+  },
+  {
+   "id": "bark_s_buddy_down_alpha-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "HuQsL1TlBOhK6AQOwhfU",
+   "detail": "line_s_buddy_down_alpha"
+  },
+  {
+   "id": "bark_s_buddy_down_bravo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "vI6iL2uOS9Fup7ZrRzsm",
+   "detail": "line_s_buddy_down_bravo"
+  },
+  {
+   "id": "bark_s_buddy_down_bravo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "TAif2y2qlROeOPxjGgH8",
+   "detail": "line_s_buddy_down_bravo"
+  },
+  {
+   "id": "bark_s_buddy_down_charlie-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "tHcGtnNKtuKsvuItXt2f",
+   "detail": "line_s_buddy_down_charlie"
+  },
+  {
+   "id": "bark_s_buddy_down_charlie-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "EnvKhVpynrxbngEJD3dH",
+   "detail": "line_s_buddy_down_charlie"
+  },
+  {
+   "id": "bark_s_buddy_down_delta-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "faMiRaXkZj1smdUG6XMQ",
+   "detail": "line_s_buddy_down_delta"
+  },
+  {
+   "id": "bark_s_buddy_down_delta-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "vQtumCReUrxVFw5BOUQA",
+   "detail": "line_s_buddy_down_delta"
+  },
+  {
+   "id": "bark_s_buddy_down_echo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "V3P9cwTOYLiQZhcM0CMC",
+   "detail": "line_s_buddy_down_echo"
+  },
+  {
+   "id": "bark_s_buddy_down_echo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "hNkawKavgsBmb1YPtHEv",
+   "detail": "line_s_buddy_down_echo"
+  },
+  {
+   "id": "bark_s_buddy_down_foxtrot-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "2xn7eBGkimmbN3JY1tfD",
+   "detail": "line_s_buddy_down_foxtrot"
+  },
+  {
+   "id": "bark_s_buddy_down_foxtrot-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "VEQ0RqALL3y9CDjE9XgK",
+   "detail": "line_s_buddy_down_foxtrot"
+  },
+  {
+   "id": "bark_s_buddy_down_golf-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "LwUGeb5QvzzdqqiLuwgc",
+   "detail": "line_s_buddy_down_golf"
+  },
+  {
+   "id": "bark_s_buddy_down_golf-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "eQxpxr7djr4D0aMUxPzH",
+   "detail": "line_s_buddy_down_golf"
+  },
+  {
+   "id": "bark_s_buddy_down_hotel-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "38LCd42WvpEkGN1C83SE",
+   "detail": "line_s_buddy_down_hotel"
+  },
+  {
+   "id": "bark_s_buddy_down_hotel-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "1pXwqaVY85DV7uBoThcb",
+   "detail": "line_s_buddy_down_hotel"
+  },
+  {
+   "id": "bark_s_buddy_down_india-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "C0WytVjWGcGRKwcYCyyA",
+   "detail": "line_s_buddy_down_india"
+  },
+  {
+   "id": "bark_s_buddy_down_india-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "H1ZUb7J7CvPJBUwHMZDz",
+   "detail": "line_s_buddy_down_india"
+  },
+  {
+   "id": "bark_s_buddy_down_juliet-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "Eb52pXWGuDXvvrDr39nJ",
+   "detail": "line_s_buddy_down_juliet"
+  },
+  {
+   "id": "bark_s_buddy_down_juliet-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "VE4zxYboYWXz4YUUCCL0",
+   "detail": "line_s_buddy_down_juliet"
+  },
+  {
+   "id": "bark_s_buddy_down_kilo-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "HOoZ0IWDb8moKZaHmKfT",
+   "detail": "line_s_buddy_down_kilo"
+  },
+  {
+   "id": "bark_s_buddy_down_kilo-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "3fFwZXmkkxHtiE4Znjaz",
+   "detail": "line_s_buddy_down_kilo"
+  },
+  {
+   "id": "bark_s_buddy_down_lima-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "qVNNXMTaw6lXT4VQ6ax6",
+   "detail": "line_s_buddy_down_lima"
+  },
+  {
+   "id": "bark_s_buddy_down_lima-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "4WARsiQ7ROj9Kvirod87",
+   "detail": "line_s_buddy_down_lima"
+  },
+  {
+   "id": "bark_s_buddy_down_mike-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "3vVQsi7ZDcc7YRtWiKMe",
+   "detail": "line_s_buddy_down_mike"
+  },
+  {
+   "id": "bark_s_buddy_down_mike-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "8YRKKr1KieZxSGsRR7Zo",
+   "detail": "line_s_buddy_down_mike"
+  },
+  {
+   "id": "bark_s_buddy_down_november-1",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "rxP12ZpJ9HtiEEl4Dllg",
+   "detail": "line_s_buddy_down_november"
+  },
+  {
+   "id": "bark_s_buddy_down_november-2",
+   "pack": "barks",
+   "source": "elevenlabs-c36",
+   "fichier": "BQ9CC7BcqmcibOGKxBDZ",
+   "detail": "line_s_buddy_down_november"
+  },
+  {
+   "id": "c36_plate-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "OormDd5AooZbQXm07RsD",
+   "detail": "sfx_plate"
+  },
+  {
+   "id": "c36_plate-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Tb0T7gMep3dF53irKHhE",
+   "detail": "sfx_plate"
+  },
+  {
+   "id": "c36_plate-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "fSnbxF1GXFEOmktoiZQS",
+   "detail": "sfx_plate"
+  },
+  {
+   "id": "c36_plate-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "Gk6dXizU2JXe8vz1Ra4N",
+   "detail": "sfx_plate"
+  },
+  {
+   "id": "c36_plate_break-1",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "XhuP7kVFKGxmxYS6oMcG",
+   "detail": "sfx_plate_break"
+  },
+  {
+   "id": "c36_plate_break-2",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "jjQCY7bsAhMtKqp16re8",
+   "detail": "sfx_plate_break"
+  },
+  {
+   "id": "c36_plate_break-3",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "jzK8SguNoTHvnIRteptY",
+   "detail": "sfx_plate_break"
+  },
+  {
+   "id": "c36_plate_break-4",
+   "pack": "pain",
+   "source": "elevenlabs-c36",
+   "fichier": "URRSL32nMtzQAB4so1Wj",
+   "detail": "sfx_plate_break"
   }
  ]
 }

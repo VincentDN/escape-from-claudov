@@ -28,6 +28,9 @@ Owner: Vincent De Nil. The plan, work packages and ownership rules are in [docs/
 - **Not ours to ship** (see `NOTICE.md`): the Riposte name and logo, the Suno music, the Mixamo-baked soldier animations in plain form (they ship
   only as `assets/anim-sealed.enc`, see NOTICE.md item 4), the flashkit
   hit sample. Do not reintroduce a removed file. Keep `assets/sfx/credits.json` and `assets/tex/credits.json` intact.
+- **Reference images that cannot go in this public repo** (third-party photos, renders, stock, game frames): never commit them. Keep them in
+  the private project files and deliver them to `D:\SynologyDrive\Dropbox\KCC 25-26\KCC PROJECT 25-26\PARTISAN PROJECT\1. PROJECT\Roadmap Images Unsorted`
+  on the owner's PC when the session can reach it (owner, 7 Dec 2026). Docs name the files and where they are, never as repo links.
 - **Original content only.** Our own setting, map, factions, items and names. Do not copy maps, traders, item names, art or audio from
   any existing extraction shooter.
 - Commit style: `feat|fix|docs|chore|test(WP-ID): subject`, with a body that says what was verified. No pull requests unless the owner asks.

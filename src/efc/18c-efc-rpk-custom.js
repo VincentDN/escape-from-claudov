@@ -15,12 +15,13 @@
 const EFC_RPKC = {
   id: 'rpkc', name: 'RPK Custom', x: -0.0098, // the model's centre line
   bore: 0.095, // barrel axis height at the muzzle
-  hg: { zR: 0.034, zF: -0.3, yB: 0.057, yT: 0.11, hw: 0.023 }, // handguard: rear, front, bottom, top, half width
-  riser: { zR: -0.012, zF: -0.124, yT: 0.1325 }, // tan rail riser on the handguard's rear half
-  rail: 0.1365, // top of the riser's rail
-  gas: { zR: -0.124, zF: -0.236, y: 0.121, r: 0.0115 }, // black gas tube cover above the handguard's front half
+  hg: { zR: 0.034, zF: -0.3, yB: 0.0591, yT: 0.123, hw: 0.0311 }, // handguard: rear, front, bottom, top, half width (owner 7 Dec: bulked up, 1.35x wide, 1.3x tall)
+  riser: { zR: -0.012, zF: -0.124, yT: 0.1405 }, // tan rail riser on the handguard's rear half
+  rail: 0.143, // top of the riser's rail
+  gas: { zR: -0.124, zF: -0.236, y: 0.1285, r: 0.0115 }, // black gas tube cover above the handguard's front half
   dot: { z: -0.0555, lift: 0.0138, r: 0.0157, len: 0.072 }, // red dot: tube centre z, bracket height, tube radius and length
   eye: 0.205, // eye position (adsZ) in aim
+  bolt: 0x56595c, // bolt carrier and the receiver's grey parts, a lighter grey (owner 7 Dec)
   brake: [-0.516, -0.568], // muzzle brake rear and front
   grip: [0.279, 0.004], // pistol grip centre (z, y): the right hand's anchor
 };
@@ -253,8 +254,8 @@ function efcRpkcBuild(model, c) {
   info.mount.under = { y: EFC_RPKC.hg.yB, z: -0.2, len: 0.09 };
   info.mount.side = { x: EFC_RPKC.x - EFC_RPKC.hg.hw, y: 0.0905, z: -0.2 };
   info.gripDef = { // hands: the right on the pistol grip, the left wrapped round the handguard
-    R: [{ c: [EFC_RPKC.x, EFC_RPKC.grip[1], EFC_RPKC.grip[0]], h: [0.015, 0.05, 0.021], r: 0.01, rx: -0.3 }],
-    L: [{ c: [EFC_RPKC.x, 0.0835, -0.18], h: [EFC_RPKC.hg.hw, 0.027, 0.07], r: 0.012 }],
+    R: [{ c: [EFC_RPKC.x, EFC_RPKC.grip[1], EFC_RPKC.grip[0]], h: [0.02, 0.05, 0.021], r: 0.01, rx: -0.3 }],
+    L: [{ c: [EFC_RPKC.x, 0.091, -0.18], h: [EFC_RPKC.hg.hw, 0.033, 0.07], r: 0.012 }],
   };
 }
 
@@ -283,9 +284,9 @@ function efcRpkcGlbLoad() {
   const src = EFC_PARTISAN_MODELS.rpk, X = EFC_RPKC.x;
   const model = { ...src, name: EFC_RPKC.name, weight: 4.4, grip: [X, EFC_RPKC.grip[1], EFC_RPKC.grip[0]],
     bounds: [[src.bounds[0][0], -0.155, EFC_RPKC.brake[1]], [src.bounds[1][0], src.bounds[1][1], 0.546]],
-    mount: { ...src.mount, foregrip: [X, 0.0835, -0.18], muzzle: [X, EFC_RPKC.bore, EFC_RPKC.brake[1]], optic: [X, EFC_RPKC.rail, EFC_RPKC.dot.z] } };
+    mount: { ...src.mount, foregrip: [X, 0.091, -0.18], muzzle: [X, EFC_RPKC.bore, EFC_RPKC.brake[1]], optic: [X, EFC_RPKC.rail, EFC_RPKC.dot.z] } };
   // the furniture is ours; the receiver's white part (a placeholder colour) in the gun's black; no extra irons (the red dot is the sight)
-  EFC_PARTISAN_SIGHTS[EFC_RPKC.name.toLowerCase()] = { own: { y: EFC_RPKC.rail + EFC_RPKC.dot.lift + EFC_RPKC.dot.r }, drop: ['stock', 'grip', 'handguard', 'muzzle', 'foregrip'], recolor: { 9: 0x1b1b1b } };
+  EFC_PARTISAN_SIGHTS[EFC_RPKC.name.toLowerCase()] = { own: { y: EFC_RPKC.rail + EFC_RPKC.dot.lift + EFC_RPKC.dot.r }, drop: ['stock', 'grip', 'handguard', 'muzzle', 'foregrip'], recolor: { 9: 0x1b1b1b, 13: EFC_RPKC.bolt }, recolorBox: [{ mesh: 4, min: [-0.005, 0.107, 0.035], max: [0.06, 0.127, 0.165], color: EFC_RPKC.bolt }] };
   const base = WEAPONS.rpk, id = EFC_RPKC.id;
   EFC_PARTISAN_WEAPON_MODELS.set(id, model);
   const def = {

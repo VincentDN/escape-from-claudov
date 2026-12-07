@@ -138,8 +138,14 @@ def screw(role, z, y, r, xs, proud=0.0008, cap=None):
     return out
 
 # ---------------------------------------------------------------------------------------------------------------- parts
-HG = dict(yB=0.0674, yT=0.1165, hw=0.023, zF=-0.2955, zR=0.045)  # handguard body
-RISER_TOP = 0.1365  # the riser's rail top: the red dot's bracket stands on it
+# Bulk (owner 7 Dec: "the rifle feels too thin, bulk it up by 30 to 40 percent", "note the barrel to handguard ratio"): every
+# furniture width x WX; the handguard x HY taller about the bore, so the barrel (not ours) reads thinner beside it; what sits on
+# the handguard (riser, optic) rises with its top by DY.
+WX, HY, BORE = 1.35, 1.3, 0.095
+def hy(y): return BORE + (y - BORE) * HY
+HG = dict(yB=round(hy(0.0674), 4), yT=round(hy(0.1165), 4), hw=round(0.023 * WX, 4), zF=-0.2955, zR=0.045)  # handguard body
+DY = HG['yT'] - 0.1165
+RISER_TOP = 0.1365 + DY  # the riser's rail top: the red dot's bracket stands on it
 
 def handguard(D):
     """Clean shapes at the concept's places: outline with a rounded nose, five M-LOK slots, almond cuts along the top, a lattice of
@@ -156,7 +162,7 @@ def handguard(D):
         for tri in ((B(k), T(k), B(k + 1)), (T(k), B(k + 1), T(k + 1))):
             holes.append(soft(inset(tri, 0.0017), 0.0014, 0.0001))
         k += 1
-    holes = [h[::-1] for h in holes]
+    holes = [[(z, hy(y)) for z, y in h[::-1]] for h in holes]
     slab = side('handguard', [out], HG['hw'], 0.0012, 'tan')
     sect = front('hg_sect', [octa(HG['hw'], yB - 0.001, yT, 0.0095)], zF - 0.01, zR + 0.01)  # octagon, as the Magnific sheet's cross-section
     boolean(slab, sect, 'INTERSECT')
@@ -168,7 +174,7 @@ def handguard(D):
     boolean(slab, cut, 'DIFFERENCE')
     parts = [slab]
     for z in (-0.0445, -0.1175, -0.2285):  # screw heads between the slots: dark rim, tan centre
-        parts += screw('black', z, 0.0937, 0.0042, HG['hw'], 0.0006, 'tanDark')
+        parts += screw('black', z, hy(0.0937), 0.0046, HG['hw'], 0.0006, 'tanDark')
     return parts
 
 def riser():
@@ -176,11 +182,13 @@ def riser():
     out = [(z0, HG['yT'] - 0.002), (z0, 0.1395), (z0 - 0.004, 0.1437), (-0.029, 0.1437), (-0.033, RISER_TOP), (-0.1085, RISER_TOP),
            (-0.1125, 0.1437), (-0.1275, 0.1437), (z1 + 0.001, 0.1385), (z1, 0.13), (z1 + 0.004, 0.1225), (z1 + 0.012, HG['yT'] - 0.002)]
     slot = [(-0.056, 0.1235), (-0.093, 0.1235), (-0.0945, 0.127), (-0.093, 0.1302), (-0.056, 0.1302), (-0.0545, 0.127)]
-    r = side('riser', [out, slot[::-1]], 0.0142, 0.0016, 'tan')
+    out = [(z, y + (DY if y > 0.1215 else 0)) for z, y in out]; slot = [(z, y + DY) for z, y in slot]
+    rw = 0.0142 * WX
+    r = side('riser', [out, slot[::-1]], rw, 0.0016, 'tan')
     parts = [r]
-    for z in (-0.0388, -0.1101): parts += screw('black', z, 0.1245, 0.0042, 0.0142, 0.0006, 'tanDark')
+    for z in (-0.0388, -0.1101): parts += screw('black', z, 0.1245 + DY, 0.0042, rw, 0.0006, 'tanDark')
     for z in [-0.038 - 0.0095 * i for i in range(8)]:  # rail teeth along the middle
-        parts.append(box('tooth', 'tanDark', (0, RISER_TOP + 0.0011, z), (0.0225, 0.0022, 0.0045)))
+        parts.append(box('tooth', 'tanDark', (0, RISER_TOP + 0.0011, z), (0.0225 * WX, 0.0022, 0.0045)))
     return parts
 
 STOCK_PX = [(406, 347), (385, 346), (383, 343), (383, 328), (376, 328), (376, 332), (370, 340), (369, 349), (363, 350), (358, 355), (182, 357),
@@ -196,60 +204,61 @@ def stock(D):
     pockets = [soft([M(*p) for p in P], 0.0015, 0.0002)[::-1] for P in (
         [(205, 368), (214, 360), (312, 360), (318, 366), (300, 388), (222, 388)],
         [(318, 396), (350, 364), (396, 364), (400, 370), (400, 392), (394, 396)])]
-    frame = side('stock', [so] + through + pockets, 0.0125, 0.0018, 'tan')
-    core = side('stock_core', [so] + through, 0.0072, 0.0006, 'tanDark')
+    frame = side('stock', [so] + through + pockets, 0.0125 * WX, 0.0022, 'tan')
+    core = side('stock_core', [so] + through, 0.0072 * WX, 0.0006, 'tanDark')
     parts = [frame, core]
     for (px, py), r in (((82, 372), 0.0045), ((82, 442), 0.0045), ((120, 410), 0.0064), ((360, 358), 0.0042)):  # knobs and bolts
         z, y = M(px, py)
         for sx in (-1, 1):
-            parts.append(cyl('knob', 'black', (sx * 0.0142, y, z), r, 0.004, 'x'))
-            parts.append(cyl('knobc', 'knob', (sx * 0.0168, y, z), r * 0.7, 0.0022, 'x'))
+            parts.append(cyl('knob', 'black', (sx * (0.0125 * WX + 0.0017), y, z), r, 0.004, 'x'))
+            parts.append(cyl('knobc', 'knob', (sx * (0.0125 * WX + 0.0043), y, z), r * 0.7, 0.0022, 'x'))
     for px, py in ((235, 384), (265, 393)):  # small screws in the pockets
-        z, y = M(px, py); parts += screw('black', z, y, 0.002, 0.0072, 0.0006)
+        z, y = M(px, py); parts += screw('black', z, y, 0.002, 0.0072 * WX, 0.0006)
     cheek = [M(*p) for p in [(95, 352), (88, 342), (92, 334), (110, 330), (370, 300), (388, 296), (396, 302), (396, 322), (386, 326), (378, 326), (374, 344), (352, 348), (110, 354)]]
-    parts.append(side('cheek', [soft(cheek, 0.002)], 0.0135, 0.004, 'black', res=3))
+    parts.append(side('cheek', [soft(cheek, 0.002)], 0.0135 * WX, 0.005, 'black', res=3))
     pad = [M(*p) for p in [(38, 322), (55, 318), (72, 322), (76, 332), (74, 520), (68, 545), (55, 550), (36, 545), (28, 520), (26, 370)]]
-    parts.append(side('buttpad', [soft(pad, 0.003)], 0.0165, 0.004, 'rubber', res=3))
+    parts.append(side('buttpad', [soft(pad, 0.003)], 0.0165 * WX, 0.005, 'rubber', res=3))
     lug = [M(*p) for p in [(155, 420), (175, 412), (210, 412), (222, 422), (215, 438), (160, 440)]]
-    parts.append(side('lug', [lug], 0.006, 0.0015, 'black'))
+    parts.append(side('lug', [lug], 0.006 * WX, 0.0015, 'black'))
     return parts
 
 def hinge(D):
     """Hinge block between the receiver and the arm, two knobs on each face"""
     o = soft([M(*p) for p in [(404, 338), (470, 338), (477, 345), (477, 405), (470, 412), (404, 412)]], 0.0015)
-    parts = [side('hinge', [o], 0.0165, 0.0022, 'tan')]
+    hw = 0.0165 * WX
+    parts = [side('hinge', [o], hw, 0.0026, 'tan')]
     for px, py in ((440, 352), (447, 380)):
         z, y = M(px, py)
         for sx in (-1, 1):
-            parts.append(cyl('hknob', 'black', (sx * 0.0175, y, z), 0.0058, 0.003, 'x'))
-            parts.append(cyl('hknobc', 'knob', (sx * 0.0195, y, z), 0.0042, 0.0024, 'x'))
+            parts.append(cyl('hknob', 'black', (sx * (hw + 0.001), y, z), 0.0058, 0.003, 'x'))
+            parts.append(cyl('hknobc', 'knob', (sx * (hw + 0.003), y, z), 0.0042, 0.0024, 'x'))
     return parts
 
 def grip(D):
     d = D['grip']
     o = soft(d['outline'], 0.0025, 0.0004)
-    g = side('grip', [o], 0.0148, 0.0058, 'tan', res=4)
+    g = side('grip', [o], 0.0148 * WX, 0.0075, 'tan', res=4)
     P = Polygon(inset(o, 0.0045)).intersection(Polygon([(0.2, -0.036), (0.4, -0.036), (0.4, 0.04), (0.2, 0.04)]))
     panel = soft(list(P.exterior.coords)[:-1], 0.003)
-    return [g, side('grip_panel', [panel], 0.0151, 0.0006, 'tanDark')]
+    return [g, side('grip_panel', [panel], 0.0148 * WX + 0.0003, 0.0006, 'tanDark')]
 
-OPT = dict(z=-0.0555, y=0.166, r=0.0157, len=0.072)
+OPT = dict(z=-0.0555, y=0.166 + DY, r=0.0157, len=0.072)
 def optic(D):
     d = D['bracket']
-    br = side('bracket', [d['outline']] + [h['pts'] for h in d['holes'] if h['kind'] == 'cut'], 0.0115, 0.0014, 'tan')
+    br = side('bracket', [[(z, y + DY) for z, y in d['outline']]] + [[(z, y + DY) for z, y in h['pts']] for h in d['holes'] if h['kind'] == 'cut'], 0.0115 * 1.15, 0.0014, 'tan')
     parts = [br]
     for h in d['holes']:
-        if h['kind'] == 'round': parts += screw('black', h['c'][0], h['c'][1], h['r'], 0.0115, 0.0006)
+        if h['kind'] == 'round': parts += screw('black', h['c'][0], h['c'][1] + DY, h['r'], 0.0115 * 1.15, 0.0006)
     O = OPT; zF, zR, r, ri = O['z'] - O['len'] / 2, O['z'] + O['len'] / 2, O['r'], O['r'] - 0.0024
     ring = lambda nm, ro, z0, z1, role='tanOptic': front(nm, [circle(0, O['y'], ro, 32), circle(0, O['y'], ri, 32)[::-1]], z0, z1, role, 0.0008)
     parts += [ring('tube', r - 0.0012, zF + 0.008, zR - 0.006), ring('ringR', r + 0.0006, zR - 0.0075, zR), ring('ringF', r, zF, zF + 0.0095),
               ring('rimR', ri + 0.0012, zR - 0.0008, zR + 0.0006, 'black')]
     # big side turret (right) with an accent cap and a slot, small knob behind it, top turret
-    parts.append(cyl('turret', 'tanOptic', (r * 0.55 + 0.004, 0.1688, -0.0616), 0.0128, 0.012, 'x', 28))
-    parts.append(cyl('turretc', 'knob', (r * 0.55 + 0.0112, 0.1688, -0.0616), 0.0108, 0.0028, 'x', 28))
-    parts.append(box('turrets', 'black', (r * 0.55 + 0.0128, 0.1688, -0.0616), (0.001, 0.0012, 0.017)))
-    parts.append(cyl('knob2', 'tanOptic', (r * 0.6 + 0.003, 0.1696, -0.0351), 0.0064, 0.009, 'x'))
-    parts.append(cyl('knob2c', 'knob', (r * 0.6 + 0.0078, 0.1696, -0.0351), 0.0052, 0.002, 'x'))
+    parts.append(cyl('turret', 'tanOptic', (r * 0.55 + 0.004, 0.1688 + DY, -0.0616), 0.0128, 0.012, 'x', 28))
+    parts.append(cyl('turretc', 'knob', (r * 0.55 + 0.0112, 0.1688 + DY, -0.0616), 0.0108, 0.0028, 'x', 28))
+    parts.append(box('turrets', 'black', (r * 0.55 + 0.0128, 0.1688 + DY, -0.0616), (0.001, 0.0012, 0.017)))
+    parts.append(cyl('knob2', 'tanOptic', (r * 0.6 + 0.003, 0.1696 + DY, -0.0351), 0.0064, 0.009, 'x'))
+    parts.append(cyl('knob2c', 'knob', (r * 0.6 + 0.0078, 0.1696 + DY, -0.0351), 0.0052, 0.002, 'x'))
     parts.append(cyl('top', 'tanOptic', (0, O['y'] + r + 0.004, -0.0377), 0.0066, 0.01, 'y'))
     parts.append(cyl('topc', 'knob', (0, O['y'] + r + 0.0098, -0.0377), 0.0056, 0.002, 'y'))
     parts.append(box('tops', 'black', (0, O['y'] + r + 0.0109, -0.0377), (0.009, 0.0008, 0.0012)))

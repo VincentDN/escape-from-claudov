@@ -502,6 +502,11 @@ popup at 1280 by 720 in `outbound/wip-images/`.
 
 ### BD-23 Rebel hideout: the shooting range becomes a militia hideout in the mountains (C34) · L · above BD-22
 
+**Status, 7 Dec 2026:** step 1 (blockout) built in Blender on beta: `tools/blender/range_cave_build.py` -> `assets/scenery/range-cave.glb`,
+loaded by `src/efc/66-efc-range-cave.js` (cave shell, frame, bulbs, nets, sandbags, balcony doorway and ledge, the snow cone backdrop drawn
+around the camera). Range walls are invisible colliders now. Renders: `outbound/wip-images/2026-12-07_211229-bd23-range-cave-pass1.jpg`;
+cost `tools/dev/efc/range-cave-cost.mjs` (+37 draw calls at the spawn view). Next: rock detail and dressing (step 2), rebels (step 3).
+
 Owner, 7 Dec 2026, with a keyframe of the look he wants, seen from the range spawn:
 [`docs/range-hideout/2026-12-07-keyframe-range-from-spawn.jpg`](../range-hideout/2026-12-07-keyframe-range-from-spawn.jpg)
 (an AI paint-over of our own range screenshot; a mood target, not an asset: build everything ourselves, procedural or modelled).

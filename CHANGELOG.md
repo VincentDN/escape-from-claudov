@@ -4,6 +4,7 @@ User-visible changes on `beta`, newest first.
 
 ## 7 December 2026 (beta)
 
+- **The shooting range is now a hideout inside a mountain (first pass).** A faceted rock cave modelled in Blender replaces the concrete walls and open sky: stalactites, I-beam portals with strings of bare bulbs, a ragged daylight opening at the far end behind camo nets, sandbags along the firing line, tyre stacks, planks, crates and a packed dirt floor. The cave is dark, lit warm by the bulbs and a floodlight. Off the raised shooting platform, a rock doorway leads out to a **balcony** on the cliff with a view of the big blue snow-capped mountain of Yantis over a hazy valley and the terraces below. The wall texts now hang on canvas sheets. Every weapon, target, room and button works as before.
 - **Leaving the shooting range no longer reloads the page.** Quitting the range now takes you straight back to the main menu in the same tab, and the radio song carries on from the point the range radio had reached instead of starting over. A typed `#range` link still opens the range as before.
 - **PP-19-01.** A new 9 mm submachine gun on the AK pattern (thirty rounds, folding stock, AK iron sights), in our own arms and reloads. It lies on the shooting range's main table and can turn up as loot in raids.
 - **New-guns table.** The shooting range has a second table against the right-hand wall behind the spawn, with a yellow and black edge, kept for guns being tested. It is empty for now.

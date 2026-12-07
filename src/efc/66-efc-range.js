@@ -60,7 +60,7 @@ function efcRangeExtras() {
 /* ---------- The map ---------- */
 const EFC_RANGE_GROUND = { base: 'concrete', l1: 'concrete', l2: 'concrete', l3: 'concrete', pom: [0, 0, 0, 0], dirt: [0.4, 0.4, 0.4], mul: 0, env: 0.75 };
 const EFC_RANGE_TINT = {
-  wall: [0.5, 0.5, 0.5], floor: [0.25, 0.1, 0.07], stripe: [0.85, 0.66, 0.12], cab: [0.6, 0.63, 0.66], drawer: [0.36, 0.38, 0.41],
+  wall: [0.5, 0.5, 0.5], floor: [0.52, 0.45, 0.36], stripe: [0.85, 0.66, 0.12], cab: [0.6, 0.63, 0.66], drawer: [0.36, 0.38, 0.41],
   post: [0.26, 0.27, 0.28], plate: [0.78, 0.78, 0.74], deck: [0.44, 0.45, 0.46], box: [0.85, 0.72, 0.55],
 };
 function efcRangeGround() {
@@ -68,22 +68,21 @@ function efcRangeGround() {
   MAT.ground = groundMat(sp.finish(0.2), [SPLAT.x0, SPLAT.z0, SPLAT.w, SPLAT.d], EFC_RANGE_GROUND);
   const M = DECOR; WORLD.force = 'g';
   M.save().color([0.46, 0.46, 0.45]).local(1); M.aoFn = null;
-  M.save().move(0, 0, 20); M.plane('ground', 160, 160, 1, 1); M.restore();
+  M.save().move(3.5, 0, 20); M.plane('ground', 25, 100, 1, 1); M.restore(); // inside the mountain only: the balcony looks down the cliff
+  M.save().move(0, 0, -17.5); M.plane('ground', 40, 29, 1, 1); M.restore(); // under the combat and movement rooms (gy0 there: no false rooftops)
   M.restore(); WORLD.force = null;
 }
-/* Walls 4.6 m high, open sky above; red epoxy floor with yellow edge stripes and kickplates */
+/* Walls 4.6 m high as invisible colliders: what the player sees is the rock vault of the hideout cave, modelled in Blender
+   (66-efc-range-cave.js, BD-23). The floor is packed dirt; the left wall opens onto the balcony off the shooting platform. */
 function efcRangeShell() {
-  const T = EFC_RANGE_TINT, W = EFC_RANGE_W, [z0, z1] = EFC_RANGE_Z, H = 4.6, t = 0.5;
-  box('concrete', W, W + t, 0, H, z0 - t, z1 + t, { tint: T.wall, m: 'concrete' });
-  box('concrete', -W - t, -W, 0, H, z0 - t, z1 + t, { tint: T.wall, m: 'concrete' });
+  const W = EFC_RANGE_W, [z0, z1] = EFC_RANGE_Z, H = 4.6, t = 0.5, P = EFC_RANGE_CAVE.portal, inv = { skip: 'xXyYzZ', m: 'concrete' };
+  box('concrete', W, W + t, 0, H, z0 - t, z1 + t, inv);
+  box('concrete', -W - t, -W, 0, H, z0 - t, P.z0, inv);
+  box('concrete', -W - t, -W, 0, H, P.z1, z1 + t, inv);
   // the back wall (z0) is built by efcRoomsShell, with the doorways into the combat and movement rooms (66-efc-range-rooms.js)
-  box('concrete', -W, W, 0, H, z1, z1 + t, { tint: T.wall, m: 'concrete' });
-  box('efcEpoxy', -W, W, 0, 0.02, z0, z1, { tint: T.floor, m: 'concrete' }); // glossy epoxy floor (material below)
-  for (const [x0, x1] of [[W - 0.32, W - 0.2], [-W + 0.2, -W + 0.32]]) box('steel', x0, x1, 0.02, 0.024, z0 + 0.2, z1 - 0.2, { tint: T.stripe, collide: false, ao: false });
-  for (const z of [z0 + 0.2, z1 - 0.32]) box('steel', -W + 0.2, W - 0.2, 0.02, 0.024, z, z + 0.12, { tint: T.stripe, collide: false, ao: false });
-  // kickplates where the floor meets the walls
-  box('steel', W - 0.03, W, 0, 0.25, z0, z1, { tint: T.stripe, collide: false, ao: false });
-  box('steel', -W, -W + 0.03, 0, 0.25, z0, z1, { tint: T.stripe, collide: false, ao: false });
+  box('concrete', -W, W, 0, H, z1, z1 + t, inv);
+  box('rock', -W, W, 0, 0.02, z0, z1, { tint: EFC_RANGE_TINT.floor, m: 'dirt' }); // packed dirt
+  efcCaveColliders();
 }
 /* The weapon table: grey steel tool cabinets butted end to end, drawers on the front, as many as the weapons need */
 function efcRangeCabinets() {
@@ -156,11 +155,13 @@ function efcRangeLevel() {
 }
 const EFC_RANGE_ATMO = Object.assign({}, ATMO_DEFAULT, {
   sun: [0.45, 0.78, 0.35], sunColor: 0xfff2e0, sunI: 2.6, vmSun: 0xfff2e0,
-  fog: [0.7, 0.74, 0.78], fogD: 0.002, fogSun: 0.3,
+  fog: [0.4, 0.38, 0.35], fogD: 0.0016, fogSun: 0.3, // dusty cave air (the backdrop outside has no fog)
   hemi: [0xc8d4e2, 0x6a4a40, 0.75], vmHemi: [0xc8d4e2, 0x5a4038],
   hdri: null, lit: true, lamps: 0, winLit: 0,
   grade: { lo: [1, 1, 1.04], hi: [1.02, 1, 0.98], exp: 1.0, sat: 0.9, con: 1.05 },
   wind: [380, 0], // no synthesised wind indoors: the hideout bed is the only ambience
+  // the deep blue mountain sky of the Khor Virap references (BD-23): saturated zenith, pale crisp horizon, no photo sky
+  sky: Object.assign({}, ATMO_DEFAULT.sky, { zen: [0.02, 0.13, 0.5], mid: [0.1, 0.33, 0.8], hor: [0.5, 0.68, 0.9], gnd: [0.4, 0.5, 0.62], glow: [1.0, 0.95, 0.85], halo: [1.0, 0.97, 0.9], cloudLo: [0.8, 0.85, 0.95], cloudHi: [1.2, 1.2, 1.25] }),
 });
 const EFC_RANGE_INSERT = { x: EFC_RANGE_SPAWN.x, z: EFC_RANGE_SPAWN.z, yaw: -Math.PI / 2, line: [-1, 0] }; // facing +x (the engine faces -sin, -cos of the yaw): the table
 MAP_DEFS.range = {
@@ -175,10 +176,10 @@ MAP_DEFS.range = {
   art: { cam: [-4, 1.7, -1], look: [5, 1, 10], fov: 60 },
   landmarks: [],
   splat: { x0: -40, z0: -40, w: 80, d: 100, ppm: 1 },
-  far: 200,
+  far: 260, // the backdrop around the camera sits within 250 m (66-efc-range-cave.js)
   build() { efcRangeLevel(); },
-  after() { MAPL.root.add(efcRangeWallTexts()); efcSteelBuild(MAPL.root); }, // the projected and painted Yantis texts (66-efc-range-script.js)
-  unload() { efcRangeGunsClear(); efcSteelClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
+  after() { MAPL.root.add(efcRangeWallTexts()); efcSteelBuild(MAPL.root); efcCaveAttach(MAPL.root); }, // the projected and painted Yantis texts (66-efc-range-script.js)
+  unload() { efcCaveClear(); efcRangeGunsClear(); efcSteelClear(); EFC_WALL.texts = []; EFC_WALL.projector = null; },
   spawns: [[EFC_RANGE_SPAWN.x, EFC_RANGE_SPAWN.z]],
   poi: [[-11, 0, -7, 'L'], [-4, 0, -8, 'M'], [-11, 0, -18, 'L'], [-6, 0, -17, 'M', 1], [-2, 0, -12, 'E'], [-10, 0, -12, 'L', 1], [-7, 0, -23.5, 'M'], [-3, 0, -26, 'E', 1]], // the combat room
   dom: [[0, 2], [0, 10], [0, 17]],
@@ -190,7 +191,6 @@ MAP_DEFS.range = {
   cam: 20,
   surface: (p) => (p.y > 0.3 ? 'metal' : 'concrete'),
   zones: [['Firing line', -EFC_RANGE_W, EFC_RANGE_W, EFC_RANGE_LINE - 2, EFC_RANGE_LINE + 1], ['Downrange', -EFC_RANGE_W, EFC_RANGE_W, EFC_RANGE_LINE + 1, 47], ['Weapon table', -EFC_RANGE_W, EFC_RANGE_W, -4, EFC_RANGE_LINE - 2]],
-  skyPhoto: { key: 'kloofendal_48d', rot: 0.35, gain: 1.4 },
   atmo: EFC_RANGE_ATMO,
   efc: { inserts: [EFC_RANGE_INSERT], extracts: [], containers: [], guards: [{ x: -7.5, z: -17, r: 8, n: 6, elite: false }] }, // the combat room's post
 };

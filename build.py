@@ -291,7 +291,7 @@ print("musique :",music or "aucune pour les menus,",len(tracks),"pistes dans dis
 # (tools/dev/anim/sealed-fppack.sh), go beside the page as dist/fppack/<name>.<hash>.glb, listed in an efc-fppack meta. None: no test guns.
 # Plain CC BY low-poly guns (src/efc/18d-efc-glbguns.js): assets/guns/<name>.glb, published the same way as dist/guns/<name>.<hash>.glb.
 fppack={}
-for d in ("fppack","guns"):
+for d in ("fppack","guns","scenery"):
     os.makedirs("dist/"+d,exist_ok=True)
     for f in sorted(glob.glob("assets/"+d+"/*.glb")):
         data=open(f,"rb").read(); key=os.path.basename(f)[:-4]

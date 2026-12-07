@@ -177,8 +177,8 @@ function efcRangeWallTexts() {
   const rules = efcWallText({ lines: ['RANGE 1 / LIVE FIRE', 'MUZZLE DOWNRANGE. FINGER OFF THE TRIGGER.', 'CLEAR YOUR WEAPON BEFORE YOU LEAVE THE LINE.'],
     s: 9, style: 'projected', color: 'rgb(255,238,206)', w: 11.5, pos: [W - 0.03, 2.75, zMid], rotY: -Math.PI / 2 });
   // painted, huge: the right long wall (faces +x) and the far wall (faces -z)
-  const land = efcWallText({ lines: ['THEY HAVE TAKEN YOUR LAND'], s: 14, style: 'painted', color: 'rgb(214,206,192)', w: 30, pos: [-W + 0.02, 3.05, 21], rotY: Math.PI / 2 });
-  const home = efcWallText({ lines: ['YANTIS IS', 'YOUR HOME'], s: 18, style: 'painted', color: 'rgb(150,36,28)', w: 10.5, pos: [0, 2.85, EFC_RANGE_Z[1] - 0.02], rotY: Math.PI });
+  const land = efcWallText({ lines: ['THEY HAVE TAKEN YOUR LAND'], s: 14, style: 'painted', color: 'rgb(214,206,192)', w: 17.5, pos: [-W + 0.02, 2.95, 31], rotY: Math.PI / 2 }); // on the canvas sheet past the balcony doorway (BD-23)
+  const home = efcWallText({ lines: ['YANTIS IS', 'YOUR HOME'], s: 18, style: 'painted', color: 'rgb(150,36,28)', w: 10.5, pos: [0, 2.6, EFC_RANGE_Z[1] - 0.05], rotY: Math.PI }); // on the far wall's canvas sheet
   for (const T of [rules, land, home, ...efcRoomsTexts()]) { root.add(T.mesh); EFC_WALL.texts.push(T); }
   root.add(efcWallProjector([-W + 0.42, 3.95, zMid], rules));
   return root;

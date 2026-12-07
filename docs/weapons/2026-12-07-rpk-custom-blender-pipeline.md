@@ -10,6 +10,23 @@ the owner's concept, and what every later gun should copy. Card: BD-24 (C35 FPS 
 
 ![The furniture alone in Blender (Cycles), framed exactly like the concept for overlay checks](rpk-custom/2026-12-07-rpkc-blender-cycles.jpg)
 
+## References (generated, so they live here; owner 7 Dec: "the ref images can be on repo too, they were generated")
+
+The concept the model was matched to (owner, made in Magnific):
+
+![Concept side view](rpk-custom/refs/2026-12-07-concept-side-owner.jpg)
+
+The orthographic sheet generated from it (Nano Banana 2.1), the source of the octagonal handguard section and the top view:
+
+![Ortho sheet](rpk-custom/refs/2026-12-07-magnific-ortho-sheet-nano-banana-2-1.jpg)
+
+| 17 Sept painting, three-quarter (depth of the handguard, stock top) | Variant A (pinned stock) | Variant B | Variant C (outlined) |
+|---|---|---|---|
+| ![](rpk-custom/refs/2026-09-17-magnific-modernised-rpk-three-quarter.jpg) | ![](rpk-custom/refs/2026-12-07-magnific-variant-a-pinned-stock.jpg) | ![](rpk-custom/refs/2026-12-07-magnific-variant-b.jpg) | ![](rpk-custom/refs/2026-12-07-magnific-variant-c-outlined.jpg) |
+
+The magazine floorplate detail the owner pointed out is visible at the bottom of the concept's magazine. The first reference,
+a photo of a real rifle, is third-party: it stays out of this repo (project files `rpk-custom/` only).
+
 ## The look target
 
 - **Silhouette first.** The gun has to match the concept when the two side views are laid on top of each other. Everything
@@ -47,7 +64,8 @@ a concept. Blender's Python module runs headless in a cloud session, so no deskt
    orthographic sheet (left, right, top, front, rear, cross-sections) from the concept with **Nano Banana 2.1**
    (`imagen-nano-banana-2-1`). The default model's provider blocked a weapon sheet; 2.1 worked. The sheet gave the handguard's
    octagonal section.
-   - These images never go in this public repo. They live in the private project files (`rpk-custom/`) and on the owner's PC in
+   - Generated images (the owner's and ours) may go in this repo: `docs/weapons/<gun>/refs/`, as here. Photos of real guns
+     and other third-party images never do: they stay in the private project files and on the owner's PC in
      `PARTISAN PROJECT\1. PROJECT\Roadmap Images Unsorted`.
    - The Magnific CDN is blocked from the cloud. View images with `creations_read`; a Remote Control session on Roci can
      download them.
@@ -101,6 +119,7 @@ a concept. Blender's Python module runs headless in a cloud session, so no deskt
   - `assets/guns/rpkc.glb`
   - `src/efc/18c-efc-rpk-custom.js`, `src/efc/76c-efc-fps-arms-bulk.js`
   - `tools/dev/efc/gun-fps-render.mjs`, `test-rpk-custom.mjs`
+- **References in the repo:** `docs/weapons/rpk-custom/refs/` (concept, ortho sheet, 17 Sept painting, three variants)
 - **Project files (private), `rpk-custom/`:**
   - the comparison sheets of every pass
   - `rpkc.blend`

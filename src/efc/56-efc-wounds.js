@@ -33,6 +33,7 @@ function efcWoundPick(dmg, health, head, voice, rnd) {
 efcOn('damage', (dmg, victim, attacker, weapon, head) => {
   if (!efcRaidMode() || !victim || victim.isPlayer || !(dmg > 0) || !victim.pos) return;
   const R = efcWoundPick(dmg, victim.health, head, efcWoundVoice(victim), Math.random);
+  R.vocal = efcFilter('wound:vocal', R.vocal, victim, R, head); // C36 pain banks per soldier voice (45g-efc-pain.js); may clear R.gore
   const key = victim.name || victim.id, now = MATCH.time;
   if (R.vocal && !R.fall && now - (EFC_WOUND.last.get(key) ?? -9) < EFC_WOUND.gap) R.vocal = null;
   if (R.vocal) EFC_WOUND.last.set(key, now);

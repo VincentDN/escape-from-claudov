@@ -79,6 +79,8 @@ Object.assign(SKINS, {
   },
 });
 for (const id of ['sentry', 'harbour']) SKINS[id].bulk = EFC_BULK_HEAVY;
+/* C36 plates (45g-efc-pain.js): plate hits each normal Warden outfit takes before its plate breaks (vest or chest rig = plates) */
+for (const [id, n] of Object.entries({ assault: 4, smg: 3, sentry: 3, harbour: 4 })) if (SKINS[id]) SKINS[id].plates = n;
 
 /* Normal Warden outfits, in roster order */
 const EFC_WARDEN_OUTFITS = ['assault', 'sentry', 'smg', 'harbour'];

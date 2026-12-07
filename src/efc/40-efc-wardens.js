@@ -280,7 +280,8 @@ efcOn('died', (v, a) => {
   if (a && a !== v) {
     const survivor = efcWardenPost(v)?.members.find((member) => member !== v && member.alive && !member.off);
     const respond = () => efcWardenAlert(v, a, MATCH.time, true);
-    if (survivor) efcCall('bark:before', survivor, 'man_down', respond, () => a.alive && !a.out);
+    const call = survivor ? efcCall('pain:downCall', v, survivor) : null; // C36: name the fallen by callsign (45g-efc-pain.js)
+    if (survivor) efcCall('bark:before', survivor, call ? call.kind : 'man_down', respond, () => a.alive && !a.out, 'man_down', call ? call.data : null);
     else respond();
   }
   efcCall('world:body', { x: v.pos.x, y: v.pos.y, z: v.pos.z }, efcCall('loot:roll', v.efcElite ? 'warden_elite' : 'warden') || [], v.name);

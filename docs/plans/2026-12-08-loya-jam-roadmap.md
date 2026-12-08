@@ -10,9 +10,10 @@
 
 | # | Item | What it means in LoYa (new code, our assets) | Day |
 | --- | --- | --- | --- |
-| P0-1 | **Militia cosmetics MVP** | In the loadout, customise each rebel: 3 bandanas, 3 shirts, 3 pants, 2 hats. Shown on the rebel in the loadout and as sleeve colour on the first-person arms. Saved per rebel. | 7 |
-| P0-2 | **AK-47 is the only workbench gun** | An AK-47 made from our AK-74M Zenitco model (CC BY 4.0, credited): stripped to a classic AK-47 look, then attachments and modding rebuilt in LoYa (muzzle, optic, handguard, grip, stock, magazine). Parts are looted in raids. Every other gun is fixed. | 2 (gun), 7 (workbench) |
+| P0-1 | **Militia cosmetics MVP** | On the operator screen (Edit rebel), customise each rebel: 3 bandanas, 3 shirts, 3 pants, 2 hats. Shown on the rebel in the loadout and as sleeve colour on the first-person arms. Saved per rebel. | 7 |
+| P0-2 | **AK-47 is the only workbench gun** | An AK-47 made from our AK-74M Zenitco model (CC BY 4.0, credited): stripped to a classic AK-47 look, then attachments and modding rebuilt in LoYa (muzzle, optic, handguard, grip, stock, magazine). Parts are looted in raids. Every other gun is fixed. | 2 (gun), 8 (workbench) |
 | P0-3 | **Simple bunker range, not the cave** | LoYa's test range is the older, simpler concrete bunker, with every gun and every AK-47 attachment on a table to try. (Claudov's own beta range is paused with its roadmap: see note in the reply.) | 2 |
+| P0-4 | **Operator screen before each mission, one cool idle pose** | Shown before every raid (layout idea from the Sheepdog 6 Dec reference, our own look): the rebel large in the centre, rendered from the waist up, in **one good idle pose** (rifle held low across the body) with subtle shifting idle movement (breathing, weight shift; still under reduced motion). Left: the operation card, Ready up, Edit loadout, Edit rebel (cosmetics). Right: backpack and loadout slots. Pose kept as data, not hard-coded angles. | 7 |
 
 We call it a **demo** from now on. The whole Partisan and Escape From Claudov roadmap is **paused** from 8 December until the jam is submitted. Nothing on `beta` or
 `main` of either repo is touched by this plan.
@@ -71,7 +72,7 @@ Take the capital, **free Yantis**, credits and anthem.
 | D7 | Rebel goes down in a raid | **Wounded for 2 turns, kit lost on the body.** Permadeath off. |
 | D8 | Solo or co-op | **Solo only.** No networking. |
 | D9 | Which of our assets to reuse | **Our own and cleared ones only**: Partisan low-poly weapon GLBs, ElevenLabs barks / radio / anthem / songs / foley, CC0 textures and music, the seahorse coat of arms, OFL fonts. Each one listed in a `CREDITS.md` the jam requires to be honoured. Nothing with unclear rights; Mixamo clips only if sealed as on Claudov. |
-| D11 | Rebel body for the cosmetics | **The Base Operator from Partisan** if its purchased pack allows shipping in a web game (its register says terms to confirm); otherwise a simple low-poly rebel we build in Blender. |
+| D11 | Rebel body for the cosmetics and operator screen | **Bake Claudov's heavy soldier (Riposte's MIT body builder plus our heavy build) into a GLB asset**, credited, with your sealed Mixamo clips. Not the purchased Partisan body. Add it to the OpenGame question. |
 | D10 | Your time | **Two 30-minute play sessions**: Tue 15 Dec evening (loop check) and Thu 17 Dec evening (final feel). Everything else runs without you, checks headless and muted. |
 
 ## 4. Day by day
@@ -88,13 +89,13 @@ Long runs (full Playwright suite) go to GitHub checks, per your rule. All in-bro
 | 4 | Sat 12 Dec | **Three raid maps, built new** from one modular low-poly kit: Roadblock (patrol ambush), Village checkpoint, Harbour depot. Night/day variant. **A full raid can be won, lost and extracted.** |
 | 5 | Sun 13 Dec | **The island.** New low-poly Yantis with 8 regions, Occupier control per region, band marker, turn button, operations offered per region, launch raid, results flip control. Occupier columns move and counter-attack. |
 | 6 | Mon 14 Dec | **The Resistance grows.** Stash, 4-rebel roster, simple slot kit screen (primary, sidearm, armour, 6 pockets), XP and levels with 3 perks, wounds, recruits and supplies from liberated regions, win (capital freed) and lose (camp overrun) states. **Loop feature-complete.** |
-| 7 | Tue 15 Dec | **Loadout (P0).** Militia cosmetics MVP per rebel (P0-1) and the AK-47 workbench with looted attachments (P0-2), both in the loadout screen. **Your play session 1.** |
-| 8 | Wed 16 Dec | **Sound, look, speed.** Gunshots by distance, foley, barks with English captions, radio briefing, anthem on liberation; mute and volume. Bodycam effect (light), lighting per map, win/lose screens. **Perf pass**: 45 fps at 1080p, < 50 MB before first frame, < 10 s to playable. |
-| 9 | Thu 17 Dec | **Content freeze.** Bug bash, balance, the 5 window sizes, entry page text, 5 screenshots, cover image, `CREDITS.md`. **Your play session 2.** |
+| 7 | Tue 15 Dec | **Operator screen (P0-4, P0-1).** Rebel body baked from the heavy Claudov soldier (credited), one idle pose with subtle movement, the pre-mission screen, militia cosmetics per rebel. **Your play session 1.** |
+| 8 | Wed 16 Dec | **AK-47 workbench (P0-2) and sound.** Attachments looted in raids, fitted on the workbench; gunshots by distance, foley, barks with English captions, anthem on liberation; mute and volume. |
+| 9 | Thu 17 Dec | **Look, speed, freeze.** Bodycam effect (light), lighting per map, win/lose screens; perf pass (45 fps at 1080p, < 50 MB before first frame, < 10 s to playable); bug bash, the 5 window sizes, entry page text, screenshots, `CREDITS.md`. Content freeze at 18:00. **Your play session 2.** |
 | 10 | Fri 18 Dec | **Submit by 18:00 Brussels** with the OpenGame CLI; play the hosted build headless; repo public. After that, hands off. |
 
-Slip rule: if a day's gate is not met, the next day starts by cutting from section 5, not by moving the deadline. Days 9 and 10
-are protected and get no new features.
+Slip rule: if a day's gate is not met, the next day starts by cutting from section 5, not by moving the deadline. Day 10 is
+protected and gets no new features; day 9 only polishes.
 
 ## 5. Cut list
 

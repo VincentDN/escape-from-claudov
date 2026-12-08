@@ -1,4 +1,4 @@
-# Liberation of Yantis (LoYa): 10-day jam vertical slice roadmap
+# Liberation of Yantis (LoYa): 10-day jam demo roadmap
 
 8 December 2026 · owner: Vincent De Nil · target: OpenGame Game Jam #1 · status: **PLAN, waiting on decision D1**
 
@@ -6,7 +6,15 @@
 > of games like Bannerlord. Push the Occupier from your land by fighting an insurgency struggle across the island of Yantis. Loot
 > his weapons to grow your Resistance. Level up your rebels and take back your land. Free YANTIS!
 
-The whole Partisan and Escape From Claudov roadmap is **paused** from 8 December until the jam is submitted. Nothing on `beta` or
+## P0 owner items (Vincent, 8 Dec, on top of everything)
+
+| # | Item | What it means in LoYa (new code, our assets) | Day |
+| --- | --- | --- | --- |
+| P0-1 | **Militia cosmetics MVP** | In the loadout, customise each rebel: 3 bandanas, 3 shirts, 3 pants, 2 hats. Shown on the rebel in the loadout and as sleeve colour on the first-person arms. Saved per rebel. | 7 |
+| P0-2 | **AK-47 is the only workbench gun** | An AK-47 made from our AK-74M Zenitco model (CC BY 4.0, credited): stripped to a classic AK-47 look, then attachments and modding rebuilt in LoYa (muzzle, optic, handguard, grip, stock, magazine). Parts are looted in raids. Every other gun is fixed. | 2 (gun), 7 (workbench) |
+| P0-3 | **Simple bunker range, not the cave** | LoYa's test range is the older, simpler concrete bunker, with every gun and every AK-47 attachment on a table to try. (Claudov's own beta range is paused with its roadmap: see note in the reply.) | 2 |
+
+We call it a **demo** from now on. The whole Partisan and Escape From Claudov roadmap is **paused** from 8 December until the jam is submitted. Nothing on `beta` or
 `main` of either repo is touched by this plan.
 
 ## 0. The rule that changes the plan
@@ -40,7 +48,7 @@ OpenGame **outside** the jam (allowed: "You can publish it on OpenGame, but it c
 | Judging | Five equal criteria: creativity, depth, fun, performance, visual fidelity |
 | Entrant | An individual in their own name (Vincent). Winners announced 30 Dec; a winning game stays online one year. |
 
-## 2. The slice in one paragraph
+## 2. The demo in one paragraph
 
 You start on a low-poly island of Yantis split into **8 regions**, 7 held by the Occupier. Your Resistance is a camp and **4 named
 rebels** with almost nothing. Each overworld turn you move your band one region, see Occupier columns move, and pick an
@@ -63,6 +71,7 @@ Take the capital, **free Yantis**, credits and anthem.
 | D7 | Rebel goes down in a raid | **Wounded for 2 turns, kit lost on the body.** Permadeath off. |
 | D8 | Solo or co-op | **Solo only.** No networking. |
 | D9 | Which of our assets to reuse | **Our own and cleared ones only**: Partisan low-poly weapon GLBs, ElevenLabs barks / radio / anthem / songs / foley, CC0 textures and music, the seahorse coat of arms, OFL fonts. Each one listed in a `CREDITS.md` the jam requires to be honoured. Nothing with unclear rights; Mixamo clips only if sealed as on Claudov. |
+| D11 | Rebel body for the cosmetics | **The Base Operator from Partisan** if its purchased pack allows shipping in a web game (its register says terms to confirm); otherwise a simple low-poly rebel we build in Blender. |
 | D10 | Your time | **Two 30-minute play sessions**: Tue 15 Dec evening (loop check) and Thu 17 Dec evening (final feel). Everything else runs without you, checks headless and muted. |
 
 ## 4. Day by day
@@ -74,13 +83,13 @@ Long runs (full Playwright suite) go to GitHub checks, per your rule. All in-bro
 | --- | --- | --- |
 | 0 | Tue 8 Dec | This plan; decisions D1, D2 asked |
 | 1 | Wed 9 Dec | **Skeleton and pipeline.** Repo, `index.html` at root, vendored current three.js, relative paths only, state machine (title → overworld → raid → debrief), save in `localStorage` (`loya-save-v1`), CI (lint, `node --test`, Playwright smoke at the 5 window sizes). **First OpenGame CLI test deploy** so submission is never a surprise. |
-| 2 | Thu 10 Dec | **Shooting feels right.** FPS controller (walk, sprint, crouch, lean), 2 guns (AK, a pistol) with mags, reload, recoil, muzzle flash, tracers, hit marker; health, bleeding, bandage. Test range scene. |
+| 2 | Thu 10 Dec | **Shooting feels right.** FPS controller (walk, sprint, crouch, lean), the **AK-47 from the Zenitco model (P0-2)** and a pistol, mags, reload, recoil, muzzle flash, tracers, hit marker; health, bleeding, bandage. **Simple bunker range (P0-3).** |
 | 3 | Fri 11 Dec | **The Occupier fights back.** One soldier type with patrol, alert with a bark 0.6 s before acting (telegraphing is core), take cover, shoot, die. Bodies are loot containers, their own gun drops. Raid timer and extraction zones. |
 | 4 | Sat 12 Dec | **Three raid maps, built new** from one modular low-poly kit: Roadblock (patrol ambush), Village checkpoint, Harbour depot. Night/day variant. **A full raid can be won, lost and extracted.** |
 | 5 | Sun 13 Dec | **The island.** New low-poly Yantis with 8 regions, Occupier control per region, band marker, turn button, operations offered per region, launch raid, results flip control. Occupier columns move and counter-attack. |
 | 6 | Mon 14 Dec | **The Resistance grows.** Stash, 4-rebel roster, simple slot kit screen (primary, sidearm, armour, 6 pockets), XP and levels with 3 perks, wounds, recruits and supplies from liberated regions, win (capital freed) and lose (camp overrun) states. **Loop feature-complete.** |
-| 7 | Tue 15 Dec | **Sound and voice.** Gunshots by distance, foley, barks with English captions, radio briefing per operation, anthem on liberation, lament on a lost rebel; mute and volume in settings. **Your play session 1.** |
-| 8 | Wed 16 Dec | **Look and first five minutes.** Bodycam screen effect (light), lighting per map, title screen, short tutorial raid, win/lose screens. **Perf pass**: 45 fps at 1080p, < 50 MB before first frame, < 10 s to playable. |
+| 7 | Tue 15 Dec | **Loadout (P0).** Militia cosmetics MVP per rebel (P0-1) and the AK-47 workbench with looted attachments (P0-2), both in the loadout screen. **Your play session 1.** |
+| 8 | Wed 16 Dec | **Sound, look, speed.** Gunshots by distance, foley, barks with English captions, radio briefing, anthem on liberation; mute and volume. Bodycam effect (light), lighting per map, win/lose screens. **Perf pass**: 45 fps at 1080p, < 50 MB before first frame, < 10 s to playable. |
 | 9 | Thu 17 Dec | **Content freeze.** Bug bash, balance, the 5 window sizes, entry page text, 5 screenshots, cover image, `CREDITS.md`. **Your play session 2.** |
 | 10 | Fri 18 Dec | **Submit by 18:00 Brussels** with the OpenGame CLI; play the hosted build headless; repo public. After that, hands off. |
 
@@ -90,13 +99,14 @@ are protected and get no new features.
 ## 5. Cut list
 
 **Out of the jam (cut now):** multiplayer and co-op; Bannerlord free travel, lords, diplomacy and village dialogue; weapon modding
-W1-W12 (looted guns come in 2 or 3 fixed variants instead); Tetris-grid inventory; omnimovement (slide, dive, prone); operator
+W1-W12 beyond the AK-47 (other looted guns are fixed); Tetris-grid inventory; omnimovement (slide, dive, prone); operator
 XP plan C30 beyond 3 perks; cosmetics and militia looks C31; body recovery BD-28; Shield and Marksman Wardens; plates and pain-voice
-system C36; slow-mo; operator customiser; the 7 deprecated maps; Claudov's and Partisan's maps and code as such (rules, section 0).
+system C36; slow-mo; Claudov's cave range; operator customiser; the 7 deprecated maps; Claudov's and Partisan's maps and code as such (rules, section 0).
 
 **Cut in this order if behind:** (1) the third raid map, (2) Occupier counter-attacks (control only goes down), (3) perks (levels
-only raise health and carry), (4) night variant, (5) the pistol, (6) tutorial raid (a text card instead). **Never cut:** the full
-loop raid → stash → arm a rebel → region flips → win, the OpenGame deploy, and the performance targets.
+only raise health and carry), (4) night variant, (5) tutorial raid (a text card instead), (6) radio briefings, (7) the pistol.
+**Never cut:** the P0 items, the full loop raid → stash → arm a rebel → region flips → win, the OpenGame deploy, and the
+performance targets.
 
 **Later (after the jam, back to the paused roadmap):** what LoYa proves feeds Partisan and Claudov, not the other way round.
 

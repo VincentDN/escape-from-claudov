@@ -68,6 +68,8 @@ Partisan is parked; nothing here touches it. Engine: three.js (owner, 6 Dec 2026
 | Weapon models | BD-24 and its batches, BD-27, BD-04 |
 | Range | BD-21 (after BD-20), BD-23, BD-16: one at a time |
 | Raid flow (`10-efc-raid.js`, `50-efc-ui-summary.js`, new `40d`) | BD-28 |
+| Raid loot (`40-efc-wardens.js`, `24-efc-loot-tables.js`, `50-efc-ui-raid.js`, `50-efc-ui-container.js`) | BD-29 (after BD-28) |
+| Music | BD-30 (owner PC for downloads) |
 
 Suggested waves are in section 3. Refill from the top of the ranked list.
 
@@ -279,6 +281,22 @@ Test: `test-raid-map.mjs`; screenshots of the map and a flare across Claudov in 
 
 Owner, 8 Dec: "after you die, the Raid Again button allows you to respawn with a free loadout and attempt to loot your body back. Dead Wardens will be maintained, but extra squads will have spawned around your body, patrolling. Explain this via tooltip."
 Full plan: [2026-12-08-body-recovery-raid.md](2026-12-08-body-recovery-raid.md). The recovery is the same match continued (world, body and dead Wardens kept), not a new raid. Steps: R1 respawn far from the body with the free kit; R2 killed Wardens stay dead; R3 extra squads on a 20 to 50 m patrol ring around the body (new `40d-efc-recovery-squads.js`); R4 the tooltip on "Raid again" (hover and focus, OSD style, text in the plan); R5 second death and timer rules; R6 `test-body-recovery.mjs`. Solo only; online keeps "Back to the squad". Owner decisions D1 to D5, defaults in the plan. Lane: raid flow (`10-efc-raid.js`, `50-efc-ui-summary.js`, `40-efc-wardens.js`); not beside BD-08 (same Warden files).
+
+### BD-29 Looting upgrade (C40) · M · owner, 7 Dec 2026 (Sheepdog)
+
+Owner, 7 Dec: "you can't pick up the gun a Warden was carrying when you kill him ... make their guns a distinct drop and remove the crate spawn when they die; when a Warden dies, make his body itself lootable. Add a thin white outline to all lootable elements so you know you can interact with them. Make the F to loot button a bit less in your face: you need to be looking at a lootable object for a second or two directly before the prompt appears."
+Today: `40-efc-wardens.js` on `died` calls `world:body` with `loot:roll('warden')`, so the carried gun is lost and nearby bodies blur together.
+Steps:
+1. **Own gun drops.** On a Warden's death the host spawns his carried weapon (with its attachments and the rounds left in it) as a separate world item next to the body, replicated like other loot.
+2. **The body is the container.** Open the loot panel from the soldier's body (aim at the torso), not a crate mesh; no crate spawns; the roll keeps the rest of his kit. Remove the body container's crate visual.
+3. **White outline.** Thin white outline (screen-space or inverted hull, one pass) on lootable bodies, dropped guns and containers within reach; off for emptied bodies; under 0.3 ms in `#bench`.
+4. **Quiet F prompt.** Smaller, lower-contrast prompt; shows only after about 1 s of looking directly at the lootable (dwell timer reset when the aim leaves it); keyboard and pad.
+5. **Test** `test-loot-drop.mjs`: kill a Warden in the harness, his gun is a distinct pickup with his attachments, body opens, no crate, prompt dwell honoured; two-client check that the drop replicates.
+Lane: raid loot (`40-efc-wardens.js`, `24-efc-loot-tables.js`, `50-efc-ui-raid.js`, `50-efc-ui-container.js`); not beside BD-28 or BD-08 (same Warden file).
+
+### BD-30 Sadder Yantesian lament · S · owner, 7 Dec 2026 (Sheepdog)
+
+Owner, 7 Dec: "the Yantis female vocals sound too saccharine; it should be sad, rather." Regenerate "Lai-lo Yantis" in the same ElevenLabs music flow as the anthem (prompt: slower, minor key, grief, sparse guitar, restrained breathy voice, no sweet pop phrasing), 3 takes; download on the owner's PC (the container cannot reach ElevenLabs downloads); replace `radio-lailo-a/b.ogg` after the owner picks. Never play audio unmuted on the owner's PC.
 
 ### BD-11 C26 world art grade · M
 
@@ -575,7 +593,7 @@ Ranked last; no lane until step 2.
 ## 3. Suggested burndown order
 
 Wave 1 (five threads, plus the BD-20a sheet): BD-24 (P0: contract test, render tool, AK-47 pilot), BD-00, BD-02, BD-06, BD-18a, BD-19a, BD-20a.
-Wave 2: BD-25 (P1), BD-27 (P1), BD-28 (mid), BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
+Wave 2: BD-25 (P1), BD-27 (P1), BD-28 (mid), BD-29 (after BD-28, same Warden file), BD-03, BD-07, BD-10, BD-18b, BD-19b (or BD-19d).
 Wave 3: BD-04, BD-05, BD-08, BD-14, BD-18c, BD-19c, BD-26.
 Then: the BD-24 batches, BD-09, BD-11, BD-15, BD-16, BD-18d, the rest of BD-19, BD-20b onward once the owner has passed the BD-20a sheet, BD-21 after BD-20, BD-17. BD-23 (its steps 1 and 2 can start any time), then BD-22 only after the owner sends the footage. BD-12 only when the owner has sent `#bench`. BD-01 and BD-13 are withdrawn.
 

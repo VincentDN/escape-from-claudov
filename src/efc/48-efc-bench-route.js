@@ -79,11 +79,33 @@ function efcBenchmarkFrame(now, interval) {
   const elapsed = Math.floor((now - B.start) / 1000);
   B.hud.value = elapsed;
   if (elapsed < EFC_BENCH_SECONDS) return;
-  EFC_BENCH_BOOT.rows.push(efcBenchmarkReport());
+  const row = efcBenchmarkReport(), run = EFC_BENCH_BOOT;
+  run.rows.push(row);
   B.start = null;
-  sessionStorage.setItem('efc_bench_route', JSON.stringify(EFC_BENCH_BOOT));
-  if (EFC_BENCH_BOOT.rows.length < EFC_BENCH_BOOT.levels.length) location.reload();
-  else { B.hud.parentElement.remove(); toMenu('main'); efcBenchmarkSummary(EFC_BENCH_BOOT); }
+  console.info(`[bench] pass ${run.rows.length}/${run.levels.length} (${row.quality}): median ${efcBenchmarkFixed(row.frameMedianMs)} ms, 1% low ${efcBenchmarkFixed(row.low1Fps)} fps, ${efcBenchmarkFixed(row.drawCalls)} draw calls`, row);
+  sessionStorage.setItem('efc_bench_route', JSON.stringify(run));
+  if (run.rows.length < run.levels.length) { efcBenchmarkReload(); return; }
+  run.finishedAt = new Date().toISOString();
+  efcBenchmarkKeep(run);
+  B.hud.parentElement.remove(); toMenu('main'); efcBenchmarkSummary(run);
+}
+
+/* Owner, 8 Dec 2026 ( "closes on a tab reload, I don't see the test info logged anywhere"). The bench reloads the page between
+   quality passes while a match is playing, so the engine's leave-page guard (09-game.js beforeunload) stopped it with the browser's
+   "Leave site?" prompt: dismissed, the run stalled; accepted, it went on but looked like a crash. Bench reloads now pass the guard
+   (PAGE_LEAVE), each pass is logged to the console, and every finished run is kept in localStorage (last 10, newest first) so the
+   report survives a closed tab and shows again on the next #bench visit. */
+const EFC_BENCH_KEEP = 'efc-bench-history';
+const efcBenchmarkFixed = n => typeof n === 'number' ? n.toFixed(1) : '—';
+function efcBenchmarkReload() { PAGE_LEAVE.ok = true; location.reload(); }
+function efcBenchmarkHistory() {
+  try { const h = JSON.parse(localStorage.getItem(EFC_BENCH_KEEP) || '[]'); return Array.isArray(h) ? h : []; } catch (e) { return []; }
+}
+function efcBenchmarkKeep(run) {
+  try { localStorage.setItem(EFC_BENCH_KEEP, JSON.stringify([run, ...efcBenchmarkHistory()].slice(0, 10))); } catch (e) { /* storage full or off */ }
+  console.info('[bench] run finished, kept in localStorage "' + EFC_BENCH_KEEP + '"');
+  console.table(run.rows.map(r => ({ quality: r.quality, medianMs: r.frameMedianMs, low1Fps: r.low1Fps, cpuMs: r.cpuMs,
+    gpuShadowMs: r.gpuStageMs.shadow, gpuRenderMs: r.gpuStageMs.render, drawCalls: r.drawCalls, triangles: r.triangles })));
 }
 
 function efcBenchmarkPanel(title) {
@@ -105,12 +127,19 @@ function efcBenchmarkButton(label, action) {
 function efcBenchmarkExit() {
   sessionStorage.removeItem('efc_bench_route');
   history.replaceState(null, '', location.pathname + location.search);
-  location.reload();
+  efcBenchmarkReload();
 }
 
 function efcBenchmarkSummary(run) {
   const panel = efcBenchmarkPanel('Claudov performance capture');
   panel.addEventListener('cancel', efcBenchmarkExit);
+  panel.append(...efcBenchmarkResults(run), efcBenchmarkButton('Return to Claudov', efcBenchmarkExit));
+}
+
+function efcBenchmarkResults(run) {
+  const when = document.createElement('p');
+  when.textContent = [run.finishedAt ? 'Finished ' + new Date(run.finishedAt).toLocaleString() : '', run.gpu || '', run.viewport ? run.viewport.join(' x ') : '']
+    .filter(Boolean).join(' · ');
   const table = document.createElement('table');
   for (const values of [
     ['Quality', 'Median ms', '1% low FPS', 'CPU ms', 'GPU shadow / render ms', 'Draw calls', 'Triangles', 'Heap MB start / end'],
@@ -120,12 +149,12 @@ function efcBenchmarkSummary(run) {
     const row = table.insertRow();
     for (const value of values) row.insertCell().textContent = typeof value === 'number' ? value.toFixed(1) : value ?? '—';
   }
-  panel.append(table, efcBenchmarkButton('Download JSON report', () => {
+  return [when, table, efcBenchmarkButton('Download JSON report', () => {
     const blob = new Blob([JSON.stringify(run, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob), link = document.createElement('a');
-    link.href = url; link.download = 'claudov-performance.json'; link.click();
+    link.href = url; link.download = 'claudov-performance' + (run.finishedAt ? '-' + run.finishedAt.slice(0, 16).replace(/[:T]/g, '') : '') + '.json'; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }), efcBenchmarkButton('Return to Claudov', efcBenchmarkExit));
+  })];
 }
 
 async function efcBenchmarkInit() {
@@ -136,13 +165,21 @@ async function efcBenchmarkInit() {
     if (last?.rows?.length && last.rows.length === last.levels?.length) { efcBenchmarkSummary(last); return; }
     const panel = efcBenchmarkPanel('Claudov performance capture');
     const info = document.createElement('p');
-    info.textContent = 'The camera runs through Claudov for 90 seconds at each graphics quality. Keep this tab visible until the report appears.';
-    panel.append(info, efcBenchmarkButton('Run all qualities', () => {
+    info.textContent = 'The camera runs through Claudov for 90 seconds at each graphics quality. Keep this tab visible until the report appears. '
+      + 'The page reloads between qualities; each pass is logged in the console and the report is kept for your next visit.';
+    panel.append(info);
+    const previous = efcBenchmarkHistory()[0];
+    if (previous?.rows?.length) {
+      const h = document.createElement('h3'); h.textContent = 'Last run';
+      panel.append(h, ...efcBenchmarkResults(previous));
+    }
+    panel.append(efcBenchmarkButton('Run all qualities', () => {
       const names = ['auto', 'high', 'medium', 'low', 'ultra'];
       const levels = [Settings.quality, ...names].filter((q, i, all) => names.includes(q) && all.indexOf(q) === i);
       sessionStorage.setItem('efc_bench_route', JSON.stringify({ map: 'claudov', levels, rows: [], gpu: GPU.name || null,
-        viewport: [innerWidth, innerHeight], userAgent: navigator.userAgent, build: document.querySelector('meta[name="cod-build"]')?.content }));
-      location.reload();
+        viewport: [innerWidth, innerHeight], userAgent: navigator.userAgent, build: document.querySelector('meta[name="cod-build"]')?.content,
+        startedAt: new Date().toISOString() }));
+      efcBenchmarkReload();
     }), efcBenchmarkButton('Return to Claudov', efcBenchmarkExit));
     return;
   }
@@ -155,6 +192,7 @@ async function efcBenchmarkInit() {
     window.MATCH_COUNTDOWN = 0;
     LOCK.fallback = true;
     startMatch();
+    PAGE_LEAVE.ok = true; // no "Leave site?" prompt during a capture: the bench reloads itself, and F5 resumes the same pass
     EFC_BENCH_CAPTURE.wardens = entities.filter(e => e.alive && e.squad === 'w');
     EFC_BENCH_CAPTURE.hud = document.createElement('progress');
     EFC_BENCH_CAPTURE.hud.max = EFC_BENCH_SECONDS;
@@ -173,4 +211,5 @@ async function efcBenchmarkInit() {
   }
 }
 
+addEventListener('hashchange', () => { if (location.hash === '#bench' && !EFC_BENCH_BOOT) efcBenchmarkReload(); }); // a typed #bench URL
 efcOn('damage', (dmg, victim) => EFC_BENCH_CAPTURE.start !== null && victim === PL.ent ? 0 : undefined);

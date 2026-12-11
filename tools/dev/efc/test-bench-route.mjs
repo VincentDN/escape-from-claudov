@@ -6,14 +6,22 @@ const errors = [];
 try {
   const page = await browser.newPage({ viewport: { width: 640, height: 360 }, acceptDownloads: true });
   page.on('pageerror', error => errors.push(error.message));
+  // the reload between passes used to hit the engine's "Leave site?" guard (beforeunload) and stall the run
+  page.on('dialog', dialog => { errors.push('dialog ' + dialog.type()); dialog.dismiss(); });
   const base = process.env.EFC_TEST_URL;
   assert.ok(base, 'Serve dist over HTTP and set EFC_TEST_URL');
   await page.goto(base + '#bench');
   await page.getByRole('button', { name: 'Run all qualities' }).waitFor({ timeout: 120000 });
   await page.evaluate(() => {
-    sessionStorage.setItem('efc_bench_route', JSON.stringify({ levels: ['low'], rows: [] }));
+    localStorage.removeItem('efc-bench-history');
+    sessionStorage.setItem('efc_bench_route', JSON.stringify({ levels: ['low', 'medium'], rows: [] }));
     location.reload();
   });
+  // first pass: finish it with a user gesture on the page, so Chrome would show a beforeunload prompt if the guard still fired
+  await page.waitForFunction(() => typeof EFC_BENCH_CAPTURE !== 'undefined' && EFC_BENCH_CAPTURE.start !== null && PFR.n >= 2, null, { timeout: 180000 });
+  await page.mouse.click(320, 180);
+  await page.evaluate(() => { EFC_BENCH_CAPTURE.start = performance.now() - 90001; });
+  await page.waitForFunction(() => typeof EFC_BENCH_BOOT !== 'undefined' && EFC_BENCH_BOOT?.rows.length === 1 && Settings.quality === 'medium', null, { timeout: 180000 });
   await page.waitForFunction(() => typeof EFC_BENCH_CAPTURE !== 'undefined' && EFC_BENCH_CAPTURE.start !== null && PFR.n >= 2, null, { timeout: 180000 });
   const points = await page.evaluate(() => ({
     start: efcBenchmarkPoint(0), end: efcBenchmarkPoint(1),
@@ -28,7 +36,11 @@ try {
   const chunks = [];
   for await (const chunk of stream) chunks.push(chunk);
   const { rows } = JSON.parse(Buffer.concat(chunks).toString());
-  assert.equal(rows.length, 1);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map(r => r.quality), ['low', 'medium']);
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('efc-bench-history') || '[]'));
+  assert.equal(kept.length, 1);
+  assert.deepEqual(kept[0].rows.map(r => r.quality), ['low', 'medium']);
   const report = rows[0];
   assert.equal(report.seconds, 90);
   assert.equal(report.quality, 'low');

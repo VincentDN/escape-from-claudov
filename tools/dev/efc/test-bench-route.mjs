@@ -49,6 +49,11 @@ try {
   assert.deepEqual(Object.keys(report.cpuStageMs), Object.keys(report.gpuStageMs));
   assert.ok(report.drawCalls > 0 && report.triangles > 0 && report.cpuMs > 0);
   assert.ok(Object.hasOwn(report, 'heapStartBytes') && Object.hasOwn(report, 'heapEndBytes'));
+  // hitches and freezes per pass
+  assert.ok(report.worstFrameMs > 0 && Number.isInteger(report.hitchesOver100Ms) && Array.isArray(report.freezes) && Array.isArray(report.slowFrames));
+  // a finished run ends on the results screen (Vincent 11 Dec: "no results screen or anything")
+  assert.ok(await page.getByRole('heading', { name: 'Claudov performance capture' }).isVisible());
+  assert.ok(await page.getByRole('cell', { name: 'Freezes' }).isVisible());
   assert.deepEqual(errors, []);
   console.log('benchmark route initialized, completed, and downloaded a report');
 } finally {

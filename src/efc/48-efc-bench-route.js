@@ -4,7 +4,11 @@ const EFC_BENCH_ROUTE = [
   [0, 51], [29, 45], [41, 27], [69, 41],
 ];
 const EFC_BENCH_SECONDS = 90;
-const EFC_BENCH_CAPTURE = { start: null, heap: null, calls: 0, triangles: 0, gpu: {}, gpuFrames: {}, alert: -1, hud: null, wardens: [] };
+const EFC_BENCH_CAPTURE = { start: null, heap: null, calls: 0, triangles: 0, gpu: {}, gpuFrames: {}, alert: -1, hud: null, label: null, wardens: [],
+  worst: 0, over50: 0, over100: 0, freezes: [] };
+/* Stutters and freezes (owner, 11 Dec): every frame of a pass is checked, long ones included (the engine recorder 09zo drops gaps over 1 s) */
+const EFC_BENCH_FREEZE_MS = 250;
+const EFC_BENCH_NAMES = { auto: 'Auto', high: 'High', medium: 'Medium', low: 'Low', ultra: 'Ultra' };
 const efcBenchmarkHeap = () => performance.memory?.usedJSHeapSize ?? null;
 
 function efcBenchmarkPoint(fraction) {
@@ -66,6 +70,9 @@ function efcBenchmarkReport() {
     gpuStageMs: Object.fromEntries(PFR_STEPS.map(name => [name, B.gpuFrames[name] ? B.gpu[name] / B.gpuFrames[name] : null])),
     drawCalls: n ? B.calls / n : null, triangles: n ? B.triangles / n : null,
     heapStartBytes: B.heap, heapEndBytes: efcBenchmarkHeap(),
+    worstFrameMs: B.worst, hitchesOver50Ms: B.over50, hitchesOver100Ms: B.over100, freezes: B.freezes.slice(0, 50),
+    slowFrames: (PFR.slow || []).slice().sort((a, b) => b[1] - a[1]).slice(0, 20)
+      .map(r => ({ atS: r[0], ms: r[1], cpuMs: r[2], steps: Object.fromEntries(PFR_STEPS.map((name, i) => [name, r[3 + i]])), drawCalls: r[10], event: r[13] || '' })),
   };
 }
 
@@ -76,13 +83,25 @@ function efcBenchmarkFrame(now, interval) {
     B.calls += renderer.info.render.calls;
     B.triangles += renderer.info.render.triangles;
   }
+  if (interval > 0 && now - B.start > 1000) { // the first second is the match warming up
+    if (interval > B.worst) B.worst = interval;
+    if (interval > 50) B.over50++;
+    if (interval > 100) B.over100++;
+    if (interval >= EFC_BENCH_FREEZE_MS) {
+      const p = PL.ent.pos, f = { atS: +((now - B.start) / 1000).toFixed(1), ms: Math.round(interval), x: Math.round(p.x), z: Math.round(p.z) };
+      B.freezes.push(f);
+      console.warn(`[bench] freeze ${f.ms} ms at ${f.atS} s (x ${f.x}, z ${f.z})`);
+    }
+  }
   const elapsed = Math.floor((now - B.start) / 1000);
   B.hud.value = elapsed;
+  B.label.textContent = efcBenchmarkPassName(EFC_BENCH_BOOT) + ' · ' + Math.min(elapsed, EFC_BENCH_SECONDS) + ' / ' + EFC_BENCH_SECONDS + ' s';
   if (elapsed < EFC_BENCH_SECONDS) return;
   const row = efcBenchmarkReport(), run = EFC_BENCH_BOOT;
   run.rows.push(row);
   B.start = null;
-  console.info(`[bench] pass ${run.rows.length}/${run.levels.length} (${row.quality}): median ${efcBenchmarkFixed(row.frameMedianMs)} ms, 1% low ${efcBenchmarkFixed(row.low1Fps)} fps, ${efcBenchmarkFixed(row.drawCalls)} draw calls`, row);
+  console.info(`[bench] pass ${run.rows.length}/${run.levels.length} (${row.quality}): median ${efcBenchmarkFixed(row.frameMedianMs)} ms, 1% low ${efcBenchmarkFixed(row.low1Fps)} fps, `
+    + `worst ${Math.round(row.worstFrameMs)} ms, ${row.hitchesOver100Ms} hitches over 100 ms, ${row.freezes.length} freezes, ${efcBenchmarkFixed(row.drawCalls)} draw calls`, row);
   sessionStorage.setItem('efc_bench_route', JSON.stringify(run));
   if (run.rows.length < run.levels.length) { efcBenchmarkReload(); return; }
   run.finishedAt = new Date().toISOString();
@@ -98,6 +117,17 @@ function efcBenchmarkFrame(now, interval) {
 const EFC_BENCH_KEEP = 'efc-bench-history';
 const efcBenchmarkFixed = n => typeof n === 'number' ? n.toFixed(1) : '—';
 function efcBenchmarkReload() { PAGE_LEAVE.ok = true; location.reload(); }
+/* "High, pass 2 of 5": shown on the loading panel and beside the progress bar, so a reload between qualities does not read as the bench starting over */
+function efcBenchmarkPassName(run) {
+  const q = run.levels[run.rows.length];
+  return (EFC_BENCH_NAMES[q] || q) + ' quality, pass ' + (run.rows.length + 1) + ' of ' + run.levels.length;
+}
+function efcBenchmarkStart(levels) {
+  sessionStorage.setItem('efc_bench_route', JSON.stringify({ map: 'claudov', levels, rows: [], gpu: GPU.name || null,
+    viewport: [innerWidth, innerHeight], userAgent: navigator.userAgent, build: document.querySelector('meta[name="cod-build"]')?.content,
+    startedAt: new Date().toISOString() }));
+  efcBenchmarkReload();
+}
 function efcBenchmarkHistory() {
   try { const h = JSON.parse(localStorage.getItem(EFC_BENCH_KEEP) || '[]'); return Array.isArray(h) ? h : []; } catch (e) { return []; }
 }
@@ -105,7 +135,8 @@ function efcBenchmarkKeep(run) {
   try { localStorage.setItem(EFC_BENCH_KEEP, JSON.stringify([run, ...efcBenchmarkHistory()].slice(0, 10))); } catch (e) { /* storage full or off */ }
   console.info('[bench] run finished, kept in localStorage "' + EFC_BENCH_KEEP + '"');
   console.table(run.rows.map(r => ({ quality: r.quality, medianMs: r.frameMedianMs, low1Fps: r.low1Fps, cpuMs: r.cpuMs,
-    gpuShadowMs: r.gpuStageMs.shadow, gpuRenderMs: r.gpuStageMs.render, drawCalls: r.drawCalls, triangles: r.triangles })));
+    gpuShadowMs: r.gpuStageMs.shadow, gpuRenderMs: r.gpuStageMs.render, worstMs: r.worstFrameMs, over100: r.hitchesOver100Ms, freezes: r.freezes?.length,
+    drawCalls: r.drawCalls, triangles: r.triangles })));
 }
 
 function efcBenchmarkPanel(title) {
@@ -142,12 +173,15 @@ function efcBenchmarkResults(run) {
     .filter(Boolean).join(' · ');
   const table = document.createElement('table');
   for (const values of [
-    ['Quality', 'Median ms', '1% low FPS', 'CPU ms', 'GPU shadow / render ms', 'Draw calls', 'Triangles', 'Heap MB start / end'],
-    ...run.rows.map(r => [r.quality, r.frameMedianMs, r.low1Fps, r.cpuMs, [r.gpuStageMs.shadow, r.gpuStageMs.render].map(n => n === null ? '—' : n.toFixed(2)).join(' / '), r.drawCalls, r.triangles,
+    ['Quality', 'Median ms', '1% low FPS', 'Worst frame ms', 'Hitches > 100 ms', 'Freezes', 'CPU ms', 'GPU shadow / render ms', 'Draw calls', 'Triangles', 'Heap MB start / end'],
+    ...run.rows.map(r => [r.quality, r.frameMedianMs, r.low1Fps, r.worstFrameMs ?? null, r.hitchesOver100Ms ?? null, r.freezes ? String(r.freezes.length) : null, r.cpuMs, [r.gpuStageMs.shadow, r.gpuStageMs.render].map(n => n === null ? '—' : n.toFixed(2)).join(' / '), r.drawCalls, r.triangles,
       [r.heapStartBytes, r.heapEndBytes].map(n => n === null ? '—' : (n / 1048576).toFixed(1)).join(' / ')]),
   ]) {
     const row = table.insertRow();
-    for (const value of values) row.insertCell().textContent = typeof value === 'number' ? value.toFixed(1) : value ?? '—';
+    for (const value of values) {
+      const cell = row.insertCell(); cell.style.padding = '2px 10px 2px 0';
+      cell.textContent = typeof value === 'number' ? (Number.isInteger(value) ? String(value) : value.toFixed(1)) : value ?? '—';
+    }
   }
   return [when, table, efcBenchmarkButton('Download JSON report', () => {
     const blob = new Blob([JSON.stringify(run, null, 2)], { type: 'application/json' });
@@ -165,25 +199,26 @@ async function efcBenchmarkInit() {
     if (last?.rows?.length && last.rows.length === last.levels?.length) { efcBenchmarkSummary(last); return; }
     const panel = efcBenchmarkPanel('Claudov performance capture');
     const info = document.createElement('p');
-    info.textContent = 'The camera runs through Claudov for 90 seconds at each graphics quality. Keep this tab visible until the report appears. '
-      + 'The page reloads between qualities; each pass is logged in the console and the report is kept for your next visit.';
+    info.textContent = 'The camera flies the same route through Claudov for 90 seconds per graphics quality and logs frame times, hitches and freezes. '
+      + 'All qualities take about 9 minutes: the page reloads between them and the same flight starts again at the next quality. '
+      + 'Keep this tab visible; the results screen appears at the end, each pass is also logged in the console, and the last 10 runs are kept for your next visit.';
     panel.append(info);
     const previous = efcBenchmarkHistory()[0];
     if (previous?.rows?.length) {
       const h = document.createElement('h3'); h.textContent = 'Last run';
       panel.append(h, ...efcBenchmarkResults(previous));
     }
-    panel.append(efcBenchmarkButton('Run all qualities', () => {
-      const names = ['auto', 'high', 'medium', 'low', 'ultra'];
-      const levels = [Settings.quality, ...names].filter((q, i, all) => names.includes(q) && all.indexOf(q) === i);
-      sessionStorage.setItem('efc_bench_route', JSON.stringify({ map: 'claudov', levels, rows: [], gpu: GPU.name || null,
-        viewport: [innerWidth, innerHeight], userAgent: navigator.userAgent, build: document.querySelector('meta[name="cod-build"]')?.content,
-        startedAt: new Date().toISOString() }));
-      efcBenchmarkReload();
-    }), efcBenchmarkButton('Return to Claudov', efcBenchmarkExit));
+    const names = Object.keys(EFC_BENCH_NAMES), current = names.includes(Settings.quality) ? Settings.quality : 'auto';
+    panel.append(efcBenchmarkButton('Run ' + EFC_BENCH_NAMES[current] + ' quality only (90 s)', () => efcBenchmarkStart([current])),
+      efcBenchmarkButton('Run all qualities', () => efcBenchmarkStart([current, ...names].filter((q, i, all) => all.indexOf(q) === i))),
+      efcBenchmarkButton('Return to Claudov', efcBenchmarkExit));
     return;
   }
-  const panel = efcBenchmarkPanel('Loading Claudov');
+  const panel = efcBenchmarkPanel('Loading Claudov: ' + efcBenchmarkPassName(run));
+  if (run.rows.length) {
+    const h = document.createElement('h3'); h.textContent = 'Done so far';
+    panel.append(h, ...efcBenchmarkResults(run).slice(1, 2));
+  }
   panel.append(efcBenchmarkButton('Cancel', efcBenchmarkExit));
   panel.addEventListener('cancel', efcBenchmarkExit);
   try {
@@ -199,9 +234,12 @@ async function efcBenchmarkInit() {
     EFC_BENCH_CAPTURE.hud.setAttribute('aria-label', 'Benchmark progress');
     EFC_BENCH_CAPTURE.hud.style.cssText = 'position:fixed;top:8px;left:calc(50% - 80px);z-index:1000';
     const controls = document.createElement('div');
-    controls.style.cssText = EFC_BENCH_CAPTURE.hud.style.cssText;
+    controls.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;align-items:center';
     EFC_BENCH_CAPTURE.hud.removeAttribute('style');
-    controls.append(EFC_BENCH_CAPTURE.hud, efcBenchmarkButton('Cancel', efcBenchmarkExit));
+    EFC_BENCH_CAPTURE.label = document.createElement('span');
+    EFC_BENCH_CAPTURE.label.style.cssText = 'color:#e5e9e8;font:600 13px Inter,sans-serif;margin:0 8px;text-shadow:0 1px 2px #000';
+    EFC_BENCH_CAPTURE.label.textContent = efcBenchmarkPassName(run);
+    controls.append(EFC_BENCH_CAPTURE.label, EFC_BENCH_CAPTURE.hud, efcBenchmarkButton('Cancel', efcBenchmarkExit));
     document.body.append(controls);
     EFC_BENCH_CAPTURE.heap = efcBenchmarkHeap();
     EFC_BENCH_CAPTURE.start = performance.now();
